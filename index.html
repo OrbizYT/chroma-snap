@@ -1661,16 +1661,29 @@
       animation: vibrantRainbowFlow 3.6s linear infinite;
       box-shadow: 0 0 12px var(--lobby-glow-soft), 0 0 20px var(--lobby-glow-alt);
     }
-    .home-center-arena {
+    .home-arena-shell {
       position: relative;
       flex: 1;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 16px;
+      gap: 10px;
+      width: 100%;
       min-height: 210px;
       margin: 10px 0 6px;
       padding: 0 2px;
+      z-index: 10;
+    }
+    .home-center-arena {
+      position: relative;
+      flex: 0 1 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 210px;
+      margin: 0;
+      padding: 0;
       z-index: 10;
     }
 
@@ -1686,9 +1699,9 @@
 
     .home-side-chip {
       position: relative;
-      width: 64px;
+      width: 60px;
       min-height: 62px;
-      padding: 9px 6px;
+      padding: 8px 4px;
       border-radius: 18px;
       display: flex;
       flex-direction: column;
@@ -1710,43 +1723,143 @@
       border-color: rgba(250, 204, 21, 0.26);
       background: linear-gradient(180deg, rgba(250, 204, 21, 0.12) 0%, rgba(14, 14, 22, 0.76) 100%);
     }
+    .home-side-chip--action-rewards {
+      border-color: rgba(251, 191, 36, 0.34);
+      background: linear-gradient(180deg, rgba(251, 191, 36, 0.15) 0%, rgba(20, 14, 10, 0.8) 100%);
+      color: #fde68a;
+    }
+    .home-side-chip--action-lb {
+      border-color: rgba(250, 204, 21, 0.34);
+      background: linear-gradient(180deg, rgba(250, 204, 21, 0.14) 0%, rgba(16, 14, 12, 0.8) 100%);
+      color: #fef08a;
+    }
+    .home-side-chip--action-social {
+      border-color: rgba(192, 132, 252, 0.38);
+      background: linear-gradient(180deg, rgba(168, 85, 247, 0.18) 0%, rgba(16, 10, 28, 0.82) 100%);
+      color: #e9d5ff;
+    }
+    .home-side-chip--action-rewards:hover,
+    .home-side-chip--action-lb:hover,
+    .home-side-chip--action-social:hover {
+      border-color: rgba(255, 255, 255, 0.42);
+    }
     .home-side-chip:active {
       transform: scale(0.92);
     }
+    .home-side-chip-badge {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: #fb7185;
+      color: #09090d;
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 9px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #09090e;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6);
+      line-height: 1;
+      z-index: 2;
+    }
     .home-side-chip-val {
       font-family: "JetBrains Mono", ui-monospace, monospace;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 900;
       color: #ffffff;
       line-height: 1;
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
     }
+    .home-side-chip--action-lb .home-side-chip-val {
+      font-size: 11px;
+      color: #fef08a;
+    }
+    .home-side-chip--action-lb {
+      min-height: 70px;
+      padding: 8px 4px;
+      gap: 3px;
+    }
     .home-side-chip-lbl {
       font-family: "JetBrains Mono", ui-monospace, monospace;
-      font-size: 8px;
+      font-size: 7.5px;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: #a1a1aa;
+      letter-spacing: 0.02em;
+      color: #d4d4d8;
       line-height: 1;
       white-space: nowrap;
     }
-    @media (max-width: 375px) {
+    .home-side-chip--action-rewards .home-side-chip-lbl { color: #fde68a; }
+    .home-side-chip--action-lb .home-side-chip-lbl { color: #fef08a; }
+    .home-side-chip--action-social .home-side-chip-lbl { color: #e9d5ff; }
+    /* ===== PORTAL EXPAND: APERTURA PAGINA DIRETTAMENTE DAL PULSANTE ===== */
+    #portalExpandLayer {
+      position: fixed;
+      inset: 0;
+      z-index: 23;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .portal-expand-card {
+      position: fixed;
+      margin: 0;
+      pointer-events: none;
+      will-change: left, top, width, height, border-radius, opacity, transform;
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      box-sizing: border-box;
+    }
+    .phase.portal-expanding {
+      transition: none !important;
+    }
+    .phase.portal-bloom-in {
+      animation: portalPhaseBloomIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @keyframes portalPhaseBloomIn {
+      0% {
+        opacity: 0;
+        transform: scale(0.91);
+      }
+      55% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+    @media (max-width: 385px) {
+      .home-arena-shell,
       .home-center-arena {
-        gap: 12px;
+        gap: 7px;
       }
       .home-side-rail {
         gap: 7px;
       }
       .home-side-chip {
-        width: 56px;
+        width: 54px;
         min-height: 56px;
-        padding: 7px 4px;
+        padding: 7px 3px;
         border-radius: 16px;
+      }
+      .home-side-chip--action-lb {
+        min-height: 64px;
       }
       .home-side-chip-val {
         font-size: 11px;
+      }
+      .home-side-chip--action-lb .home-side-chip-val {
+        font-size: 10px;
+      }
+      .home-side-chip-lbl {
+        font-size: 6.75px;
+        letter-spacing: 0;
       }
     }
     .home-thumb-stack {
@@ -1806,13 +1919,13 @@
       align-items: center;
       justify-content: center;
     }
-    @media (min-height: 760px) {
+    @media (min-height: 760px) and (min-width: 400px) {
       .home-fav-stage {
         width: 224px;
         height: 290px;
       }
     }
-    @media (max-width: 375px) {
+    @media (max-width: 385px) {
       .home-fav-stage {
         width: 184px;
         height: 238px;
@@ -2444,13 +2557,13 @@
       border-color: rgba(192, 132, 252, 0.28);
       background: linear-gradient(180deg, rgba(168, 85, 247, 0.16) 0%, rgba(16, 10, 26, 0.82) 100%);
     }
-    @media (min-height: 760px) {
+    @media (min-height: 760px) and (min-width: 400px) {
       .home-online-hero-card {
         width: 224px;
         height: 290px;
       }
     }
-    @media (max-width: 375px) {
+    @media (max-width: 385px) {
       .home-online-hero-card {
         width: 184px;
         height: 238px;
@@ -2706,10 +2819,10 @@
       left: 50%;
       bottom: max(12px, env(safe-area-inset-bottom));
       transform: translateX(-50%);
-      width: min(calc(100% - 16px), 424px);
+      width: min(calc(100% - 64px), 248px);
       margin-top: 0;
-      padding: 7px 6px;
-      gap: 2px;
+      padding: 7px 10px;
+      gap: 6px;
       justify-content: space-between;
       border-radius: 26px;
       z-index: 25;
@@ -2851,12 +2964,15 @@
       border: 1px dashed rgba(255, 255, 255, 0.22);
     }
     #friendsSoftCard input:disabled,
-    #friendsSoftCard button:disabled {
+    #friendsSoftCard button:disabled,
+    #onlinePanelFriends input:disabled,
+    #onlinePanelFriends button:disabled {
       cursor: not-allowed !important;
       opacity: 0.42;
       pointer-events: none;
     }
-    #friendsSoftCard .friend-toggle-switch:disabled {
+    #friendsSoftCard .friend-toggle-switch:disabled,
+    #onlinePanelFriends .friend-toggle-switch:disabled {
       filter: grayscale(1);
     }
     .acc-segmented-btn {
@@ -3424,6 +3540,86 @@
       backdrop-filter: blur(22px);
       -webkit-backdrop-filter: blur(22px);
     }
+    /* Box modulari separati per la scheda Social (Amici · Scambi · Invita) */
+    .social-box-card {
+      width: 100%;
+      border-radius: 24px;
+      padding: 15px 16px;
+      background: linear-gradient(165deg, rgba(255, 255, 255, 0.062) 0%, rgba(10, 10, 16, 0.84) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.88), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+    .social-box-card--purple {
+      background: linear-gradient(160deg, rgba(168, 85, 247, 0.11) 0%, rgba(12, 10, 20, 0.86) 65%);
+      border-color: rgba(192, 132, 252, 0.28);
+      box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(168, 85, 247, 0.06) inset, inset 0 1px 0 rgba(233, 213, 255, 0.18);
+    }
+    .social-box-card--emerald {
+      background: linear-gradient(160deg, rgba(16, 185, 129, 0.1) 0%, rgba(8, 16, 16, 0.86) 65%);
+      border-color: rgba(110, 231, 183, 0.26);
+      box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(16, 185, 129, 0.06) inset, inset 0 1px 0 rgba(167, 243, 208, 0.18);
+    }
+    .social-box-card--sky {
+      background: linear-gradient(160deg, rgba(56, 189, 248, 0.1) 0%, rgba(9, 13, 22, 0.86) 65%);
+      border-color: rgba(125, 211, 252, 0.26);
+      box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(56, 189, 248, 0.06) inset, inset 0 1px 0 rgba(186, 230, 253, 0.18);
+    }
+    .social-box-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .social-box-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+    }
+    .social-box-icon--purple {
+      background: rgba(168, 85, 247, 0.18);
+      border-color: rgba(216, 180, 254, 0.36);
+      color: #e9d5ff;
+    }
+    .social-box-icon--emerald {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: rgba(110, 231, 183, 0.36);
+      color: #a7f3d0;
+    }
+    .social-box-icon--sky {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: rgba(125, 211, 252, 0.36);
+      color: #bae6fd;
+    }
+    .social-subbox {
+      border-radius: 18px;
+      padding: 12px;
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+    }
+    .social-subbox--amber {
+      border-color: rgba(252, 211, 77, 0.22);
+      background: linear-gradient(160deg, rgba(251, 191, 36, 0.06) 0%, rgba(0, 0, 0, 0.32) 100%);
+    }
+    .social-box-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(228, 228, 231, 0.78);
+    }
     .friends-search-bar {
       display: flex;
       align-items: center;
@@ -3491,20 +3687,107 @@
       cursor: not-allowed;
     }
     .friends-share-card {
-      border-radius: 18px;
-      padding: 10px 12px;
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.09), rgba(56, 189, 248, 0.08));
+      border-radius: 22px;
+      padding: 12px 14px;
+      background: linear-gradient(155deg, rgba(16, 185, 129, 0.11) 0%, rgba(10, 14, 20, 0.86) 100%);
       border: 1px solid rgba(110, 231, 183, 0.24);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      box-shadow: 0 12px 28px -16px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
     }
     .friends-share-link-row {
       display: flex;
       align-items: center;
       gap: 6px;
-      padding: 5px 5px 5px 10px;
-      border-radius: 12px;
-      background: rgba(4, 6, 12, 0.58);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 5px 5px 5px 11px;
+      border-radius: 14px;
+      background: rgba(0, 0, 0, 0.44);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+    }
+    .trade-empty-hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 12px;
+      padding: 26px 18px 22px;
+      border-radius: 24px;
+      background: linear-gradient(165deg, rgba(16, 185, 129, 0.08) 0%, rgba(12, 14, 22, 0.82) 55%, rgba(56, 189, 248, 0.06) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      box-shadow: 0 18px 40px -20px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+    .trade-empty-art {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 96px;
+      height: 54px;
+    }
+    .trade-empty-tile {
+      width: 42px;
+      height: 48px;
+      border-radius: 14px;
+      border: 1.5px solid rgba(255, 255, 255, 0.48);
+      box-shadow: 0 10px 22px -8px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+    .trade-empty-tile--a {
+      background: linear-gradient(145deg, #34d399 0%, #059669 100%);
+      transform: rotate(-10deg) translateX(6px);
+    }
+    .trade-empty-tile--b {
+      background: linear-gradient(145deg, #38bdf8 0%, #6366f1 100%);
+      transform: rotate(10deg) translateX(-6px);
+    }
+    .trade-empty-swap-dot {
+      position: absolute;
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      background: #0d1018;
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.75);
+      z-index: 2;
+    }
+    .trade-steps-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      flex-wrap: wrap;
+    }
+    .trade-step-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.055);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 9.5px;
+      font-weight: 700;
+      color: #d4d4d8;
+    }
+    .trade-step-num {
+      width: 16px;
+      height: 16px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.22);
+      border: 1px solid rgba(110, 231, 183, 0.42);
+      color: #a7f3d0;
+      font-size: 9px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
     .friends-tab-track {
       display: grid;
@@ -3617,11 +3900,11 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      padding: 22px 14px;
+      padding: 20px 16px;
       text-align: center;
       border-radius: 18px;
-      border: 1px dashed rgba(255, 255, 255, 0.12);
-      background: rgba(255, 255, 255, 0.015);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      background: rgba(255, 255, 255, 0.028);
     }
 
     /* ===== PERSISTENT UNIFIED TOP HUD CAPSULE ===== */
@@ -7256,121 +7539,142 @@
           </button>
         </header>
 
-        <!-- ARENA CENTRALE CLASSICA / OGGI: COLONNA LATERALE (Rank · Media · Round) + CARTA 3D PROTAGONISTA -->
-        <div id="homeClassicCenterArena" class="home-center-arena home-stagger-2">
-          <!-- Sinistra: Rank, Media e Round insieme -->
-          <div class="home-side-rail">
-            <button type="button" id="homeRankHudBtn" title="Posizione mondiale collezionismo colori" class="home-side-chip home-side-chip--rank">
-              <svg class="w-4 h-4 rgb-trophy-icon shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M18 3h-2V2a1 1 0 00-1-1H9a1 1 0 00-1 1v1H6a2 2 0 00-2 2v2a4 4 0 003.44 3.96A5.01 5.01 0 0011 14.9V18H8a1 1 0 00-1 1v2h10v-2a1 1 0 00-1-1h-3v-3.1a5.01 5.01 0 003.56-3.94A4 4 0 0020 7V5a2 2 0 00-2-2zM6 7V5h2v4a2 2 0 01-2-2zm12 0a2 2 0 01-2 2V5h2v2z" />
-              </svg>
-              <strong id="homeGlobalRankVal" class="home-side-chip-val">#—</strong>
-              <span id="homeRankChipLabel" class="home-side-chip-lbl">Rank</span>
-            </button>
-            <button type="button" id="homeStatsBubbleBtn" title="Media precisione" class="home-side-chip">
-              <strong id="homeAvgVal" class="home-side-chip-val">-</strong>
-              <span id="homeAvgLabel" class="home-side-chip-lbl">Media</span>
-            </button>
-            <button type="button" id="homeRoundsBubbleBtn" title="Round giocati" class="home-side-chip">
-              <strong id="homeRoundsVal" class="home-side-chip-val">0</strong>
-              <span id="homeRoundsLabel" class="home-side-chip-lbl">Round</span>
-            </button>
-          </div>
+        <!-- ARENA CENTRALE: COLONNA STATISTICHE A SINISTRA · CARTA PROTAGONISTA · SCORCIATOIE A DESTRA -->
+        <div class="home-arena-shell home-stagger-2">
+          <!-- ARENA CLASSICA / OGGI: Media · Round + Carta 3D -->
+          <div id="homeClassicCenterArena" class="home-center-arena">
+            <div class="home-side-rail">
+              <button type="button" id="homeStatsBubbleBtn" title="Media precisione" class="home-side-chip">
+                <strong id="homeAvgVal" class="home-side-chip-val">-</strong>
+                <span id="homeAvgLabel" class="home-side-chip-lbl">Media</span>
+              </button>
+              <button type="button" id="homeRoundsBubbleBtn" title="Round giocati" class="home-side-chip">
+                <strong id="homeRoundsVal" class="home-side-chip-val">0</strong>
+                <span id="homeRoundsLabel" class="home-side-chip-lbl">Round</span>
+              </button>
+            </div>
 
-          <!-- Centro: Carta 3D interattiva protagonista -->
-          <div class="home-cube-column">
-            <div id="homeFavCardStage" class="home-fav-stage">
-              <div id="homeFavCardHalo" class="home-fav-halo" aria-hidden="true"></div>
-              <div class="home-fav-burst" aria-hidden="true"></div>
-              <div class="home-cube-shadow" aria-hidden="true"></div>
+            <!-- Centro: Carta 3D interattiva protagonista -->
+            <div class="home-cube-column">
+              <div id="homeFavCardStage" class="home-fav-stage">
+                <div id="homeFavCardHalo" class="home-fav-halo" aria-hidden="true"></div>
+                <div class="home-fav-burst" aria-hidden="true"></div>
+                <div class="home-cube-shadow" aria-hidden="true"></div>
 
-              <div class="home-fav-float-wrap">
-                <div id="homeFavCard3d" class="home-fav-card-3d" role="button" tabindex="0" aria-label="Carta 3D colore preferito">
-                  <!-- FRONTE CARTA 3D -->
-                  <div class="fav-card-face fav-card-face--front">
-                    <div id="homeFavCardFront" class="fav-card-inner">
-                      <div id="homeFavCardPrismArt" class="fav-card-prism-art"></div>
-                      <div class="fav-card-sheen" aria-hidden="true"></div>
-                      <div class="fav-card-glare" aria-hidden="true"></div>
+                <div class="home-fav-float-wrap">
+                  <div id="homeFavCard3d" class="home-fav-card-3d" role="button" tabindex="0" aria-label="Carta 3D colore preferito">
+                    <!-- FRONTE CARTA 3D -->
+                    <div class="fav-card-face fav-card-face--front">
+                      <div id="homeFavCardFront" class="fav-card-inner">
+                        <div id="homeFavCardPrismArt" class="fav-card-prism-art"></div>
+                        <div class="fav-card-sheen" aria-hidden="true"></div>
+                        <div class="fav-card-glare" aria-hidden="true"></div>
 
-                      <div class="relative z-10 flex items-center justify-between gap-1.5">
-                        <span id="homeFavCardRarity" class="font-mono-code text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-black/55 border border-white/25 text-white backdrop-blur-md">RGB</span>
-                        <span id="homeFavCardStar" class="text-xs leading-none text-white drop-shadow">★</span>
-                      </div>
-
-                      <div id="homeFavCardCenter" class="relative z-10 flex flex-col items-center justify-center text-center my-auto px-1">
-                        <div id="homeFavCardHexCenter" class="font-mono-code text-lg sm:text-xl font-black tracking-tight text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)]">#RGB</div>
-                        <div id="homeFavCardHint" class="font-mono-code text-[9px] font-bold text-white/85 mt-1 drop-shadow">Colore preferito</div>
-                      </div>
-
-                      <div id="homeFavCardFooter" class="relative z-10 flex items-end justify-between gap-1.5 text-white">
-                        <div class="min-w-0 leading-tight">
-                          <div id="homeFavCardRgbText" class="font-mono-code text-[9px] font-bold opacity-90 truncate">24-bit · 16.7M</div>
+                        <div class="relative z-10 flex items-center justify-between gap-1.5">
+                          <span id="homeFavCardRarity" class="font-mono-code text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-black/55 border border-white/25 text-white backdrop-blur-md">RGB</span>
+                          <span id="homeFavCardStar" class="text-xs leading-none text-white drop-shadow">★</span>
                         </div>
-                        <span class="font-mono-code text-[9px] font-black uppercase opacity-80 shrink-0">↻</span>
+
+                        <div id="homeFavCardCenter" class="relative z-10 flex flex-col items-center justify-center text-center my-auto px-1">
+                          <div id="homeFavCardHexCenter" class="font-mono-code text-lg sm:text-xl font-black tracking-tight text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)]">#RGB</div>
+                          <div id="homeFavCardHint" class="font-mono-code text-[9px] font-bold text-white/85 mt-1 drop-shadow">Colore preferito</div>
+                        </div>
+
+                        <div id="homeFavCardFooter" class="relative z-10 flex items-end justify-between gap-1.5 text-white">
+                          <div class="min-w-0 leading-tight">
+                            <div id="homeFavCardRgbText" class="font-mono-code text-[9px] font-bold opacity-90 truncate">24-bit · 16.7M</div>
+                          </div>
+                          <span class="font-mono-code text-[9px] font-black uppercase opacity-80 shrink-0">↻</span>
+                        </div>
                       </div>
                     </div>
-                  </div>
 
-                  <!-- RETRO CARTA 3D (SOLO COLORE PURO SENZA SCRITTE) -->
-                  <div class="fav-card-face fav-card-face--back" aria-hidden="true">
-                    <div id="homeFavCardBackInner" class="fav-card-inner fav-card-inner--back">
-                      <div id="homeFavCardBackPrism" class="fav-card-prism-art"></div>
-                      <div class="fav-card-sheen" aria-hidden="true"></div>
+                    <!-- RETRO CARTA 3D (SOLO COLORE PURO SENZA SCRITTE) -->
+                    <div class="fav-card-face fav-card-face--back" aria-hidden="true">
+                      <div id="homeFavCardBackInner" class="fav-card-inner fav-card-inner--back">
+                        <div id="homeFavCardBackPrism" class="fav-card-prism-art"></div>
+                        <div class="fav-card-sheen" aria-hidden="true"></div>
+                      </div>
                     </div>
                   </div>
                 </div>
               </div>
             </div>
           </div>
-        </div>
 
-        <!-- ARENA CENTRALE ONLINE 1VS1: STATISTICHE 1VS1 LATERALI + CARTA ARENA 1VS1 -->
-        <div id="homeOnlineCenterArena" class="home-center-arena home-stagger-2 hidden">
-          <div class="home-side-rail">
-            <button type="button" id="homeOnlinePtsChipBtn" title="Punti Fulmine — Apri Negozio" class="home-side-chip home-side-chip--online">
-              <svg class="w-4 h-4 text-purple-300 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M13.2 2L4.2 13.4H11.3L10.4 22L19.8 10.2H12.6L13.2 2Z" />
-              </svg>
-              <strong id="homeOnlinePtsChipVal" class="home-side-chip-val text-purple-100">0</strong>
-              <span id="homeOnlinePtsChipLbl" class="home-side-chip-lbl">Pt</span>
-            </button>
-            <button type="button" id="homeOnlineStreakChipBtn" title="Serie vittorie 1vs1" class="home-side-chip home-side-chip--online">
-              <strong id="homeOnlineStreakChipVal" class="home-side-chip-val text-amber-200">0</strong>
-              <span id="homeOnlineStreakChipLbl" class="home-side-chip-lbl">Serie</span>
-            </button>
-            <button type="button" id="homeOnlineWldChipBtn" title="Bilancio V·S·P" class="home-side-chip home-side-chip--online">
-              <strong id="homeOnlineWldChipVal" class="home-side-chip-val text-[11px]">0-0-0</strong>
-              <span id="homeOnlineWldChipLbl" class="home-side-chip-lbl">V·S·P</span>
-            </button>
+          <!-- ARENA ONLINE 1VS1: Statistiche 1vs1 + Carta Arena 1vs1 -->
+          <div id="homeOnlineCenterArena" class="home-center-arena hidden">
+            <div class="home-side-rail">
+              <button type="button" id="homeOnlinePtsChipBtn" title="Punti Fulmine — Apri Negozio" class="home-side-chip home-side-chip--online">
+                <svg class="w-4 h-4 text-purple-300 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M13.2 2L4.2 13.4H11.3L10.4 22L19.8 10.2H12.6L13.2 2Z" />
+                </svg>
+                <strong id="homeOnlinePtsChipVal" class="home-side-chip-val text-purple-100">0</strong>
+                <span id="homeOnlinePtsChipLbl" class="home-side-chip-lbl">Pt</span>
+              </button>
+              <button type="button" id="homeOnlineStreakChipBtn" title="Serie vittorie 1vs1" class="home-side-chip home-side-chip--online">
+                <strong id="homeOnlineStreakChipVal" class="home-side-chip-val text-amber-200">0</strong>
+                <span id="homeOnlineStreakChipLbl" class="home-side-chip-lbl">Serie</span>
+              </button>
+              <button type="button" id="homeOnlineWldChipBtn" title="Bilancio V·S·P" class="home-side-chip home-side-chip--online">
+                <strong id="homeOnlineWldChipVal" class="home-side-chip-val text-[10.5px]">0-0-0</strong>
+                <span id="homeOnlineWldChipLbl" class="home-side-chip-lbl">V·S·P</span>
+              </button>
+            </div>
+
+            <div class="home-cube-column">
+              <button type="button" id="homeOnlineHeroCard" class="home-online-hero-card" aria-label="Arena 1vs1 Online">
+                <div class="flex items-center justify-between w-full gap-1.5">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-black/45 border border-emerald-400/35 font-mono-code text-[8.5px] font-black uppercase tracking-wider text-emerald-200">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.95)]"></span>
+                    <span id="homeOnlineHeroStatusPill">0 ONLINE</span>
+                  </span>
+                  <span id="homeOnlineHeroPendingBadge" class="hidden px-2 py-0.5 rounded-full bg-rose-400 text-zinc-950 font-mono-code text-[8.5px] font-black">0</span>
+                </div>
+
+                <div class="flex flex-col items-center gap-2.5 my-auto">
+                  <div class="home-online-hero-orb">
+                    <svg class="w-9 h-9 text-purple-100 drop-shadow-[0_0_12px_rgba(233,213,255,0.65)]" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M14.5 14.5L4 4M12.5 16.5l4-4M15 15l4.5 4.5M9.5 14.5L20 4M11.5 16.5l-4-4M9 15l-4.5 4.5" />
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="text-2xl font-black tracking-tight text-white leading-none">1vs1</div>
+                    <div id="homeOnlineHeroSub" class="font-mono-code text-[9.5px] font-bold text-purple-200/85 mt-1.5 leading-snug px-1">Duelli da 60s con i tuoi amici</div>
+                  </div>
+                </div>
+
+                <div class="w-full pt-2 border-t border-white/10 flex items-center justify-between gap-2">
+                  <span id="homeOnlineHeroFooterTxt" class="font-mono-code text-[9px] font-bold text-purple-200/80 truncate">Amici e sfide</span>
+                  <span class="font-mono-code text-[10px] font-black text-white shrink-0">›</span>
+                </div>
+              </button>
+            </div>
           </div>
 
-          <div class="home-cube-column">
-            <button type="button" id="homeOnlineHeroCard" class="home-online-hero-card" aria-label="Arena 1vs1 Online">
-              <div class="flex items-center justify-between w-full gap-1.5">
-                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-black/45 border border-emerald-400/35 font-mono-code text-[8.5px] font-black uppercase tracking-wider text-emerald-200">
-                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.95)]"></span>
-                  <span id="homeOnlineHeroStatusPill">0 ONLINE</span>
-                </span>
-                <span id="homeOnlineHeroPendingBadge" class="hidden px-2 py-0.5 rounded-full bg-rose-400 text-zinc-950 font-mono-code text-[8.5px] font-black">0</span>
-              </div>
-
-              <div class="flex flex-col items-center gap-2.5 my-auto">
-                <div class="home-online-hero-orb">
-                  <svg class="w-9 h-9 text-purple-100 drop-shadow-[0_0_12px_rgba(233,213,255,0.65)]" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M14.5 14.5L4 4M12.5 16.5l4-4M15 15l4.5 4.5M9.5 14.5L20 4M11.5 16.5l-4-4M9 15l-4.5 4.5" />
-                  </svg>
-                </div>
-                <div>
-                  <div class="text-2xl font-black tracking-tight text-white leading-none">1vs1</div>
-                  <div id="homeOnlineHeroSub" class="font-mono-code text-[9.5px] font-bold text-purple-200/85 mt-1.5 leading-snug px-1">Duelli da 60s con i tuoi amici</div>
-                </div>
-              </div>
-
-              <div class="w-full pt-2 border-t border-white/10 flex items-center justify-between gap-2">
-                <span id="homeOnlineHeroFooterTxt" class="font-mono-code text-[9px] font-bold text-purple-200/80 truncate">Amici e sfide</span>
-                <span class="font-mono-code text-[10px] font-black text-white shrink-0">›</span>
-              </div>
+          <!-- Destra: scorciatoie rapide (Premi · Classifica · Social) -->
+          <div class="home-side-rail home-side-rail--actions" aria-label="Scorciatoie rapide">
+            <button type="button" id="homeSideMissionsBtn" title="Premi e Negozio" class="home-side-chip home-side-chip--action-rewards">
+              <span id="homeSideMissionsBadge" class="home-side-chip-badge hidden">0</span>
+              <svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+              </svg>
+              <span id="homeSideMissionsLabel" class="home-side-chip-lbl">Premi</span>
+            </button>
+            <button type="button" id="dockLeaderboardBtn" title="Classifica Globale e Posizione" class="home-side-chip home-side-chip--action-lb">
+              <svg class="w-[16px] h-[16px] rgb-trophy-icon shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M18 3h-2V2a1 1 0 00-1-1H9a1 1 0 00-1 1v1H6a2 2 0 00-2 2v2a4 4 0 003.44 3.96A5.01 5.01 0 0011 14.9V18H8a1 1 0 00-1 1v2h10v-2a1 1 0 00-1-1h-3v-3.1a5.01 5.01 0 003.56-3.94A4 4 0 0020 7V5a2 2 0 00-2-2zM6 7V5h2v4a2 2 0 01-2-2zm12 0a2 2 0 01-2 2V5h2v2z" />
+              </svg>
+              <strong id="homeGlobalRankVal" class="home-side-chip-val">#—</strong>
+              <span id="dockLeaderboardLabel" class="home-side-chip-lbl">Classifica</span>
+            </button>
+            <button type="button" id="dockOnlineBtn" title="Social: Amici, Scambi e Invita" class="home-side-chip home-side-chip--action-social">
+              <span id="dockOnlineBadge" class="home-side-chip-badge hidden">0</span>
+              <svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M16 11a4 4 0 10-8 0 4 4 0 008 0z" />
+                <path d="M3 20c1.4-3.2 4.6-5 9-5s7.6 1.8 9 5" />
+              </svg>
+              <span id="dockOnlineLabel" class="home-side-chip-lbl">Social</span>
             </button>
           </div>
         </div>
@@ -8038,6 +8342,29 @@
               </button>
               <button type="button" id="settingsSoundOffBtn" data-sound-choice="off" role="radio" aria-checked="false" class="settings-lang-btn">
                 <span>OFF</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Voce PRIVACY: Richieste di amicizia ON / OFF -->
+          <div class="rounded-3xl bg-white/[0.045] border border-white/12 p-4 sm:p-5 space-y-3 shadow-[0_14px_34px_rgba(0,0,0,0.65)]">
+            <div class="flex items-center justify-between gap-3">
+              <div class="space-y-0.5 min-w-0">
+                <div class="text-sm font-extrabold text-white flex items-center gap-2">
+                  <svg class="w-4 h-4 text-sky-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M16 11a4 4 0 10-8 0 4 4 0 008 0z" />
+                    <path d="M3 20c1.4-3.2 4.6-5 9-5s7.6 1.8 9 5" />
+                  </svg>
+                  <span id="settingsFriendReqTitle">Richieste di amicizia</span>
+                </div>
+                <div class="flex items-center gap-1.5 pt-0.5">
+                  <span id="allowFriendRequestsDot" class="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0 transition-colors"></span>
+                  <span id="allowFriendRequestsLabel" class="font-mono-code text-[10px] font-bold uppercase tracking-wider text-emerald-200 truncate">Richieste ON</span>
+                </div>
+                <div id="allowFriendRequestsHint" class="font-mono-code text-[11px] text-zinc-400 leading-snug">Chiunque può inviarti richieste</div>
+              </div>
+              <button type="button" id="toggleAllowFriendRequestsBtn" role="switch" aria-checked="true" title="Permetti o blocca le richieste di amicizia" class="friend-toggle-switch is-enabled shrink-0">
+                <span class="friend-toggle-thumb"></span>
               </button>
             </div>
           </div>
@@ -9095,9 +9422,116 @@
 
         <!-- Contenuto principale loggato: i tab Amici / Scambi / Invita vivono ora nella barra in alto -->
         <div id="onlineMainContent" class="flex-1 flex flex-col gap-3">
-          <!-- PANNELLO 1: AMICI -->
-          <div id="onlinePanelFriends" class="flex flex-col gap-3">
-            <!-- Card Promo Invita Amici in evidenza subito in cima ad Amici -->
+          <!-- PANNELLO 1: AMICI (Link -> Aggiungi -> Switch Amici/Richieste -> Lista -> Referral) -->
+          <div id="onlinePanelFriends" class="flex flex-col gap-3.5 pt-0.5">
+            <!-- 1. Il tuo link amicizia (pulito e minimale in alto) -->
+            <div id="myFriendShareCard" class="friends-share-card space-y-2">
+              <div class="flex items-center justify-between gap-2 px-0.5">
+                <div class="flex items-center gap-1.5 min-w-0">
+                  <svg class="w-3.5 h-3.5 text-emerald-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71" /><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71" /></svg>
+                  <span id="myFriendShareLabel" class="font-mono-code text-[10px] font-black uppercase tracking-wider text-emerald-200 truncate">Il tuo link amicizia</span>
+                </div>
+                <span id="myFriendShareHint" class="font-mono-code text-[9.5px] text-zinc-400 shrink-0">Copia o invia</span>
+              </div>
+              <div class="friends-share-link-row">
+                <input id="myFriendLinkInput" type="text" readonly disabled aria-disabled="true" value="" aria-label="Il tuo link amicizia" class="flex-1 min-w-0 bg-transparent font-mono-code text-[10.5px] font-bold text-emerald-100/95 focus:outline-none truncate select-all" />
+                <button type="button" id="copyFriendLinkBtn" disabled aria-disabled="true" class="px-3 py-1.5 rounded-xl bg-white hover:bg-zinc-200 text-zinc-950 font-mono-code text-[10px] font-black cursor-pointer active:scale-95 transition shrink-0 whitespace-nowrap disabled:opacity-45 disabled:cursor-not-allowed">Copia</button>
+                <button type="button" id="shareFriendLinkBtn" disabled aria-disabled="true" class="px-3 py-1.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-zinc-950 font-mono-code text-[10px] font-black cursor-pointer active:scale-95 transition shrink-0 inline-flex items-center gap-1 whitespace-nowrap disabled:opacity-45 disabled:cursor-not-allowed">
+                  <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v8a2 2 0 002 2h12a2 2 0 002-2v-8" /><path d="M16 6l-4-4-4 4" /><path d="M12 2v13" /></svg>
+                  <span id="shareFriendLinkLabel">Condividi</span>
+                </button>
+              </div>
+              <div id="friendLinkFeedback" class="hidden font-mono-code text-[10px] font-bold text-emerald-300 text-center"></div>
+            </div>
+
+            <!-- 2. Box invia richiesta di amicizia -->
+            <div class="social-box-card social-box-card--purple !p-3.5 space-y-2.5">
+              <div class="flex items-center justify-between gap-2 px-0.5">
+                <span id="friendsAddBoxTitle" class="text-[12px] font-black tracking-tight text-purple-100">Aggiungi un amico</span>
+                <span id="friendsAddBoxSubtitle" class="font-mono-code text-[9.5px] text-zinc-400 truncate">Nome, ID o link</span>
+              </div>
+
+              <div class="friends-search-bar">
+                <svg class="w-4 h-4 text-zinc-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <circle cx="11" cy="11" r="7" />
+                  <path stroke-linecap="round" d="M20 20l-3.5-3.5" />
+                </svg>
+                <input type="text" id="friendSearchInput" disabled aria-disabled="true" placeholder="Cerca nome, ID o link..." class="flex-1 min-w-0 bg-transparent text-zinc-100 placeholder-zinc-400/75 font-mono-code text-xs py-2 focus:outline-none" />
+                <button type="button" id="pasteFriendInputBtn" disabled aria-disabled="true" title="Incolla link o ID" class="friends-paste-pill-btn font-mono-code">
+                  <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="4" width="12" height="16" rx="2" /><path d="M16 4V3a1 1 0 00-1-1H5a1 1 0 00-1 1v14a1 1 0 001 1h1" /></svg>
+                  <span id="pasteFriendInputLabel">Incolla</span>
+                </button>
+                <button type="button" id="sendFriendRequestBtn" disabled aria-disabled="true" class="friends-send-pill-btn">
+                  <span>+</span>
+                  <span id="sendFriendRequestLabel">Aggiungi</span>
+                </button>
+              </div>
+
+              <div id="friendsNoticeBox" class="hidden rounded-2xl px-3.5 py-2.5 font-mono-code text-[11px] border"></div>
+
+              <!-- Banner blocco amicizie se non connesso -->
+              <div id="friendsAuthLockBanner" class="acc-auth-lock-banner rounded-2xl px-3.5 py-3 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="w-8 h-8 rounded-full bg-white/[0.08] border border-white/15 flex items-center justify-center text-sm shrink-0">
+                    <svg class="w-4 h-4 text-zinc-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <rect x="4" y="11" width="16" height="10" rx="2" />
+                      <path stroke-linecap="round" d="M8 11V7a4 4 0 018 0v4" />
+                    </svg>
+                  </span>
+                  <div class="min-w-0">
+                    <div id="friendsAuthLockTitle" class="text-xs font-extrabold text-white leading-tight">Accesso richiesto</div>
+                    <div id="friendsAuthLockText" class="font-mono-code text-[10px] text-zinc-300/85 leading-snug mt-0.5">Accedi con Google per inviare richieste di amicizia</div>
+                  </div>
+                </div>
+                <button type="button" id="friendsAuthLockSignInBtn" class="smooth-action-btn px-3.5 py-2 rounded-full bg-white hover:bg-zinc-200 text-zinc-950 font-extrabold text-[11px] cursor-pointer shrink-0">
+                  Accedi
+                </button>
+              </div>
+            </div>
+
+            <!-- 3. Switch Amici / Richieste -->
+            <div class="friends-tab-track">
+              <button type="button" data-friends-tab="list" class="friends-tab-btn friends-tab-pill is-active">
+                <span>Amici</span>
+                <span id="friendsTabCount" class="friends-tab-count">0</span>
+              </button>
+              <button type="button" data-friends-tab="requests" class="friends-tab-btn friends-tab-pill">
+                <span>Richieste</span>
+                <span id="requestsTabCount" class="friends-tab-count">0</span>
+              </button>
+            </div>
+
+            <!-- 4. Box Amicizie / Richieste ricevute -->
+            <div id="friendsSoftCard" class="social-box-card !p-3.5 space-y-2.5">
+              <div class="flex items-center justify-between gap-2 px-0.5 pb-1 border-b border-white/[0.07]">
+                <div class="flex items-center gap-2 min-w-0">
+                  <h3 id="friendsSectionTitle" class="text-[13.5px] font-black tracking-tight text-white leading-tight truncate">I tuoi Amici</h3>
+                  <span id="friendsIncomingBadge" class="hidden min-w-[18px] h-[18px] px-1.5 rounded-full bg-rose-400 text-zinc-950 font-mono-code text-[9.5px] font-black items-center justify-center leading-none">0</span>
+                </div>
+                <button type="button" id="refreshFriendsDataBtn" title="Aggiorna" aria-label="Aggiorna amici e scambi" class="glass-pill w-8 h-8 rounded-full flex items-center justify-center text-xs text-zinc-200 hover:text-white active:scale-95 transition cursor-pointer shrink-0">
+                  ↻
+                </button>
+              </div>
+
+              <div id="friendsPanelList" class="space-y-2">
+                <div id="friendsListContainer" class="space-y-2">
+                  <div class="friends-empty-state">
+                    <span class="text-base opacity-60">👥</span>
+                    <div class="font-mono-code text-[11px] text-zinc-400">Accedi con Google per gestire amici e scambi.</div>
+                  </div>
+                </div>
+              </div>
+
+              <div id="friendsPanelRequests" class="hidden space-y-2">
+                <div id="incomingRequestsContainer" class="space-y-2">
+                  <div class="friends-empty-state">
+                    <div class="font-mono-code text-[11px] text-zinc-500">Nessuna richiesta ricevuta.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 5. Promo Invita Amici (lasciato invariato) -->
             <button type="button" id="onlineQuickInviteBannerBtn" class="online-invite-promo" aria-label="Invita amici e vinci casse gratis">
               <span class="online-promo-spark" style="top:11px;right:96px;" aria-hidden="true"></span>
               <span class="online-promo-spark" style="bottom:10px;right:12px;width:4px;height:4px;background:#7dd3fc;box-shadow:0 0 10px rgba(56,189,248,0.95);" aria-hidden="true"></span>
@@ -9127,212 +9561,104 @@
               </div>
               <div id="onlinePromoBoxesStage" class="online-promo-boxes-stage" aria-hidden="true"></div>
             </button>
+          </div>
 
-            <div id="friendsSoftCard" class="friends-hub-card w-full p-4 space-y-3.5 transition-all duration-500">
-              <!-- Header compatto con toggle richieste integrato -->
-              <div class="flex items-center justify-between gap-2.5">
-                <div class="flex items-center gap-2.5 min-w-0">
-                  <span class="w-9 h-9 rounded-2xl bg-white/[0.08] border border-white/15 flex items-center justify-center text-white shrink-0">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M16 11a4 4 0 10-8 0 4 4 0 008 0z" />
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M3 20c1.4-3.2 4.6-5 9-5s7.6 1.8 9 5" />
-                    </svg>
-                  </span>
-                  <div class="min-w-0">
-                    <h3 class="text-sm sm:text-base font-black tracking-tight text-white leading-tight flex items-center gap-1.5">
-                      <span id="friendsSectionTitle" class="truncate">I tuoi Amici</span>
-                      <span id="friendsIncomingBadge" class="hidden min-w-[18px] h-[18px] px-1 rounded-full bg-rose-400 text-zinc-950 font-mono-code text-[9px] font-black items-center justify-center leading-none">0</span>
-                    </h3>
-                    <p id="friendsSectionSubtitle" class="font-mono-code text-[10px] text-zinc-400 mt-0.5 truncate">Cerca, aggiungi e sfida gli amici</p>
-                  </div>
+          <!-- PANNELLO 2: SCAMBI COLORI (più ricco e comprensibile) -->
+          <div id="onlinePanelTrades" class="hidden flex-col gap-3.5 pt-0.5">
+            <div class="social-box-card social-box-card--emerald !p-3.5 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="social-box-icon social-box-icon--emerald">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M17 1l4 4-4 4" />
+                    <path d="M3 11V9a4 4 0 014-4h14" />
+                    <path d="M7 23l-4-4 4-4" />
+                    <path d="M21 13v2a4 4 0 01-4 4H3" />
+                  </svg>
+                </span>
+                <div class="min-w-0">
+                  <h3 id="tradesSectionTitle" class="text-[14px] font-black tracking-tight text-white leading-tight truncate">Scambi Colori</h3>
+                  <p id="tradesSectionSubtitle" class="font-mono-code text-[10px] text-emerald-100/75 mt-0.5 truncate">Scambia doppioni o tinte rare con gli amici</p>
                 </div>
-
-                <button type="button" id="refreshFriendsDataBtn" title="Aggiorna" aria-label="Aggiorna amici e scambi" class="glass-pill w-9 h-9 rounded-full flex items-center justify-center text-sm text-zinc-200 hover:text-white active:scale-95 transition cursor-pointer shrink-0">
-                  ↻
-                </button>
               </div>
+            </div>
 
-              <!-- Barra pill switch richieste -->
-              <div class="flex items-center justify-between gap-3 rounded-2xl bg-black/40 border border-white/10 pl-3.5 pr-2 py-2">
-                <div class="flex items-center gap-2 min-w-0">
-                  <span id="allowFriendRequestsDot" class="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0 transition-colors"></span>
-                  <div class="min-w-0 leading-tight">
-                    <span id="allowFriendRequestsLabel" class="block font-mono-code text-[10px] font-bold uppercase tracking-wider text-emerald-200 truncate">Richieste ON</span>
-                    <span id="allowFriendRequestsHint" class="block font-mono-code text-[9px] text-zinc-400 truncate mt-0.5">Chiunque può inviarti richieste</span>
-                  </div>
+            <div id="tradeObtainedBanner" data-active-trade-id="" class="hidden rounded-[22px] bg-gradient-to-r from-emerald-500/20 via-white/[0.08] to-sky-500/20 border border-emerald-300/45 p-3.5 flex items-center justify-between gap-3 shadow-lg">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="relative w-12 h-12 shrink-0 flex items-center justify-center">
+                  <span id="tradeObtainedPulseRing" class="trade-obtained-pulse absolute inset-0 rounded-2xl border-2 border-emerald-300/80 pointer-events-none"></span>
+                  <div id="tradeObtainedSwatchBox" class="trade-obtained-swatch relative w-12 h-12 rounded-2xl border border-white/60 shadow-[0_0_20px_rgba(255,255,255,0.35)]"></div>
                 </div>
-                <button type="button" id="toggleAllowFriendRequestsBtn" role="switch" aria-checked="true" title="Permetti o blocca le richieste di amicizia" class="friend-toggle-switch is-enabled shrink-0">
-                  <span class="friend-toggle-thumb"></span>
-                </button>
-              </div>
-
-              <div id="friendsNoticeBox" class="hidden rounded-2xl px-3.5 py-2.5 font-mono-code text-[11px] border"></div>
-
-              <!-- Banner blocco amicizie se non connesso -->
-              <div id="friendsAuthLockBanner" class="acc-auth-lock-banner rounded-2xl px-3.5 py-3 flex items-center justify-between gap-3">
-                <div class="flex items-center gap-2.5 min-w-0">
-                  <span class="w-8 h-8 rounded-full bg-white/[0.08] border border-white/15 flex items-center justify-center text-sm shrink-0">
-                    <svg class="w-4 h-4 text-zinc-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                      <rect x="4" y="11" width="16" height="10" rx="2" />
-                      <path stroke-linecap="round" d="M8 11V7a4 4 0 018 0v4" />
-                    </svg>
-                  </span>
-                  <div class="min-w-0">
-                    <div id="friendsAuthLockTitle" class="text-xs font-extrabold text-white leading-tight">Accesso richiesto</div>
-                    <div id="friendsAuthLockText" class="font-mono-code text-[10px] text-zinc-300/85 leading-snug mt-0.5">Accedi con Google per inviare richieste di amicizia</div>
-                  </div>
+                <div class="min-w-0">
+                  <div class="font-mono-code text-[9px] uppercase tracking-widest text-emerald-200 font-extrabold">Colore Ottenuto!</div>
+                  <div id="tradeObtainedTitle" class="text-xs font-extrabold text-white truncate mt-0.5">#000000</div>
+                  <div id="tradeObtainedSubtitle" class="font-mono-code text-[10px] text-zinc-300 truncate">Aggiunto alla tua Collezione</div>
                 </div>
-                <button type="button" id="friendsAuthLockSignInBtn" class="smooth-action-btn px-3.5 py-2 rounded-full bg-white hover:bg-zinc-200 text-zinc-950 font-extrabold text-[11px] cursor-pointer shrink-0">
-                  Accedi
-                </button>
               </div>
+              <button type="button" id="dismissTradeObtainedBtn" class="glass-pill px-3 py-1 rounded-full font-mono-code text-[10px] font-bold text-zinc-100 hover:text-white cursor-pointer shrink-0">
+                OK
+              </button>
+            </div>
 
-              <!-- Barra ricerca + incolla + invio compatta inline -->
-              <div class="friends-search-bar">
-                <svg class="w-4 h-4 text-zinc-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <circle cx="11" cy="11" r="7" />
-                  <path stroke-linecap="round" d="M20 20l-3.5-3.5" />
-                </svg>
-                <input type="text" id="friendSearchInput" disabled aria-disabled="true" placeholder="Nome, ID o link..." class="flex-1 min-w-0 bg-transparent text-zinc-100 placeholder-zinc-400/75 font-mono-code text-xs py-2 focus:outline-none" />
-                <button type="button" id="pasteFriendInputBtn" disabled aria-disabled="true" title="Incolla link o ID" class="friends-paste-pill-btn font-mono-code">
-                  <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="4" width="12" height="16" rx="2" /><path d="M16 4V3a1 1 0 00-1-1H5a1 1 0 00-1 1v14a1 1 0 001 1h1" /></svg>
-                  <span id="pasteFriendInputLabel">Incolla</span>
-                </button>
-                <button type="button" id="sendFriendRequestBtn" disabled aria-disabled="true" class="friends-send-pill-btn">
-                  <span>+</span>
-                  <span id="sendFriendRequestLabel">Aggiungi</span>
-                </button>
-              </div>
-
-              <!-- Condivisione diretta del tuo link amicizia -->
-              <div id="myFriendShareCard" class="friends-share-card space-y-2">
-                <div class="flex items-center justify-between gap-2">
-                  <div class="flex items-center gap-1.5 min-w-0">
-                    <svg class="w-3.5 h-3.5 text-emerald-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71" /><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71" /></svg>
-                    <span id="myFriendShareLabel" class="font-mono-code text-[10px] font-black uppercase tracking-wider text-emerald-200 truncate">Il tuo link amicizia</span>
-                  </div>
-                  <span id="myFriendShareHint" class="font-mono-code text-[9px] text-zinc-400 shrink-0">Condividi o copia</span>
-                </div>
-                <div class="friends-share-link-row">
-                  <input id="myFriendLinkInput" type="text" readonly disabled aria-disabled="true" value="" aria-label="Il tuo link amicizia" class="flex-1 min-w-0 bg-transparent font-mono-code text-[10px] font-bold text-emerald-100/95 focus:outline-none truncate select-all" />
-                  <button type="button" id="copyFriendLinkBtn" disabled aria-disabled="true" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-zinc-200 text-zinc-950 font-mono-code text-[10px] font-black cursor-pointer active:scale-95 transition shrink-0 whitespace-nowrap disabled:opacity-45 disabled:cursor-not-allowed">Copia</button>
-                  <button type="button" id="shareFriendLinkBtn" disabled aria-disabled="true" class="px-2.5 py-1.5 rounded-lg bg-emerald-400 hover:bg-emerald-300 text-zinc-950 font-mono-code text-[10px] font-black cursor-pointer active:scale-95 transition shrink-0 inline-flex items-center gap-1 whitespace-nowrap disabled:opacity-45 disabled:cursor-not-allowed">
-                    <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v8a2 2 0 002 2h12a2 2 0 002-2v-8" /><path d="M16 6l-4-4-4 4" /><path d="M12 2v13" /></svg>
-                    <span id="shareFriendLinkLabel">Condividi</span>
-                  </button>
-                </div>
-                <div id="friendLinkFeedback" class="hidden font-mono-code text-[10px] font-bold text-emerald-300 text-center"></div>
-              </div>
-
-              <!-- Segmented Pill Tab Bar -->
+            <div id="friendsPanelTrades" class="space-y-3">
               <div class="friends-tab-track">
-                <button type="button" data-friends-tab="list" class="friends-tab-btn friends-tab-pill is-active">
-                  <span>Amici</span>
-                  <span id="friendsTabCount" class="friends-tab-count">0</span>
+                <button type="button" id="tradesTabReceivedBtn" data-trades-subtab="received" class="friends-tab-pill is-active">
+                  <span id="tradesTabReceivedLabel">Ricevute</span>
+                  <span id="incomingTradesTabCount" class="friends-tab-count">0</span>
                 </button>
-                <button type="button" data-friends-tab="requests" class="friends-tab-btn friends-tab-pill">
-                  <span>Richieste</span>
-                  <span id="requestsTabCount" class="friends-tab-count">0</span>
+                <button type="button" id="tradesTabSentBtn" data-trades-subtab="sent" class="friends-tab-pill">
+                  <span id="tradesTabSentLabel">Inviate</span>
+                  <span id="sentTradesCountBadge" class="friends-tab-count">0</span>
                 </button>
               </div>
 
-              <div id="friendsPanelList" class="space-y-2">
-                <div id="friendsListContainer" class="space-y-2">
-                  <div class="friends-empty-state">
-                    <span class="text-base opacity-60">👥</span>
-                    <div class="font-mono-code text-[11px] text-zinc-400">Accedi con Google per gestire amici e scambi.</div>
+              <div id="tradesMainActiveView" class="space-y-2.5">
+                <div id="incomingTradesContainer" class="space-y-2.5">
+                  <div class="trade-empty-hero">
+                    <div class="trade-empty-art" aria-hidden="true">
+                      <span class="trade-empty-tile trade-empty-tile--a"></span>
+                      <span class="trade-empty-swap-dot">⇄</span>
+                      <span class="trade-empty-tile trade-empty-tile--b"></span>
+                    </div>
+                    <div class="space-y-1">
+                      <div class="text-sm font-black text-white">Nessuno scambio ricevuto</div>
+                      <div class="font-mono-code text-[10.5px] text-zinc-400">Quando un amico ti propone un colore, comparirà qui.</div>
+                    </div>
+                    <div class="trade-steps-row">
+                      <span class="trade-step-chip"><span class="trade-step-num">1</span>Apri un amico</span>
+                      <span class="trade-step-chip"><span class="trade-step-num">2</span>Proponi scambio</span>
+                    </div>
+                    <button type="button" data-jump-online-friends="1" class="mt-0.5 px-4 py-2 rounded-full bg-white hover:bg-zinc-200 text-zinc-950 font-black text-[11px] cursor-pointer active:scale-95 transition">Vai agli Amici</button>
                   </div>
                 </div>
               </div>
 
-              <div id="friendsPanelRequests" class="hidden space-y-4 pt-1">
-                <div class="space-y-2">
-                  <div class="flex items-center gap-2 px-1">
-                    <span class="w-1.5 h-1.5 rounded-full bg-amber-300"></span>
-                    <div class="font-mono-code text-[10px] uppercase tracking-widest text-amber-200/90 font-bold">Ricevute</div>
-                  </div>
-                  <div id="incomingRequestsContainer" class="space-y-2">
-                    <div class="friends-empty-state">
-                      <div class="font-mono-code text-[11px] text-zinc-500">Nessuna richiesta ricevuta.</div>
+              <div id="tradesSentArchiveView" class="hidden space-y-2.5">
+                <div id="outgoingTradesContainer" class="space-y-2.5">
+                  <div class="trade-empty-hero">
+                    <div class="trade-empty-art" aria-hidden="true">
+                      <span class="trade-empty-tile trade-empty-tile--a"></span>
+                      <span class="trade-empty-swap-dot">⇄</span>
+                      <span class="trade-empty-tile trade-empty-tile--b"></span>
                     </div>
-                  </div>
-                </div>
-
-                <div class="pt-3 border-t border-white/10 space-y-2">
-                  <div class="flex items-center gap-2 px-1">
-                    <span class="w-1.5 h-1.5 rounded-full bg-zinc-400"></span>
-                    <div class="font-mono-code text-[10px] uppercase tracking-widest text-zinc-300/80 font-bold">Inviate</div>
-                  </div>
-                  <div id="outgoingRequestsContainer" class="space-y-2">
-                    <div class="friends-empty-state">
-                      <div class="font-mono-code text-[11px] text-zinc-500">Nessuna richiesta in attesa.</div>
+                    <div class="space-y-1">
+                      <div class="text-sm font-black text-white">Nessuno scambio inviato</div>
+                      <div class="font-mono-code text-[10.5px] text-zinc-400">Scegli un colore dal profilo di un amico per iniziare.</div>
                     </div>
-                  </div>
-                </div>
-              </div>
-
-            </div>
-          </div>
-
-          <!-- PANNELLO 3: SCAMBI COLORI (promosso direttamente in Online!) -->
-          <div id="onlinePanelTrades" class="hidden flex-col gap-3">
-            <div class="friends-hub-card space-y-3.5">
-              <div id="friendsPanelTrades" class="space-y-3.5">
-                <div id="tradeObtainedBanner" data-active-trade-id="" class="hidden rounded-2xl bg-gradient-to-r from-emerald-500/20 via-white/[0.08] to-sky-500/20 border border-emerald-300/45 p-3.5 flex items-center justify-between gap-3 shadow-lg">
-                  <div class="flex items-center gap-3 min-w-0">
-                    <div class="relative w-12 h-12 shrink-0 flex items-center justify-center">
-                      <span id="tradeObtainedPulseRing" class="trade-obtained-pulse absolute inset-0 rounded-2xl border-2 border-emerald-300/80 pointer-events-none"></span>
-                      <div id="tradeObtainedSwatchBox" class="trade-obtained-swatch relative w-12 h-12 rounded-2xl border border-white/60 shadow-[0_0_20px_rgba(255,255,255,0.35)]"></div>
+                    <div class="trade-steps-row">
+                      <span class="trade-step-chip"><span class="trade-step-num">1</span>Apri un amico</span>
+                      <span class="trade-step-chip"><span class="trade-step-num">2</span>Proponi scambio</span>
                     </div>
-                    <div class="min-w-0">
-                      <div class="font-mono-code text-[9px] uppercase tracking-widest text-emerald-200 font-extrabold">Colore Ottenuto!</div>
-                      <div id="tradeObtainedTitle" class="text-xs font-extrabold text-white truncate mt-0.5">#000000</div>
-                      <div id="tradeObtainedSubtitle" class="font-mono-code text-[10px] text-zinc-300 truncate">Aggiunto alla tua Collezione</div>
-                    </div>
-                  </div>
-                  <button type="button" id="dismissTradeObtainedBtn" class="glass-pill px-3 py-1 rounded-full font-mono-code text-[10px] font-bold text-zinc-100 hover:text-white cursor-pointer shrink-0">
-                    OK
-                  </button>
-                </div>
-
-                <div class="friends-tab-track">
-                  <button type="button" id="tradesTabReceivedBtn" data-trades-subtab="received" class="friends-tab-pill is-active">
-                    <span id="tradesTabReceivedLabel">Ricevute</span>
-                    <span id="incomingTradesTabCount" class="friends-tab-count">0</span>
-                  </button>
-                  <button type="button" id="tradesTabSentBtn" data-trades-subtab="sent" class="friends-tab-pill">
-                    <span id="tradesTabSentLabel">Inviate</span>
-                    <span id="sentTradesCountBadge" class="friends-tab-count">0</span>
-                  </button>
-                </div>
-
-                <div id="tradesMainActiveView" class="space-y-3">
-                  <div id="incomingTradesContainer" class="space-y-2.5">
-                    <div class="friends-empty-state space-y-2">
-                      <div class="font-mono-code text-[11px] text-zinc-400">Nessuna proposta di scambio ricevuta.</div>
-                      <div class="font-mono-code text-[10px] text-zinc-500">Apri il profilo di un amico per proporgli uno scambio colore.</div>
-                      <button type="button" data-jump-online-friends="1" class="mt-1 px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 font-mono-code text-[10px] font-bold text-white cursor-pointer active:scale-95 transition">Vai agli Amici</button>
-                    </div>
-                  </div>
-                </div>
-
-                <div id="tradesSentArchiveView" class="hidden space-y-3">
-                  <div id="outgoingTradesContainer" class="space-y-2.5">
-                    <div class="friends-empty-state space-y-2">
-                      <div class="font-mono-code text-[11px] text-zinc-400">Nessuna proposta inviata.</div>
-                      <div class="font-mono-code text-[10px] text-zinc-500">Apri il profilo di un amico per proporgli uno scambio colore.</div>
-                      <button type="button" data-jump-online-friends="1" class="mt-1 px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 font-mono-code text-[10px] font-bold text-white cursor-pointer active:scale-95 transition">Vai agli Amici</button>
-                    </div>
+                    <button type="button" data-jump-online-friends="1" class="mt-0.5 px-4 py-2 rounded-full bg-white hover:bg-zinc-200 text-zinc-950 font-black text-[11px] cursor-pointer active:scale-95 transition">Vai agli Amici</button>
                   </div>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- PANNELLO 3: INVITA AMICI & PREMI REFERRAL -->
-          <div id="onlinePanelInvite" class="hidden flex-col gap-3">
-            <!-- Hero Card Invita -->
-            <div class="invite-hero-card p-4 sm:p-5 space-y-3.5">
+          <!-- PANNELLO 3: INVITA AMICI & PREMI REFERRAL (3 box separati coerenti) -->
+          <div id="onlinePanelInvite" class="hidden flex-col gap-3.5">
+            <!-- BOX 1: Hero Card Invita -->
+            <div class="invite-hero-card rounded-[24px] p-4 sm:p-5 space-y-3.5">
               <div class="flex items-center justify-between gap-3">
                 <div class="min-w-0 flex-1 space-y-1">
                   <span id="inviteHeroBadge" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-sky-400/18 border border-sky-300/45 font-mono-code text-[9px] font-black uppercase tracking-wider text-sky-200">Programma Inviti</span>
@@ -9362,12 +9688,23 @@
             <!-- Banner premi pronti / verifica regole -->
             <div id="inviteNoticeBanner" class="hidden px-4 py-2.5 rounded-2xl border border-sky-400/40 bg-sky-500/12 font-mono-code text-[11px] font-bold text-sky-100 text-center"></div>
 
-            <!-- Progresso a tappe verso la Box Ultra (10 amici) -->
-            <div class="duel-panel p-4 space-y-3 border-sky-300/22">
-              <div class="flex items-center justify-between gap-2">
-                <div class="min-w-0">
-                  <div id="inviteProgressHeading" class="text-xs font-black text-white">Percorso Premi Inviti</div>
-                  <div id="inviteProgressSub" class="font-mono-code text-[10px] text-zinc-400 mt-0.5 tabular-nums">0 / 10 amici iscritti tramite il tuo link</div>
+            <!-- BOX 2: Progresso a tappe verso la Box Ultra (10 amici) -->
+            <div class="social-box-card social-box-card--sky space-y-3">
+              <div class="social-box-header">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="social-box-icon social-box-icon--sky">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M20 12v10H4V12" />
+                      <path d="M2 7h20v5H2z" />
+                      <path d="M12 22V7" />
+                      <path d="M12 7H7.5a2.5 2.5 0 010-5C11 2 12 7 12 7z" />
+                      <path d="M12 7h4.5a2.5 2.5 0 000-5C13 2 12 7 12 7z" />
+                    </svg>
+                  </span>
+                  <div class="min-w-0">
+                    <div id="inviteProgressHeading" class="text-[13.5px] font-black text-white leading-tight truncate">Percorso Premi Inviti</div>
+                    <div id="inviteProgressSub" class="font-mono-code text-[10px] text-zinc-400 mt-0.5 tabular-nums truncate">0 / 10 amici iscritti tramite il tuo link</div>
+                  </div>
                 </div>
                 <span id="inviteProgressCountPill" class="px-2.5 py-1 rounded-full font-mono-code text-[10.5px] font-black bg-white/10 border border-white/20 text-white tabular-nums shrink-0">0 / 10</span>
               </div>
@@ -9387,20 +9724,6 @@
                   <div id="inviteFriendBonusDesc" class="font-mono-code text-[9.5px] text-amber-100/85 leading-snug">Gratis appena crea un account dal tuo link</div>
                 </div>
                 <div id="inviteFriendBonusArt" class="flex items-center -space-x-2 shrink-0" aria-hidden="true"></div>
-              </div>
-            </div>
-
-            <!-- Lista amici invitati -->
-            <div class="duel-panel p-4 space-y-2.5 border-white/12">
-              <div class="flex items-center justify-between gap-2 pb-1 border-b border-white/[0.06]">
-                <div id="inviteListHeading" class="text-xs font-black text-white">Amici invitati</div>
-                <span id="inviteListCount" class="font-mono-code text-[10px] font-bold text-zinc-400 tabular-nums">0</span>
-              </div>
-              <div id="inviteReferralsList" class="flex flex-col gap-2">
-                <div class="friends-empty-state">
-                  <span class="text-base opacity-70">🎁</span>
-                  <div class="font-mono-code text-[11px] text-zinc-400">Nessun amico ancora iscritto dal tuo link.</div>
-                </div>
               </div>
             </div>
           </div>
@@ -10070,29 +10393,12 @@
       </div>
     </div>
 
-    <!-- DOCK CONDIVISO IN BASSO (5 schede: Classifica · Social · Home · Collezione · Premi) -->
+    <!-- LAYER PORTAL EXPAND (apertura fluida della pagina dal pulsante toccato) -->
+    <div id="portalExpandLayer" aria-hidden="true"></div>
+
+    <!-- DOCK CONDIVISO IN BASSO (2 schede: Home · Collezione) -->
     <nav id="sharedSectorDock" class="home-bottom-dock shrink-0" aria-label="Settori principali">
       <div id="dockActiveIndicator" class="dock-active-indicator" aria-hidden="true"></div>
-
-      <button type="button" id="dockLeaderboardBtn" title="Classifica Globale" class="sector-dock-btn">
-        <span class="sector-bubble-icon">
-          <svg class="w-[18px] h-[18px]" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M18 3h-2V2a1 1 0 00-1-1H9a1 1 0 00-1 1v1H6a2 2 0 00-2 2v2a4 4 0 003.44 3.96A5.01 5.01 0 0011 14.9V18H8a1 1 0 00-1 1v2h10v-2a1 1 0 00-1-1h-3v-3.1a5.01 5.01 0 003.56-3.94A4 4 0 0020 7V5a2 2 0 00-2-2zM6 7V5h2v4a2 2 0 01-2-2zm12 0a2 2 0 01-2 2V5h2v2z" />
-          </svg>
-        </span>
-        <span id="dockLeaderboardLabel" class="sector-dock-label">Classifica</span>
-      </button>
-
-      <button type="button" id="dockOnlineBtn" title="Social: Amici, Scambi e Invita" class="sector-dock-btn">
-        <span class="sector-bubble-icon">
-          <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M16 11a4 4 0 10-8 0 4 4 0 008 0z" />
-            <path d="M3 20c1.4-3.2 4.6-5 9-5s7.6 1.8 9 5" />
-          </svg>
-          <span id="dockOnlineBadge" class="dock-missions-badge hidden">0</span>
-        </span>
-        <span id="dockOnlineLabel" class="sector-dock-label">Social</span>
-      </button>
 
       <button type="button" id="dockHomeBtn" class="sector-dock-btn is-active" aria-current="page">
         <span class="sector-bubble-icon">
@@ -10109,16 +10415,6 @@
           <span id="dockUnlockedBadge" class="sector-badge-count">0</span>
         </span>
         <span class="sector-dock-label">Collezione</span>
-      </button>
-
-      <button type="button" id="dockMissionsBtn" title="Premi e Negozio" class="sector-dock-btn">
-        <span class="sector-bubble-icon">
-          <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
-          </svg>
-          <span id="dockMissionsBadge" class="dock-missions-badge hidden">0</span>
-        </span>
-        <span id="dockMissionsLabel" class="sector-dock-label">Premi</span>
       </button>
     </nav>
   </div>
@@ -13211,7 +13507,7 @@
 
       cancelTopHudMorph();
       const token = hudMorphToken;
-      const isOnline = targetMode === "online" || targetMode === "shop";
+      const isOnline = targetMode === "online" || targetMode === "onlineDuels" || targetMode === "shop";
       const isShop = targetMode === "shop";
 
       pill.classList.remove("hud-is-hidden", "hud-instant-hide", "hud-morph-revealing");
@@ -13308,7 +13604,7 @@
 
       cancelTopHudMorph();
       const token = hudMorphToken;
-      const wasOnline = departingMode === "online" || departingMode === "shop";
+      const wasOnline = departingMode === "online" || departingMode === "onlineDuels" || departingMode === "shop";
       const wasShop = departingMode === "shop";
 
       const leftEndRect = getRestingButtonRect(accBtn, phaseStartEl);
@@ -13452,12 +13748,215 @@
     }
     _gameBridge.syncSharedSectorDock = syncSharedSectorDock;
 
+    // ===== ANIMAZIONE PORTAL EXPAND: APERTURA / CHIUSURA DAL PULSANTE =====
+    let portalExpandState = {
+      token: 0,
+      originEl: null,
+      originRect: null,
+      originPhase: null,
+      targetPhase: null,
+      theme: "neutral"
+    };
+    let portalExpandTimers = [];
+
+    function getPortalThemeForPhase(phaseId) {
+      if (phaseId === "phaseMissions") return "rewards";
+      if (phaseId === "phaseLeaderboard") return "lb";
+      if (phaseId === "phaseOnline" || phaseId === "phaseOnlineDuels") return "social";
+      return "neutral";
+    }
+
+    function getPortalThemeStyles(theme) {
+      if (theme === "rewards") {
+        return {
+          startBg: "linear-gradient(180deg, rgba(251, 191, 36, 0.28) 0%, rgba(28, 18, 10, 0.94) 100%)",
+          endBg: "linear-gradient(180deg, rgba(16, 12, 8, 0.98) 0%, rgba(7, 7, 11, 0.99) 100%)",
+          border: "rgba(251, 191, 36, 0.65)",
+          glow: "0 0 42px -4px rgba(251, 191, 36, 0.55), 0 24px 60px rgba(0, 0, 0, 0.9)"
+        };
+      }
+      if (theme === "lb") {
+        return {
+          startBg: "linear-gradient(180deg, rgba(250, 204, 21, 0.26) 0%, rgba(20, 17, 10, 0.95) 100%)",
+          endBg: "linear-gradient(180deg, rgba(14, 13, 10, 0.98) 0%, rgba(7, 7, 11, 0.99) 100%)",
+          border: "rgba(253, 224, 71, 0.65)",
+          glow: "0 0 42px -4px rgba(250, 204, 21, 0.5), 0 24px 60px rgba(0, 0, 0, 0.9)"
+        };
+      }
+      if (theme === "social") {
+        return {
+          startBg: "linear-gradient(165deg, rgba(168, 85, 247, 0.34) 0%, rgba(22, 12, 38, 0.96) 100%)",
+          endBg: "linear-gradient(180deg, rgba(14, 10, 24, 0.98) 0%, rgba(7, 7, 12, 0.99) 100%)",
+          border: "rgba(192, 132, 252, 0.72)",
+          glow: "0 0 46px -4px rgba(168, 85, 247, 0.6), 0 24px 60px rgba(0, 0, 0, 0.92)"
+        };
+      }
+      return {
+        startBg: "linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(18, 18, 28, 0.95) 100%)",
+        endBg: "linear-gradient(180deg, rgba(12, 12, 18, 0.98) 0%, rgba(7, 7, 11, 0.99) 100%)",
+        border: "rgba(255, 255, 255, 0.34)",
+        glow: "0 0 36px -6px rgba(255, 255, 255, 0.28), 0 24px 60px rgba(0, 0, 0, 0.9)"
+      };
+    }
+
+    function clearPortalExpandTimers() {
+      portalExpandTimers.forEach((id) => clearTimeout(id));
+      portalExpandTimers = [];
+    }
+
+    function cancelPortalExpand() {
+      portalExpandState.token += 1;
+      clearPortalExpandTimers();
+      const layer = document.getElementById("portalExpandLayer");
+      if (layer) layer.innerHTML = "";
+      document.querySelectorAll(".phase.portal-bloom-in, .phase.portal-expanding").forEach((el) => {
+        el.classList.remove("portal-bloom-in", "portal-expanding");
+        el.style.transformOrigin = "";
+      });
+    }
+
+    function primePortalOrigin(el, targetPhase) {
+      if (!el || typeof el.getBoundingClientRect !== "function") return;
+      const r = el.getBoundingClientRect();
+      if (r.width < 10 || r.height < 10) return;
+      portalExpandState.originEl = el;
+      portalExpandState.originRect = {
+        left: r.left,
+        top: r.top,
+        width: r.width,
+        height: r.height,
+        radius: parseFloat(getComputedStyle(el).borderRadius) || 18
+      };
+      portalExpandState.originPhase = currentVisiblePhaseId || "phaseStart";
+      portalExpandState.targetPhase = targetPhase || null;
+      portalExpandState.theme = getPortalThemeForPhase(targetPhase);
+    }
+    _gameBridge.primePortalOrigin = primePortalOrigin;
+
+    function playPortalExpandOpen(startRect, targetEl, theme) {
+      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const layer = document.getElementById("portalExpandLayer");
+      if (!layer || !startRect || !targetEl) return;
+
+      cancelPortalExpand();
+      const token = portalExpandState.token;
+      const styles = getPortalThemeStyles(theme);
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const originX = startRect.left + startRect.width / 2;
+      const originY = startRect.top + startRect.height / 2;
+
+      const card = document.createElement("div");
+      card.className = "portal-expand-card";
+      card.style.left = `${startRect.left}px`;
+      card.style.top = `${startRect.top}px`;
+      card.style.width = `${startRect.width}px`;
+      card.style.height = `${startRect.height}px`;
+      card.style.borderRadius = `${startRect.radius}px`;
+      card.style.background = styles.startBg;
+      card.style.border = `1.5px solid ${styles.border}`;
+      card.style.boxShadow = styles.glow;
+      card.style.opacity = "0.98";
+      layer.appendChild(card);
+
+      targetEl.style.transformOrigin = `${originX}px ${originY}px`;
+      targetEl.classList.add("portal-bloom-in");
+
+      requestAnimationFrame(() => {
+        if (token !== portalExpandState.token) return;
+        card.style.transition = [
+          "left 0.36s cubic-bezier(0.22, 1, 0.36, 1)",
+          "top 0.36s cubic-bezier(0.22, 1, 0.36, 1)",
+          "width 0.36s cubic-bezier(0.22, 1, 0.36, 1)",
+          "height 0.36s cubic-bezier(0.22, 1, 0.36, 1)",
+          "border-radius 0.34s cubic-bezier(0.22, 1, 0.36, 1)",
+          "background 0.32s ease",
+          "border-color 0.28s ease",
+          "box-shadow 0.3s ease",
+          "opacity 0.24s ease 0.14s"
+        ].join(", ");
+        card.style.left = "0px";
+        card.style.top = "0px";
+        card.style.width = `${vw}px`;
+        card.style.height = `${vh}px`;
+        card.style.borderRadius = "0px";
+        card.style.background = styles.endBg;
+        card.style.borderColor = "rgba(255, 255, 255, 0.04)";
+        card.style.boxShadow = "none";
+        card.style.opacity = "0";
+      });
+
+      portalExpandTimers.push(setTimeout(() => {
+        if (token !== portalExpandState.token) return;
+        card.remove();
+        targetEl.classList.remove("portal-bloom-in");
+        targetEl.style.transformOrigin = "";
+      }, 420));
+    }
+
+    function playPortalExpandClose(endRect, theme) {
+      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const layer = document.getElementById("portalExpandLayer");
+      if (!layer || !endRect) return;
+
+      cancelPortalExpand();
+      const token = portalExpandState.token;
+      const styles = getPortalThemeStyles(theme);
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+
+      const card = document.createElement("div");
+      card.className = "portal-expand-card";
+      card.style.left = "0px";
+      card.style.top = "0px";
+      card.style.width = `${vw}px`;
+      card.style.height = `${vh}px`;
+      card.style.borderRadius = "0px";
+      card.style.background = styles.endBg;
+      card.style.border = `1.5px solid rgba(255, 255, 255, 0.08)`;
+      card.style.boxShadow = "none";
+      card.style.opacity = "0.94";
+      layer.appendChild(card);
+
+      requestAnimationFrame(() => {
+        if (token !== portalExpandState.token) return;
+        card.style.transition = [
+          "left 0.34s cubic-bezier(0.32, 0.04, 0.22, 1)",
+          "top 0.34s cubic-bezier(0.32, 0.04, 0.22, 1)",
+          "width 0.34s cubic-bezier(0.32, 0.04, 0.22, 1)",
+          "height 0.34s cubic-bezier(0.32, 0.04, 0.22, 1)",
+          "border-radius 0.32s cubic-bezier(0.32, 0.04, 0.22, 1)",
+          "background 0.28s ease",
+          "border-color 0.24s ease",
+          "box-shadow 0.26s ease",
+          "opacity 0.2s ease 0.14s"
+        ].join(", ");
+        card.style.left = `${endRect.left}px`;
+        card.style.top = `${endRect.top}px`;
+        card.style.width = `${endRect.width}px`;
+        card.style.height = `${endRect.height}px`;
+        card.style.borderRadius = `${endRect.radius}px`;
+        card.style.background = styles.startBg;
+        card.style.borderColor = styles.border;
+        card.style.boxShadow = styles.glow;
+        card.style.opacity = "0";
+      });
+
+      portalExpandTimers.push(setTimeout(() => {
+        if (token !== portalExpandState.token) return;
+        card.remove();
+      }, 390));
+    }
+
     function showPhase(phaseId) {
       const prevPhaseId = currentVisiblePhaseId;
       const prevHudMode = currentHudMode;
       let morphLeftStart = null;
       let morphRightStart = null;
       let morphPillStart = null;
+      let portalOpenRect = null;
+      let portalOpenTheme = "neutral";
+      let portalClosePhase = null;
 
       // Cattura le coordinate di partenza PRIMA che showPhase nasconda la schermata precedente
       if (prevPhaseId === "phaseStart" && phaseId !== "phaseStart") {
@@ -13468,14 +13967,22 @@
           morphLeftStart = getRestingButtonRect(accBtn, phaseStartEl);
           morphRightStart = getRestingButtonRect(setBtn, phaseStartEl);
         }
+        if (portalExpandState.originPhase === "phaseStart" && portalExpandState.originRect && (phaseId === "phaseMissions" || phaseId === "phaseLeaderboard" || phaseId === "phaseOnline" || phaseId === "phaseOnlineDuels")) {
+          portalOpenRect = portalExpandState.originRect;
+          portalOpenTheme = getPortalThemeForPhase(phaseId);
+        }
       } else if (prevPhaseId && prevPhaseId !== "phaseStart" && phaseId === "phaseStart" && prevHudMode) {
         const pillEl = document.getElementById("unifiedTopHudPill");
         if (pillEl && !pillEl.classList.contains("hud-is-hidden")) {
           morphPillStart = pillEl.getBoundingClientRect();
         }
+        if (prevPhaseId === "phaseMissions" || prevPhaseId === "phaseLeaderboard" || prevPhaseId === "phaseOnline" || prevPhaseId === "phaseOnlineDuels") {
+          portalClosePhase = prevPhaseId;
+        }
       }
 
       cancelTopHudMorph();
+      cancelPortalExpand();
       currentVisiblePhaseId = phaseId;
       if (prevPhaseId && prevPhaseId !== phaseId && (phaseId === "phaseLobby" || phaseId === "phaseCollection" || phaseId === "phaseLeaderboard" || phaseId === "phaseOnline" || phaseId === "phaseMissions")) {
         playSfx("nav");
@@ -13523,6 +14030,31 @@
       });
 
       targetEl.classList.add("active");
+      if (portalOpenRect) {
+        playPortalExpandOpen(portalOpenRect, targetEl, portalOpenTheme);
+        portalExpandState.originRect = null;
+      } else if (portalClosePhase) {
+        const homeBtnMap = {
+          phaseMissions: "homeSideMissionsBtn",
+          phaseLeaderboard: "dockLeaderboardBtn",
+          phaseOnline: "dockOnlineBtn",
+          phaseOnlineDuels: "homeOnlineHeroCard"
+        };
+        const returnBtn = document.getElementById(homeBtnMap[portalClosePhase]);
+        const phaseStartEl = document.getElementById("phaseStart");
+        if (returnBtn && phaseStartEl) {
+          const rr = getRestingButtonRect(returnBtn, phaseStartEl);
+          if (rr && rr.width >= 10 && rr.height >= 10) {
+            playPortalExpandClose({
+              left: rr.left,
+              top: rr.top,
+              width: rr.width,
+              height: rr.height,
+              radius: parseFloat(getComputedStyle(returnBtn).borderRadius) || 18
+            }, getPortalThemeForPhase(portalClosePhase));
+          }
+        }
+      }
       if (prevPhaseId === "phaseStart" && phaseId !== "phaseStart" && nextHudMode && morphLeftStart && morphRightStart) {
         playTopHudMorphForward(morphLeftStart, morphRightStart, nextHudMode);
       } else if (prevPhaseId && prevPhaseId !== "phaseStart" && phaseId === "phaseStart" && prevHudMode && morphPillStart) {
@@ -14590,6 +15122,11 @@
       if (dockBadge) {
         dockBadge.textContent = String(totalReady);
         dockBadge.classList.toggle("hidden", totalReady <= 0);
+      }
+      const sideMissionsBadge = document.getElementById("homeSideMissionsBadge");
+      if (sideMissionsBadge) {
+        sideMissionsBadge.textContent = String(totalReady);
+        sideMissionsBadge.classList.toggle("hidden", totalReady <= 0);
       }
       const premiMisBadge = document.getElementById("premiTabMissionsBadge");
       if (premiMisBadge) {
@@ -15851,7 +16388,8 @@
       if (typeof _gameBridge.openOnlinePage === "function") _gameBridge.openOnlinePage("friends");
       else showPhase("phaseOnline");
     });
-    document.getElementById("homeOnlineHeroCard")?.addEventListener("click", () => {
+    document.getElementById("homeOnlineHeroCard")?.addEventListener("click", (e) => {
+      primePortalOrigin(e.currentTarget, "phaseOnlineDuels");
       playSfx("nav");
       if (typeof _gameBridge.openOnlinePage === "function") _gameBridge.openOnlinePage("duels");
       else showPhase("phaseOnlineDuels");
@@ -16211,9 +16749,10 @@
     document.getElementById("headerMenuBtn").addEventListener("click", returnToMainMenu);
     const gameHudHomeBtnEl = document.getElementById("gameHudHomeBtn");
     if (gameHudHomeBtnEl) gameHudHomeBtnEl.addEventListener("click", returnToMainMenu);
-    const dockMissionsBtnEl = document.getElementById("dockMissionsBtn");
-    if (dockMissionsBtnEl) {
-      dockMissionsBtnEl.addEventListener("click", () => {
+    const homeSideMissionsBtnEl = document.getElementById("homeSideMissionsBtn");
+    if (homeSideMissionsBtnEl) {
+      homeSideMissionsBtnEl.addEventListener("click", () => {
+        primePortalOrigin(homeSideMissionsBtnEl, "phaseMissions");
         closeRarityLegendModalIfOpen();
         activeMissionCategory = null;
         setPremiTab("missions");
@@ -16767,8 +17306,8 @@
           heroCard.style.borderColor = `rgba(${r}, ${g}, ${b}, 0.6)`;
         }
         if (friendsSoftCard) {
-          friendsSoftCard.style.background = `linear-gradient(135deg, rgba(14, 14, 22, 0.88) 0%, rgba(${r}, ${g}, ${b}, 0.14) 100%)`;
-          friendsSoftCard.style.borderColor = `rgba(${r}, ${g}, ${b}, 0.34)`;
+          friendsSoftCard.style.background = "";
+          friendsSoftCard.style.borderColor = "";
         }
         if (miniBtn) miniBtn.style.backgroundColor = `rgb(${r}, ${g}, ${b})`;
         if (emptyHint) emptyHint.classList.add("hidden");
@@ -21248,6 +21787,7 @@
           if (nb) nb.textContent = currentUiLang === "en" ? "Today's Leaderboard →" : "Classifica di Oggi →";
         }
         setText("dockMissionsLabel", currentUiLang === "en" ? "Rewards" : "Premi");
+        setText("homeSideMissionsLabel", currentUiLang === "en" ? "Rewards" : "Premi");
         setText("hudMissionsTitleText", currentUiLang === "en" ? "Rewards" : "Premi");
         setText("premiTabMissionsLabel", currentUiLang === "en" ? "Missions" : "Missioni");
         setText("premiTabShopLabel", currentUiLang === "en" ? "Shop" : "Negozio");
@@ -21309,6 +21849,14 @@
         setText("accountOnlinePtsLabel", currentUiLang === "en" ? "Points ⚡" : "Punti ⚡");
         setText("friendsSectionTitle", currentUiLang === "en" ? "Your Friends" : "I tuoi Amici");
         setText("friendsSectionSubtitle", currentUiLang === "en" ? "Search, add & duel friends" : "Cerca, aggiungi e sfida gli amici");
+        setText("friendsAddBoxTitle", currentUiLang === "en" ? "Add a friend" : "Aggiungi un amico");
+        setText("friendsAddBoxSubtitle", currentUiLang === "en" ? "Search by name, ID or paste a link" : "Cerca per nome, ID o incolla un link");
+        setText("friendsShareBoxTitle", currentUiLang === "en" ? "Your link & Privacy" : "Il tuo link & Privacy");
+        setText("friendsShareBoxSubtitle", currentUiLang === "en" ? "Share your link or control who can add you" : "Condividi il link o scegli chi può scriverti");
+        setText("friendsReqReceivedLabel", currentUiLang === "en" ? "Received" : "Ricevute");
+        setText("friendsReqSentLabel", currentUiLang === "en" ? "Sent" : "Inviate");
+        setText("tradesSectionTitle", currentUiLang === "en" ? "Color Trades" : "Scambi Colori");
+        setText("tradesSectionSubtitle", currentUiLang === "en" ? "Propose a trade from a friend's profile" : "Proponi uno scambio dal profilo di un amico");
         setText("tradesTabReceivedLabel", currentUiLang === "en" ? "Received" : "Ricevute");
         setText("tradesTabSentLabel", currentUiLang === "en" ? "Sent" : "Inviate");
         setText("hudLbPlayersLabel", currentUiLang === "en" ? "players" : "giocatori");
@@ -21415,6 +21963,7 @@
         }
         setText("settingsSoundLabelText", currentUiLang === "en" ? "Sound" : "Suoni");
         setText("settingsSoundDesc", currentUiLang === "en" ? "Effects for clicks, gameplay and Color Box openings" : "Effetti per clic, partite e apertura Color Box");
+        setText("settingsFriendReqTitle", currentUiLang === "en" ? "Friend requests" : "Richieste di amicizia");
         setText("accountSoundLabel", currentUiLang === "en" ? "Sound" : "Suoni");
         setText("accountSoundDesc", currentUiLang === "en" ? "Click, gameplay & unboxing SFX" : "Effetti clic, partite e unboxing");
         setText("settingsModalFutureNote", currentUiLang === "en" ? "Preferences are saved automatically on this device." : "Le preferenze vengono salvate automaticamente su questo dispositivo.");
@@ -21575,7 +22124,10 @@
       }
       const dockLeaderboardBtnEl = document.getElementById("dockLeaderboardBtn");
       if (dockLeaderboardBtnEl) {
-        dockLeaderboardBtnEl.addEventListener("click", () => openLeaderboardPage());
+        dockLeaderboardBtnEl.addEventListener("click", () => {
+          if (typeof _gameBridge.primePortalOrigin === "function") _gameBridge.primePortalOrigin(dockLeaderboardBtnEl, "phaseLeaderboard");
+          openLeaderboardPage();
+        });
       }
       const hudLbRefreshBtnEl = document.getElementById("hudLbRefreshBtn");
       if (hudLbRefreshBtnEl) {
@@ -22364,8 +22916,14 @@
 
           const myUid = currentCloudUser.uid;
           const friendsSet = new Set();
-          const incReqs = [];
-          const outReqs = [];
+          const incReqsBySender = new Map();
+          const outReqsByTarget = new Map();
+          const getReqTs = (r) => {
+            if (!r || !r.createdAt) return 0;
+            if (typeof r.createdAt.toMillis === "function") return r.createdAt.toMillis();
+            if (typeof r.createdAt.seconds === "number") return r.createdAt.seconds * 1000;
+            return Number(r.createdAt) || 0;
+          };
 
           friendsSnap.forEach((docSnap) => {
             const req = { id: docSnap.id, ...(docSnap.data() || {}) };
@@ -22373,16 +22931,33 @@
               if (req.status === "accepted") {
                 const otherUid = req.fromUid === myUid ? req.toUid : req.fromUid;
                 if (otherUid) friendsSet.add(otherUid);
-              } else if (req.status === "pending") {
-                if (req.toUid === myUid) incReqs.push(req);
-                else if (req.fromUid === myUid) outReqs.push(req);
+              }
+            }
+          });
+
+          friendsSnap.forEach((docSnap) => {
+            const req = { id: docSnap.id, ...(docSnap.data() || {}) };
+            if (req.status !== "pending") return;
+            if (req.toUid === myUid && req.fromUid && !friendsSet.has(req.fromUid)) {
+              const prev = incReqsBySender.get(req.fromUid);
+              if (!prev) {
+                incReqsBySender.set(req.fromUid, { ...req, duplicateIds: [] });
+              } else if (getReqTs(req) > getReqTs(prev)) {
+                incReqsBySender.set(req.fromUid, { ...req, duplicateIds: [...(prev.duplicateIds || []), prev.id] });
+              } else {
+                prev.duplicateIds.push(req.id);
+              }
+            } else if (req.fromUid === myUid && req.toUid && !friendsSet.has(req.toUid)) {
+              const prev = outReqsByTarget.get(req.toUid);
+              if (!prev || getReqTs(req) > getReqTs(prev)) {
+                outReqsByTarget.set(req.toUid, req);
               }
             }
           });
 
           myFriendsUids = friendsSet;
-          incomingFriendReqs = incReqs;
-          outgoingFriendReqs = outReqs;
+          incomingFriendReqs = Array.from(incReqsBySender.values());
+          outgoingFriendReqs = Array.from(outReqsByTarget.values());
           if (typeof _gameBridge.renderOnlineUi === "function") _gameBridge.renderOnlineUi();
 
           const tradesArr = [];
@@ -22786,19 +23361,33 @@
           `;
         };
 
-        const emptyTradeHtml = (titleText) => {
+        const emptyTradeHtml = (titleText, subText) => {
           const isEnTr = currentUiLang === "en";
-          return `<div class="friends-empty-state space-y-2">
-            <div class="font-mono-code text-[11px] text-zinc-400">${titleText}</div>
-            <div class="font-mono-code text-[10px] text-zinc-500">${isEnTr ? "Open a friend's profile to propose a color trade." : "Apri il profilo di un amico per proporgli uno scambio colore."}</div>
-            <button type="button" data-jump-online-friends="1" class="mt-1 px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 font-mono-code text-[10px] font-bold text-white cursor-pointer active:scale-95 transition">${isEnTr ? "Go to Friends" : "Vai agli Amici"}</button>
+          return `<div class="trade-empty-hero">
+            <div class="trade-empty-art" aria-hidden="true">
+              <span class="trade-empty-tile trade-empty-tile--a"></span>
+              <span class="trade-empty-swap-dot">⇄</span>
+              <span class="trade-empty-tile trade-empty-tile--b"></span>
+            </div>
+            <div class="space-y-1">
+              <div class="text-sm font-black text-white">${titleText}</div>
+              <div class="font-mono-code text-[10.5px] text-zinc-400">${subText || (isEnTr ? "Open a friend's profile to propose a color trade." : "Apri il profilo di un amico per proporgli uno scambio colore.")}</div>
+            </div>
+            <div class="trade-steps-row">
+              <span class="trade-step-chip"><span class="trade-step-num">1</span>${isEnTr ? "Open a friend" : "Apri un amico"}</span>
+              <span class="trade-step-chip"><span class="trade-step-num">2</span>${isEnTr ? "Propose trade" : "Proponi scambio"}</span>
+            </div>
+            <button type="button" data-jump-online-friends="1" class="mt-0.5 px-4 py-2 rounded-full bg-white hover:bg-zinc-200 text-zinc-950 font-black text-[11px] cursor-pointer active:scale-95 transition">${isEnTr ? "Go to Friends" : "Vai agli Amici"}</button>
           </div>`;
         };
         if (incTrEl) {
           const list = visibleTrades.filter((t) => t.toUid === currentCloudUser?.uid);
           incTrEl.innerHTML = list.length
             ? list.map((t) => renderTradeItem(t, true)).join("")
-            : emptyTradeHtml(currentUiLang === "en" ? "No trade offers received." : "Nessuna proposta di scambio ricevuta.");
+            : emptyTradeHtml(
+                currentUiLang === "en" ? "No trades received" : "Nessuno scambio ricevuto",
+                currentUiLang === "en" ? "When a friend offers you a color, it will show up here." : "Quando un amico ti propone un colore, comparirà qui."
+              );
 
           incTrEl.querySelectorAll("[data-accept-trade]").forEach((btn) => {
             btn.addEventListener("click", () => acceptColorTrade(btn.dataset.acceptTrade));
@@ -22815,7 +23404,10 @@
           const list = visibleTrades.filter((t) => t.fromUid === currentCloudUser?.uid);
           outTrEl.innerHTML = list.length
             ? list.map((t) => renderTradeItem(t, false)).join("")
-            : emptyTradeHtml(currentUiLang === "en" ? "No trade offers sent." : "Nessuna proposta inviata.");
+            : emptyTradeHtml(
+                currentUiLang === "en" ? "No trades sent" : "Nessuno scambio inviato",
+                currentUiLang === "en" ? "Pick a color from a friend's profile to start." : "Scegli un colore dal profilo di un amico per iniziare."
+              );
           outTrEl.querySelectorAll("[data-jump-online-friends]").forEach((btn) => {
             btn.addEventListener("click", () => setOnlineTab("friends"));
           });
@@ -22863,6 +23455,10 @@
           showFriendsNotice(`Hai già una richiesta in attesa verso ${targetUser.name}.`, true);
           return;
         }
+        if (incomingFriendReqs.some((r) => r.fromUid === targetUser.uid)) {
+          showFriendsNotice(`${targetUser.name} ti ha già inviato una richiesta: controlla in Richieste!`, true);
+          return;
+        }
 
         const reqDocId = `${currentCloudUser.uid}_${targetUser.uid}`;
         await setDoc(doc(firebaseDb, "friendRequests", reqDocId), {
@@ -22892,6 +23488,9 @@
         if (outgoingFriendReqs.some((r) => r.toUid === targetUid)) {
           return { ok: false, msg: "Richiesta già in attesa." };
         }
+        if (incomingFriendReqs.some((r) => r.fromUid === targetUid)) {
+          return { ok: false, msg: "Ti ha già inviato una richiesta! Controlla nella scheda Richieste." };
+        }
         const targetProfile = allUsersMap.get(targetUid);
         if (targetProfile && targetProfile.allowFriendRequests === false) {
           return { ok: false, msg: `${targetName || targetProfile.name} ha disattivato le richieste di amicizia.` };
@@ -22916,10 +23515,22 @@
 
       async function respondFriendRequest(reqId, nextStatus) {
         if (!currentCloudUser || !firebaseDb || !reqId) return;
+        const targetReq = incomingFriendReqs.find((r) => r.id === reqId);
         await setDoc(doc(firebaseDb, "friendRequests", reqId), {
           status: nextStatus,
           respondedAt: serverTimestamp()
         }, { merge: true });
+        if (targetReq && Array.isArray(targetReq.duplicateIds) && targetReq.duplicateIds.length > 0) {
+          const dupStatus = nextStatus === "accepted" ? "declined" : nextStatus;
+          await Promise.allSettled(
+            targetReq.duplicateIds.map((dupId) =>
+              setDoc(doc(firebaseDb, "friendRequests", dupId), {
+                status: dupStatus,
+                respondedAt: serverTimestamp()
+              }, { merge: true })
+            )
+          );
+        }
         showFriendsNotice(nextStatus === "accepted" ? "Richiesta di amicizia accettata!" : "Richiesta rifiutata.");
         await loadFriendsAndTradesData();
       }
@@ -24762,7 +25373,12 @@
       if (currentCloudUser) startDuelsListeners(currentCloudUser);
 
       const dockOnlineBtnEl = document.getElementById("dockOnlineBtn");
-      if (dockOnlineBtnEl) dockOnlineBtnEl.addEventListener("click", () => openOnlinePage("friends"));
+      if (dockOnlineBtnEl) {
+        dockOnlineBtnEl.addEventListener("click", () => {
+          if (typeof _gameBridge.primePortalOrigin === "function") _gameBridge.primePortalOrigin(dockOnlineBtnEl, "phaseOnline");
+          openOnlinePage("friends");
+        });
+      }
       const onlineOpenShopBtnEl = document.getElementById("onlineOpenShopBtn");
       if (onlineOpenShopBtnEl) onlineOpenShopBtnEl.addEventListener("click", openOnlineShopView);
       const hudOnlinePointsBtnEl = document.getElementById("hudOnlinePointsBtn");
@@ -25969,8 +26585,8 @@
               compact: true,
               allowTargetTap: true,
               mustTapTarget: true,
-              tapHintLabel: en ? "Tap «Missions» below" : "Tocca «Missioni» nella barra",
-              target: "#dockMissionsBtn",
+              tapHintLabel: en ? "Tap «Rewards» on the right" : "Tocca «Premi» a destra",
+              target: "#homeSideMissionsBtn",
               pad: 6, radius: 22,
               secondaryText: null,
               primaryText: null
@@ -26366,7 +26982,7 @@
         } else if (step === "missions_hub") {
           safeCloseShopIfOpen();
           if (document.querySelector(".phase.active")?.id !== "phaseMissions") {
-            document.getElementById("dockMissionsBtn")?.click();
+            document.getElementById("homeSideMissionsBtn")?.click();
           }
           const hubEl = document.getElementById("missionsHubView");
           if (hubEl) hubEl.scrollTop = 0;
@@ -26379,7 +26995,7 @@
         } else if (step === "online_open_shop") {
           safeCloseShopIfOpen();
           if (document.querySelector(".phase.active")?.id !== "phaseMissions") {
-            document.getElementById("dockMissionsBtn")?.click();
+            document.getElementById("homeSideMissionsBtn")?.click();
           }
         } else if (step === "shop_bundle") {
           const shopV = document.getElementById("onlineShopView");
@@ -26548,7 +27164,7 @@
       bindTutRealTap("nextRoundBtn", "retry_match", "playing_match");
       bindTutRealTap("openCollectionBtn", "dock_go_collection", "col_open_family");
       bindTutRealTap("collectionCenterMenuBtn", "col_back_to_families", "dock_go_missions");
-      bindTutRealTap("dockMissionsBtn", "dock_go_missions", "missions_hub");
+      bindTutRealTap("homeSideMissionsBtn", "dock_go_missions", "missions_hub");
       bindTutRealTap("dockOnlineBtn", "dock_go_online", "online_friends");
       bindTutRealTap("premiTabShopBtn", "online_open_shop", "shop_bundle");
       bindTutRealTap("dockLeaderboardBtn", "dock_go_leaderboard", "lb_tabs", () => {
