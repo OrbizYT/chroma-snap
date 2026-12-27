@@ -504,6 +504,10 @@
       contain: layout style;
     }
 
+    .phase:not(.active) {
+      pointer-events: none !important;
+    }
+
     .phase.active {
       display: flex;
     }
@@ -2384,52 +2388,38 @@
       border-radius: 10px;
       font-size: 13px;
     }
-    .home-mode-switch-btn {
-      position: relative;
-      width: 78px;
-      min-height: 68px;
-      padding: 8px 6px;
-      border-radius: 22px;
-      flex-shrink: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 3px;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.1) 0%, rgba(14, 14, 22, 0.86) 100%);
-      border: 1.5px solid rgba(255, 255, 255, 0.18);
-      box-shadow:
-        0 14px 28px -8px rgba(0, 0, 0, 0.85),
-        0 6px 0 rgba(8, 8, 12, 0.88),
-        inset 0 1px 0 rgba(255, 255, 255, 0.28);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      color: #f4f4f5;
-      cursor: pointer;
-      transition: transform 0.22s var(--ease-spring), border-color 0.26s ease, background 0.26s ease, color 0.24s ease;
+    /* Tinta modalità nel pulsante Modalità del dock inferiore */
+    #sharedSectorDock .sector-dock-btn--mode .sector-bubble-icon {
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.06);
+      color: #e4e4e7;
     }
-    .home-mode-switch-btn:active {
-      transform: translateY(2px) scale(0.94);
-    }
-    .home-mode-switch-btn.is-daily {
-      background: linear-gradient(180deg, rgba(250, 204, 21, 0.22) 0%, rgba(30, 20, 48, 0.9) 100%);
-      border-color: rgba(250, 204, 21, 0.62);
+    #sharedSectorDock .sector-dock-btn--mode.is-daily {
       color: #fef08a;
-      box-shadow:
-        0 14px 28px -8px rgba(0, 0, 0, 0.85),
-        0 6px 0 rgba(16, 12, 24, 0.92),
-        0 0 22px -6px rgba(250, 204, 21, 0.5),
-        inset 0 1px 0 rgba(254, 249, 195, 0.4);
     }
-    .home-mode-switch-btn.is-online {
-      background: linear-gradient(180deg, rgba(168, 85, 247, 0.34) 0%, rgba(36, 16, 60, 0.94) 100%);
-      border-color: rgba(192, 132, 252, 0.72);
+    #sharedSectorDock .sector-dock-btn--mode.is-daily .sector-bubble-icon {
+      background: linear-gradient(180deg, rgba(250, 204, 21, 0.24) 0%, rgba(161, 98, 7, 0.18) 100%);
+      border-color: rgba(250, 204, 21, 0.55);
+      box-shadow: 0 0 14px -4px rgba(250, 204, 21, 0.5), inset 0 1px 0 rgba(254, 249, 195, 0.35);
+      color: #fde047;
+    }
+    #sharedSectorDock .sector-dock-btn--mode.is-online {
       color: #f3e8ff;
-      box-shadow:
-        0 14px 28px -8px rgba(0, 0, 0, 0.85),
-        0 6px 0 rgba(16, 8, 28, 0.94),
-        0 0 24px -6px rgba(168, 85, 247, 0.62),
-        inset 0 1px 0 rgba(243, 232, 255, 0.42);
+    }
+    #sharedSectorDock .sector-dock-btn--mode.is-online .sector-bubble-icon {
+      background: linear-gradient(180deg, rgba(168, 85, 247, 0.32) 0%, rgba(88, 28, 135, 0.28) 100%);
+      border-color: rgba(192, 132, 252, 0.62);
+      box-shadow: 0 0 16px -4px rgba(168, 85, 247, 0.58), inset 0 1px 0 rgba(243, 232, 255, 0.38);
+      color: #e9d5ff;
+    }
+    #sharedSectorDock .sector-dock-btn--mode.is-ranked {
+      color: #fef3c7;
+    }
+    #sharedSectorDock .sector-dock-btn--mode.is-ranked .sector-bubble-icon {
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.28) 0%, rgba(120, 53, 15, 0.3) 100%);
+      border-color: rgba(251, 191, 36, 0.65);
+      box-shadow: 0 0 16px -4px rgba(245, 158, 11, 0.56), inset 0 1px 0 rgba(254, 243, 199, 0.4);
+      color: #fcd34d;
     }
     .home-play-rgb-aura.is-online-mode {
       background: linear-gradient(90deg, #9333ea 0%, #c084fc 48%, #38bdf8 100%);
@@ -2455,37 +2445,15 @@
       z-index: 4;
       pointer-events: none;
     }
-    .home-mode-switch-kicker {
-      font-family: "JetBrains Mono", ui-monospace, monospace;
-      font-size: 7.5px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: #a1a1aa;
-      line-height: 1;
-    }
-    .home-mode-switch-btn.is-daily .home-mode-switch-kicker {
-      color: rgba(254, 240, 138, 0.82);
-    }
-    .home-mode-switch-btn.is-online .home-mode-switch-kicker {
-      color: rgba(233, 213, 255, 0.86);
-    }
-    .home-mode-switch-label {
-      font-family: "JetBrains Mono", ui-monospace, monospace;
-      font-size: 9.5px;
-      font-weight: 900;
-      line-height: 1.05;
-      white-space: nowrap;
-    }
     .home-daily-ready-dot {
       position: absolute;
-      top: 7px;
-      right: 7px;
-      width: 8px;
-      height: 8px;
+      top: 2px;
+      right: 2px;
+      width: 7px;
+      height: 7px;
       border-radius: 999px;
       background: #facc15;
-      box-shadow: 0 0 0 2px rgba(9, 9, 14, 0.9), 0 0 10px rgba(250, 204, 21, 0.95);
+      box-shadow: 0 0 0 1.5px rgba(9, 9, 14, 0.92), 0 0 8px rgba(250, 204, 21, 0.95);
     }
     .home-daily-info-bar {
       display: flex;
@@ -2575,7 +2543,533 @@
         border-radius: 18px;
       }
     }
-    /* Selettore modale rapido delle 3 modalità (Classica · Oggi · Online) */
+    /* ===== MODALITÀ RANKED (HOME, HUB, ARENA 3 ROUND) ===== */
+    .home-play-rgb-aura.is-ranked-mode {
+      background: linear-gradient(90deg, #b45309 0%, #fbbf24 45%, #ef4444 100%);
+      opacity: 0.88;
+    }
+    .home-play-ribbon.is-ranked-mode {
+      background:
+        linear-gradient(90deg, #fde68a 0%, #fef3c7 26%, #ffffff 56%, #fff7ed 100%) padding-box,
+        linear-gradient(120deg, #d97706, #fbbf24, #ef4444, #d97706) border-box;
+      background-size: 100% 100%, 240% 100%;
+    }
+    .home-play-ranked-slot {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-right: 1px solid rgba(180, 83, 9, 0.22);
+      color: #92400e;
+      z-index: 4;
+      pointer-events: none;
+    }
+    .home-ranked-info-bar {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.16) 0%, rgba(24, 15, 10, 0.84) 100%);
+      border: 1px solid rgba(251, 191, 36, 0.34);
+      box-shadow: 0 10px 24px -12px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+    .home-side-chip--ranked {
+      border-color: rgba(251, 191, 36, 0.28);
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.14) 0%, rgba(20, 14, 10, 0.84) 100%);
+    }
+    .home-ranked-hero-card {
+      position: relative;
+      width: 204px;
+      height: 266px;
+      border-radius: 26px;
+      padding: 15px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      background:
+        radial-gradient(ellipse 100% 70% at 50% 0%, var(--rk-glow, rgba(205, 127, 50, 0.32)) 0%, transparent 62%),
+        radial-gradient(ellipse 90% 60% at 50% 100%, var(--rk-glow-b, rgba(120, 62, 24, 0.2)) 0%, transparent 64%),
+        linear-gradient(165deg, rgba(28, 18, 16, 0.96) 0%, rgba(10, 9, 14, 0.98) 100%);
+      border: 1.5px solid var(--rk-border, rgba(205, 127, 50, 0.52));
+      box-shadow:
+        0 20px 44px -12px rgba(0, 0, 0, 0.92),
+        0 0 38px -10px var(--rk-glow, rgba(205, 127, 50, 0.48)),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.24s var(--ease-spring), border-color 0.24s ease;
+    }
+    .home-ranked-hero-card:active { transform: scale(0.96); }
+    .home-ranked-hero-card.is-immortale-card {
+      background:
+        linear-gradient(155deg, rgba(255, 77, 109, 0.16), rgba(255, 190, 11, 0.14), rgba(0, 245, 212, 0.14), rgba(56, 189, 248, 0.16), rgba(168, 85, 247, 0.18), rgba(14, 10, 22, 0.96)),
+        linear-gradient(165deg, #161024 0%, #09080f 100%);
+      background-size: 280% 280%, 100% 100%;
+      animation: rankedImmortalBorder 4.5s linear infinite, rankedRainbowBg 8s ease infinite;
+    }
+    @keyframes rankedRainbowBg {
+      0% { background-position: 0% 50%, 0 0; }
+      50% { background-position: 100% 50%, 0 0; }
+      100% { background-position: 0% 50%, 0 0; }
+    }
+    @keyframes rankedImmortalBorder {
+      0%   { border-color: #ff4d6d; box-shadow: 0 20px 44px -12px rgba(0,0,0,0.92), 0 0 42px -4px rgba(255,77,109,0.62), inset 0 1px 0 rgba(255,255,255,0.36); }
+      20%  { border-color: #ffbe0b; box-shadow: 0 20px 44px -12px rgba(0,0,0,0.92), 0 0 42px -4px rgba(255,190,11,0.62), inset 0 1px 0 rgba(255,255,255,0.36); }
+      40%  { border-color: #00f5d4; box-shadow: 0 20px 44px -12px rgba(0,0,0,0.92), 0 0 42px -4px rgba(0,245,212,0.62), inset 0 1px 0 rgba(255,255,255,0.36); }
+      60%  { border-color: #38bdf8; box-shadow: 0 20px 44px -12px rgba(0,0,0,0.92), 0 0 42px -4px rgba(56,189,248,0.62), inset 0 1px 0 rgba(255,255,255,0.36); }
+      80%  { border-color: #c084fc; box-shadow: 0 20px 44px -12px rgba(0,0,0,0.92), 0 0 42px -4px rgba(192,132,252,0.62), inset 0 1px 0 rgba(255,255,255,0.36); }
+      100% { border-color: #ff4d6d; box-shadow: 0 20px 44px -12px rgba(0,0,0,0.92), 0 0 42px -4px rgba(255,77,109,0.62), inset 0 1px 0 rgba(255,255,255,0.36); }
+    }
+    @media (min-height: 760px) and (min-width: 400px) {
+      .home-ranked-hero-card { width: 224px; height: 290px; }
+    }
+    @media (max-width: 385px) {
+      .home-ranked-hero-card { width: 184px; height: 238px; padding: 12px 11px; }
+    }
+    .home-mode-picker-card--ranked.is-active {
+      border-color: rgba(251, 191, 36, 0.65);
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.22) 0%, rgba(28, 18, 12, 0.94) 100%);
+    }
+    .ranked-pr-track {
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .ranked-pr-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      background: var(--rk-bar, linear-gradient(90deg, #b45309, #f59e0b));
+      box-shadow: 0 0 12px var(--rk-glow, rgba(245, 158, 11, 0.55));
+    }
+    .ranked-ambient-orb {
+      position: absolute;
+      border-radius: 999px;
+      filter: blur(78px);
+      pointer-events: none;
+      opacity: 0.34;
+    }
+    .ranked-ambient-orb--a { width: 320px; height: 320px; top: -110px; left: -90px; background: var(--rk-orb-a, #b45309); }
+    .ranked-ambient-orb--b { width: 290px; height: 290px; bottom: -100px; right: -80px; background: var(--rk-orb-b, #7c2d12); }
+    #phaseRanked,
+    #phaseRankedPlay {
+      position: fixed !important;
+      inset: 0 !important;
+      width: 100% !important;
+      height: 100svh;
+      height: 100dvh;
+      max-width: none !important;
+      margin: 0 !important;
+      border: none !important;
+      border-radius: 0 !important;
+      transform: none !important;
+      filter: none !important;
+      padding-top: max(72px, calc(env(safe-area-inset-top) + 60px));
+      padding-right: max(12px, env(safe-area-inset-right));
+      padding-bottom: max(18px, env(safe-area-inset-bottom));
+      padding-left: max(12px, env(safe-area-inset-left));
+      background:
+        radial-gradient(ellipse 130% 80% at 50% -4%, var(--rk-glow, rgba(205, 127, 50, 0.28)) 0%, rgba(16, 12, 14, 0.58) 44%, rgba(5, 5, 8, 0.99) 82%),
+        #050508;
+      z-index: 12;
+      overflow: hidden;
+    }
+    .ranked-hub-card {
+      position: relative;
+      border-radius: 26px;
+      border: 1.5px solid var(--rk-border, rgba(205, 127, 50, 0.48));
+      background:
+        radial-gradient(ellipse 90% 65% at 50% 0%, var(--rk-glow, rgba(205, 127, 50, 0.28)) 0%, transparent 65%),
+        linear-gradient(165deg, rgba(22, 17, 20, 0.94) 0%, rgba(10, 9, 14, 0.97) 100%);
+      box-shadow: 0 22px 48px -14px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      overflow: hidden;
+    }
+    .ranked-hub-card.is-immortale-card {
+      background:
+        linear-gradient(155deg, rgba(255, 77, 109, 0.16), rgba(255, 190, 11, 0.12), rgba(0, 245, 212, 0.13), rgba(56, 189, 248, 0.15), rgba(168, 85, 247, 0.16), rgba(12, 10, 20, 0.96)),
+        linear-gradient(165deg, #161024 0%, #09080f 100%);
+      background-size: 280% 280%, 100% 100%;
+      animation: rankedImmortalBorder 4.5s linear infinite, rankedRainbowBg 8s ease infinite;
+    }
+    /* ===== BRAWL STARS-STYLE TOP RANK CAROUSEL (31 DIVISIONI + REWARD ROAD) ===== */
+    .ranked-road-scroll {
+      --rk-col-w: clamp(238px, 72vw, 290px);
+      width: 100%;
+      overflow-x: auto;
+      overflow-y: hidden;
+      -webkit-overflow-scrolling: touch;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
+      padding: 4px 0 10px;
+    }
+    .ranked-road-scroll::-webkit-scrollbar { height: 5px; }
+    .ranked-road-scroll::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.22); border-radius: 999px; }
+    .ranked-road-inner {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      width: max-content;
+      min-width: max-content;
+      padding: 12px var(--road-pad, 28px) 6px;
+    }
+    .ranked-road-track-line {
+      position: absolute;
+      left: calc(var(--road-pad, 28px) + var(--rk-col-w) / 2);
+      right: calc(var(--road-pad, 28px) + var(--rk-col-w) / 2);
+      top: 321px;
+      height: 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .ranked-road-track-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #cd7f32 0%, #e2e8f0 16%, #facc15 28%, #67e8f9 40%, #3b82f6 50%, #10b981 60%, #f43f5e 70%, #a855f7 80%, #ec4899 90%, #f97316 95%, #00f5d4 100%);
+      box-shadow: 0 0 16px rgba(250, 204, 21, 0.45);
+      transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .ranked-road-col {
+      position: relative;
+      z-index: 2;
+      flex: 0 0 var(--rk-col-w);
+      width: var(--rk-col-w);
+      min-width: var(--rk-col-w);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      scroll-snap-align: center;
+      padding: 0 8px;
+      box-sizing: border-box;
+    }
+    .ranked-road-card {
+      width: 100%;
+      height: 286px;
+      padding: 15px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      transition: transform 0.28s var(--ease-spring), filter 0.28s ease, opacity 0.28s ease, box-shadow 0.28s ease;
+    }
+    .ranked-road-col.is-current .ranked-road-card {
+      transform: scale(1);
+      filter: none;
+      opacity: 1;
+      box-shadow: 0 22px 46px -14px rgba(0, 0, 0, 0.92), 0 0 28px -10px var(--rk-glow, rgba(205, 127, 50, 0.5)), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    }
+    .ranked-road-col.is-unlocked .ranked-road-card {
+      transform: scale(0.95);
+      opacity: 0.9;
+      filter: saturate(0.92) brightness(0.92);
+    }
+    .ranked-road-col.is-locked .ranked-road-card {
+      transform: scale(0.94);
+      filter: brightness(0.6) saturate(0.68);
+      opacity: 0.88;
+      box-shadow: 0 16px 34px -14px rgba(0, 0, 0, 0.92), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+    .ranked-road-col.is-locked .ranked-road-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: linear-gradient(180deg, rgba(6, 6, 12, 0.2) 0%, rgba(4, 4, 8, 0.42) 100%);
+      pointer-events: none;
+    }
+    .ranked-road-crest-slot {
+      width: 120px;
+      height: 118px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.28s var(--ease-spring);
+    }
+    .ranked-road-col.is-current .ranked-road-crest-slot {
+      transform: scale(1.04);
+    }
+    .ranked-road-node {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      margin-top: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #14141d;
+      border: 2.5px solid rgba(255, 255, 255, 0.28);
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 11px;
+      font-weight: 900;
+      color: rgba(255, 255, 255, 0.48);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.65);
+      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+    }
+    .ranked-road-col.is-unlocked .ranked-road-node,
+    .ranked-road-col.is-current .ranked-road-node {
+      border-color: var(--rk-row-border, #fbbf24);
+      background: var(--rk-node-bg, #221a12);
+      color: #ffffff;
+      box-shadow: 0 0 14px var(--rk-row-bg, rgba(251, 191, 36, 0.55));
+    }
+    .ranked-road-col.is-current .ranked-road-node {
+      transform: scale(1.2);
+    }
+    .ranked-road-stem {
+      width: 2px;
+      height: 14px;
+      background: rgba(255, 255, 255, 0.16);
+    }
+    .ranked-road-stem--short {
+      height: 10px;
+    }
+    .ranked-road-col.is-unlocked .ranked-road-stem,
+    .ranked-road-col.is-current .ranked-road-stem {
+      background: var(--rk-row-border, rgba(251, 191, 36, 0.65));
+    }
+    .ranked-road-tick-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(12, 12, 18, 0.78);
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 9.5px;
+      font-weight: 800;
+      color: rgba(212, 212, 216, 0.72);
+      white-space: nowrap;
+    }
+    .ranked-road-col.is-current .ranked-road-tick-pill {
+      border-color: var(--rk-row-border, rgba(251, 191, 36, 0.6));
+      color: #fef3c7;
+    }
+    .ranked-reward-box {
+      width: 118px;
+      border-radius: 16px;
+      padding: 8px 8px 9px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 3px;
+      border: 1.5px solid var(--box-border, rgba(255, 255, 255, 0.14));
+      background: linear-gradient(170deg, var(--box-bg, rgba(255, 255, 255, 0.06)) 0%, rgba(10, 10, 16, 0.94) 100%);
+      transition: transform 0.2s var(--ease-spring), border-color 0.2s ease, opacity 0.2s ease;
+    }
+    .ranked-reward-box.is-ready {
+      cursor: pointer;
+      box-shadow: 0 10px 24px -8px var(--box-glow, rgba(250, 204, 21, 0.7)), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      animation: rankedRewardPulse 1.9s ease-in-out infinite;
+    }
+    .ranked-reward-box.is-ready:active { transform: scale(0.94); }
+    .ranked-reward-box.is-claimed {
+      opacity: 0.72;
+    }
+    .ranked-reward-box.is-locked {
+      opacity: 0.56;
+    }
+    @keyframes rankedRewardPulse {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-2px); }
+    }
+    .ranked-pr-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 11px;
+      border-radius: 14px;
+      background: rgba(0, 0, 0, 0.34);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .ranked-panel {
+      border-radius: 22px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.045) 0%, rgba(11, 11, 17, 0.9) 100%);
+      box-shadow: 0 14px 32px -14px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+    .ranked-timer-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .ranked-timer-cell {
+      border-radius: 16px;
+      padding: 10px 8px;
+      text-align: center;
+      background: rgba(0, 0, 0, 0.34);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .ranked-roadmap-row {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 10px 12px;
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.025);
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .ranked-roadmap-row.is-current {
+      border-color: var(--rk-row-border, rgba(251, 191, 36, 0.65));
+      background: linear-gradient(95deg, var(--rk-row-bg, rgba(245, 158, 11, 0.2)) 0%, rgba(14, 12, 18, 0.92) 85%);
+      box-shadow: 0 10px 26px -14px var(--rk-row-border, rgba(245, 158, 11, 0.5));
+    }
+    .ranked-roadmap-row.is-unlocked {
+      opacity: 0.9;
+    }
+    .ranked-roadmap-row.is-locked {
+      opacity: 0.62;
+    }
+    .ranked-bracket-divider {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 4px 2px;
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 9.5px;
+      font-weight: 800;
+      color: rgba(255, 255, 255, 0.58);
+      letter-spacing: 0.04em;
+    }
+    .ranked-bracket-divider::before,
+    .ranked-bracket-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.12);
+    }
+    .ranked-play-cta {
+      width: 100%;
+      padding: 15px 18px;
+      border-radius: 20px;
+      font-weight: 900;
+      font-size: 15px;
+      letter-spacing: 0.01em;
+      color: #0b0704;
+      background: linear-gradient(120deg, #fde68a 0%, #fbbf24 50%, #f59e0b 100%);
+      box-shadow: 0 14px 30px -10px rgba(245, 158, 11, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+      cursor: pointer;
+      transition: transform 0.18s var(--ease-spring), filter 0.18s ease;
+    }
+    .ranked-play-cta:hover { filter: brightness(1.06); }
+    .ranked-play-cta:active { transform: scale(0.97); }
+    .ranked-round-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.06);
+      transition: all 0.25s var(--ease-spring);
+    }
+    .ranked-round-dot.is-current {
+      border-color: #fbbf24;
+      background: rgba(251, 191, 36, 0.35);
+      transform: scale(1.18);
+    }
+    .ranked-round-dot.is-pass {
+      border-color: #34d399;
+      background: #10b981;
+      box-shadow: 0 0 10px rgba(16, 185, 129, 0.7);
+    }
+    .ranked-round-dot.is-fail {
+      border-color: #fb7185;
+      background: #f43f5e;
+      box-shadow: 0 0 10px rgba(244, 63, 94, 0.65);
+    }
+    .ranked-mem-card {
+      width: min(100%, 340px);
+      aspect-ratio: 4 / 3.4;
+      border-radius: 30px;
+      border: 1.5px solid rgba(255, 255, 255, 0.24);
+      box-shadow: 0 26px 60px -14px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      transition: background 0.15s ease;
+    }
+    .ranked-verdict-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+    }
+    .ranked-verdict-badge.is-pass {
+      background: rgba(16, 185, 129, 0.2);
+      border: 1px solid rgba(52, 211, 153, 0.58);
+      color: #a7f3d0;
+    }
+    .ranked-verdict-badge.is-fail {
+      background: rgba(244, 63, 94, 0.2);
+      border: 1px solid rgba(251, 113, 133, 0.58);
+      color: #fecdd3;
+    }
+    .ranked-lb-tag {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+    }
+    .ranked-crest-wrap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    @keyframes rankedCrestFloat {
+      0%, 100% { transform: translateY(0) scale(1); filter: drop-shadow(0 12px 22px rgba(244, 114, 182, 0.36)); }
+      50% { transform: translateY(-2px) scale(1.03); filter: drop-shadow(0 16px 28px rgba(56, 189, 248, 0.45)); }
+    }
+    .ranked-crest-svg {
+      display: block;
+      overflow: visible;
+    }
+    .ranked-crest-svg.is-immortale-crest {
+      animation: rankedCrestFloat 4.2s ease-in-out infinite;
+    }
+    @keyframes rankedCrestSpinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .ranked-crest-halo-spin {
+      transform-origin: 60px 60px;
+      animation: rankedCrestSpinSlow 18s linear infinite;
+    }
+    @keyframes rankedPromoPop {
+      0% { transform: scale(0.84) translateY(10px); opacity: 0; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+    .ranked-promo-pop { animation: rankedPromoPop 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    @media (prefers-reduced-motion: reduce) {
+      .home-ranked-hero-card.is-immortale-card,
+      .ranked-hub-card.is-immortale-card,
+      .ranked-crest-svg.is-immortale-crest,
+      .ranked-crest-halo-spin,
+      .ranked-reward-box.is-ready,
+      .ranked-promo-pop { animation: none !important; }
+    }
+    /* Selettore modale rapido delle modalità di gioco */
     .home-mode-picker-backdrop {
       position: fixed;
       inset: 0;
@@ -2587,6 +3081,23 @@
       background: rgba(4, 4, 10, 0.72);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
+    }
+    .home-mode-picker-backdrop.hidden,
+    .home-center-arena.hidden,
+    .home-daily-info-bar.hidden,
+    .home-online-info-bar.hidden,
+    .home-ranked-info-bar.hidden,
+    .home-play-daily-slot.hidden,
+    .home-play-online-slot.hidden,
+    .home-play-ranked-slot.hidden,
+    .home-side-chip-badge.hidden,
+    .premi-tab-badge.hidden,
+    .daily-rewards-strip.hidden,
+    .shades-vertical-rail.hidden,
+    .online-points-pill.hidden,
+    .game-delta-pill.hidden,
+    .report-flag-btn.hidden {
+      display: none !important;
     }
     .home-mode-picker-sheet {
       width: 100%;
@@ -2654,9 +3165,6 @@
       .home-play-daily-slot,
       .home-play-online-slot {
         width: 48px;
-      }
-      .home-mode-switch-btn {
-        width: 70px;
       }
     }
 
@@ -2819,7 +3327,7 @@
       left: 50%;
       bottom: max(12px, env(safe-area-inset-bottom));
       transform: translateX(-50%);
-      width: min(calc(100% - 64px), 248px);
+      width: min(calc(100% - 36px), 308px);
       margin-top: 0;
       padding: 7px 10px;
       gap: 6px;
@@ -4067,6 +4575,22 @@
     .hud-morph-glow-bar.is-online-theme.is-shop-theme {
       background: linear-gradient(90deg, #d946ef, #facc15, #c084fc, #f59e0b, #d946ef);
       background-size: 220% 100%;
+    }
+    #unifiedTopHudPill.is-ranked-theme,
+    .hud-morph-shell.is-ranked-theme,
+    .hud-morph-arm.is-ranked-theme {
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.24) 0%, rgba(56, 28, 10, 0.46) 52%, rgba(15, 10, 10, 0.88) 100%);
+      border-color: rgba(251, 191, 36, 0.48);
+      box-shadow:
+        0 12px 30px -10px rgba(0, 0, 0, 0.9),
+        0 0 28px -8px rgba(245, 158, 11, 0.48),
+        inset 0 1px 0 rgba(254, 243, 199, 0.34);
+    }
+    #unifiedTopHudPill.is-ranked-theme::after,
+    .hud-morph-glow-bar.is-ranked-theme {
+      background: linear-gradient(90deg, #b45309, #fbbf24, #ef4444, #fbbf24, #b45309);
+      background-size: 220% 100%;
+      opacity: 0.92;
     }
     @media (prefers-reduced-motion: reduce) {
       #topHudMorphLayer {
@@ -7426,6 +7950,56 @@
           <strong id="duelHudTimerVal" class="font-mono-code text-xs font-black text-white tabular-nums">60.0s</strong>
         </div>
       </div>
+
+      <!-- Stato Ranked Hub -->
+      <div class="hud-capsule-layer" data-hud-mode="ranked">
+        <button type="button" id="hudRankedBackHomeBtn" title="Torna alla Home" class="home-hud-seg cursor-pointer hover:bg-amber-400/15 active:scale-95 transition" style="flex: 0.88; gap: 3px;">
+          <svg class="w-3.5 h-3.5 text-amber-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+          </svg>
+          <span id="hudRankedBackHomeLabel" class="text-xs font-black text-amber-50 truncate">Home</span>
+        </button>
+
+        <span class="home-hud-divider" aria-hidden="true"></span>
+
+        <div class="home-hud-seg home-hud-seg--static" style="flex: 1.24; gap: 5px;">
+          <span id="hudRankedRankText" class="text-[11px] font-black text-amber-100 truncate">Bronzo I</span>
+          <span id="hudRankedPrText" class="font-mono-code text-[10px] font-bold text-amber-300/90 tabular-nums shrink-0">0 PR</span>
+        </div>
+
+        <span class="home-hud-divider" aria-hidden="true"></span>
+
+        <button type="button" id="hudRankedRoadmapBtn" title="Vedi tutte le leghe" class="home-hud-seg cursor-pointer hover:bg-amber-400/15 active:scale-95 transition" style="flex: 0.88;">
+          <span id="hudRankedRoadmapLabel" class="font-mono-code text-[10px] font-black text-amber-100 whitespace-nowrap">Leghe</span>
+        </button>
+      </div>
+
+      <!-- Stato Partita Ranked (3 round) -->
+      <div class="hud-capsule-layer" data-hud-mode="rankedPlay">
+        <button type="button" id="rankedHudExitBtn" title="Esci dalla Ranked" class="home-hud-seg cursor-pointer hover:bg-white/10 active:scale-95 transition" style="flex: 0.78;">
+          <svg class="w-3.5 h-3.5 text-amber-100 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+          </svg>
+          <span id="rankedHudExitLabel" class="text-[11px] font-black text-amber-50 truncate">Esci</span>
+        </button>
+
+        <span class="home-hud-divider" aria-hidden="true"></span>
+
+        <div class="home-hud-seg home-hud-seg--static" style="flex: 1.22; gap: 6px;">
+          <span id="rankedHudRoundLabel" class="font-mono-code text-[10px] font-black text-amber-200 truncate">R1 / 3</span>
+          <div id="rankedHudDots" class="flex items-center gap-1.5" aria-hidden="true">
+            <span class="ranked-round-dot is-current"></span>
+            <span class="ranked-round-dot"></span>
+            <span class="ranked-round-dot"></span>
+          </div>
+        </div>
+
+        <span class="home-hud-divider" aria-hidden="true"></span>
+
+        <div class="home-hud-seg home-hud-seg--static" style="flex: 0.86;">
+          <strong id="rankedHudTimerVal" class="font-mono-code text-xs font-black text-white tabular-nums">5.0s</strong>
+        </div>
+      </div>
     </div>
     <!-- Livello transizione liquida tra Account/Opzioni e Barra superiore -->
     <div id="topHudMorphLayer" class="hidden" aria-hidden="true">
@@ -7483,7 +8057,7 @@
                 <strong id="statBestScore" class="text-amber-300 font-bold">-</strong>
               </div>
               <div class="flex items-center justify-between">
-                <span class="text-zinc-400">Streak attuale (≥90%)</span>
+                <span class="text-zinc-400">Streak attuale (≥85%)</span>
                 <strong id="statCurrentStreak" class="text-emerald-300 font-bold">0 🔥</strong>
               </div>
               <div class="flex items-center justify-between">
@@ -7652,6 +8226,52 @@
             </div>
           </div>
 
+          <!-- ARENA RANKED: Grado/PR/Serie + Carta Lega Ranked -->
+          <div id="homeRankedCenterArena" class="home-center-arena hidden">
+            <div class="home-side-rail">
+              <button type="button" id="homeRankedTierChipBtn" title="Apri Hub Ranked" class="home-side-chip home-side-chip--ranked">
+                <strong id="homeRankedTierChipVal" class="home-side-chip-val text-amber-200 text-[11px]">B-I</strong>
+                <span id="homeRankedTierChipLbl" class="home-side-chip-lbl">Grado</span>
+              </button>
+              <button type="button" id="homeRankedPrChipBtn" title="Punti Rank" class="home-side-chip home-side-chip--ranked">
+                <strong id="homeRankedPrChipVal" class="home-side-chip-val text-white">0</strong>
+                <span id="homeRankedPrChipLbl" class="home-side-chip-lbl">PR</span>
+              </button>
+              <button type="button" id="homeRankedStreakChipBtn" title="Serie manche perfette/positive" class="home-side-chip home-side-chip--ranked">
+                <strong id="homeRankedStreakChipVal" class="home-side-chip-val text-emerald-300">0</strong>
+                <span id="homeRankedStreakChipLbl" class="home-side-chip-lbl">Serie</span>
+              </button>
+            </div>
+
+            <div class="home-cube-column">
+              <button type="button" id="homeRankedHeroCard" class="home-ranked-hero-card" aria-label="Apri modalità Ranked">
+                <div class="w-full flex items-center justify-between gap-1.5">
+                  <span id="homeRankedBracketLabel" class="font-mono-code text-[9px] font-bold uppercase tracking-wider text-zinc-300/90 truncate">Base</span>
+                  <div class="flex items-center gap-1 shrink-0">
+                    <span id="homeRankedRewardReadyBadge" class="hidden font-mono-code text-[8.5px] font-black px-1.5 py-0.5 rounded-full bg-amber-400 text-zinc-950 leading-none">🎁 1</span>
+                    <span id="homeRankedShieldNote" class="hidden font-mono-code text-[8.5px] font-black text-sky-300 shrink-0">Scudo</span>
+                  </div>
+                </div>
+
+                <div class="flex flex-col items-center gap-2 my-auto w-full px-1">
+                  <div id="homeRankedHeroCrest" class="w-[104px] h-[96px] flex items-center justify-center"></div>
+                  <div class="w-full">
+                    <div id="homeRankedHeroTitle" class="text-[22px] font-black tracking-tight text-white leading-tight truncate">Bronzo I</div>
+                    <div id="homeRankedHeroSub" class="font-mono-code text-[10px] font-bold text-amber-200/85 mt-1 tabular-nums">0 / 100 PR</div>
+                  </div>
+                  <div class="ranked-pr-track mt-1">
+                    <div id="homeRankedHeroPrFill" class="ranked-pr-fill" style="width: 0%;"></div>
+                  </div>
+                </div>
+
+                <div class="w-full pt-2 border-t border-white/10 flex items-center justify-between gap-2">
+                  <span id="homeRankedHeroTimers" class="font-mono-code text-[9px] font-bold text-zinc-300/85 tabular-nums truncate">5/40 · 4/30 · 3/20s</span>
+                  <span class="font-mono-code text-[10px] font-black text-white shrink-0">›</span>
+                </div>
+              </button>
+            </div>
+          </div>
+
           <!-- Destra: scorciatoie rapide (Premi · Classifica · Social) -->
           <div class="home-side-rail home-side-rail--actions" aria-label="Scorciatoie rapide">
             <button type="button" id="homeSideMissionsBtn" title="Premi e Negozio" class="home-side-chip home-side-chip--action-rewards">
@@ -7748,12 +8368,21 @@
             <button type="button" id="homeOnlineQuickOpenBtn" class="px-2.5 py-1.5 rounded-xl bg-purple-500/28 border border-purple-300/45 font-mono-code text-[10px] font-black text-purple-100 active:scale-95 transition cursor-pointer shrink-0 whitespace-nowrap">Apri ›</button>
           </div>
 
-          <!-- Pulsante GIOCA (con Serie a fuoco integrata a sinistra) + Selettore modalità (Classica · Oggi · Online) -->
+          <!-- Striscia info compatta (visibile solo in modalità Ranked) -->
+          <div id="homeRankedModeInfoBar" class="home-ranked-info-bar hidden">
+            <div class="min-w-0 flex-1">
+              <div id="homeRankedModeTitle" class="text-[12px] font-black text-amber-100 leading-tight truncate">Ranked 3 Round</div>
+              <div id="homeRankedModeMeta" class="font-mono-code text-[9.5px] font-bold text-amber-200/80 mt-0.5 truncate tabular-nums">Obiettivo ≥ 85% per round · 11 Leghe</div>
+            </div>
+            <button type="button" id="homeRankedQuickOpenBtn" class="px-2.5 py-1.5 rounded-xl bg-amber-500/25 border border-amber-300/45 font-mono-code text-[10px] font-black text-amber-100 active:scale-95 transition cursor-pointer shrink-0 whitespace-nowrap">Leghe ›</button>
+          </div>
+
+          <!-- Pulsante GIOCA (full-width pulito con Serie integrata a sinistra) -->
           <div class="home-play-action-row">
             <div class="home-play-band-wrap">
               <div id="homePlayAura" class="home-play-rgb-aura" aria-hidden="true"></div>
               <div id="startBtn" role="button" tabindex="0" class="home-play-ribbon group">
-                <button type="button" id="homeStreakBubbleBtn" title="Streak attiva (≥90%)" class="home-play-streak-slot" aria-label="Streak attiva">
+                <button type="button" id="homeStreakBubbleBtn" title="Streak attiva (≥85%)" class="home-play-streak-slot" aria-label="Streak attiva">
                   <span id="homeStreakFlame" class="home-play-streak-flame grayscale opacity-55">🔥</span>
                   <strong id="homeStreakVal" class="home-play-streak-val">0</strong>
                 </button>
@@ -7765,30 +8394,18 @@
                     <path d="M14.5 14.5L4 4M12.5 16.5l4-4M15 15l4.5 4.5M9.5 14.5L20 4M11.5 16.5l-4-4M9 15l-4.5 4.5" />
                   </svg>
                 </span>
+                <span id="homePlayRankedSlot" class="home-play-ranked-slot hidden" aria-hidden="true">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                    <path d="M12 3l7 3v5c0 4.5-3 8.4-7 10-4-1.6-7-5.5-7-10V6l7-3z" />
+                    <path d="M9.5 12l1.8 1.8L15 10" />
+                  </svg>
+                </span>
                 <svg id="homePlayIcon" class="w-6 h-6 sm:w-7 sm:h-7 text-black shrink-0 transition-transform duration-300 group-hover:scale-110" fill="currentColor" viewBox="0 0 24 24">
                   <path d="M8 5.14v13.72c0 .9 1 1.44 1.77.96l10.6-6.86a1.13 1.13 0 000-1.92L9.77 4.18A1.14 1.14 0 008 5.14z" />
                 </svg>
                 <div id="homeStartBtnLabel" class="text-[28px] sm:text-3xl font-black tracking-tight text-black leading-none truncate">Gioca</div>
               </div>
             </div>
-
-            <button type="button" id="homeModeSwitchBtn" class="home-mode-switch-btn" aria-haspopup="dialog" aria-expanded="false" aria-label="Scegli modalità: Classica, Oggi o Online" title="Scegli modalità">
-              <span id="homeDailyReadyDot" class="home-daily-ready-dot hidden" aria-hidden="true"></span>
-              <span id="homeModeSwitchIconWrap" class="flex items-center justify-center w-6 h-6" aria-hidden="true">
-                <svg id="homeModeIconClassic" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
-                  <path d="M7 16V4m0 0L3 8m4-4l4 4M17 8v12m0 0l4-4m-4 4l-4-4" />
-                </svg>
-                <svg id="homeModeIconDaily" class="w-5 h-5 hidden text-amber-300" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
-                  <rect x="3" y="4" width="18" height="18" rx="3" />
-                  <path d="M16 2v4M8 2v4M3 10h18M12 14l1.2 2.4 2.6.4-1.9 1.8.5 2.6L12 19.9 9.6 21.2l.5-2.6-1.9-1.8 2.6-.4L12 14z" />
-                </svg>
-                <svg id="homeModeIconOnline" class="w-5 h-5 hidden text-purple-200" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
-                  <path d="M14.5 14.5L4 4M12.5 16.5l4-4M15 15l4.5 4.5M9.5 14.5L20 4M11.5 16.5l-4-4M9 15l-4.5 4.5" />
-                </svg>
-              </span>
-              <span id="homeModeSwitchKicker" class="home-mode-switch-kicker">Modo</span>
-              <span id="homeModeSwitchLabel" class="home-mode-switch-label">Classica</span>
-            </button>
           </div>
 
           <!-- Elemento segnaposto nascosto per compatibilità contatore totale -->
@@ -8082,7 +8699,7 @@
                         </svg>
                       </div>
                       <span class="hidden md:inline-block swatch-3d-depth-content font-mono-code text-[9px] uppercase tracking-wider text-zinc-100 bg-black/75 px-2 py-0.5 rounded-full border border-white/20">
-                        ≥ 90% per sbloccare
+                        ≥ 85% per sbloccare
                       </span>
                     </div>
                   </div>
@@ -8148,7 +8765,7 @@
                 </svg>
               </div>
               <span class="swatch-3d-depth-content font-mono-code text-[9px] uppercase tracking-wider text-zinc-100 bg-black/80 px-2 py-0.5 rounded-full border border-white/20 shadow-[0_4px_10px_rgba(0,0,0,0.8)]">
-                ≥ 90% in partita o Box
+                ≥ 85% in partita o Box
               </span>
             </div>
           </div>
@@ -8705,6 +9322,19 @@
                 <div class="min-w-0">
                   <div id="accountOnlinePtsLabel" class="font-mono-code text-[8.5px] uppercase tracking-wider text-zinc-400 font-bold truncate">Punti ⚡</div>
                   <div id="accountStatOnlinePts" class="font-mono-code text-base font-black text-purple-200 mt-0.5 tabular-nums">0</div>
+                </div>
+              </div>
+              <div class="profile-kpi-tile col-span-2 flex items-center justify-between gap-3" style="--kpi-accent: linear-gradient(90deg, #b45309, #fbbf24, #ef4444); --kpi-bg: rgba(245,158,11,0.12);">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <div id="accountRankedCrest" class="w-10 h-10 flex items-center justify-center shrink-0"></div>
+                  <div class="min-w-0">
+                    <div id="accountRankedLabel" class="font-mono-code text-[9px] uppercase tracking-widest text-amber-200/80 font-bold">Lega Ranked</div>
+                    <div id="accountRankedTitle" class="text-sm font-black text-white truncate">Bronzo I</div>
+                  </div>
+                </div>
+                <div class="text-right shrink-0">
+                  <div id="accountRankedPrVal" class="font-mono-code text-sm font-black text-amber-200 tabular-nums">0 PR</div>
+                  <div id="accountRankedRecord" class="font-mono-code text-[9.5px] text-zinc-400 tabular-nums">0 / 0</div>
                 </div>
               </div>
             </div>
@@ -10055,6 +10685,240 @@
       </div>
     </section>
 
+    <!-- HUB RANKED (11 LEGHE, 31 GRADI, ROADMAP E TEMPI) -->
+    <section id="phaseRanked" class="phase flex-col overflow-hidden">
+      <div class="ranked-ambient-orb ranked-ambient-orb--a" aria-hidden="true"></div>
+      <div class="ranked-ambient-orb ranked-ambient-orb--b" aria-hidden="true"></div>
+
+      <div id="rankedHubScrollArea" class="relative z-10 flex-1 min-h-0 flex flex-col max-w-xl w-full mx-auto gap-3 overflow-y-auto overscroll-contain vault-scroll pb-[40px] px-0.5">
+        <!-- Carosello Ranghi in alto (tutte le 31 divisioni I, II, III + barra avanzamento e Box premio sotto) -->
+        <div id="rankedRoadmapSection" class="shrink-0 space-y-2">
+          <div class="flex items-center justify-between gap-2 px-1">
+            <p id="rankedRoadmapSub" class="font-mono-code text-[10px] font-bold text-zinc-300/85 truncate">Scorri per vedere divisioni I, II, III e Box premio</p>
+            <span id="rankedRoadmapCount" class="font-mono-code text-[10px] font-bold text-amber-200 shrink-0">11 Leghe · 31 gradi</span>
+          </div>
+
+          <div id="rankedRoadScroll" class="ranked-road-scroll">
+            <div id="rankedRoadInner" class="ranked-road-inner"></div>
+          </div>
+
+          <div class="px-0.5 pt-0.5">
+            <button type="button" id="rankedStartMancheBtn" class="ranked-play-cta">
+              Gioca Manche Ranked
+            </button>
+          </div>
+        </div>
+
+        <!-- Riepilogo rapido statistiche Ranked -->
+        <div class="ranked-panel px-4 py-3 grid grid-cols-4 gap-2 text-center shrink-0">
+          <div class="min-w-0">
+            <div id="rankedStatMatchesLbl" class="font-mono-code text-[8.5px] text-zinc-400 uppercase tracking-wider truncate">Manche</div>
+            <div id="rankedStatMatchesVal" class="font-mono-code text-sm font-black text-white tabular-nums mt-0.5">0</div>
+          </div>
+          <div class="min-w-0">
+            <div id="rankedStatPerfectLbl" class="font-mono-code text-[8.5px] text-zinc-400 uppercase tracking-wider truncate">3/3</div>
+            <div id="rankedStatPerfectVal" class="font-mono-code text-sm font-black text-emerald-300 tabular-nums mt-0.5">0</div>
+          </div>
+          <div class="min-w-0">
+            <div id="rankedStatWinsLbl" class="font-mono-code text-[8.5px] text-zinc-400 uppercase tracking-wider truncate">Round V</div>
+            <div id="rankedStatWinsVal" class="font-mono-code text-sm font-black text-amber-200 tabular-nums mt-0.5">0</div>
+          </div>
+          <div class="min-w-0">
+            <div id="rankedStatPeakLbl" class="font-mono-code text-[8.5px] text-zinc-400 uppercase tracking-wider truncate">Record</div>
+            <div id="rankedStatPeakVal" class="font-mono-code text-sm font-black text-zinc-100 tabular-nums mt-0.5">0</div>
+          </div>
+        </div>
+
+        <!-- Tabella Punti PR: guadagni e perdite -->
+        <div id="rankedScoringPanel" class="ranked-panel p-4 space-y-2.5 shrink-0">
+          <div class="flex items-center justify-between gap-2">
+            <h3 id="rankedScoringTitle" class="text-sm font-black text-white">Punti PR: guadagni e perdite</h3>
+            <span id="rankedScoringGoalChip" class="font-mono-code text-[10px] font-bold text-emerald-300">≥ 85% / round</span>
+          </div>
+          <div id="rankedPrBreakdownList" class="space-y-1.5"></div>
+          <div id="rankedShieldRuleNote" class="font-mono-code text-[10px] text-sky-200/85 bg-sky-500/10 border border-sky-400/25 rounded-xl px-3 py-2 leading-relaxed">
+            Scudo retrocessione: appena sali in una nuova lega hai 1 manche protetta contro la discesa.
+          </div>
+        </div>
+
+        <!-- Tempi attuali dei 3 round -->
+        <div class="ranked-panel p-4 space-y-2.5 shrink-0">
+          <div class="flex items-center justify-between gap-2">
+            <h3 id="rankedTimersTitle" class="text-sm font-black text-white">Tempi della tua fascia</h3>
+            <span id="rankedTimersGoal" class="font-mono-code text-[10px] font-bold text-emerald-300">≥ 85% / round</span>
+          </div>
+          <div id="rankedHubTimersGrid" class="ranked-timer-grid"></div>
+          <div id="rankedScoringHint" class="font-mono-code text-[9.5px] text-zinc-400 text-center pt-1 leading-relaxed">
+            Base: 5/40 · 4/30 · 3/20 · Avanzata: 4/34 · 3/24 · 2/14 · Estrema: 3/27 · 2/17 · 1/7
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ARENA PARTITA RANKED (3 ROUND CONSECUTIVI) -->
+    <section id="phaseRankedPlay" class="phase flex-col overflow-hidden">
+      <div class="ranked-ambient-orb ranked-ambient-orb--a" aria-hidden="true"></div>
+      <div class="ranked-ambient-orb ranked-ambient-orb--b" aria-hidden="true"></div>
+
+      <div class="relative z-10 flex-1 min-h-0 flex flex-col max-w-xl w-full mx-auto gap-3 overflow-hidden">
+        <!-- SOTTOVISTA A: Memorizza colore -->
+        <div id="rankedMemorizeView" class="flex-1 min-h-0 flex flex-col gap-3 sm:gap-4 w-full">
+          <div class="game-timer-shell shrink-0">
+            <div class="flex justify-between items-center mb-2 gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <span id="rankedMemRoundTitle" class="text-[11px] sm:text-xs font-black text-amber-100 truncate">Round 1 di 3 · Memorizza</span>
+              </div>
+              <strong id="rankedMemCountdown" class="font-mono-code text-xs sm:text-sm text-white font-black tabular-nums shrink-0">5.0s</strong>
+            </div>
+            <div class="game-timer-track">
+              <div id="rankedMemTimerFill" class="h-full rounded-full transition-all duration-75 ease-linear" style="width: 100%; background: linear-gradient(90deg, #f59e0b, #fbbf24);"></div>
+            </div>
+          </div>
+
+          <div class="flex-1 min-h-0 flex flex-col items-center justify-center w-full px-2">
+            <div id="rankedTargetSwatch" class="ranked-mem-card"></div>
+          </div>
+
+          <div id="rankedMemSub" class="text-center font-mono-code text-[11px] font-bold text-zinc-400 shrink-0 pb-2">
+            Obiettivo: almeno 85.0% di precisione
+          </div>
+        </div>
+
+        <!-- SOTTOVISTA B: Ricrea colore RGB -->
+        <div id="rankedGuessView" class="hidden flex-1 min-h-0 flex-col gap-3 overflow-y-auto overscroll-contain vault-scroll pb-3">
+          <div class="game-timer-shell shrink-0">
+            <div class="flex justify-between items-center mb-2 gap-2">
+              <span id="rankedGuessRoundTitle" class="text-[11px] sm:text-xs font-black text-amber-100 truncate">Round 1 di 3 · Ricrea</span>
+              <strong id="rankedGuessCountdown" class="font-mono-code text-xs sm:text-sm text-white font-black tabular-nums shrink-0">40.0s</strong>
+            </div>
+            <div class="game-timer-track">
+              <div id="rankedGuessTimerFill" class="h-full rounded-full transition-[width] duration-75 ease-linear" style="width: 100%; background: linear-gradient(90deg, #10b981, #fbbf24);"></div>
+            </div>
+          </div>
+
+          <div id="rankedLivePreview" class="relative w-full h-36 sm:h-44 rounded-[26px] border border-white/20 shadow-[0_18px_40px_rgba(0,0,0,0.68)] shrink-0 flex items-end justify-between p-3" style="background: rgb(128, 128, 128);">
+            <span id="rankedLiveHex" class="px-2.5 py-1 rounded-lg font-mono-code text-[11px] font-black bg-black/55 text-white tabular-nums">#808080</span>
+            <span id="rankedLiveRgb" class="px-2.5 py-1 rounded-lg font-mono-code text-[11px] font-bold bg-black/55 text-white tabular-nums">128, 128, 128</span>
+          </div>
+
+          <div class="ranked-panel p-3.5 space-y-3 shrink-0">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <label for="rankedRangeR" class="font-mono-code text-xs font-black text-rose-300">R</label>
+                <div class="flex items-center gap-1.5">
+                  <button type="button" data-ranked-step="R" data-ranked-dir="-1" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 text-white font-black text-sm cursor-pointer active:scale-95 transition">−</button>
+                  <input type="number" id="rankedNumR" min="0" max="255" value="128" class="w-14 h-9 rounded-xl bg-black/45 border border-white/15 text-center font-mono-code text-xs font-black text-white tabular-nums focus:outline-none focus:border-amber-300/60" />
+                  <button type="button" data-ranked-step="R" data-ranked-dir="1" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 text-white font-black text-sm cursor-pointer active:scale-95 transition">+</button>
+                </div>
+              </div>
+              <input type="range" id="rankedRangeR" min="0" max="255" value="128" class="duel-slider" />
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <label for="rankedRangeG" class="font-mono-code text-xs font-black text-emerald-300">G</label>
+                <div class="flex items-center gap-1.5">
+                  <button type="button" data-ranked-step="G" data-ranked-dir="-1" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 text-white font-black text-sm cursor-pointer active:scale-95 transition">−</button>
+                  <input type="number" id="rankedNumG" min="0" max="255" value="128" class="w-14 h-9 rounded-xl bg-black/45 border border-white/15 text-center font-mono-code text-xs font-black text-white tabular-nums focus:outline-none focus:border-amber-300/60" />
+                  <button type="button" data-ranked-step="G" data-ranked-dir="1" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 text-white font-black text-sm cursor-pointer active:scale-95 transition">+</button>
+                </div>
+              </div>
+              <input type="range" id="rankedRangeG" min="0" max="255" value="128" class="duel-slider" />
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <label for="rankedRangeB" class="font-mono-code text-xs font-black text-sky-300">B</label>
+                <div class="flex items-center gap-1.5">
+                  <button type="button" data-ranked-step="B" data-ranked-dir="-1" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 text-white font-black text-sm cursor-pointer active:scale-95 transition">−</button>
+                  <input type="number" id="rankedNumB" min="0" max="255" value="128" class="w-14 h-9 rounded-xl bg-black/45 border border-white/15 text-center font-mono-code text-xs font-black text-white tabular-nums focus:outline-none focus:border-amber-300/60" />
+                  <button type="button" data-ranked-step="B" data-ranked-dir="1" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 text-white font-black text-sm cursor-pointer active:scale-95 transition">+</button>
+                </div>
+              </div>
+              <input type="range" id="rankedRangeB" min="0" max="255" value="128" class="duel-slider" />
+            </div>
+          </div>
+
+          <button type="button" id="rankedSubmitGuessBtn" class="ranked-play-cta mt-auto shrink-0">
+            Conferma Colore
+          </button>
+        </div>
+
+        <!-- SOTTOVISTA C: Verdetto singolo Round -->
+        <div id="rankedVerdictView" class="hidden flex-1 min-h-0 flex-col justify-center gap-4 overflow-y-auto overscroll-contain vault-scroll pb-3">
+          <div class="text-center space-y-2">
+            <div id="rankedVerdictRoundTag" class="font-mono-code text-[10.5px] font-bold text-zinc-400">Round 1 di 3</div>
+            <div id="rankedVerdictBadge" class="ranked-verdict-badge is-pass">SUPERATO</div>
+            <div id="rankedVerdictPct" class="font-mono-code text-5xl font-black text-white tabular-nums leading-none">94.2%</div>
+            <div id="rankedVerdictGoalNote" class="font-mono-code text-[10.5px] text-zinc-400">Soglia richiesta: ≥ 85.0%</div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 shrink-0">
+            <div class="ranked-panel p-3 space-y-2 text-center">
+              <div id="rankedVerdictTargetLbl" class="font-mono-code text-[10px] font-bold text-zinc-400">Originale</div>
+              <div id="rankedVerdictTargetSwatch" class="w-full h-24 rounded-2xl border border-white/20"></div>
+              <div id="rankedVerdictTargetHex" class="font-mono-code text-xs font-black text-white tabular-nums">#000000</div>
+            </div>
+            <div class="ranked-panel p-3 space-y-2 text-center">
+              <div id="rankedVerdictGuessLbl" class="font-mono-code text-[10px] font-bold text-zinc-400">Il tuo</div>
+              <div id="rankedVerdictGuessSwatch" class="w-full h-24 rounded-2xl border border-white/20"></div>
+              <div id="rankedVerdictGuessHex" class="font-mono-code text-xs font-black text-white tabular-nums">#000000</div>
+            </div>
+          </div>
+
+          <button type="button" id="rankedNextRoundBtn" class="ranked-play-cta mt-2 shrink-0">
+            Prossimo Round
+          </button>
+        </div>
+
+        <!-- SOTTOVISTA D: Risultato finale Manche (3/3, PR, Promozione) -->
+        <div id="rankedResultView" class="hidden flex-1 min-h-0 flex-col gap-3 overflow-y-auto overscroll-contain vault-scroll pb-4">
+          <div id="rankedResultHeroCard" class="ranked-hub-card p-5 flex flex-col items-center text-center gap-2.5 shrink-0 ranked-promo-pop">
+            <div id="rankedResultCrest" class="w-28 h-28 flex items-center justify-center"></div>
+            <div id="rankedResultHeadline" class="text-2xl font-black text-white leading-tight">Manche Completata</div>
+            <div id="rankedResultSub" class="font-mono-code text-[11px] font-bold text-zinc-300">3 / 3 round superati · Media 95.4%</div>
+            <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
+              <span id="rankedResultPrDelta" class="font-mono-code text-xl font-black text-emerald-300 tabular-nums">+45 PR</span>
+              <span id="rankedResultPtsEarned" class="hidden font-mono-code text-xs font-black text-purple-200 tabular-nums">· +15 ⚡</span>
+            </div>
+            <div id="rankedResultPromoBanner" class="hidden w-full px-3 py-2 rounded-2xl border border-amber-300/50 bg-amber-400/15 font-mono-code text-[11px] font-black text-amber-100 mt-1">
+              Promosso a Bronzo II!
+            </div>
+            <div class="w-full max-w-xs space-y-1 pt-1">
+              <div class="flex items-center justify-between font-mono-code text-[10px] font-bold">
+                <span id="rankedResultRankLabel" class="text-white">Bronzo I</span>
+                <span id="rankedResultPrRatio" class="text-amber-200 tabular-nums">45 / 100 PR</span>
+              </div>
+              <div class="ranked-pr-track !h-2">
+                <div id="rankedResultPrFill" class="ranked-pr-fill" style="width: 45%;"></div>
+              </div>
+            </div>
+          </div>
+
+          <div id="rankedResultRoundsGrid" class="grid grid-cols-3 gap-2 shrink-0"></div>
+
+          <div class="grid grid-cols-2 gap-2.5 mt-auto pt-1 shrink-0">
+            <button type="button" id="rankedResultBackHubBtn" class="py-3.5 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-black text-white cursor-pointer active:scale-95 transition">Hub Ranked</button>
+            <button type="button" id="rankedResultPlayAgainBtn" class="ranked-play-cta !py-3.5 !text-xs">Nuova Manche</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODALE CONFERMA USCITA RANKED -->
+    <div id="rankedQuitModal" style="display: none;" class="fixed inset-0 z-[78] bg-[#040408]/[0.9] backdrop-blur-xl flex-col items-center justify-center p-4 select-none">
+      <div class="w-full max-w-xs rounded-[26px] border border-rose-400/40 bg-gradient-to-b from-[#201218]/98 to-[#0b070c]/98 p-5 text-center space-y-3 shadow-[0_24px_60px_rgba(0,0,0,0.9)]">
+        <h3 id="rankedQuitTitle" class="text-lg font-black text-white">Abbandonare la manche?</h3>
+        <p id="rankedQuitDesc" class="font-mono-code text-[11px] text-zinc-300 leading-relaxed">
+          Se esci adesso la manche conta come 0/3 (−25 PR, salvo scudo attivo).
+        </p>
+        <div class="grid grid-cols-2 gap-2.5 pt-2">
+          <button type="button" id="rankedQuitCancelBtn" class="py-2.5 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-black text-white cursor-pointer active:scale-95 transition">Continua</button>
+          <button type="button" id="rankedQuitConfirmBtn" class="py-2.5 rounded-2xl bg-rose-500 hover:bg-rose-400 text-xs font-black text-white cursor-pointer active:scale-95 transition">Abbandona</button>
+        </div>
+      </div>
+    </div>
+
     <!-- MODALE PERCENTUALE DROP COLOR BOX -->
     <div id="dropRatesModal" style="display: none;" class="fixed inset-0 z-[72] bg-[#040408]/[0.92] backdrop-blur-2xl flex-col items-center justify-center p-4 overflow-hidden select-none">
       <div class="w-full max-w-md rounded-[28px] border border-white/15 bg-gradient-to-b from-[#12121b]/95 to-[#09090f]/98 shadow-[0_24px_60px_rgba(0,0,0,0.85)] overflow-hidden flex flex-col max-h-[84dvh]">
@@ -10375,6 +11239,23 @@
           <span class="home-mode-check hidden font-mono-code text-xs font-black text-amber-300 shrink-0">✓</span>
         </button>
 
+        <button type="button" data-pick-mode="ranked" class="home-mode-picker-card home-mode-picker-card--ranked">
+          <span class="home-mode-picker-icon text-amber-300 !bg-amber-500/18 !border-amber-300/42">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3l7 3v5c0 4.5-3 8.4-7 10-4-1.6-7-5.5-7-10V6l7-3z" />
+              <path d="M9.5 12l1.8 1.8L15 10" />
+            </svg>
+          </span>
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-1.5">
+              <span id="modePickRankedTitle" class="text-[13px] font-black text-amber-100 leading-tight">Ranked</span>
+              <span id="modePickRankedRankLabel" class="font-mono-code text-[9.5px] font-bold text-amber-300/90 truncate">Bronzo I</span>
+            </div>
+            <div id="modePickRankedSub" class="font-mono-code text-[10px] text-zinc-300/85 mt-0.5 truncate">3 round · ≥ 85% · 11 Leghe fino a Immortale</div>
+          </div>
+          <span class="home-mode-check hidden font-mono-code text-xs font-black text-amber-300 shrink-0">✓</span>
+        </button>
+
         <button type="button" data-pick-mode="online" class="home-mode-picker-card home-mode-picker-card--online">
           <span class="home-mode-picker-icon text-purple-200 !bg-purple-500/22 !border-purple-300/42">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
@@ -10396,9 +11277,32 @@
     <!-- LAYER PORTAL EXPAND (apertura fluida della pagina dal pulsante toccato) -->
     <div id="portalExpandLayer" aria-hidden="true"></div>
 
-    <!-- DOCK CONDIVISO IN BASSO (2 schede: Home · Collezione) -->
+    <!-- DOCK CONDIVISO IN BASSO (3 pulsanti: Modalità · Home · Collezione) -->
     <nav id="sharedSectorDock" class="home-bottom-dock shrink-0" aria-label="Settori principali">
       <div id="dockActiveIndicator" class="dock-active-indicator" aria-hidden="true"></div>
+
+      <button type="button" id="homeModeSwitchBtn" class="sector-dock-btn sector-dock-btn--mode" aria-haspopup="dialog" aria-expanded="false" aria-label="Scegli modalità: Classica, Oggi, Ranked o Online" title="Scegli modalità">
+        <span class="sector-bubble-icon">
+          <span id="homeDailyReadyDot" class="home-daily-ready-dot hidden" aria-hidden="true"></span>
+          <span id="homeModeSwitchIconWrap" class="flex items-center justify-center w-[18px] h-[18px]" aria-hidden="true">
+            <svg id="homeModeIconClassic" class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+              <path d="M7 16V4m0 0L3 8m4-4l4 4M17 8v12m0 0l4-4m-4 4l-4-4" />
+            </svg>
+            <svg id="homeModeIconDaily" class="w-[18px] h-[18px] hidden" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+              <rect x="3" y="4" width="18" height="18" rx="3" />
+              <path d="M16 2v4M8 2v4M3 10h18M12 14l1.2 2.4 2.6.4-1.9 1.8.5 2.6L12 19.9 9.6 21.2l.5-2.6-1.9-1.8 2.6-.4L12 14z" />
+            </svg>
+            <svg id="homeModeIconOnline" class="w-[18px] h-[18px] hidden" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+              <path d="M14.5 14.5L4 4M12.5 16.5l4-4M15 15l4.5 4.5M9.5 14.5L20 4M11.5 16.5l-4-4M9 15l-4.5 4.5" />
+            </svg>
+            <svg id="homeModeIconRanked" class="w-[18px] h-[18px] hidden" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+              <path d="M12 3l7 3v5c0 4.5-3 8.4-7 10-4-1.6-7-5.5-7-10V6l7-3z" />
+              <path d="M9.5 12l1.8 1.8L15 10" />
+            </svg>
+          </span>
+        </span>
+        <span id="homeModeSwitchLabel" class="sector-dock-label">Classica</span>
+      </button>
 
       <button type="button" id="dockHomeBtn" class="sector-dock-btn is-active" aria-current="page">
         <span class="sector-bubble-icon">
@@ -10441,7 +11345,7 @@
     <div id="tutorialMiniBanner" aria-live="polite">
       <span class="w-2 h-2 rounded-full bg-fuchsia-300 shadow-[0_0_8px_rgba(232,121,249,0.95)] animate-pulse shrink-0"></span>
       <span id="tutorialMiniText" class="text-[11px] font-extrabold text-white leading-tight truncate">Memorizza il colore!</span>
-      <span id="tutorialMiniGoal" class="hidden">≥90%</span>
+      <span id="tutorialMiniGoal" class="hidden">≥85%</span>
     </div>
 
     <div id="tutorialCard">
@@ -10836,7 +11740,7 @@
       "Colore RGB è pensato per l'uso verticale": "RGB Color is designed for portrait play",
       "Barra di stato superiore": "Top status bar",
       "Media precisione": "Average accuracy",
-      "Streak attiva (≥90%)": "Active streak (≥90%)",
+      "Streak attiva (≥85%)": "Active streak (≥85%)",
       "Posizione mondiale collezionismo colori": "World color collector rank",
       "Collezione": "Collection",
       "Guida alle Rarità": "Rarity Guide",
@@ -10855,7 +11759,7 @@
       "Statistiche Giocatore": "Player Stats",
       "0 round": "0 rounds",
       "Punteggio migliore": "Best score",
-      "Streak attuale (≥90%)": "Current streak (≥90%)",
+      "Streak attuale (≥85%)": "Current streak (≥85%)",
       "Record streak": "Best streak",
       "Colori sbloccati": "Unlocked colors",
       "Profilo Account e Graduatorie": "Account Profile & Rankings",
@@ -10905,7 +11809,7 @@
       "Bloccato": "Locked",
       "Sbloccato": "Unlocked",
       "Tocca per aprire la scheda completa del colore": "Tap to open full color card",
-      "≥ 90% per sbloccare": "≥ 90% to unlock",
+      "≥ 85% per sbloccare": "≥ 85% to unlock",
       "Tocca la carta per i dettagli ›": "Tap card for details ›",
       "Codice Esadecimale": "Hex Code",
       "Valori RGB": "RGB Values",
@@ -11060,7 +11964,6 @@
       "Sfida 1vs1 in arrivo": "Incoming 1v1 challenge",
       "Rifiuta": "Decline",
       "Accetta": "Accept",
-      "Esci": "Exit",
       "Memorizza questo colore": "Memorize this color",
       "Tra pochi secondi partono i 60 secondi di sfida!": "The 60-second duel starts in a moment!",
       "Invia colore": "Submit color",
@@ -11175,12 +12078,12 @@
     };
     const MISSION_TEXT_EN = {
       daily_rounds_50: { title: "Complete 50 rounds", desc: "Play 50 rounds today" },
-      daily_wins_20: { title: "Win 20 matches", desc: "Score ≥90% in 20 rounds" },
-      daily_streak_10: { title: "10-win streak", desc: "10 consecutive rounds ≥90%" },
-      daily_wins_50: { title: "Win 50 matches", desc: "Score ≥90% in 50 rounds" },
+      daily_wins_20: { title: "Win 20 matches", desc: "Score ≥85% in 20 rounds" },
+      daily_streak_10: { title: "10-win streak", desc: "10 consecutive rounds ≥85%" },
+      daily_wins_50: { title: "Win 50 matches", desc: "Score ≥85% in 50 rounds" },
       weekly_rounds_250: { title: "Complete 250 rounds", desc: "Play 250 rounds this week" },
-      weekly_wins_100: { title: "Win 100 matches", desc: "Score ≥90% in 100 rounds" },
-      weekly_streak_20: { title: "20-win streak", desc: "20 consecutive rounds ≥90%" },
+      weekly_wins_100: { title: "Win 100 matches", desc: "Score ≥85% in 100 rounds" },
+      weekly_streak_20: { title: "20-win streak", desc: "20 consecutive rounds ≥85%" },
       weekly_elite_5: { title: "5 master rounds", desc: "Score ≥98% in 5 rounds" },
       online_daily_wins_15: { title: "Win 15 online rounds", desc: "Win 15 1v1 matches today" },
       online_daily_higher_25: { title: "Outscore opponent 25 times", desc: "Score higher than opponent in 25 online rounds" },
@@ -11244,7 +12147,7 @@
       }
       if (typeof _gameBridge.renderLeaderboard === "function") _gameBridge.renderLeaderboard();
       if (typeof _gameBridge.renderOnlineUi === "function") _gameBridge.renderOnlineUi();
-      if (typeof updateCollectionCenterButton === "function") updateCollectionCenterButton();
+      if (typeof syncCollectionCenterButton === "function") syncCollectionCenterButton();
     };
 
     const GAMUTS = {
@@ -11911,6 +12814,15 @@
     }
 
     _gameBridge.getOnlinePointsValue = () => onlinePoints;
+    _gameBridge.awardRankedOnlinePoints = (delta) => {
+      const add = Math.max(0, Math.min(200, Math.floor(Number(delta) || 0)));
+      if (add <= 0) return 0;
+      onlinePoints += add;
+      saveOnlineMeta();
+      if (typeof _gameBridge.renderOnlineUi === "function") _gameBridge.renderOnlineUi();
+      if (typeof _gameBridge.refreshProfileAccountUI === "function") _gameBridge.refreshProfileAccountUI();
+      return add;
+    };
     _gameBridge.getOnlineStatsValue = () => ({ ...onlineStats });
     _gameBridge.getShopPendingCount = () => ensureOnlineShopState().pendingQueue.length;
     _gameBridge.isColorUnlockedLocally = (colorInt) => unlockedSet.has(colorInt);
@@ -11920,6 +12832,9 @@
       const sState = ensureOnlineShopState();
       const missionsPayload = mSnap ? JSON.parse(JSON.stringify(mSnap)) : {};
       missionsPayload.shopDaily = { dateKey: sState.dateKey, counts: { ...sState.counts } };
+      if (typeof _gameBridge.getRankedSnapshot === "function") {
+        missionsPayload.ranked = _gameBridge.getRankedSnapshot();
+      }
       return {
         rounds,
         totalScore,
@@ -12125,6 +13040,12 @@
             saveOnlineMeta();
             changed = true;
           }
+        }
+
+        if (cm.ranked && typeof cm.ranked === "object" && typeof _gameBridge.mergeCloudRankedState === "function") {
+          const rkRes = _gameBridge.mergeCloudRankedState(cm.ranked);
+          if (rkRes && rkRes.changed) changed = true;
+          if (rkRes && rkRes.hasLocalNewer) hasLocalNewer = true;
         }
 
         if (missionsChanged) {
@@ -13473,10 +14394,11 @@
       }
     }
 
-    function applyMorphTheme(el, isOnline, isShop) {
+    function applyMorphTheme(el, isOnline, isShop, isRanked = false) {
       if (!el) return;
       el.classList.toggle("is-online-theme", Boolean(isOnline));
       el.classList.toggle("is-shop-theme", Boolean(isShop));
+      el.classList.toggle("is-ranked-theme", Boolean(isRanked));
     }
 
     function getHudModeForPhase(phaseId, isInsideFamily = false) {
@@ -13486,6 +14408,8 @@
       if (phaseId === "phaseOnline") return "online";
       if (phaseId === "phaseOnlineDuels") return "onlineDuels";
       if (phaseId === "phaseDuel") return "duel";
+      if (phaseId === "phaseRanked") return "ranked";
+      if (phaseId === "phaseRankedPlay") return "rankedPlay";
       if (phaseId === "phaseMissions") {
         const shopOpenNow = Boolean(document.getElementById("phaseMissions")?.classList.contains("is-shop-open"));
         return shopOpenNow ? "shop" : "missions";
@@ -13509,6 +14433,7 @@
       const token = hudMorphToken;
       const isOnline = targetMode === "online" || targetMode === "onlineDuels" || targetMode === "shop";
       const isShop = targetMode === "shop";
+      const isRanked = targetMode === "ranked" || targetMode === "rankedPlay";
 
       pill.classList.remove("hud-is-hidden", "hud-instant-hide", "hud-morph-revealing");
       pill.classList.add("hud-is-morphing");
@@ -13526,10 +14451,10 @@
       const glowTargetW = Math.max(40, pillRect.width - 32);
 
       // Frame 0: partiamo esattamente dai tasti circolari Account e Opzioni (neutri)
-      applyMorphTheme(armL, false, false);
-      applyMorphTheme(armR, false, false);
-      applyMorphTheme(shell, isOnline, isShop);
-      applyMorphTheme(glow, isOnline, isShop);
+      applyMorphTheme(armL, false, false, false);
+      applyMorphTheme(armR, false, false, false);
+      applyMorphTheme(shell, isOnline, isShop, isRanked);
+      applyMorphTheme(glow, isOnline, isShop, isRanked);
 
       applyMorphBox(armL, leftStartRect, 1, "none");
       applyMorphBox(armR, rightStartRect, 1, "none");
@@ -13550,18 +14475,18 @@
         hudMorphRaf = 0;
 
         // Frame 1: i due tasti si allungano verso il centro fino a fondersi
-        applyMorphTheme(armL, isOnline, isShop);
-        applyMorphTheme(armR, isOnline, isShop);
+        applyMorphTheme(armL, isOnline, isShop, isRanked);
+        applyMorphTheme(armR, isOnline, isShop, isRanked);
         const armTrans = `left 0.34s ${stretchEase}, top 0.34s ${stretchEase}, width 0.34s ${stretchEase}, height 0.34s ${stretchEase}, background 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease, opacity 0.18s ease`;
         applyMorphBox(armL, leftEnd, 1, armTrans);
         applyMorphBox(armR, rightEnd, 1, armTrans);
 
-        // Il bagliore RGB/Viola si apre dal punto di fusione
+        // Il bagliore RGB/Viola/Ambra si apre dal punto di fusione
         scheduleHudMorphTimer(() => {
           glow.style.transition = `left 0.28s ${stretchEase}, width 0.28s ${stretchEase}, opacity 0.18s ease`;
           glow.style.left = `${pillRect.left + 16}px`;
           glow.style.width = `${glowTargetW}px`;
-          glow.style.opacity = isOnline ? "0.95" : "0.82";
+          glow.style.opacity = (isOnline || isRanked) ? "0.95" : "0.82";
         }, 90, token);
 
         // Guscio unico per eliminare ogni cucitura centrale e rivelare la barra vera
@@ -13606,6 +14531,7 @@
       const token = hudMorphToken;
       const wasOnline = departingMode === "online" || departingMode === "onlineDuels" || departingMode === "shop";
       const wasShop = departingMode === "shop";
+      const wasRanked = departingMode === "ranked" || departingMode === "rankedPlay";
 
       const leftEndRect = getRestingButtonRect(accBtn, phaseStartEl);
       const rightEndRect = getRestingButtonRect(setBtn, phaseStartEl);
@@ -13624,10 +14550,10 @@
       const glowStartW = Math.max(40, pillStartRect.width - 32);
 
       // Frame 0: barra intera nel tema della scheda che lasciamo
-      applyMorphTheme(armL, wasOnline, wasShop);
-      applyMorphTheme(armR, wasOnline, wasShop);
-      applyMorphTheme(shell, wasOnline, wasShop);
-      applyMorphTheme(glow, wasOnline, wasShop);
+      applyMorphTheme(armL, wasOnline, wasShop, wasRanked);
+      applyMorphTheme(armR, wasOnline, wasShop, wasRanked);
+      applyMorphTheme(shell, wasOnline, wasShop, wasRanked);
+      applyMorphTheme(glow, wasOnline, wasShop, wasRanked);
 
       applyMorphBox(armL, leftStart, 1, "none");
       applyMorphBox(armR, rightStart, 1, "none");
@@ -13637,7 +14563,7 @@
       glow.style.left = `${pillStartRect.left + 16}px`;
       glow.style.top = `${glowTop}px`;
       glow.style.width = `${glowStartW}px`;
-      glow.style.opacity = wasOnline ? "0.9" : "0.78";
+      glow.style.opacity = (wasOnline || wasRanked) ? "0.9" : "0.78";
 
       layer.classList.remove("hidden");
       void layer.offsetWidth;
@@ -13657,8 +14583,8 @@
         shell.style.opacity = "0";
 
         // Le due metà si ritraggono nei tasti circolari Account e Opzioni
-        applyMorphTheme(armL, false, false);
-        applyMorphTheme(armR, false, false);
+        applyMorphTheme(armL, false, false, false);
+        applyMorphTheme(armR, false, false, false);
         const armTrans = `left 0.34s ${retractEase}, top 0.34s ${retractEase}, width 0.34s ${retractEase}, height 0.34s ${retractEase}, background 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease, opacity 0.18s ease`;
         applyMorphBox(armL, leftEndRect, 1, armTrans);
         applyMorphBox(armR, rightEndRect, 1, armTrans);
@@ -13690,6 +14616,7 @@
       pill.classList.toggle("hud-is-hidden", !showHud);
       pill.classList.toggle("is-online-theme", mode === "online" || mode === "onlineDuels" || mode === "shop");
       pill.classList.toggle("is-shop-theme", mode === "shop");
+      pill.classList.toggle("is-ranked-theme", mode === "ranked" || mode === "rankedPlay");
       pill.setAttribute("aria-hidden", String(!showHud));
       if (mode) {
         pill.querySelectorAll(".hud-capsule-layer").forEach((layer) => {
@@ -13763,10 +14690,19 @@
       if (phaseId === "phaseMissions") return "rewards";
       if (phaseId === "phaseLeaderboard") return "lb";
       if (phaseId === "phaseOnline" || phaseId === "phaseOnlineDuels") return "social";
+      if (phaseId === "phaseRanked" || phaseId === "phaseRankedPlay") return "ranked";
       return "neutral";
     }
 
     function getPortalThemeStyles(theme) {
+      if (theme === "ranked") {
+        return {
+          startBg: "linear-gradient(165deg, rgba(245, 158, 11, 0.34) 0%, rgba(34, 18, 10, 0.96) 100%)",
+          endBg: "linear-gradient(180deg, rgba(16, 12, 10, 0.98) 0%, rgba(8, 7, 11, 0.99) 100%)",
+          border: "rgba(251, 191, 36, 0.72)",
+          glow: "0 0 46px -4px rgba(245, 158, 11, 0.56), 0 24px 60px rgba(0, 0, 0, 0.92)"
+        };
+      }
       if (theme === "rewards") {
         return {
           startBg: "linear-gradient(180deg, rgba(251, 191, 36, 0.28) 0%, rgba(28, 18, 10, 0.94) 100%)",
@@ -13967,7 +14903,7 @@
           morphLeftStart = getRestingButtonRect(accBtn, phaseStartEl);
           morphRightStart = getRestingButtonRect(setBtn, phaseStartEl);
         }
-        if (portalExpandState.originPhase === "phaseStart" && portalExpandState.originRect && (phaseId === "phaseMissions" || phaseId === "phaseLeaderboard" || phaseId === "phaseOnline" || phaseId === "phaseOnlineDuels")) {
+        if (portalExpandState.originPhase === "phaseStart" && portalExpandState.originRect && (phaseId === "phaseMissions" || phaseId === "phaseLeaderboard" || phaseId === "phaseOnline" || phaseId === "phaseOnlineDuels" || phaseId === "phaseRanked")) {
           portalOpenRect = portalExpandState.originRect;
           portalOpenTheme = getPortalThemeForPhase(phaseId);
         }
@@ -13976,7 +14912,7 @@
         if (pillEl && !pillEl.classList.contains("hud-is-hidden")) {
           morphPillStart = pillEl.getBoundingClientRect();
         }
-        if (prevPhaseId === "phaseMissions" || prevPhaseId === "phaseLeaderboard" || prevPhaseId === "phaseOnline" || prevPhaseId === "phaseOnlineDuels") {
+        if (prevPhaseId === "phaseMissions" || prevPhaseId === "phaseLeaderboard" || prevPhaseId === "phaseOnline" || prevPhaseId === "phaseOnlineDuels" || prevPhaseId === "phaseRanked") {
           portalClosePhase = prevPhaseId;
         }
       }
@@ -14038,7 +14974,8 @@
           phaseMissions: "homeSideMissionsBtn",
           phaseLeaderboard: "dockLeaderboardBtn",
           phaseOnline: "dockOnlineBtn",
-          phaseOnlineDuels: "homeOnlineHeroCard"
+          phaseOnlineDuels: "homeOnlineHeroCard",
+          phaseRanked: "homeRankedHeroCard"
         };
         const returnBtn = document.getElementById(homeBtnMap[portalClosePhase]);
         const phaseStartEl = document.getElementById("phaseStart");
@@ -14260,7 +15197,7 @@
         const remaining = Math.max(0, duration - (performance.now() - startTime));
         timerFill.style.width = `${(remaining / duration) * 100}%`;
         timerText.textContent = `${(remaining / 1000).toFixed(1)}s`;
-        if (remaining <= 0) { clearInterval(timerInterval); goToGuessPhase(GAMUTS[activeGamut].defaultVal); }
+        if (remaining <= 0) { clearInterval(timerInterval); goToGuessPhase(); }
       }, 50);
     }
     _gameBridge.startDailyColorRound = startDailyColorRound;
@@ -14318,7 +15255,7 @@
         const remaining = Math.max(0, duration - (performance.now() - startTime));
         timerFill.style.width = `${(remaining / duration) * 100}%`;
         timerText.textContent = `${(remaining / 1000).toFixed(1)}s`;
-        if (remaining <= 0) { clearInterval(timerInterval); goToGuessPhase(defaultVal); }
+        if (remaining <= 0) { clearInterval(timerInterval); goToGuessPhase(); }
       }, 50);
     }
 
@@ -14421,7 +15358,7 @@
       rounds++; totalScore += accuracy;
       const isNewRecord = (bestScore !== null && accuracy > bestScore) || (bestScore === null && rounds === 1 && accuracy >= 80);
       if (bestScore === null || accuracy > bestScore) bestScore = accuracy;
-      if (accuracy >= 90) { currentStreak++; if (currentStreak > bestStreak) bestStreak = currentStreak; }
+      if (accuracy >= 85) { currentStreak++; if (currentStreak > bestStreak) bestStreak = currentStreak; }
       else currentStreak = 0;
       if (accuracy === 100) perfectCount++;
       recordDailyMissionRound(accuracy);
@@ -14440,7 +15377,7 @@
       if (roundRarityBadge) { roundRarityBadge.textContent = `${tr("Rarità", "Rarity")}: ${targetRarityLoc.shortLabel}`; roundRarityBadge.className = targetRarity.roundClass; }
       let didSyncWithUnlock = false;
       let tutorialMatchUnlockInfo = null;
-      if (accuracy >= 90) {
+      if (accuracy >= 85) {
         const res = unlockOriginalTargetColor(target.r, target.g, target.b, activeGamut);
         didSyncWithUnlock = Boolean(res && res.isNew);
         const famId = classifyRgb24(res.r8, res.g8, res.b8);
@@ -14510,7 +15447,7 @@
           ? tr("Perfetto!", "Perfect!")
           : accuracy >= 95
             ? tr("Incredibile!", "Incredible!")
-            : accuracy >= 90
+            : accuracy >= 85
               ? tr("Ottimo!", "Great!")
               : accuracy >= 75
                 ? tr("Molto vicino", "Very close")
@@ -14592,7 +15529,7 @@
       if (accuracy === 100) {
         playSfx("perfect");
         trigger100PercentGoldCelebration();
-      } else if (accuracy >= 90) {
+      } else if (accuracy >= 85) {
         playSfx("win");
       } else {
         playSfx("miss");
@@ -14782,9 +15719,9 @@
     const MISSION_DEFS = {
       daily: [
         { id: "daily_rounds_50", cat: "daily", metric: "rounds", title: "Completa 50 round", desc: "Gioca 50 round oggi", target: 50, boxType: "epic", bar: "linear-gradient(90deg, #fb7185, #fbbf24)" },
-        { id: "daily_wins_20", cat: "daily", metric: "wins", title: "Vinci 20 partite", desc: "Ottieni ≥90% in 20 round", target: 20, boxType: "epic", bar: "linear-gradient(90deg, #34d399, #38bdf8)" },
-        { id: "daily_streak_10", cat: "daily", metric: "bestStreak", title: "Streak di 10 vittorie", desc: "10 round consecutivi ≥90%", target: 10, boxType: "epic", bar: "linear-gradient(90deg, #f59e0b, #fb7185)" },
-        { id: "daily_wins_50", cat: "daily", metric: "wins", title: "Vinci 50 partite", desc: "Ottieni ≥90% in 50 round", target: 50, boxType: "legendary", bar: "linear-gradient(90deg, #facc15, #f97316)" }
+        { id: "daily_wins_20", cat: "daily", metric: "wins", title: "Vinci 20 partite", desc: "Ottieni ≥85% in 20 round", target: 20, boxType: "epic", bar: "linear-gradient(90deg, #34d399, #38bdf8)" },
+        { id: "daily_streak_10", cat: "daily", metric: "bestStreak", title: "Streak di 10 vittorie", desc: "10 round consecutivi ≥85%", target: 10, boxType: "epic", bar: "linear-gradient(90deg, #f59e0b, #fb7185)" },
+        { id: "daily_wins_50", cat: "daily", metric: "wins", title: "Vinci 50 partite", desc: "Ottieni ≥85% in 50 round", target: 50, boxType: "legendary", bar: "linear-gradient(90deg, #facc15, #f97316)" }
       ],
       onlineDaily: [
         { id: "online_daily_wins_15", cat: "onlineDaily", metric: "wins", title: "Vinci 15 round online", desc: "Vinci 15 sfide 1vs1 oggi", target: 15, boxType: "epic", bar: "linear-gradient(90deg, #a855f7, #38bdf8)" },
@@ -14794,8 +15731,8 @@
       ],
       weekly: [
         { id: "weekly_rounds_250", cat: "weekly", metric: "rounds", title: "Completa 250 round", desc: "Gioca 250 round in settimana", target: 250, boxType: "legendary", bar: "linear-gradient(90deg, #38bdf8, #818cf8)" },
-        { id: "weekly_wins_100", cat: "weekly", metric: "wins", title: "Vinci 100 partite", desc: "Ottieni ≥90% in 100 round", target: 100, boxType: "legendary", bar: "linear-gradient(90deg, #818cf8, #e879f9)" },
-        { id: "weekly_streak_20", cat: "weekly", metric: "bestStreak", title: "Streak di 20 vittorie", desc: "20 round consecutivi ≥90%", target: 20, boxType: "mythic", bar: "linear-gradient(90deg, #fb7185, #be123c)" },
+        { id: "weekly_wins_100", cat: "weekly", metric: "wins", title: "Vinci 100 partite", desc: "Ottieni ≥85% in 100 round", target: 100, boxType: "legendary", bar: "linear-gradient(90deg, #818cf8, #e879f9)" },
+        { id: "weekly_streak_20", cat: "weekly", metric: "bestStreak", title: "Streak di 20 vittorie", desc: "20 round consecutivi ≥85%", target: 20, boxType: "mythic", bar: "linear-gradient(90deg, #fb7185, #be123c)" },
         { id: "weekly_elite_5", cat: "weekly", metric: "elite", title: "5 round da maestro", desc: "Ottieni ≥98% in 5 round", target: 5, boxType: "legendary", bar: "linear-gradient(90deg, #22d3ee, #facc15)" }
       ]
     };
@@ -15523,7 +16460,7 @@
       const applyToBucket = (b) => {
         b.rounds += 1;
         if (accuracy >= 98) b.elite = (b.elite || 0) + 1;
-        if (accuracy >= 90) {
+        if (accuracy >= 85) {
           b.wins += 1;
           b.currentStreak += 1;
           if (b.currentStreak > b.bestStreak) b.bestStreak = b.currentStreak;
@@ -16036,6 +16973,7 @@
         openShopBoxSession(cfg.boxType, false);
       }
     }
+    _gameBridge.openShopBoxSession = openShopBoxSession;
 
     function renderOnlineShopUI() {
       const sState = ensureOnlineShopState();
@@ -16237,7 +17175,7 @@
       if (processedDuelIds.includes(duelId)) {
         let healedNew = false;
         const existingInt = targetRgb ? rgbToInt(Math.round(targetRgb.r), Math.round(targetRgb.g), Math.round(targetRgb.b)) : null;
-        if (myAcc >= 90 && targetRgb && existingInt !== null && !unlockedSet.has(existingInt)) {
+        if (myAcc >= 85 && targetRgb && existingInt !== null && !unlockedSet.has(existingInt)) {
           const res = unlockOriginalTargetColor(targetRgb.r, targetRgb.g, targetRgb.b, "srgb");
           healedNew = Boolean(res && res.isNew);
         }
@@ -16280,7 +17218,7 @@
       updateMissionsBadgesUI();
 
       let unlockedIsNew = false;
-      const canUnlock = myAcc >= 90 && targetRgb && Number.isFinite(targetRgb.r) && Number.isFinite(targetRgb.g) && Number.isFinite(targetRgb.b);
+      const canUnlock = myAcc >= 85 && targetRgb && Number.isFinite(targetRgb.r) && Number.isFinite(targetRgb.g) && Number.isFinite(targetRgb.b);
       if (canUnlock) {
         const res = unlockOriginalTargetColor(targetRgb.r, targetRgb.g, targetRgb.b, "srgb");
         unlockedIsNew = Boolean(res && res.isNew);
@@ -16341,6 +17279,14 @@
         }
         return;
       }
+      if (_gameBridge.homePlayMode === "ranked") {
+        if (typeof _gameBridge.startRankedManche === "function") {
+          _gameBridge.startRankedManche();
+        } else {
+          showPhase("phaseRanked");
+        }
+        return;
+      }
       startNewRound();
     };
     startHeroEl.addEventListener("click", (e) => {
@@ -16381,6 +17327,9 @@
         playSfx("nav");
         closeHomeModePicker();
         if (typeof _gameBridge.syncHomePlayModeUI === "function") _gameBridge.syncHomePlayModeUI();
+        if ((document.querySelector(".phase.active")?.id || "phaseStart") !== "phaseStart") {
+          showPhase("phaseStart");
+        }
       });
     });
     document.getElementById("homeOnlineQuickOpenBtn")?.addEventListener("click", () => {
@@ -16832,7 +17781,7 @@
       });
     }
     document.getElementById("collectionCenterMenuBtn").addEventListener("click", handleCollectionCenterAction);
-    document.getElementById("skipBtn").addEventListener("click", () => goToGuessPhase(GAMUTS[activeGamut].defaultVal));
+    document.getElementById("skipBtn").addEventListener("click", () => goToGuessPhase());
     document.getElementById("confirmBtn").addEventListener("click", evaluateGuess);
     document.getElementById("nextRoundBtn").addEventListener("click", () => {
       if (isDailyResultActive && typeof _gameBridge.openLeaderboardPage === "function") {
@@ -17566,6 +18515,9 @@
       if (accOwEl) accOwEl.textContent = Number(oStatsAcc.totalWins || 0).toLocaleString("it-IT");
       if (accOsEl) accOsEl.textContent = Number(oStatsAcc.currentWinStreak || 0).toLocaleString("it-IT");
       if (accOpEl) accOpEl.textContent = oPtsAcc.toLocaleString("it-IT");
+      if (typeof _gameBridge.renderRankedAccountBadge === "function") {
+        _gameBridge.renderRankedAccountBadge();
+      }
       if (accSpectrumEl) {
         const uCount = Number(snap.unlockedCount || 0);
         const pct = (uCount / 16777216) * 100;
@@ -19444,7 +20396,8 @@
             rounds: roundsVal,
             bestStreak: stats.bestStreak || 0,
             bestScore: stats.bestScore ?? null,
-            perfectCount: stats.perfectCount || 0
+            perfectCount: stats.perfectCount || 0,
+            ranked: (d.missions && d.missions.ranked && typeof d.missions.ranked === "object") ? d.missions.ranked : null
           });
         });
 
@@ -19726,10 +20679,13 @@
 
     function syncHomePlayModeUI() {
       const isEn = ((typeof _gameBridge.getUiLang === "function" ? _gameBridge.getUiLang() : document.documentElement.lang) === "en");
-      const mode = (_gameBridge.homePlayMode === "daily" || _gameBridge.homePlayMode === "online") ? _gameBridge.homePlayMode : "classic";
+      const mode = (_gameBridge.homePlayMode === "daily" || _gameBridge.homePlayMode === "online" || _gameBridge.homePlayMode === "ranked")
+        ? _gameBridge.homePlayMode
+        : "classic";
       const isClassic = mode === "classic";
       const isDaily = mode === "daily";
       const isOnline = mode === "online";
+      const isRanked = mode === "ranked";
       const isSignedIn = Boolean(currentCloudUser);
       const today = getUtcDateKey();
       const attempt = isSignedIn ? getMyCurrentDailyAttempt(today) : null;
@@ -19738,49 +20694,57 @@
 
       const classicArenaEl = document.getElementById("homeClassicCenterArena");
       const onlineArenaEl = document.getElementById("homeOnlineCenterArena");
+      const rankedArenaEl = document.getElementById("homeRankedCenterArena");
       const gamutWrap = document.getElementById("homeGamutSelectorWrap");
       const dailyInfoBar = document.getElementById("homeDailyModeInfoBar");
       const onlineInfoBar = document.getElementById("homeOnlineModeInfoBar");
+      const rankedInfoBar = document.getElementById("homeRankedModeInfoBar");
       const startBtnEl = document.getElementById("startBtn");
       const playAuraEl = document.getElementById("homePlayAura");
       const streakSlotEl = document.getElementById("homeStreakBubbleBtn");
       const dailySlotEl = document.getElementById("homePlayDailySlot");
       const onlineSlotEl = document.getElementById("homePlayOnlineSlot");
+      const rankedSlotEl = document.getElementById("homePlayRankedSlot");
       const playLabelEl = document.getElementById("homeStartBtnLabel");
       const switchBtnEl = document.getElementById("homeModeSwitchBtn");
-      const switchKickerEl = document.getElementById("homeModeSwitchKicker");
       const switchLabelEl = document.getElementById("homeModeSwitchLabel");
       const iconClassic = document.getElementById("homeModeIconClassic");
       const iconDaily = document.getElementById("homeModeIconDaily");
       const iconOnline = document.getElementById("homeModeIconOnline");
+      const iconRanked = document.getElementById("homeModeIconRanked");
       const readyDot = document.getElementById("homeDailyReadyDot");
 
-      if (classicArenaEl) classicArenaEl.classList.toggle("hidden", isOnline);
+      if (classicArenaEl) classicArenaEl.classList.toggle("hidden", isOnline || isRanked);
       if (onlineArenaEl) onlineArenaEl.classList.toggle("hidden", !isOnline);
+      if (rankedArenaEl) rankedArenaEl.classList.toggle("hidden", !isRanked);
       if (gamutWrap) gamutWrap.classList.toggle("hidden", !isClassic);
       if (dailyInfoBar) dailyInfoBar.classList.toggle("hidden", !isDaily);
       if (onlineInfoBar) onlineInfoBar.classList.toggle("hidden", !isOnline);
+      if (rankedInfoBar) rankedInfoBar.classList.toggle("hidden", !isRanked);
       if (streakSlotEl) streakSlotEl.classList.toggle("hidden", !isClassic);
       if (dailySlotEl) dailySlotEl.classList.toggle("hidden", !isDaily);
       if (onlineSlotEl) onlineSlotEl.classList.toggle("hidden", !isOnline);
+      if (rankedSlotEl) rankedSlotEl.classList.toggle("hidden", !isRanked);
 
       if (startBtnEl) {
         startBtnEl.classList.toggle("is-daily-mode", isDaily);
         startBtnEl.classList.toggle("is-online-mode", isOnline);
+        startBtnEl.classList.toggle("is-ranked-mode", isRanked);
         startBtnEl.classList.toggle("has-active-streak", isClassic && streakNow > 0);
       }
       if (playAuraEl) {
         playAuraEl.classList.toggle("is-daily-mode", isDaily);
         playAuraEl.classList.toggle("is-online-mode", isOnline);
+        playAuraEl.classList.toggle("is-ranked-mode", isRanked);
         playAuraEl.classList.toggle("is-streak-hot", isClassic && streakNow > 0);
       }
       const playIconEl = document.getElementById("homePlayIcon");
       if (playIconEl) {
-        playIconEl.classList.toggle("hidden", isOnline || (isDaily && (!isSignedIn || isDone)));
+        playIconEl.classList.toggle("hidden", isOnline || isRanked || (isDaily && (!isSignedIn || isDone)));
       }
       if (playLabelEl) {
-        playLabelEl.classList.toggle("text-[22px]", isDaily || isOnline);
-        playLabelEl.classList.toggle("sm:text-2xl", isDaily || isOnline);
+        playLabelEl.classList.toggle("text-[22px]", isDaily || isOnline || isRanked);
+        playLabelEl.classList.toggle("sm:text-2xl", isDaily || isOnline || isRanked);
         playLabelEl.classList.toggle("text-[28px]", isClassic);
         playLabelEl.classList.toggle("sm:text-3xl", isClassic);
         if (isDaily) {
@@ -19789,6 +20753,8 @@
           else playLabelEl.textContent = isEn ? "Today" : "Oggi";
         } else if (isOnline) {
           playLabelEl.textContent = isEn ? "Challenge" : "Sfida";
+        } else if (isRanked) {
+          playLabelEl.textContent = isEn ? "Play Ranked" : "Gioca";
         } else {
           playLabelEl.textContent = isEn ? "Play" : "Gioca";
         }
@@ -19796,16 +20762,17 @@
       if (switchBtnEl) {
         switchBtnEl.classList.toggle("is-daily", isDaily);
         switchBtnEl.classList.toggle("is-online", isOnline);
+        switchBtnEl.classList.toggle("is-ranked", isRanked);
       }
-      if (switchKickerEl) switchKickerEl.textContent = isEn ? "Mode" : "Modo";
       if (switchLabelEl) {
         switchLabelEl.textContent = isOnline
           ? "Online"
-          : (isDaily ? (isEn ? "Daily" : "Oggi") : (isEn ? "Classic" : "Classica"));
+          : (isRanked ? "Ranked" : (isDaily ? (isEn ? "Daily" : "Oggi") : (isEn ? "Classic" : "Classica")));
       }
       if (iconClassic) iconClassic.classList.toggle("hidden", !isClassic);
       if (iconDaily) iconDaily.classList.toggle("hidden", !isDaily);
       if (iconOnline) iconOnline.classList.toggle("hidden", !isOnline);
+      if (iconRanked) iconRanked.classList.toggle("hidden", !isRanked);
       if (readyDot) readyDot.classList.toggle("hidden", isDaily || isDone);
 
       // Sync picker sheet active state & localized labels
@@ -19822,6 +20789,14 @@
       setT("modePickClassicSub", isEn ? "RGB / RYB · Unlock colors & keep Streak" : "RGB / RYB · Sblocca colori e mantieni la Serie");
       setT("modePickDailyTitle", isEn ? "Daily Color" : "Colore del Giorno");
       setT("modePickDailySub", isEn ? "1 attempt a day · Top 5 win Boxes" : "1 tentativo al giorno · Top 5 vince Box");
+      setT("modePickRankedTitle", "Ranked");
+      setT("modePickRankedSub", isEn ? "3 rounds · ≥ 85% · 11 Leagues to Immortale" : "3 round · ≥ 85% · 11 Leghe fino a Immortale");
+      setT("homeRankedModeTitle", isEn ? "Ranked 3 Rounds" : "Ranked 3 Round");
+      setT("homeRankedModeMeta", isEn ? "Goal ≥ 85% per round · 11 Leagues" : "Obiettivo ≥ 85% per round · 11 Leghe");
+      setT("homeRankedQuickOpenBtn", isEn ? "Leagues ›" : "Leghe ›");
+      setT("homeRankedTierChipLbl", isEn ? "Rank" : "Grado");
+      setT("homeRankedPrChipLbl", "PR");
+      setT("homeRankedStreakChipLbl", isEn ? "Streak" : "Serie");
       setT("modePickOnlineTitle", "Online 1vs1");
       setT("modePickOnlineSub", isEn ? "Switch Home to the 1v1 Arena" : "Trasforma la Home nell'Arena 1vs1");
       setT("homeOnlineModeTitle", isEn ? "Online 1v1 Arena" : "Arena 1vs1 Online");
@@ -19833,6 +20808,7 @@
       setT("homeOnlineHeroFooterTxt", isEn ? "Friends & invites" : "Amici e sfide");
       setT("dockOnlineLabel", "Social");
       setT("hudOnlineTitleText", "Social");
+      if (typeof _gameBridge.refreshRankedUI === "function") _gameBridge.refreshRankedUI();
       const pickDailyPill = document.getElementById("modePickDailyPill");
       if (pickDailyPill) {
         pickDailyPill.classList.toggle("is-done", isDone);
@@ -20379,7 +21355,7 @@
         const hintMap = {
           unlocked: isEnLb ? "Total RGB colors unlocked" : "Totale colori RGB sbloccati",
           accuracy: isEnLb ? "Average accuracy (min 3 rounds)" : "Media precisione (minimo 3 partite)",
-          streak: isEnLb ? "Best consecutive streak ≥ 90%" : "Miglior serie di fila ≥ 90%",
+          streak: isEnLb ? "Best consecutive streak ≥ 85%" : "Miglior serie di fila ≥ 85%",
           daily: isEnLb ? "Today's daily challenge ranking" : "Classifica della sfida del giorno"
         };
         lbTabHintEl.textContent = hintMap[activeLeaderboardTab] || hintMap.unlocked;
@@ -20553,6 +21529,10 @@
                     ${favInt !== null
                       ? `<span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full border border-white/40 inline-block" style="background:rgb(${r},${g},${b});"></span>${hexStr}</span>`
                       : `<span>Profilo</span>`
+                    }
+                    ${entry.ranked && Number(entry.ranked.matches) > 0 && typeof _gameBridge.getRankedCompactTagHtml === "function"
+                      ? `<span class="text-zinc-600">·</span>${_gameBridge.getRankedCompactTagHtml(entry.ranked.totalPr)}`
+                      : ""
                     }
                     <span class="text-zinc-500">· Apri ›</span>
                   </div>
@@ -21319,8 +22299,8 @@
         selectedTradeOfferInt = null;
         selectedTradeWantInt = null;
         syncPublicTradeControls();
-        if (typeof loadFriendsAndTradesData === "function") {
-          await loadFriendsAndTradesData();
+        if (typeof _gameBridge.loadFriendsAndTradesData === "function") {
+          await _gameBridge.loadFriendsAndTradesData();
         }
       } catch (err) {
         showTradeMsg("Impossibile inviare la proposta di scambio al momento.", true);
@@ -21705,7 +22685,7 @@
           portraitTitle: "Ruota il telefono in verticale",
           portraitDesc: "Colore RGB è pensato per l'uso verticale",
           tipAvg: "Media precisione",
-          tipStreak: "Streak attiva (≥90%)",
+          tipStreak: "Streak attiva (≥85%)",
           tipUnlocked: "Colori sbloccati",
           tipBest: "Punteggio migliore",
           tipRounds: "Round giocati",
@@ -21748,7 +22728,7 @@
           portraitTitle: "Rotate your phone vertically",
           portraitDesc: "RGB Color is designed for portrait play",
           tipAvg: "Average accuracy",
-          tipStreak: "Active streak (≥90%)",
+          tipStreak: "Active streak (≥85%)",
           tipUnlocked: "Unlocked colors",
           tipBest: "Best score",
           tipRounds: "Rounds played",
@@ -21782,6 +22762,8 @@
         syncReferralHomeWelcomeBanner();
         syncReferralInviteEntryModalUI();
         renderInviteHubUI();
+        if (typeof _gameBridge.refreshRankedUI === "function") _gameBridge.refreshRankedUI();
+        if (typeof _gameBridge.renderRankedAccountBadge === "function") _gameBridge.renderRankedAccountBadge();
         if (typeof _gameBridge.isDailyResultActive === "function" && _gameBridge.isDailyResultActive()) {
           const nb = document.getElementById("nextRoundBtn");
           if (nb) nb.textContent = currentUiLang === "en" ? "Today's Leaderboard →" : "Classifica di Oggi →";
@@ -22856,7 +23838,7 @@
               : `${targetName || "Giocatore"} rimosso dagli amici.`,
             false
           );
-          renderFriendsAndTradesUI();
+          await loadFriendsAndTradesData();
           if (typeof _gameBridge.renderOnlineUi === "function") _gameBridge.renderOnlineUi();
           return true;
         } catch (err) {
@@ -25018,16 +26000,16 @@
 
           const unlBadge = document.getElementById("duelUnlockedBadge");
           if (unlBadge) {
-            if (myAcc >= 90) {
+            if (myAcc >= 85) {
               const isNewUnlock = resultInfo && resultInfo.unlockedIsNew;
               unlBadge.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-300/55 font-mono-code text-[10.5px] font-black text-emerald-200";
               unlBadge.textContent = isNewUnlock
                 ? duelTr("✦ Colore sbloccato in Collezione!", "✦ Color unlocked in Collection!")
-                : duelTr("✓ ≥90% · Già in Collezione", "✓ ≥90% · Already collected");
+                : duelTr("✓ ≥85% · Già in Collezione", "✓ ≥85% · Already collected");
               unlBadge.classList.remove("hidden");
             } else {
               unlBadge.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.06] border border-white/15 font-mono-code text-[10px] font-bold text-zinc-300";
-              unlBadge.textContent = duelTr("Serve ≥90% per sbloccare il colore", "Reach ≥90% to unlock this color");
+              unlBadge.textContent = duelTr("Serve ≥85% per sbloccare il colore", "Reach ≥85% to unlock this color");
               unlBadge.classList.remove("hidden");
             }
           }
@@ -26308,7 +27290,7 @@
               desc: en
                 ? "Tap the card above to flip it! Every color you unlock in the game can be equipped here to theme the whole app."
                 : "Tocca la carta qui sopra per girarla! Ogni colore che sblocchi può essere equipaggiato qui per personalizzare tutto il gioco.",
-              chips: en ? ["↻ Tap to flip", "≥90% = Unlock"] : ["↻ Tocca per girare", "≥90% = Sblocco"],
+              chips: en ? ["↻ Tap to flip", "≥85% = Unlock"] : ["↻ Tocca per girare", "≥85% = Sblocco"],
               preferSide: "below",
               anchorBottom: true,
               allowTargetTap: true,
@@ -26344,9 +27326,9 @@
               icon: "target", anim: "anim-zap",
               title: en ? "Tap Play to begin!" : "Tocca Gioca per iniziare!",
               desc: en
-                ? "You get 5s to memorize a target color, then rebuild it with the sliders. Reach at least 90% to unlock it and start the full tour!"
-                : "Hai 5 secondi per memorizzare il colore, poi ricrealo con gli slider. Fai almeno il 90% per sbloccarlo e avviare il tour completo!",
-              chips: en ? ["5s Memorize", "Sliders & −/+", "≥90% Unlock"] : ["5s Memorizza", "Slider e −/+", "≥90% Sblocco"],
+                ? "You get 5s to memorize a target color, then rebuild it with the sliders. Reach at least 85% to unlock it and start the full tour!"
+                : "Hai 5 secondi per memorizzare il colore, poi ricrealo con gli slider. Fai almeno l'85% per sbloccarlo e avviare il tour completo!",
+              chips: en ? ["5s Memorize", "Sliders & −/+", "≥85% Unlock"] : ["5s Memorizza", "Slider e −/+", "≥85% Sblocco"],
               preferSide: "above",
               anchorBottom: false,
               allowTargetTap: true,
@@ -26363,12 +27345,12 @@
               dotIdx: -1, dotTotal: 0,
               icon: "retry", anim: "anim-zap",
               title: en
-                ? `${tutorialUnlockedInfo?.accuracy ?? 0}% — need 90%+!`
-                : `${tutorialUnlockedInfo?.accuracy ?? 0}% — serve almeno 90%!`,
+                ? `${tutorialUnlockedInfo?.accuracy ?? 0}% — need 85%+!`
+                : `${tutorialUnlockedInfo?.accuracy ?? 0}% — serve almeno 85%!`,
               desc: en
                 ? "Almost! Use the − / + buttons next to each slider for tiny tweaks, then hit Confirm. Tap Continue right below to retry!"
                 : "Manca pochissimo! Usa i pulsanti − / + accanto ad ogni slider per rifinire il colore. Tocca «Continua» qui sotto per riprovare!",
-              chips: en ? ["Tip: use − / +", "Goal: ≥90%"] : ["Consiglio: usa − / +", "Obiettivo: ≥90%"],
+              chips: en ? ["Tip: use − / +", "Goal: ≥85%"] : ["Consiglio: usa − / +", "Obiettivo: ≥85%"],
               preferSide: "above",
               anchorBottom: false,
               allowTargetTap: true,
@@ -26767,8 +27749,8 @@
               icon: "trophy", anim: "anim-float",
               title: en ? "3 Global Rankings" : "3 Classifiche Globali",
               desc: en
-                ? "Switch tabs to compete on Total Unlocked Colors, Average Precision, or your Best ≥90% Streak!"
-                : "Cambia scheda per sfidare tutti su Colori Sbloccati, Precisione media oppure Streak consecutiva ≥90%!",
+                ? "Switch tabs to compete on Total Unlocked Colors, Average Precision, or your Best ≥85% Streak!"
+                : "Cambia scheda per sfidare tutti su Colori Sbloccati, Precisione media oppure Streak consecutiva ≥85%!",
               chips: en ? ["Colors", "Precision", "Streak"] : ["Colori", "Precisione", "Streak"],
               preferSide: "below",
               anchorBottom: false,
@@ -27250,7 +28232,7 @@
             tutMiniBanner.classList.add("is-visible");
           } else if (phaseId === "phaseGuess") {
             tutMiniText.textContent = en ? "Drag sliders (or −/+) then Confirm!" : "Muovi slider (o −/+) e Conferma!";
-            if (tutMiniGoal) tutMiniGoal.textContent = "≥90%";
+            if (tutMiniGoal) tutMiniGoal.textContent = "≥85%";
             tutMiniBanner.classList.add("is-visible");
           }
         }
@@ -27352,6 +28334,1374 @@
         }
       }, 2000);
     });
+
+    // ===== MODALITÀ RANKED (11 LEGHE · 31 GRADI · 3 ROUND A MANCHE) =====
+    (() => {
+      const RANKED_STORAGE_KEY = "rgb_ranked_state_v1";
+      const PR_PER_TIER = 100;
+      const PASS_ACCURACY = 85.0;
+
+      // 11 leghe con palette ben distinte (zero doppioni!) + reward box progressiva per ogni lega
+      const RANKED_LEAGUES = [
+        { id: "bronzo", name: "Bronzo", nameEn: "Bronze", abbr: "B", tiers: 3, bracket: "base", rewardPr: 100, rewardBox: "rare", rewardPts: 20, c1: "#cd7f32", c2: "#6b3410", c3: "#f6c38d", glow: "rgba(205,127,50,0.36)", glowB: "rgba(107,52,16,0.24)", border: "rgba(205,127,50,0.58)", bar: "linear-gradient(90deg,#7c3a10,#e89f54)", orbA: "#b45309", orbB: "#6b3410" },
+        { id: "argento", name: "Argento", nameEn: "Silver", abbr: "A", tiers: 3, bracket: "base", rewardBox: "rare", rewardPts: 30, c1: "#cbd5e1", c2: "#475569", c3: "#ffffff", glow: "rgba(226,232,240,0.32)", glowB: "rgba(71,85,105,0.22)", border: "rgba(226,232,240,0.56)", bar: "linear-gradient(90deg,#64748b,#f8fafc)", orbA: "#94a3b8", orbB: "#334155" },
+        { id: "oro", name: "Oro", nameEn: "Gold", abbr: "O", tiers: 3, bracket: "base", rewardBox: "epic", rewardPts: 40, c1: "#facc15", c2: "#92400e", c3: "#fef9c3", glow: "rgba(250,204,21,0.38)", glowB: "rgba(146,64,14,0.24)", border: "rgba(250,204,21,0.66)", bar: "linear-gradient(90deg,#ca8a04,#fef08a)", orbA: "#eab308", orbB: "#854d0e" },
+        { id: "platino", name: "Platino", nameEn: "Platinum", abbr: "P", tiers: 3, bracket: "mid", rewardBox: "epic", rewardPts: 50, c1: "#67e8f9", c2: "#0e7490", c3: "#ecfeff", glow: "rgba(103,232,249,0.38)", glowB: "rgba(14,116,144,0.24)", border: "rgba(103,232,249,0.62)", bar: "linear-gradient(90deg,#0891b2,#a5f3fc)", orbA: "#06b6d4", orbB: "#155e75" },
+        { id: "diamante", name: "Diamante", nameEn: "Diamond", abbr: "D", tiers: 3, bracket: "mid", rewardBox: "legendary", rewardPts: 60, c1: "#3b82f6", c2: "#1e3a8a", c3: "#dbeafe", glow: "rgba(59,130,246,0.42)", glowB: "rgba(30,58,138,0.28)", border: "rgba(96,165,250,0.66)", bar: "linear-gradient(90deg,#1d4ed8,#93c5fd)", orbA: "#2563eb", orbB: "#1e3a8a" },
+        { id: "elite", name: "Elite", nameEn: "Elite", abbr: "EL", tiers: 3, bracket: "mid", rewardBox: "legendary", rewardPts: 75, c1: "#10b981", c2: "#064e3b", c3: "#d1fae5", glow: "rgba(16,185,129,0.40)", glowB: "rgba(6,78,59,0.28)", border: "rgba(52,211,153,0.64)", bar: "linear-gradient(90deg,#059669,#6ee7b7)", orbA: "#10b981", orbB: "#064e3b" },
+        { id: "campione", name: "Campione", nameEn: "Champion", abbr: "C", tiers: 3, bracket: "pro", rewardBox: "mythic", rewardPts: 90, c1: "#f43f5e", c2: "#881337", c3: "#ffe4e6", glow: "rgba(244,63,94,0.42)", glowB: "rgba(136,19,55,0.28)", border: "rgba(251,113,133,0.68)", bar: "linear-gradient(90deg,#be123c,#fda4af)", orbA: "#e11d48", orbB: "#881337" },
+        { id: "leggenda", name: "Leggenda", nameEn: "Legend", abbr: "L", tiers: 3, bracket: "pro", rewardBox: "mythic", rewardPts: 110, c1: "#a855f7", c2: "#4c1d95", c3: "#f3e8ff", glow: "rgba(168,85,247,0.42)", glowB: "rgba(76,29,149,0.30)", border: "rgba(192,132,252,0.70)", bar: "linear-gradient(90deg,#7e22ce,#e9d5ff)", orbA: "#9333ea", orbB: "#4c1d95" },
+        { id: "eterno", name: "Eterno", nameEn: "Eternal", abbr: "ET", tiers: 3, bracket: "pro", rewardBox: "unique", rewardPts: 130, c1: "#ec4899", c2: "#831843", c3: "#fce7f3", glow: "rgba(236,72,153,0.44)", glowB: "rgba(131,24,67,0.30)", border: "rgba(244,114,182,0.72)", bar: "linear-gradient(90deg,#db2777,#f9a8d4,#fde047)", orbA: "#ec4899", orbB: "#831843" },
+        { id: "imbattibile", name: "Imbattibile", nameEn: "Unbeatable", abbr: "IB", tiers: 3, bracket: "pro", rewardBox: "unique", rewardPts: 160, c1: "#f97316", c2: "#7c2d12", c3: "#fef08a", glow: "rgba(249,115,22,0.46)", glowB: "rgba(154,52,18,0.32)", border: "rgba(251,146,60,0.76)", bar: "linear-gradient(90deg,#dc2626,#f97316,#fde047)", orbA: "#ea580c", orbB: "#9a3412" },
+        { id: "immortale", name: "Immortale", nameEn: "Immortal", abbr: "IM", tiers: 1, bracket: "pro", rewardBox: "unique", rewardPts: 200, c1: "#ff4d6d", c2: "#7c3aed", c3: "#00f5d4", glow: "rgba(244,114,182,0.52)", glowB: "rgba(0,245,212,0.38)", border: "rgba(255,255,255,0.88)", bar: "linear-gradient(90deg,#ff4d6d,#ffbe0b,#00f5d4,#38bdf8,#a855f7,#ff4d6d)", orbA: "#ec4899", orbB: "#00f5d4", immortal: true }
+      ];
+
+      const RANKED_BRACKETS = {
+        base: {
+          labelIt: "Fascia Base", labelEn: "Base Tier", shortIt: "Base", shortEn: "Base",
+          rounds: [{ viewSec: 5, buildSec: 40 }, { viewSec: 4, buildSec: 30 }, { viewSec: 3, buildSec: 20 }]
+        },
+        mid: {
+          labelIt: "Fascia Avanzata", labelEn: "Advanced Tier", shortIt: "Avanzata", shortEn: "Advanced",
+          rounds: [{ viewSec: 4, buildSec: 34 }, { viewSec: 3, buildSec: 24 }, { viewSec: 2, buildSec: 14 }]
+        },
+        pro: {
+          labelIt: "Fascia Estrema", labelEn: "Extreme Tier", shortIt: "Estrema", shortEn: "Extreme",
+          rounds: [{ viewSec: 3, buildSec: 27 }, { viewSec: 2, buildSec: 17 }, { viewSec: 1, buildSec: 7 }]
+        }
+      };
+
+      // Indice iniziale di ogni lega (30 gradi prima di Immortale -> Immortale inizia a 3000 PR)
+      const LEAGUE_STARTS = [];
+      let _acc = 0;
+      RANKED_LEAGUES.forEach((lg) => {
+        LEAGUE_STARTS.push(_acc);
+        _acc += lg.tiers * PR_PER_TIER;
+      });
+      const IMMORTALE_START_PR = LEAGUE_STARTS[RANKED_LEAGUES.length - 1]; // 3000
+
+      function isEn() {
+        return ((typeof _gameBridge.getUiLang === "function" ? _gameBridge.getUiLang() : document.documentElement.lang) === "en");
+      }
+
+      function createDefaultRankedState() {
+        return {
+          totalPr: 0,
+          peakTotalPr: 0,
+          matches: 0,
+          roundsWon: 0,
+          perfectManches: 0,
+          currentStreak: 0,
+          bestStreak: 0,
+          shieldMatches: 0,
+          promotedLeagues: ["bronzo"],
+          claimedRewards: [],
+          updatedAtMs: 0
+        };
+      }
+
+      function sanitizeRankedState(raw) {
+        const d = createDefaultRankedState();
+        if (!raw || typeof raw !== "object") return d;
+        d.totalPr = Math.max(0, Math.floor(Number(raw.totalPr) || 0));
+        d.peakTotalPr = Math.max(d.totalPr, Math.floor(Number(raw.peakTotalPr) || 0));
+        d.matches = Math.max(0, Math.floor(Number(raw.matches) || 0));
+        d.roundsWon = Math.max(0, Math.floor(Number(raw.roundsWon) || 0));
+        d.perfectManches = Math.max(0, Math.floor(Number(raw.perfectManches) || 0));
+        d.currentStreak = Math.max(0, Math.floor(Number(raw.currentStreak) || 0));
+        d.bestStreak = Math.max(d.currentStreak, Math.floor(Number(raw.bestStreak) || 0));
+        d.shieldMatches = Math.max(0, Math.min(2, Math.floor(Number(raw.shieldMatches) || 0)));
+        const validIds = new Set(RANKED_LEAGUES.map((l) => l.id));
+        const list = Array.isArray(raw.promotedLeagues) ? raw.promotedLeagues.filter((id) => validIds.has(id)) : ["bronzo"];
+        if (!list.includes("bronzo")) list.unshift("bronzo");
+        d.promotedLeagues = Array.from(new Set(list));
+        d.claimedRewards = Array.isArray(raw.claimedRewards)
+          ? Array.from(new Set(raw.claimedRewards.filter((id) => validIds.has(id))))
+          : [];
+        d.updatedAtMs = Math.max(0, Math.floor(Number(raw.updatedAtMs) || 0));
+        return d;
+      }
+
+      let rankedState = createDefaultRankedState();
+      try {
+        const saved = window.localStorage.getItem(RANKED_STORAGE_KEY);
+        if (saved) rankedState = sanitizeRankedState(JSON.parse(saved));
+      } catch (e) {}
+
+      function saveRankedState() {
+        try {
+          window.localStorage.setItem(RANKED_STORAGE_KEY, JSON.stringify(rankedState));
+        } catch (e) {}
+      }
+
+      function getRankInfo(totalPr) {
+        const pr = Math.max(0, Math.floor(Number(totalPr) || 0));
+        let leagueIdx = 0;
+        for (let i = RANKED_LEAGUES.length - 1; i >= 0; i--) {
+          if (pr >= LEAGUE_STARTS[i]) { leagueIdx = i; break; }
+        }
+        const league = RANKED_LEAGUES[leagueIdx];
+        const startPr = LEAGUE_STARTS[leagueIdx];
+        const isImmortal = league.tiers === 1;
+        let tier = 1;
+        let tierPr = pr - startPr;
+        let pct = 100;
+        let nextTitle = "";
+        const romans = ["I", "II", "III"];
+        const name = isEn() ? league.nameEn : league.name;
+        if (!isImmortal) {
+          const offsetInLeague = Math.max(0, pr - startPr);
+          tier = Math.min(league.tiers, Math.floor(offsetInLeague / PR_PER_TIER) + 1);
+          tierPr = offsetInLeague - (tier - 1) * PR_PER_TIER;
+          pct = Math.max(0, Math.min(100, (tierPr / PR_PER_TIER) * 100));
+          if (tier < league.tiers) {
+            nextTitle = `${name} ${romans[tier]}`;
+          } else {
+            const nxt = RANKED_LEAGUES[leagueIdx + 1];
+            const nxtName = isEn() ? nxt.nameEn : nxt.name;
+            nextTitle = nxt.tiers === 1 ? nxtName : `${nxtName} I`;
+          }
+        }
+        const title = isImmortal ? name : `${name} ${romans[tier - 1]}`;
+        const shortCode = isImmortal ? "IMM" : `${league.abbr}-${romans[tier - 1]}`;
+        const bracketKey = league.bracket;
+        const bracket = RANKED_BRACKETS[bracketKey];
+        return {
+          totalPr: pr,
+          leagueIdx,
+          league,
+          leagueStartPr: startPr,
+          tier,
+          tierPr,
+          pct,
+          isImmortal,
+          title,
+          shortCode,
+          nextTitle,
+          bracketKey,
+          bracket
+        };
+      }
+
+      let _rkCrestUidSeq = 0;
+
+      function buildCrestSvg(league, size = 80, tier = 1) {
+        const uid = `rkc_${++_rkCrestUidSeq}`;
+        const t = league.tiers === 1 ? 3 : Math.max(1, Math.min(3, Number(tier) || 1));
+        const id = league.id;
+        const isHero = size >= 64;
+        const isImm = Boolean(league.immortal);
+
+        // Symmetric sculpted diamond pip helper (centered at cx, cy)
+        const diamond = (cx, cy, rx, ry, fill, stroke = "rgba(255,255,255,0.65)", sw = 0.85) =>
+          `<path d="M${cx} ${cy - ry} L${cx + rx} ${cy} L${cx} ${cy + ry} L${cx - rx} ${cy} Z" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`;
+
+        // Mirror helper: duplicates a left-side SVG string across x=60
+        const mirror = (markup) => `${markup}<g transform="translate(120,0) scale(-1,1)">${markup}</g>`;
+
+        // Crisp tier pips (I / II / III) sculpted along lower shield center
+        const pipFill = isImm ? `url(#${uid}_pr)` : `url(#${uid}_hi)`;
+        let tierPips = "";
+        if (!isImm) {
+          if (t === 1) {
+            tierPips = diamond(60, 79, 4.4, 5.8, pipFill, "rgba(0,0,0,0.5)", 0.9);
+          } else if (t === 2) {
+            tierPips =
+              diamond(52.5, 78, 3.8, 5.2, pipFill, "rgba(0,0,0,0.5)", 0.9) +
+              diamond(67.5, 78, 3.8, 5.2, pipFill, "rgba(0,0,0,0.5)", 0.9);
+          } else {
+            tierPips =
+              diamond(46.5, 75.5, 3.4, 4.6, pipFill, "rgba(0,0,0,0.5)", 0.9) +
+              diamond(60, 81.5, 4.2, 5.6, pipFill, "rgba(255,255,255,0.8)", 0.95) +
+              diamond(73.5, 75.5, 3.4, 4.6, pipFill, "rgba(0,0,0,0.5)", 0.9);
+          }
+        }
+
+        // Core emblem & wings/crowns tailored to each of the 11 leagues (all strictly symmetric at x=60)
+        let backOrnament = "";
+        let crown = "";
+        let outerShield = "";
+        let innerChamber = "";
+        let coreGlyph = "";
+
+        if (id === "bronzo") {
+          // Forged hexagonal heater shield with riveted side lugs
+          backOrnament = mirror(
+            `<path d="M29 44 L21 48 L21 62 L29 66 Z" fill="url(#${uid}_dk)" stroke="${league.c3}" stroke-width="1" stroke-linejoin="round"/>` +
+            `<circle cx="24.5" cy="55" r="1.4" fill="${league.c3}" opacity="0.8"/>`
+          );
+          outerShield = `M60 18 L90 29 L90 61 C90 80 76 93 60 103 C44 93 30 80 30 61 L30 29 Z`;
+          innerChamber = `M60 25 L83 34 L83 60 C83 75 72 86 60 95 C48 86 37 75 37 60 L37 34 Z`;
+          coreGlyph =
+            `<path d="M60 36 L72 48 L60 66 L48 48 Z" fill="url(#${uid}_m)" stroke="${league.c3}" stroke-width="1.2"/>` +
+            `<path d="M60 36 L72 48 L60 51 Z" fill="rgba(255,255,255,0.34)"/>` +
+            `<path d="M47 61 L60 70 L73 61" fill="none" stroke="${league.c3}" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>`;
+        } else if (id === "argento") {
+          // Sleek tapered steel kite shield with angular shoulder guards
+          backOrnament = mirror(
+            `<path d="M32 30 L17 34 L22 48 L30 48 Z" fill="url(#${uid}_m)" stroke="${league.c3}" stroke-width="1.1" stroke-linejoin="round"/>` +
+            `<path d="M29 52 L20 56 L24 67 L32 67 Z" fill="url(#${uid}_dk)" stroke="rgba(255,255,255,0.45)" stroke-width="0.9" stroke-linejoin="round"/>`
+          );
+          outerShield = `M60 15 L91 27 L88 60 C86 80 74 95 60 105 C46 95 34 80 32 60 L29 27 Z`;
+          innerChamber = `M60 22 L83 32 L81 59 C79 75 70 87 60 96 C50 87 41 75 39 59 L37 32 Z`;
+          coreGlyph =
+            `<path d="M60 32 L70 49 L60 69 L50 49 Z" fill="url(#${uid}_m)" stroke="#ffffff" stroke-width="1.2"/>` +
+            `<path d="M60 32 L60 69 L70 49 Z" fill="rgba(15,23,42,0.28)"/>` +
+            `<path d="M48 49 L72 49" stroke="#ffffff" stroke-width="1.2" opacity="0.7"/>`;
+        } else if (id === "oro") {
+          // Regal gold shield with swept short winglets & crest finial
+          backOrnament = mirror(
+            `<path d="M31 33 L12 27 L17 41 L29 44 Z" fill="url(#${uid}_m)" stroke="${league.c3}" stroke-width="1.1" stroke-linejoin="round"/>` +
+            `<path d="M30 47 L16 46 L21 57 L31 58 Z" fill="url(#${uid}_dk)" stroke="${league.c3}" stroke-width="0.9" stroke-linejoin="round"/>`
+          );
+          crown = `<path d="M60 9 L67 19 L60 23 L53 19 Z" fill="url(#${uid}_hi)" stroke="${league.c3}" stroke-width="1"/>`;
+          outerShield = `M60 19 L92 29 L91 61 C90 81 76 95 60 104 C44 95 30 81 29 61 L28 29 Z`;
+          innerChamber = `M60 26 L84 34 L83 60 C82 76 72 87 60 95 C48 87 38 76 37 60 L36 34 Z`;
+          coreGlyph =
+            `<path d="M60 34 L65 46 L76 48 L67 55 L69 66 L60 60 L51 66 L53 55 L44 48 L55 46 Z" fill="url(#${uid}_hi)" stroke="rgba(120,53,15,0.6)" stroke-width="0.9"/>`;
+        } else if (id === "platino") {
+          // Angular platinum armor plate with twin swept blade-wings
+          backOrnament = mirror(
+            `<path d="M31 32 L7 22 L15 39 L30 45 Z" fill="url(#${uid}_m)" stroke="${league.c3}" stroke-width="1.1" stroke-linejoin="round"/>` +
+            `<path d="M29 48 L11 45 L18 59 L31 61 Z" fill="url(#${uid}_dk)" stroke="${league.c3}" stroke-width="0.95" stroke-linejoin="round"/>`
+          );
+          crown = `<path d="M60 8 L69 19 L60 25 L51 19 Z" fill="url(#${uid}_hi)" stroke="#ffffff" stroke-width="1"/>`;
+          outerShield = `M60 19 L91 31 L85 68 L60 105 L35 68 L29 31 Z`;
+          innerChamber = `M60 27 L83 36 L78 65 L60 95 L42 65 L37 36 Z`;
+          coreGlyph =
+            `<path d="M60 35 L73 51 L60 68 L47 51 Z" fill="url(#${uid}_hi)" stroke="#ffffff" stroke-width="1.2"/>` +
+            `<path d="M60 35 L73 51 L60 51 Z" fill="rgba(255,255,255,0.45)"/>` +
+            `<path d="M60 51 L47 51 L60 68 Z" fill="rgba(15,118,110,0.42)"/>`;
+        } else if (id === "diamante") {
+          // Faceted cut-diamond crest with 2-tier crystal wings
+          backOrnament = mirror(
+            `<path d="M30 30 L5 19 L14 38 L29 43 Z" fill="url(#${uid}_m)" stroke="${league.c3}" stroke-width="1.1" stroke-linejoin="round"/>` +
+            `<path d="M28 46 L9 44 L18 59 L31 61 Z" fill="url(#${uid}_hi)" stroke="#e0f2fe" stroke-width="0.9" stroke-linejoin="round" opacity="0.9"/>` +
+            `<path d="M31 64 L18 66 L26 77 L36 74 Z" fill="url(#${uid}_dk)" stroke="${league.c3}" stroke-width="0.85" stroke-linejoin="round"/>`
+          );
+          crown = `<path d="M60 7 L67 16 L76 19 L60 24 L44 19 L53 16 Z" fill="url(#${uid}_hi)" stroke="#ffffff" stroke-width="1"/>`;
+          outerShield = `M60 20 L89 32 L89 61 L60 104 L31 61 L31 32 Z`;
+          innerChamber = `M60 27 L82 37 L82 59 L60 94 L38 59 L38 37 Z`;
+          coreGlyph =
+            `<path d="M60 33 L73 45 L67 66 L53 66 L47 45 Z" fill="url(#${uid}_hi)" stroke="#ffffff" stroke-width="1.15"/>` +
+            `<path d="M60 33 L73 45 L60 49 L47 45 Z" fill="rgba(255,255,255,0.52)"/>` +
+            `<path d="M60 49 L67 66 L53 66 Z" fill="rgba(29,78,216,0.45)"/>`;
+        } else if (id === "elite") {
+          // Triple-layered angular wings + twin sovereign spires
+          backOrnament = mirror(
+            `<path d="M31 28 L4 15 L14 36 L30 42 Z" fill="url(#${uid}_m)" stroke="${league.c3}" stroke-width="1.1" stroke-linejoin="round"/>` +
+            `<path d="M29 44 L8 42 L18 57 L31 59 Z" fill="url(#${uid}_dk)" stroke="${league.c3}" stroke-width="0.95" stroke-linejoin="round"/>` +
+            `<path d="M32 62 L17 65 L27 77 L38 74 Z" fill="url(#${uid}_m)" stroke="${league.c3}" stroke-width="0.85" stroke-linejoin="round" opacity="0.9"/>`
+          );
+          crown =
+            `<path d="M40 24 L44 10 L52 21 L60 8 L68 21 L76 10 L80 24 Z" fill="url(#${uid}_hi)" stroke="${league.c3}" stroke-width="1.05" stroke-linejoin="round"/>`;
+          outerShield = `M60 22 L90 30 L87 65 L60 105 L33 65 L30 30 Z`;
+          innerChamber = `M60 29 L82 36 L80 63 L60 95 L40 63 L38 36 Z`;
+          coreGlyph =
+            `<path d="M46 43 L60 35 L74 43 L74 52 L60 61 L46 52 Z" fill="url(#${uid}_m)" stroke="${league.c3}" stroke-width="1.2"/>` +
+            diamond(60, 48, 5.2, 7.2, "#eef2ff", "#4338ca", 0.9) +
+            `<path d="M45 61 L60 70 L75 61" fill="none" stroke="${league.c3}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`;
+        } else if (id === "campione") {
+          // Crimson battle crest + bold upswept wings + anchored 3-peak crown
+          backOrnament = mirror(
+            `<path d="M32 29 L5 13 L15 35 L31 43 Z" fill="url(#${uid}_m)" stroke="#fde68a" stroke-width="1.1" stroke-linejoin="round"/>` +
+            `<path d="M30 45 L8 42 L18 57 L32 60 Z" fill="url(#${uid}_dk)" stroke="${league.c3}" stroke-width="0.95" stroke-linejoin="round"/>` +
+            `<path d="M33 63 L17 67 L28 79 L40 76 Z" fill="url(#${uid}_m)" stroke="#fde68a" stroke-width="0.85" stroke-linejoin="round"/>`
+          );
+          crown =
+            `<path d="M36 27 L41 12 L51 22 L60 9 L69 22 L79 12 L84 27 Z" fill="url(#${uid}_gold)" stroke="#fef9c3" stroke-width="1.1" stroke-linejoin="round"/>` +
+            `<circle cx="60" cy="9" r="2.2" fill="#fef08a"/>`;
+          outerShield = `M60 24 L90 31 L88 66 L60 107 L32 66 L30 31 Z`;
+          innerChamber = `M60 31 L82 37 L80 63 L60 96 L40 63 L38 37 Z`;
+          coreGlyph =
+            `<path d="M60 36 L75 51 L60 67 L45 51 Z" fill="url(#${uid}_hi)" stroke="#fef08a" stroke-width="1.3"/>` +
+            diamond(60, 51, 5, 7, "#be123c", "#ffe4e6", 0.9);
+        } else if (id === "leggenda") {
+          // Broad 4-feather mythic wings + anchored 5-point royal diadem
+          backOrnament = mirror(
+            `<path d="M31 27 L4 11 L13 33 L30 41 Z" fill="url(#${uid}_m)" stroke="${league.c3}" stroke-width="1.1" stroke-linejoin="round"/>` +
+            `<path d="M30 42 L6 38 L15 53 L31 57 Z" fill="url(#${uid}_hi)" stroke="#f3e8ff" stroke-width="0.9" stroke-linejoin="round" opacity="0.92"/>` +
+            `<path d="M31 58 L12 60 L22 72 L35 71 Z" fill="url(#${uid}_dk)" stroke="${league.c3}" stroke-width="0.85" stroke-linejoin="round"/>` +
+            `<path d="M38 76 L26 84 L38 92 L47 86 Z" fill="url(#${uid}_m)" stroke="#fde68a" stroke-width="0.85" stroke-linejoin="round"/>`
+          );
+          crown =
+            `<path d="M33 28 L37 13 L46 21 L52 10 L60 6 L68 10 L74 21 L83 13 L87 28 Z" fill="url(#${uid}_gold)" stroke="#f3e8ff" stroke-width="1" stroke-linejoin="round"/>` +
+            diamond(60, 17, 3.2, 4.2, "#c084fc", "#ffffff", 0.8);
+          outerShield = `M60 24 L90 32 L87 67 L60 108 L33 67 L30 32 Z`;
+          innerChamber = `M60 31 L82 38 L79 64 L60 97 L41 64 L38 38 Z`;
+          coreGlyph =
+            `<path d="M60 35 L64.5 46 L76 50.5 L64.5 55 L60 66 L55.5 55 L44 50.5 L55.5 46 Z" fill="url(#${uid}_hi)" stroke="#fde68a" stroke-width="1"/>` +
+            `<circle cx="60" cy="50.5" r="3.4" fill="#ffffff"/>`;
+        } else if (id === "eterno") {
+          // Celestial astrolabe ring + sweeping aurora wings + solar crown
+          backOrnament =
+            `<circle cx="60" cy="60" r="44" fill="none" stroke="url(#${uid}_m)" stroke-width="1.4" stroke-dasharray="6 4" opacity="0.72"/>` +
+            `<circle cx="60" cy="60" r="39" fill="none" stroke="${league.c3}" stroke-width="0.8" opacity="0.4"/>` +
+            mirror(
+              `<path d="M31 28 C18 19 8 15 4 12 C8 25 14 36 29 43 Z" fill="url(#${uid}_m)" stroke="#fde68a" stroke-width="1.1" stroke-linejoin="round"/>` +
+              `<path d="M29 46 C16 44 9 43 5 42 C10 53 18 61 31 62 Z" fill="url(#${uid}_hi)" stroke="${league.c3}" stroke-width="0.9" stroke-linejoin="round" opacity="0.9"/>` +
+              `<path d="M33 66 C23 70 19 74 16 78 C26 81 35 78 41 74 Z" fill="url(#${uid}_dk)" stroke="#fde68a" stroke-width="0.85" stroke-linejoin="round"/>`
+            );
+          crown =
+            `<path d="M35 26 L41 12 L50 20 L60 5 L70 20 L79 12 L85 26 Z" fill="url(#${uid}_gold)" stroke="#f0fdfa" stroke-width="1.1" stroke-linejoin="round"/>` +
+            `<circle cx="60" cy="5" r="2.2" fill="#fde047"/>`;
+          outerShield = `M60 23 L89 32 L86 67 L60 107 L34 67 L31 32 Z`;
+          innerChamber = `M60 30 L81 38 L78 64 L60 96 L42 64 L39 38 Z`;
+          coreGlyph =
+            `<path d="M60 34 L63.5 46 L76 49.5 L63.5 53 L60 66 L56.5 53 L44 49.5 L56.5 46 Z" fill="url(#${uid}_gold)" stroke="#f0fdfa" stroke-width="0.95"/>` +
+            `<path d="M60 39 L67 49.5 L60 60 L53 49.5 Z" fill="#2dd4bf" opacity="0.85"/>` +
+            `<circle cx="60" cy="49.5" r="2.6" fill="#ffffff"/>`;
+        } else if (id === "imbattibile") {
+          // Forged phoenix crest + blazing talon wings + heavy 5-spike war crown
+          backOrnament = mirror(
+            `<path d="M31 27 L12 8 L3 14 L14 35 L30 43 Z" fill="url(#${uid}_m)" stroke="#fef08a" stroke-width="1.15" stroke-linejoin="round"/>` +
+            `<path d="M30 43 L4 36 L14 55 L32 60 Z" fill="url(#${uid}_hi)" stroke="#fef08a" stroke-width="0.95" stroke-linejoin="round"/>` +
+            `<path d="M32 61 L10 62 L22 76 L37 74 Z" fill="url(#${uid}_dk)" stroke="#fb923c" stroke-width="0.9" stroke-linejoin="round"/>` +
+            `<path d="M39 77 L24 89 L39 95 L49 87 Z" fill="url(#${uid}_m)" stroke="#fef08a" stroke-width="0.9" stroke-linejoin="round"/>`
+          );
+          crown =
+            `<path d="M32 28 L34 11 L45 20 L51 8 L60 3 L69 8 L75 20 L86 11 L88 28 Z" fill="url(#${uid}_gold)" stroke="#fef08a" stroke-width="1.1" stroke-linejoin="round"/>` +
+            diamond(60, 16, 3.8, 5, "#ef4444", "#fef08a", 0.9);
+          outerShield = `M60 24 L90 31 L87 67 L60 110 L33 67 L30 31 Z`;
+          innerChamber = `M60 31 L82 37 L79 64 L60 98 L41 64 L38 37 Z`;
+          coreGlyph =
+            `<path d="M60 34 L73 50 L60 68 L47 50 Z" fill="url(#${uid}_dk)" stroke="#fef08a" stroke-width="1.35"/>` +
+            `<path d="M60 39 L68 50 L60 62 L52 50 Z" fill="url(#${uid}_gold)"/>` +
+            `<path d="M60 44 L64 50 L60 56 L56 50 Z" fill="#ffffff"/>`;
+        } else {
+          // IMMORTALE: Ultimate prismatic sovereign emblem with double halo + 5-feather seraph wings
+          backOrnament =
+            `<g class="${isHero ? "ranked-crest-halo-spin" : ""}">` +
+              `<circle cx="60" cy="60" r="47" fill="none" stroke="url(#${uid}_pr)" stroke-width="1.5" stroke-dasharray="8 5" opacity="0.82"/>` +
+              `<path d="M60 8 L63 14 L60 20 L57 14 Z M60 100 L63 106 L60 112 L57 106 Z M8 60 L14 63 L20 60 L14 57 Z M100 60 L106 63 L112 60 L106 57 Z" fill="url(#${uid}_pr)"/>` +
+            `</g>` +
+            mirror(
+              `<path d="M31 25 L8 6 L3 14 L13 33 L30 41 Z" fill="url(#${uid}_pr)" stroke="#ffffff" stroke-width="1.15" stroke-linejoin="round"/>` +
+              `<path d="M29 41 L4 34 L12 52 L30 57 Z" fill="url(#${uid}_hi)" stroke="#ffffff" stroke-width="0.95" stroke-linejoin="round" opacity="0.95"/>` +
+              `<path d="M31 58 L8 58 L19 72 L34 71 Z" fill="url(#${uid}_pr)" stroke="#fef08a" stroke-width="0.9" stroke-linejoin="round" opacity="0.9"/>` +
+              `<path d="M36 73 L20 84 L34 91 L44 83 Z" fill="url(#${uid}_m)" stroke="#ffffff" stroke-width="0.85" stroke-linejoin="round"/>`
+            );
+          crown =
+            `<path d="M32 27 L35 10 L46 19 L52 7 L60 2 L68 7 L74 19 L85 10 L88 27 Z" fill="url(#${uid}_pr)" stroke="#ffffff" stroke-width="1.2" stroke-linejoin="round"/>` +
+            diamond(60, 15, 4.2, 5.4, "#ffffff", "#f472b6", 0.9);
+          outerShield = `M60 24 L90 32 L87 67 L60 110 L33 67 L30 32 Z`;
+          innerChamber = `M60 31 L82 38 L79 64 L60 98 L41 64 L38 38 Z`;
+          coreGlyph =
+            `<path d="M60 34 L63.5 47 L77 50.5 L63.5 54 L60 67 L56.5 54 L43 50.5 L56.5 47 Z" fill="url(#${uid}_pr)" stroke="#ffffff" stroke-width="1.1"/>` +
+            `<path d="M60 40 L67 43.5 L70 50.5 L67 57.5 L60 61 L53 57.5 L50 50.5 L53 43.5 Z" fill="rgba(255,255,255,0.28)" stroke="#fef08a" stroke-width="0.8"/>` +
+            `<circle cx="60" cy="50.5" r="4.2" fill="#ffffff"/>` +
+            diamond(60, 82, 4.8, 6.2, `url(#${uid}_pr)`, "#ffffff", 0.95);
+        }
+
+        const borderStroke = isImm ? `url(#${uid}_pr)` : league.c3;
+        const glowStyle = isHero
+          ? `filter:drop-shadow(0 10px 18px rgba(0,0,0,0.6)) drop-shadow(0 0 14px ${league.glow});`
+          : `filter:drop-shadow(0 4px 8px rgba(0,0,0,0.55));`;
+
+        return `<svg viewBox="0 0 120 120" width="${size}" height="${size}" class="ranked-crest-svg${isImm && isHero ? " is-immortale-crest" : ""}" style="${glowStyle}" aria-hidden="true">
+          <defs>
+            <linearGradient id="${uid}_m" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="${league.c3}"/>
+              <stop offset="46%" stop-color="${league.c1}"/>
+              <stop offset="100%" stop-color="${league.c2}"/>
+            </linearGradient>
+            <linearGradient id="${uid}_hi" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#ffffff"/>
+              <stop offset="38%" stop-color="${league.c3}"/>
+              <stop offset="100%" stop-color="${league.c1}"/>
+            </linearGradient>
+            <linearGradient id="${uid}_dk" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="${league.c1}"/>
+              <stop offset="55%" stop-color="${league.c2}"/>
+              <stop offset="100%" stop-color="#0a0a10"/>
+            </linearGradient>
+            <linearGradient id="${uid}_gold" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fef9c3"/>
+              <stop offset="48%" stop-color="#facc15"/>
+              <stop offset="100%" stop-color="#b45309"/>
+            </linearGradient>
+            <linearGradient id="${uid}_pr" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#ff4d6d"/>
+              <stop offset="20%" stop-color="#ffbe0b"/>
+              <stop offset="40%" stop-color="#4ade80"/>
+              <stop offset="60%" stop-color="#00f5d4"/>
+              <stop offset="80%" stop-color="#38bdf8"/>
+              <stop offset="100%" stop-color="#c084fc"/>
+            </linearGradient>
+            <linearGradient id="${uid}_sh" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="rgba(255,255,255,0.34)"/>
+              <stop offset="50%" stop-color="rgba(255,255,255,0.05)"/>
+              <stop offset="100%" stop-color="rgba(0,0,0,0.42)"/>
+            </linearGradient>
+            <clipPath id="${uid}_cp">
+              <path d="${innerChamber}"/>
+            </clipPath>
+          </defs>
+          ${backOrnament}
+          ${crown}
+          <path d="${outerShield}" fill="url(#${isImm ? `${uid}_pr` : `${uid}_m`})" stroke="${borderStroke}" stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="${innerChamber}" fill="#0b0b13" stroke="rgba(255,255,255,0.32)" stroke-width="1.15" stroke-linejoin="round"/>
+          <g clip-path="url(#${uid}_cp)">
+            <rect x="20" y="15" width="80" height="100" fill="url(#${uid}_dk)" opacity="0.42"/>
+            <path d="M60 15 L105 15 L105 115 L60 115 Z" fill="rgba(0,0,0,0.26)"/>
+            <path d="M24 18 L66 18 L40 110 L18 110 Z" fill="url(#${uid}_sh)" opacity="0.72"/>
+          </g>
+          <path d="M60 18 L60 103" stroke="rgba(255,255,255,0.14)" stroke-width="0.9"/>
+          ${coreGlyph}
+          ${tierPips}
+        </svg>`;
+      }
+
+      function applyLeagueThemeVars(el, league) {
+        if (!el || !league) return;
+        el.style.setProperty("--rk-glow", league.glow);
+        el.style.setProperty("--rk-glow-b", league.glowB);
+        el.style.setProperty("--rk-border", league.border);
+        el.style.setProperty("--rk-bar", league.bar);
+        el.style.setProperty("--rk-orb-a", league.orbA);
+        el.style.setProperty("--rk-orb-b", league.orbB);
+      }
+
+      function formatTimerPair(r) {
+        return `${r.viewSec}/${r.buildSec}`;
+      }
+
+      function renderRankedAccountBadge() {
+        const info = getRankInfo(rankedState.totalPr);
+        const crestEl = document.getElementById("accountRankedCrest");
+        const titleEl = document.getElementById("accountRankedTitle");
+        const lblEl = document.getElementById("accountRankedLabel");
+        const prEl = document.getElementById("accountRankedPrVal");
+        const recEl = document.getElementById("accountRankedRecord");
+        if (crestEl) crestEl.innerHTML = buildCrestSvg(info.league, 38, info.tier);
+        if (titleEl) titleEl.textContent = info.title;
+        if (lblEl) lblEl.textContent = isEn() ? "Ranked League" : "Lega Ranked";
+        if (prEl) prEl.textContent = info.isImmortal ? `${info.totalPr} PR` : `${info.tierPr}/100 PR`;
+        if (recEl) recEl.textContent = `${rankedState.perfectManches} 3/3 · ${rankedState.matches} m`;
+      }
+
+      const REWARD_BOX_STYLE = {
+        rare: { labelIt: "Box Rara", labelEn: "Rare Box", color: "#7dd3fc", border: "rgba(56,189,248,0.6)", bg: "rgba(14,165,233,0.2)", glow: "rgba(56,189,248,0.55)" },
+        epic: { labelIt: "Box Epica", labelEn: "Epic Box", color: "#d8b4fe", border: "rgba(192,132,252,0.62)", bg: "rgba(168,85,247,0.22)", glow: "rgba(192,132,252,0.58)" },
+        legendary: { labelIt: "Box Leggend.", labelEn: "Legendary", color: "#fde047", border: "rgba(250,204,21,0.68)", bg: "rgba(245,158,11,0.22)", glow: "rgba(250,204,21,0.62)" },
+        mythic: { labelIt: "Box Mitica", labelEn: "Mythic Box", color: "#fda4af", border: "rgba(251,113,133,0.7)", bg: "rgba(244,63,94,0.24)", glow: "rgba(244,63,94,0.62)" },
+        unique: { labelIt: "Box Unica", labelEn: "Unique Box", color: "#f5d0fe", border: "rgba(232,121,249,0.8)", bg: "rgba(192,38,211,0.28)", glow: "rgba(232,121,249,0.68)" }
+      };
+
+      function getLeagueRewardReqPr(idx) {
+        const lg = RANKED_LEAGUES[idx];
+        return typeof lg.rewardPr === "number" ? lg.rewardPr : LEAGUE_STARTS[idx];
+      }
+
+      function countReadyLeagueRewards() {
+        let ready = 0;
+        RANKED_LEAGUES.forEach((lg, idx) => {
+          const req = getLeagueRewardReqPr(idx);
+          if (rankedState.peakTotalPr >= req && !rankedState.claimedRewards.includes(lg.id)) ready++;
+        });
+        return ready;
+      }
+
+      function buildMiniBoxSvg(boxType) {
+        const st = REWARD_BOX_STYLE[boxType] || REWARD_BOX_STYLE.rare;
+        const c = st.color;
+        return `<svg viewBox="0 0 40 40" width="28" height="28" aria-hidden="true">
+          <rect x="6" y="16" width="28" height="19" rx="4" fill="${c}" fill-opacity="0.28" stroke="${c}" stroke-width="2"/>
+          <rect x="4" y="10" width="32" height="7" rx="2.5" fill="${c}" fill-opacity="0.48" stroke="${c}" stroke-width="1.8"/>
+          <rect x="17.5" y="10" width="5" height="25" fill="${c}"/>
+          <path d="M20 10 C15 4 10 6 12 10 Z M20 10 C25 4 30 6 28 10 Z" fill="${c}" opacity="0.92"/>
+        </svg>`;
+      }
+
+      function claimRankedLeagueReward(leagueId) {
+        const idx = RANKED_LEAGUES.findIndex((l) => l.id === leagueId);
+        if (idx < 0) return;
+        const lg = RANKED_LEAGUES[idx];
+        const req = getLeagueRewardReqPr(idx);
+        if (rankedState.peakTotalPr < req || rankedState.claimedRewards.includes(lg.id)) return;
+        rankedState.claimedRewards.push(lg.id);
+        rankedState.updatedAtMs = Date.now();
+        saveRankedState();
+        if (lg.rewardPts > 0 && typeof _gameBridge.awardRankedOnlinePoints === "function") {
+          _gameBridge.awardRankedOnlinePoints(lg.rewardPts);
+        }
+        if (typeof _gameBridge.syncGameProgressToCloud === "function") {
+          try { _gameBridge.syncGameProgressToCloud(); } catch (e) {}
+        }
+        refreshRankedUI();
+        if (typeof _gameBridge.playSfx === "function") _gameBridge.playSfx("reward");
+        if (typeof _gameBridge.openShopBoxSession === "function") {
+          _gameBridge.openShopBoxSession(lg.rewardBox, false);
+        }
+      }
+
+      function syncRoadEdgePadding(scrollEl) {
+        const innerEl = document.getElementById("rankedRoadInner");
+        if (!scrollEl || !innerEl || scrollEl.clientWidth <= 0) return;
+        const firstCol = innerEl.querySelector(".ranked-road-col");
+        const measuredW = firstCol ? firstCol.getBoundingClientRect().width : 0;
+        const fallbackW = Math.min(290, Math.max(238, Math.round(window.innerWidth * 0.72)));
+        const colW = measuredW >= 180 ? measuredW : fallbackW;
+        const pad = Math.max(16, Math.round((scrollEl.clientWidth - colW) / 2));
+        innerEl.style.setProperty("--road-pad", `${pad}px`);
+      }
+
+      function scrollRoadToCurrentLeague(instant = false) {
+        const scrollEl = document.getElementById("rankedRoadScroll");
+        if (!scrollEl || scrollEl.clientWidth <= 0) return;
+        syncRoadEdgePadding(scrollEl);
+        const curCol = scrollEl.querySelector(".ranked-road-col.is-current");
+        if (!curCol) return;
+        const left = curCol.offsetLeft - (scrollEl.clientWidth - curCol.offsetWidth) / 2;
+        scrollEl.scrollTo({ left: Math.max(0, left), behavior: instant ? "auto" : "smooth" });
+      }
+
+      window.addEventListener("resize", () => {
+        const hub = document.getElementById("phaseRanked");
+        if (hub && hub.classList.contains("active")) {
+          const scrollEl = document.getElementById("rankedRoadScroll");
+          if (scrollEl) syncRoadEdgePadding(scrollEl);
+        }
+      });
+
+      function refreshRankedUI() {
+        const info = getRankInfo(rankedState.totalPr);
+        const en = isEn();
+        const timersStr = `${info.bracket.rounds.map(formatTimerPair).join(" · ")}s`;
+        const readyCount = countReadyLeagueRewards();
+
+        // Home Ranked card & side chips
+        const homeCard = document.getElementById("homeRankedHeroCard");
+        if (homeCard) {
+          applyLeagueThemeVars(homeCard, info.league);
+          homeCard.classList.toggle("is-immortale-card", Boolean(info.league.immortal));
+        }
+        const setT = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+        setT("homeRankedTierChipVal", info.shortCode);
+        setT("homeRankedPrChipVal", info.isImmortal ? String(info.totalPr) : String(info.tierPr));
+        setT("homeRankedStreakChipVal", String(rankedState.currentStreak));
+        setT("homeRankedBracketLabel", en ? info.bracket.shortEn : info.bracket.shortIt);
+        setT("homeRankedHeroTitle", info.title);
+        setT("homeRankedHeroSub", info.isImmortal ? `${info.totalPr} PR` : `${info.tierPr} / 100 PR`);
+        setT("homeRankedHeroTimers", timersStr);
+        setT("modePickRankedRankLabel", info.title);
+        const rewardBadge = document.getElementById("homeRankedRewardReadyBadge");
+        if (rewardBadge) {
+          rewardBadge.textContent = `🎁 ${readyCount}`;
+          rewardBadge.classList.toggle("hidden", readyCount <= 0);
+        }
+        const shieldNote = document.getElementById("homeRankedShieldNote");
+        if (shieldNote) {
+          shieldNote.textContent = en ? "Shield" : "Scudo";
+          shieldNote.classList.toggle("hidden", rankedState.shieldMatches <= 0);
+        }
+        const homeCrest = document.getElementById("homeRankedHeroCrest");
+        if (homeCrest) homeCrest.innerHTML = buildCrestSvg(info.league, 96, info.tier);
+        const homeFill = document.getElementById("homeRankedHeroPrFill");
+        if (homeFill) {
+          homeFill.style.width = `${info.pct}%`;
+          homeFill.style.background = info.league.bar;
+        }
+
+        // Top HUD Ranked
+        setT("hudRankedBackHomeLabel", "Home");
+        setT("hudRankedRankText", info.title);
+        setT("hudRankedPrText", info.isImmortal ? `${info.totalPr} PR` : `${info.tierPr}/100`);
+        setT("hudRankedRoadmapLabel", en ? "Leagues" : "Leghe");
+
+        // Hub Ranked theme
+        const hubPhase = document.getElementById("phaseRanked");
+        if (hubPhase) applyLeagueThemeVars(hubPhase, info.league);
+        setT("rankedStatMatchesLbl", en ? "Matches" : "Manche");
+        setT("rankedStatPerfectLbl", "3/3");
+        setT("rankedStatWinsLbl", en ? "Rnd Won" : "Round V");
+        setT("rankedStatPeakLbl", en ? "Peak PR" : "Record");
+        setT("rankedStatMatchesVal", rankedState.matches.toLocaleString(en ? "en-US" : "it-IT"));
+        setT("rankedStatPerfectVal", rankedState.perfectManches.toLocaleString(en ? "en-US" : "it-IT"));
+        setT("rankedStatWinsVal", rankedState.roundsWon.toLocaleString(en ? "en-US" : "it-IT"));
+        setT("rankedStatPeakVal", rankedState.peakTotalPr.toLocaleString(en ? "en-US" : "it-IT"));
+        setT("rankedStartMancheBtn", en ? "Play Ranked Match" : "Gioca Manche Ranked");
+        setT("rankedRoadmapSub", en ? "Scroll divisions I, II, III & reward Boxes" : "Scorri per vedere divisioni I, II, III e Box premio");
+        setT("rankedRoadmapCount", en ? "11 Leagues · 31 ranks" : "11 Leghe · 31 gradi");
+        setT("rankedScoringTitle", en ? "PR Points: gain & loss" : "Punti PR: guadagni e perdite");
+        setT("rankedScoringGoalChip", en ? "≥ 85% / round" : "≥ 85% / round");
+        setT("rankedShieldRuleNote", en
+          ? "Demotion shield: reaching a new league gives 1 protected match against dropping down."
+          : "Scudo retrocessione: appena sali in una nuova lega hai 1 manche protetta contro la discesa.");
+        setT("rankedTimersTitle", en ? "Your tier timers" : "Tempi della tua fascia");
+        setT("rankedTimersGoal", en ? "≥ 85% / round" : "≥ 85% / round");
+        setT("rankedScoringHint", en
+          ? "Base: 5/40 · 4/30 · 3/20 · Advanced: 4/34 · 3/24 · 2/14 · Extreme: 3/27 · 2/17 · 1/7"
+          : "Base: 5/40 · 4/30 · 3/20 · Avanzata: 4/34 · 3/24 · 2/14 · Estrema: 3/27 · 2/17 · 1/7");
+
+        // Top Brawl Stars-style Rank Carousel (all 31 divisions I, II, III + progress bar + Box rewards)
+        const roadInner = document.getElementById("rankedRoadInner");
+        if (roadInner) {
+          const romans = ["I", "II", "III"];
+          const rewardByPr = new Map();
+          RANKED_LEAGUES.forEach((lg, idx) => {
+            rewardByPr.set(getLeagueRewardReqPr(idx), lg);
+          });
+
+          const divisions = [];
+          RANKED_LEAGUES.forEach((lg, leagueIdx) => {
+            const basePr = LEAGUE_STARTS[leagueIdx];
+            const isImm = lg.tiers === 1;
+            const totalTiers = isImm ? 1 : lg.tiers;
+            for (let t = 1; t <= totalTiers; t++) {
+              const startPr = basePr + (t - 1) * PR_PER_TIER;
+              const lgName = en ? lg.nameEn : lg.name;
+              divisions.push({
+                league: lg,
+                leagueIdx,
+                tier: t,
+                isImm,
+                startPr,
+                title: isImm ? lgName : `${lgName} ${romans[t - 1]}`,
+                bracket: RANKED_BRACKETS[lg.bracket] || RANKED_BRACKETS.base,
+                rewardLeague: rewardByPr.get(startPr) || null
+              });
+            }
+          });
+
+          const fillPct = Math.max(0, Math.min(100, (rankedState.totalPr / Math.max(1, IMMORTALE_START_PR)) * 100));
+
+          const colsHtml = divisions.map((div) => {
+            const lg = div.league;
+            const isCur = div.leagueIdx === info.leagueIdx && (div.isImm || div.tier === info.tier);
+            const isReached = rankedState.peakTotalPr >= div.startPr || rankedState.totalPr >= div.startPr;
+            const stateCls = isCur ? "is-current" : (isReached ? "is-unlocked" : "is-locked");
+            const nodeChar = isCur ? "★" : (isReached ? "✓" : "");
+            const bracketShort = en ? div.bracket.shortEn : div.bracket.shortIt;
+            const divTimers = `${div.bracket.rounds.map(formatTimerPair).join(" · ")}s`;
+            const titleStyle = lg.immortal
+              ? `style="background:linear-gradient(90deg,#ff4d6d,#ffbe0b,#00f5d4,#38bdf8,#c084fc);-webkit-background-clip:text;background-clip:text;color:transparent;"`
+              : "";
+
+            let cardStatusTag = "";
+            let cardSubHtml = "";
+            let cardBottomHtml = "";
+
+            if (isCur) {
+              cardStatusTag = `<span class="font-black text-emerald-300">${en ? "YOUR RANK" : "IL TUO RANGO"}</span>`;
+              const subTxt = div.isImm
+                ? (en ? `${info.totalPr} total PR` : `${info.totalPr} PR totali`)
+                : (en ? `${info.tierPr} / 100 PR to ${info.nextTitle}` : `${info.tierPr} / 100 PR per ${info.nextTitle}`);
+              cardSubHtml = `<p class="font-mono-code text-[10.5px] font-bold text-amber-200/95 mt-1 tabular-nums truncate">${subTxt}</p>`;
+              const shieldHtml = rankedState.shieldMatches > 0
+                ? `<div class="font-mono-code text-[9.5px] font-bold text-sky-300 mt-1 truncate">${en ? "Shield active (1 match)" : "Scudo attivo (1 manche)"}</div>`
+                : `<div class="font-mono-code text-[9.5px] font-bold text-zinc-400 mt-1 tabular-nums">${divTimers}</div>`;
+              cardBottomHtml = `
+                <div class="w-full max-w-[214px]">
+                  <div class="ranked-pr-track !h-2.5">
+                    <div class="ranked-pr-fill" style="width:${info.pct}%; background:${lg.bar};"></div>
+                  </div>
+                  ${shieldHtml}
+                </div>`;
+            } else if (isReached) {
+              cardStatusTag = `<span class="font-bold text-emerald-300/90">${en ? "UNLOCKED ✓" : "SBLOCCATO ✓"}</span>`;
+              cardSubHtml = `<p class="font-mono-code text-[10.5px] font-bold text-zinc-300/90 mt-1 tabular-nums">${div.startPr}${div.isImm ? "+" : ""} PR</p>`;
+              cardBottomHtml = `
+                <div class="w-full max-w-[214px]">
+                  <div class="ranked-pr-track !h-2">
+                    <div class="ranked-pr-fill" style="width:100%; background:${lg.bar};"></div>
+                  </div>
+                  <div class="font-mono-code text-[9.5px] font-bold text-zinc-400 mt-1 tabular-nums">${divTimers}</div>
+                </div>`;
+            } else {
+              cardStatusTag = `<span class="inline-flex items-center gap-1 font-bold text-zinc-300/85"><svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>${en ? "LOCKED" : "BLOCCATO"}</span>`;
+              cardSubHtml = `<p class="font-mono-code text-[10.5px] font-bold text-zinc-300/80 mt-1 tabular-nums">${en ? `Reach ${div.startPr} PR` : `Sblocchi a ${div.startPr} PR`}</p>`;
+              cardBottomHtml = `
+                <div class="w-full max-w-[214px]">
+                  <div class="ranked-pr-track !h-2">
+                    <div class="ranked-pr-fill" style="width:0%; background:${lg.bar};"></div>
+                  </div>
+                  <div class="font-mono-code text-[9.5px] font-bold text-zinc-400 mt-1 tabular-nums">${divTimers}</div>
+                </div>`;
+            }
+
+            let rewardFooterHtml = "";
+            if (div.rewardLeague) {
+              const rLg = div.rewardLeague;
+              const reqPr = div.startPr;
+              const isRewardReached = rankedState.peakTotalPr >= reqPr;
+              const isClaimed = rankedState.claimedRewards.includes(rLg.id);
+              const isReady = isRewardReached && !isClaimed;
+              const bs = REWARD_BOX_STYLE[rLg.rewardBox] || REWARD_BOX_STYLE.rare;
+              const boxLabel = en ? bs.labelEn : bs.labelIt;
+              const rewardAction = isClaimed
+                ? (en ? "Claimed ✓" : "Presa ✓")
+                : (isReady ? (en ? "Claim!" : "Riscatta!") : `${reqPr} PR`);
+              const boxTag = isReady ? "button" : "div";
+              const boxAttrs = isReady ? `type="button" data-claim-ranked-reward="${rLg.id}"` : "";
+              rewardFooterHtml = `
+                <div class="ranked-road-stem"></div>
+                <${boxTag} ${boxAttrs} class="ranked-reward-box ${isClaimed ? "is-claimed" : (isReady ? "is-ready" : "is-locked")}" style="--box-border:${bs.border}; --box-bg:${bs.bg}; --box-glow:${bs.glow};">
+                  ${buildMiniBoxSvg(rLg.rewardBox)}
+                  <div class="font-mono-code text-[9.5px] font-black leading-tight truncate max-w-full" style="color:${bs.color};">${boxLabel}</div>
+                  <div class="font-mono-code text-[9px] font-bold text-zinc-200/90 tabular-nums">+${rLg.rewardPts} ⚡</div>
+                  <div class="font-mono-code text-[9.5px] font-black mt-0.5 ${isReady ? "text-amber-300" : (isClaimed ? "text-emerald-300" : "text-zinc-400")}">${rewardAction}</div>
+                </${boxTag}>`;
+            } else {
+              rewardFooterHtml = `
+                <div class="ranked-road-stem ranked-road-stem--short"></div>
+                <div class="ranked-road-tick-pill">${div.startPr} PR</div>`;
+            }
+
+            return `
+              <div class="ranked-road-col ${stateCls}" style="--rk-glow:${lg.glow}; --rk-border:${lg.border}; --rk-row-border:${lg.border}; --rk-row-bg:${lg.glow}; --rk-node-bg:${lg.c2};">
+                <div class="ranked-hub-card ranked-road-card${lg.immortal ? " is-immortale-card" : ""}">
+                  <div class="w-full flex items-center justify-between gap-2 text-[9.5px] font-mono-code relative z-10">
+                    ${cardStatusTag}
+                    <span class="font-black truncate" style="color:${lg.immortal ? "#fef08a" : lg.c3};">${bracketShort}</span>
+                  </div>
+                  <div class="ranked-road-crest-slot relative z-10">
+                    ${buildCrestSvg(lg, 114, div.tier)}
+                  </div>
+                  <div class="w-full min-w-0 relative z-10">
+                    <h2 class="text-[24px] font-black tracking-tight text-white leading-none truncate" ${titleStyle}>${div.title}</h2>
+                    ${cardSubHtml}
+                  </div>
+                  <div class="w-full flex flex-col items-center relative z-10">
+                    ${cardBottomHtml}
+                  </div>
+                </div>
+                <div class="ranked-road-node">${nodeChar}</div>
+                ${rewardFooterHtml}
+              </div>`;
+          }).join("");
+
+          roadInner.innerHTML = `
+            <div class="ranked-road-track-line" aria-hidden="true">
+              <div class="ranked-road-track-fill" style="width:${fillPct.toFixed(2)}%;"></div>
+            </div>
+            ${colsHtml}
+          `;
+
+          roadInner.querySelectorAll("[data-claim-ranked-reward]").forEach((btn) => {
+            btn.addEventListener("click", () => claimRankedLeagueReward(btn.dataset.claimRankedReward));
+          });
+
+          const scrollEl = document.getElementById("rankedRoadScroll");
+          if (scrollEl) syncRoadEdgePadding(scrollEl);
+        }
+
+        // PR Breakdown table
+        const prList = document.getElementById("rankedPrBreakdownList");
+        if (prList) {
+          const rows = [
+            { label: en ? "3/3 passed (avg ≥ 95%)" : "3/3 superati (media ≥ 95%)", pr: "+50 PR", pts: "+15 ⚡", color: "#fde047" },
+            { label: en ? "3/3 passed" : "3/3 superati", pr: "+45 PR", pts: "+15 ⚡", color: "#6ee7b7" },
+            { label: en ? "2/3 passed" : "2/3 superati", pr: "+15 PR", pts: "+8 ⚡", color: "#34d399" },
+            { label: en ? "1/3 passed" : "1/3 superati", pr: "−10 PR", pts: "+3 ⚡", color: "#fdba74" },
+            { label: en ? "0/3 or forfeit" : "0/3 o abbandono", pr: "−25 PR", pts: "0 ⚡", color: "#fda4af" }
+          ];
+          prList.innerHTML = rows.map((r) => `
+            <div class="ranked-pr-row">
+              <span class="text-[11.5px] font-bold text-zinc-200 truncate">${r.label}</span>
+              <div class="flex items-center gap-2 shrink-0 font-mono-code tabular-nums">
+                <span class="text-[11px] font-black" style="color:${r.color};">${r.pr}</span>
+                <span class="text-[10px] font-bold text-purple-200/85">${r.pts}</span>
+              </div>
+            </div>
+          `).join("");
+        }
+
+        // Timers Grid
+        const tGrid = document.getElementById("rankedHubTimersGrid");
+        if (tGrid) {
+          tGrid.innerHTML = info.bracket.rounds.map((r, idx) => `
+            <div class="ranked-timer-cell">
+              <div class="font-mono-code text-[9px] font-bold text-zinc-400">Round ${idx + 1}</div>
+              <div class="font-mono-code text-base font-black text-white tabular-nums mt-0.5">${r.viewSec}s</div>
+              <div class="font-mono-code text-[9px] text-zinc-400">${en ? "view" : "visione"}</div>
+              <div class="w-full h-px bg-white/10 my-1.5"></div>
+              <div class="font-mono-code text-base font-black text-amber-200 tabular-nums">${r.buildSec}s</div>
+              <div class="font-mono-code text-[9px] text-amber-200/75">${en ? "build" : "creazione"}</div>
+            </div>
+          `).join("");
+        }
+
+        renderRankedAccountBadge();
+      }
+
+      // ===== MOTORE PARTITA 3 ROUND =====
+      let activeSession = null;
+      let rkTimerId = null;
+
+      function clearRkTimer() {
+        if (rkTimerId) { clearInterval(rkTimerId); rkTimerId = null; }
+      }
+
+      function rgbToHex(r, g, b) {
+        return `#${r.toString(16).padStart(2, "0")}${g.toString(16).padStart(2, "0")}${b.toString(16).padStart(2, "0")}`.toUpperCase();
+      }
+
+      function calcAccuracy(t, g) {
+        const dR = t.r - g.r, dG = t.g - g.g, dB = t.b - g.b;
+        const dist = Math.sqrt(dR * dR + dG * dG + dB * dB);
+        const maxDist = Math.sqrt(3 * 255 * 255);
+        return Math.max(0, Math.min(100, (1 - dist / maxDist) * 100));
+      }
+
+      function randomTargetColor() {
+        return {
+          r: Math.floor(Math.random() * 256),
+          g: Math.floor(Math.random() * 256),
+          b: Math.floor(Math.random() * 256)
+        };
+      }
+
+      function setRankedSubView(name) {
+        const map = {
+          memorize: "rankedMemorizeView",
+          guess: "rankedGuessView",
+          verdict: "rankedVerdictView",
+          result: "rankedResultView"
+        };
+        Object.entries(map).forEach(([k, id]) => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          el.classList.toggle("hidden", k !== name);
+          el.classList.toggle("flex", k === name);
+        });
+      }
+
+      function updateRankedHudDots() {
+        const dotsWrap = document.getElementById("rankedHudDots");
+        const roundLbl = document.getElementById("rankedHudRoundLabel");
+        if (!activeSession) return;
+        const rNum = Math.min(3, activeSession.roundIdx + 1);
+        if (roundLbl) roundLbl.textContent = `R${rNum} / 3`;
+        if (dotsWrap) {
+          const dots = dotsWrap.querySelectorAll(".ranked-round-dot");
+          dots.forEach((dot, i) => {
+            dot.classList.remove("is-current", "is-pass", "is-fail");
+            if (i < activeSession.results.length) {
+              dot.classList.add(activeSession.results[i].passed ? "is-pass" : "is-fail");
+            } else if (i === activeSession.roundIdx && !activeSession.finished) {
+              dot.classList.add("is-current");
+            }
+          });
+        }
+      }
+
+      function applyRankedSliderColor(r, g, b) {
+        const rr = Math.max(0, Math.min(255, Math.round(r)));
+        const gg = Math.max(0, Math.min(255, Math.round(g)));
+        const bb = Math.max(0, Math.min(255, Math.round(b)));
+        const preview = document.getElementById("rankedLivePreview");
+        const hexEl = document.getElementById("rankedLiveHex");
+        const rgbEl = document.getElementById("rankedLiveRgb");
+        if (preview) preview.style.background = `rgb(${rr}, ${gg}, ${bb})`;
+        if (hexEl) hexEl.textContent = rgbToHex(rr, gg, bb);
+        if (rgbEl) rgbEl.textContent = `${rr}, ${gg}, ${bb}`;
+
+        const syncCh = (ch, val) => {
+          const sl = document.getElementById(`rankedRange${ch}`);
+          const nm = document.getElementById(`rankedNum${ch}`);
+          if (sl && Number(sl.value) !== val) sl.value = String(val);
+          if (nm && Number(nm.value) !== val) nm.value = String(val);
+        };
+        syncCh("R", rr); syncCh("G", gg); syncCh("B", bb);
+        const rSl = document.getElementById("rankedRangeR");
+        const gSl = document.getElementById("rankedRangeG");
+        const bSl = document.getElementById("rankedRangeB");
+        if (rSl) rSl.style.background = `linear-gradient(90deg, rgb(0,${gg},${bb}), rgb(255,${gg},${bb}))`;
+        if (gSl) gSl.style.background = `linear-gradient(90deg, rgb(${rr},0,${bb}), rgb(${rr},255,${bb}))`;
+        if (bSl) bSl.style.background = `linear-gradient(90deg, rgb(${rr},${gg},0), rgb(${rr},${gg},255))`;
+      }
+
+      function getCurrentSliderRgb() {
+        return {
+          r: Math.max(0, Math.min(255, Math.round(Number(document.getElementById("rankedRangeR")?.value) || 128))),
+          g: Math.max(0, Math.min(255, Math.round(Number(document.getElementById("rankedRangeG")?.value) || 128))),
+          b: Math.max(0, Math.min(255, Math.round(Number(document.getElementById("rankedRangeB")?.value) || 128)))
+        };
+      }
+
+      function startRankedRound() {
+        if (!activeSession) return;
+        clearRkTimer();
+        const en = isEn();
+        const rIdx = activeSession.roundIdx;
+        const rCfg = activeSession.bracket.rounds[rIdx];
+        const targetColor = randomTargetColor();
+        activeSession.currentTarget = targetColor;
+        activeSession.roundSubmitted = false;
+
+        updateRankedHudDots();
+        const swatch = document.getElementById("rankedTargetSwatch");
+        if (swatch) swatch.style.background = `rgb(${targetColor.r}, ${targetColor.g}, ${targetColor.b})`;
+        const memTitle = document.getElementById("rankedMemRoundTitle");
+        if (memTitle) memTitle.textContent = en ? `Round ${rIdx + 1} of 3 · Memorize` : `Round ${rIdx + 1} di 3 · Memorizza`;
+        const memSub = document.getElementById("rankedMemSub");
+        if (memSub) memSub.textContent = en ? `Target: at least 85.0% accuracy · ${rCfg.buildSec}s to build` : `Obiettivo: almeno 85.0% di precisione · ${rCfg.buildSec}s per crearlo`;
+        const memFill = document.getElementById("rankedMemTimerFill");
+        const memCount = document.getElementById("rankedMemCountdown");
+        const hudTimer = document.getElementById("rankedHudTimerVal");
+        if (memFill) memFill.style.width = "100%";
+        if (memCount) memCount.textContent = `${rCfg.viewSec.toFixed(1)}s`;
+        if (hudTimer) hudTimer.textContent = `${rCfg.viewSec.toFixed(1)}s`;
+
+        setRankedSubView("memorize");
+        if (typeof _gameBridge.playSfx === "function") _gameBridge.playSfx("play");
+
+        const durationMs = rCfg.viewSec * 1000;
+        const startedAt = performance.now();
+        rkTimerId = setInterval(() => {
+          const left = Math.max(0, durationMs - (performance.now() - startedAt));
+          const txt = `${(left / 1000).toFixed(1)}s`;
+          if (memFill) memFill.style.width = `${(left / durationMs) * 100}%`;
+          if (memCount) memCount.textContent = txt;
+          if (hudTimer) hudTimer.textContent = txt;
+          if (left <= 0) {
+            clearRkTimer();
+            startRankedGuessPhase();
+          }
+        }, 50);
+      }
+
+      function startRankedGuessPhase() {
+        if (!activeSession) return;
+        clearRkTimer();
+        const en = isEn();
+        const rIdx = activeSession.roundIdx;
+        const rCfg = activeSession.bracket.rounds[rIdx];
+        applyRankedSliderColor(128, 128, 128);
+        const gTitle = document.getElementById("rankedGuessRoundTitle");
+        if (gTitle) gTitle.textContent = en ? `Round ${rIdx + 1} of 3 · Build` : `Round ${rIdx + 1} di 3 · Ricrea`;
+        const subBtn = document.getElementById("rankedSubmitGuessBtn");
+        if (subBtn) subBtn.textContent = en ? "Confirm Color" : "Conferma Colore";
+        const gFill = document.getElementById("rankedGuessTimerFill");
+        const gCount = document.getElementById("rankedGuessCountdown");
+        const hudTimer = document.getElementById("rankedHudTimerVal");
+        if (gFill) {
+          gFill.style.width = "100%";
+          gFill.style.background = "linear-gradient(90deg, #10b981, #fbbf24)";
+        }
+        if (gCount) gCount.textContent = `${rCfg.buildSec.toFixed(1)}s`;
+        if (hudTimer) hudTimer.textContent = `${rCfg.buildSec.toFixed(1)}s`;
+        if (typeof _gameBridge.playSfx === "function") _gameBridge.playSfx("memorizeEnd");
+
+        setRankedSubView("guess");
+
+        const durationMs = rCfg.buildSec * 1000;
+        const startedAt = performance.now();
+        rkTimerId = setInterval(() => {
+          const left = Math.max(0, durationMs - (performance.now() - startedAt));
+          const txt = `${(left / 1000).toFixed(1)}s`;
+          const pct = (left / durationMs) * 100;
+          if (gFill) {
+            gFill.style.width = `${pct}%`;
+            if (left <= 5000) gFill.style.background = "linear-gradient(90deg, #f43f5e, #fb923c)";
+          }
+          if (gCount) gCount.textContent = txt;
+          if (hudTimer) hudTimer.textContent = txt;
+          if (left <= 0) {
+            clearRkTimer();
+            submitRankedRoundGuess();
+          }
+        }, 50);
+      }
+
+      function submitRankedRoundGuess() {
+        if (!activeSession || activeSession.roundSubmitted) return;
+        activeSession.roundSubmitted = true;
+        clearRkTimer();
+        const target = activeSession.currentTarget;
+        const guess = getCurrentSliderRgb();
+        const acc = calcAccuracy(target, guess);
+        const passed = acc >= PASS_ACCURACY;
+        activeSession.results.push({ target, guess, acc, passed });
+        updateRankedHudDots();
+
+        const en = isEn();
+        const rNum = activeSession.roundIdx + 1;
+        const tag = document.getElementById("rankedVerdictRoundTag");
+        if (tag) tag.textContent = en ? `Round ${rNum} of 3` : `Round ${rNum} di 3`;
+        const badge = document.getElementById("rankedVerdictBadge");
+        if (badge) {
+          badge.classList.toggle("is-pass", passed);
+          badge.classList.toggle("is-fail", !passed);
+          badge.textContent = passed ? (en ? "PASSED" : "SUPERATO") : (en ? "MISSED" : "MANCATO");
+        }
+        const pctEl = document.getElementById("rankedVerdictPct");
+        if (pctEl) {
+          pctEl.textContent = `${acc.toFixed(1)}%`;
+          pctEl.style.color = passed ? "#a7f3d0" : "#fecdd3";
+        }
+        const noteEl = document.getElementById("rankedVerdictGoalNote");
+        if (noteEl) noteEl.textContent = en ? "Required threshold: ≥ 85.0%" : "Soglia richiesta: ≥ 85.0%";
+        const tLbl = document.getElementById("rankedVerdictTargetLbl");
+        const gLbl = document.getElementById("rankedVerdictGuessLbl");
+        if (tLbl) tLbl.textContent = en ? "Original" : "Originale";
+        if (gLbl) gLbl.textContent = en ? "Yours" : "Il tuo";
+        const tSw = document.getElementById("rankedVerdictTargetSwatch");
+        const gSw = document.getElementById("rankedVerdictGuessSwatch");
+        if (tSw) tSw.style.background = `rgb(${target.r}, ${target.g}, ${target.b})`;
+        if (gSw) gSw.style.background = `rgb(${guess.r}, ${guess.g}, ${guess.b})`;
+        const tHx = document.getElementById("rankedVerdictTargetHex");
+        const gHx = document.getElementById("rankedVerdictGuessHex");
+        if (tHx) tHx.textContent = rgbToHex(target.r, target.g, target.b);
+        if (gHx) gHx.textContent = rgbToHex(guess.r, guess.g, guess.b);
+        const nxtBtn = document.getElementById("rankedNextRoundBtn");
+        if (nxtBtn) {
+          nxtBtn.textContent = rNum < 3
+            ? (en ? "Next Round" : "Prossimo Round")
+            : (en ? "See Final Result" : "Vedi Risultato Finale");
+        }
+
+        if (typeof _gameBridge.playSfx === "function") {
+          _gameBridge.playSfx(acc >= 99.5 ? "perfect" : (passed ? "win" : "miss"));
+        }
+        setRankedSubView("verdict");
+      }
+
+      function finalizeRankedManche(forfeited = false) {
+        if (!activeSession || activeSession.finished) return;
+        activeSession.finished = true;
+        clearRkTimer();
+
+        const beforeInfo = getRankInfo(rankedState.totalPr);
+        const results = activeSession.results;
+        const wins = forfeited ? 0 : results.filter((x) => x.passed).length;
+        const avgAcc = results.length > 0 ? results.reduce((s, x) => s + x.acc, 0) / results.length : 0;
+
+        let prDelta = -25;
+        let ptsBase = 0;
+        if (wins === 3) {
+          prDelta = avgAcc >= 95.0 ? 50 : 45;
+          ptsBase = 15;
+        } else if (wins === 2) {
+          prDelta = 15;
+          ptsBase = 8;
+        } else if (wins === 1) {
+          prDelta = -10;
+          ptsBase = 3;
+        }
+
+        let usedShield = false;
+        let nextTotalPr = rankedState.totalPr + prDelta;
+        if (prDelta < 0) {
+          if (rankedState.shieldMatches > 0 && nextTotalPr < beforeInfo.leagueStartPr) {
+            nextTotalPr = beforeInfo.leagueStartPr;
+            rankedState.shieldMatches = Math.max(0, rankedState.shieldMatches - 1);
+            usedShield = true;
+          } else {
+            nextTotalPr = Math.max(0, nextTotalPr);
+          }
+        }
+        const effectiveDelta = nextTotalPr - rankedState.totalPr;
+        rankedState.totalPr = nextTotalPr;
+        if (nextTotalPr > rankedState.peakTotalPr) rankedState.peakTotalPr = nextTotalPr;
+
+        rankedState.matches += 1;
+        rankedState.roundsWon += wins;
+        if (wins >= 2) {
+          rankedState.currentStreak += 1;
+          if (rankedState.currentStreak > rankedState.bestStreak) rankedState.bestStreak = rankedState.currentStreak;
+        } else {
+          rankedState.currentStreak = 0;
+        }
+        if (wins === 3) rankedState.perfectManches += 1;
+
+        const afterInfo = getRankInfo(rankedState.totalPr);
+        let promoBonusPts = 0;
+        let promotedLeague = false;
+        if (afterInfo.leagueIdx > beforeInfo.leagueIdx) {
+          promotedLeague = true;
+          rankedState.shieldMatches = 1;
+          if (!rankedState.promotedLeagues.includes(afterInfo.league.id)) {
+            rankedState.promotedLeagues.push(afterInfo.league.id);
+            promoBonusPts = 60;
+          }
+        }
+        rankedState.updatedAtMs = Date.now();
+        saveRankedState();
+
+        const totalPtsEarned = forfeited ? 0 : (ptsBase + promoBonusPts);
+        if (totalPtsEarned > 0 && typeof _gameBridge.awardRankedOnlinePoints === "function") {
+          _gameBridge.awardRankedOnlinePoints(totalPtsEarned);
+        }
+        if (typeof _gameBridge.syncGameProgressToCloud === "function") {
+          try { _gameBridge.syncGameProgressToCloud(); } catch (e) {}
+        }
+
+        // Popola UI risultato finale
+        const en = isEn();
+        const playPhase = document.getElementById("phaseRankedPlay");
+        if (playPhase) applyLeagueThemeVars(playPhase, afterInfo.league);
+        const resCard = document.getElementById("rankedResultHeroCard");
+        if (resCard) {
+          applyLeagueThemeVars(resCard, afterInfo.league);
+          resCard.classList.toggle("is-immortale-card", Boolean(afterInfo.league.immortal));
+        }
+        const crestEl = document.getElementById("rankedResultCrest");
+        if (crestEl) crestEl.innerHTML = buildCrestSvg(afterInfo.league, 110, afterInfo.tier);
+
+        const hl = document.getElementById("rankedResultHeadline");
+        if (hl) {
+          hl.textContent = forfeited
+            ? (en ? "Match Forfeited" : "Manche Abbandonata")
+            : (wins === 3 ? (en ? "Perfect 3/3!" : "Manche Perfetta!") : (wins === 2 ? (en ? "Great Match!" : "Ottima Manche!") : (en ? "Keep Climbing" : "Riprova!")));
+        }
+        const sub = document.getElementById("rankedResultSub");
+        if (sub) {
+          sub.textContent = forfeited
+            ? (en ? "Exited early · counted as 0/3" : "Uscito prima della fine · vale 0/3")
+            : (en ? `${wins} / 3 rounds passed · Avg ${avgAcc.toFixed(1)}%` : `${wins} / 3 round superati · Media ${avgAcc.toFixed(1)}%`);
+        }
+        const deltaEl = document.getElementById("rankedResultPrDelta");
+        if (deltaEl) {
+          deltaEl.textContent = `${effectiveDelta >= 0 ? "+" : ""}${effectiveDelta} PR`;
+          deltaEl.style.color = effectiveDelta > 0 ? "#6ee7b7" : (effectiveDelta === 0 ? "#fde68a" : "#fda4af");
+        }
+        const ptsEl = document.getElementById("rankedResultPtsEarned");
+        if (ptsEl) {
+          ptsEl.textContent = `· +${totalPtsEarned} ⚡`;
+          ptsEl.classList.toggle("hidden", totalPtsEarned <= 0);
+        }
+        const promoBanner = document.getElementById("rankedResultPromoBanner");
+        if (promoBanner) {
+          if (afterInfo.title !== beforeInfo.title && effectiveDelta > 0) {
+            promoBanner.textContent = promotedLeague
+              ? (en ? `New League! Promoted to ${afterInfo.title}${promoBonusPts > 0 ? ` (+${promoBonusPts} ⚡)` : ""}` : `Nuova Lega! Promosso a ${afterInfo.title}${promoBonusPts > 0 ? ` (+${promoBonusPts} ⚡)` : ""}`)
+              : (en ? `Promoted to ${afterInfo.title}!` : `Promosso a ${afterInfo.title}!`);
+            promoBanner.classList.remove("hidden");
+          } else if (usedShield) {
+            promoBanner.textContent = en ? "Demotion shield saved your league!" : "Lo scudo ti ha salvato dalla retrocessione!";
+            promoBanner.classList.remove("hidden");
+          } else if (afterInfo.title !== beforeInfo.title && effectiveDelta < 0) {
+            promoBanner.textContent = en ? `Moved down to ${afterInfo.title}` : `Sceso a ${afterInfo.title}`;
+            promoBanner.classList.remove("hidden");
+          } else {
+            promoBanner.classList.add("hidden");
+          }
+        }
+
+        const rLbl = document.getElementById("rankedResultRankLabel");
+        const rRat = document.getElementById("rankedResultPrRatio");
+        const rFill = document.getElementById("rankedResultPrFill");
+        if (rLbl) rLbl.textContent = afterInfo.title;
+        if (rRat) rRat.textContent = afterInfo.isImmortal ? `${afterInfo.totalPr} PR` : `${afterInfo.tierPr} / 100 PR`;
+        if (rFill) {
+          rFill.style.width = `${afterInfo.pct}%`;
+          rFill.style.background = afterInfo.league.bar;
+        }
+
+        const rGrid = document.getElementById("rankedResultRoundsGrid");
+        if (rGrid) {
+          rGrid.innerHTML = [0, 1, 2].map((i) => {
+            const item = results[i];
+            if (!item) {
+              return `<div class="ranked-panel p-2.5 text-center space-y-1.5 opacity-60">
+                <div class="font-mono-code text-[9.5px] font-bold text-zinc-400">R${i + 1}</div>
+                <div class="h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center font-mono-code text-xs text-rose-300">—</div>
+                <div class="font-mono-code text-[10px] font-black text-rose-300">✗</div>
+              </div>`;
+            }
+            return `<div class="ranked-panel p-2.5 text-center space-y-1.5">
+              <div class="font-mono-code text-[9.5px] font-bold text-zinc-400">R${i + 1}</div>
+              <div class="grid grid-cols-2 gap-1 h-10 rounded-xl overflow-hidden border border-white/15">
+                <div style="background:rgb(${item.target.r},${item.target.g},${item.target.b});"></div>
+                <div style="background:rgb(${item.guess.r},${item.guess.g},${item.guess.b});"></div>
+              </div>
+              <div class="font-mono-code text-[11px] font-black tabular-nums ${item.passed ? "text-emerald-300" : "text-rose-300"}">${item.acc.toFixed(1)}% ${item.passed ? "✓" : "✗"}</div>
+            </div>`;
+          }).join("");
+        }
+
+        const backBtn = document.getElementById("rankedResultBackHubBtn");
+        const againBtn = document.getElementById("rankedResultPlayAgainBtn");
+        if (backBtn) backBtn.textContent = en ? "Ranked Hub" : "Hub Ranked";
+        if (againBtn) againBtn.textContent = en ? "Play Again" : "Nuova Manche";
+        const hudTimer = document.getElementById("rankedHudTimerVal");
+        if (hudTimer) hudTimer.textContent = en ? "END" : "FINE";
+
+        refreshRankedUI();
+        if (typeof _gameBridge.playSfx === "function") {
+          _gameBridge.playSfx(promotedLeague ? "reward" : (wins >= 2 ? "win" : "miss"));
+        }
+        setRankedSubView("result");
+      }
+
+      function startRankedManche() {
+        const info = getRankInfo(rankedState.totalPr);
+        activeSession = {
+          bracket: info.bracket,
+          league: info.league,
+          roundIdx: 0,
+          results: [],
+          currentTarget: null,
+          roundSubmitted: false,
+          finished: false
+        };
+        const playPhase = document.getElementById("phaseRankedPlay");
+        if (playPhase) applyLeagueThemeVars(playPhase, info.league);
+        if (typeof _gameBridge.showPhase === "function") _gameBridge.showPhase("phaseRankedPlay");
+        startRankedRound();
+      }
+
+      function openRankedHub(originEl = null) {
+        if (originEl && typeof _gameBridge.primePortalOrigin === "function") {
+          _gameBridge.primePortalOrigin(originEl, "phaseRanked");
+        }
+        refreshRankedUI();
+        if (typeof _gameBridge.showPhase === "function") _gameBridge.showPhase("phaseRanked");
+        requestAnimationFrame(() => scrollRoadToCurrentLeague(true));
+        setTimeout(() => scrollRoadToCurrentLeague(false), 180);
+      }
+
+      // ===== LISTENERS RANKED =====
+      document.getElementById("homeRankedHeroCard")?.addEventListener("click", (e) => {
+        if (typeof _gameBridge.playSfx === "function") _gameBridge.playSfx("nav");
+        openRankedHub(e.currentTarget);
+      });
+      document.getElementById("homeRankedQuickOpenBtn")?.addEventListener("click", () => {
+        if (typeof _gameBridge.playSfx === "function") _gameBridge.playSfx("nav");
+        openRankedHub(document.getElementById("homeRankedHeroCard"));
+      });
+      ["homeRankedTierChipBtn", "homeRankedPrChipBtn", "homeRankedStreakChipBtn"].forEach((id) => {
+        document.getElementById(id)?.addEventListener("click", () => {
+          if (typeof _gameBridge.playSfx === "function") _gameBridge.playSfx("nav");
+          openRankedHub(document.getElementById("homeRankedHeroCard"));
+        });
+      });
+      document.getElementById("hudRankedBackHomeBtn")?.addEventListener("click", () => {
+        if (typeof _gameBridge.playSfx === "function") _gameBridge.playSfx("nav");
+        if (typeof _gameBridge.showPhase === "function") _gameBridge.showPhase("phaseStart");
+      });
+      document.getElementById("hudRankedRoadmapBtn")?.addEventListener("click", () => {
+        scrollRoadToCurrentLeague(false);
+      });
+      document.getElementById("rankedStartMancheBtn")?.addEventListener("click", () => startRankedManche());
+      document.getElementById("rankedSubmitGuessBtn")?.addEventListener("click", () => submitRankedRoundGuess());
+      document.getElementById("rankedNextRoundBtn")?.addEventListener("click", () => {
+        if (!activeSession) return;
+        if (activeSession.roundIdx < 2) {
+          activeSession.roundIdx += 1;
+          startRankedRound();
+        } else {
+          finalizeRankedManche(false);
+        }
+      });
+      document.getElementById("rankedResultBackHubBtn")?.addEventListener("click", () => {
+        activeSession = null;
+        openRankedHub();
+      });
+      document.getElementById("rankedResultPlayAgainBtn")?.addEventListener("click", () => startRankedManche());
+
+      // Exit & Quit modal
+      const quitModal = document.getElementById("rankedQuitModal");
+      document.getElementById("rankedHudExitBtn")?.addEventListener("click", () => {
+        if (!activeSession || activeSession.finished) {
+          clearRkTimer();
+          activeSession = null;
+          openRankedHub();
+          return;
+        }
+        const en = isEn();
+        const qt = document.getElementById("rankedQuitTitle");
+        const qd = document.getElementById("rankedQuitDesc");
+        const qc = document.getElementById("rankedQuitCancelBtn");
+        const qf = document.getElementById("rankedQuitConfirmBtn");
+        if (qt) qt.textContent = en ? "Forfeit this match?" : "Abbandonare la manche?";
+        if (qd) qd.textContent = en ? "Leaving now counts as 0/3 (−25 PR unless shielded)." : "Se esci adesso la manche conta come 0/3 (−25 PR, salvo scudo attivo).";
+        if (qc) qc.textContent = en ? "Keep playing" : "Continua";
+        if (qf) qf.textContent = en ? "Forfeit" : "Abbandona";
+        if (quitModal) quitModal.style.display = "flex";
+      });
+      document.getElementById("rankedQuitCancelBtn")?.addEventListener("click", () => {
+        if (quitModal) quitModal.style.display = "none";
+      });
+      document.getElementById("rankedQuitConfirmBtn")?.addEventListener("click", () => {
+        if (quitModal) quitModal.style.display = "none";
+        finalizeRankedManche(true);
+      });
+
+      // Slider & numeric inputs
+      ["R", "G", "B"].forEach((ch) => {
+        const sl = document.getElementById(`rankedRange${ch}`);
+        const nm = document.getElementById(`rankedNum${ch}`);
+        sl?.addEventListener("input", () => {
+          const cur = getCurrentSliderRgb();
+          applyRankedSliderColor(cur.r, cur.g, cur.b);
+        });
+        nm?.addEventListener("input", () => {
+          const v = Math.max(0, Math.min(255, Math.round(Number(nm.value) || 0)));
+          if (sl) sl.value = String(v);
+          const cur = getCurrentSliderRgb();
+          applyRankedSliderColor(cur.r, cur.g, cur.b);
+        });
+      });
+      document.querySelectorAll("[data-ranked-step]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const ch = btn.dataset.rankedStep;
+          const dir = Number(btn.dataset.rankedDir) || 0;
+          const sl = document.getElementById(`rankedRange${ch}`);
+          if (!sl) return;
+          sl.value = String(Math.max(0, Math.min(255, Number(sl.value) + dir)));
+          if (typeof _gameBridge.playSfx === "function") _gameBridge.playSfx("step");
+          const cur = getCurrentSliderRgb();
+          applyRankedSliderColor(cur.r, cur.g, cur.b);
+        });
+      });
+
+      // Bridge hooks
+      _gameBridge.refreshRankedUI = refreshRankedUI;
+      _gameBridge.renderRankedAccountBadge = renderRankedAccountBadge;
+      _gameBridge.startRankedManche = startRankedManche;
+      _gameBridge.openRankedHub = openRankedHub;
+      _gameBridge.getRankedSnapshot = () => ({
+        ...rankedState,
+        promotedLeagues: [...rankedState.promotedLeagues],
+        claimedRewards: [...rankedState.claimedRewards]
+      });
+      _gameBridge.mergeCloudRankedState = (cloudRaw) => {
+        const c = sanitizeRankedState(cloudRaw);
+        let changed = false;
+        let hasLocalNewer = false;
+        if (c.updatedAtMs > rankedState.updatedAtMs) {
+          if (c.totalPr !== rankedState.totalPr) { rankedState.totalPr = c.totalPr; changed = true; }
+          if (c.shieldMatches !== rankedState.shieldMatches) { rankedState.shieldMatches = c.shieldMatches; changed = true; }
+          if (c.currentStreak !== rankedState.currentStreak) { rankedState.currentStreak = c.currentStreak; changed = true; }
+          rankedState.updatedAtMs = c.updatedAtMs;
+        } else if (rankedState.updatedAtMs > c.updatedAtMs) {
+          hasLocalNewer = true;
+        }
+        if (c.peakTotalPr > rankedState.peakTotalPr) { rankedState.peakTotalPr = c.peakTotalPr; changed = true; }
+        if (c.matches > rankedState.matches) { rankedState.matches = c.matches; changed = true; }
+        if (c.roundsWon > rankedState.roundsWon) { rankedState.roundsWon = c.roundsWon; changed = true; }
+        if (c.perfectManches > rankedState.perfectManches) { rankedState.perfectManches = c.perfectManches; changed = true; }
+        if (c.bestStreak > rankedState.bestStreak) { rankedState.bestStreak = c.bestStreak; changed = true; }
+        const mergedPromos = Array.from(new Set([...rankedState.promotedLeagues, ...c.promotedLeagues]));
+        if (mergedPromos.length > rankedState.promotedLeagues.length) {
+          rankedState.promotedLeagues = mergedPromos;
+          changed = true;
+        }
+        const mergedClaims = Array.from(new Set([...rankedState.claimedRewards, ...c.claimedRewards]));
+        if (mergedClaims.length > rankedState.claimedRewards.length) {
+          rankedState.claimedRewards = mergedClaims;
+          changed = true;
+        }
+        if (changed) {
+          saveRankedState();
+          refreshRankedUI();
+        }
+        return { changed, hasLocalNewer };
+      };
+      _gameBridge.getRankedCompactTagHtml = (totalPr) => {
+        const info = getRankInfo(totalPr);
+        if (info.league.immortal) {
+          return `<span class="ranked-lb-tag" style="background:linear-gradient(90deg,#ff4d6d,#ffbe0b,#00f5d4,#38bdf8,#c084fc);-webkit-background-clip:text;background-clip:text;color:transparent;">${info.title}</span>`;
+        }
+        return `<span class="ranked-lb-tag" style="color:${info.league.c1};">${info.title}</span>`;
+      };
+
+      // Init
+      refreshRankedUI();
+    })();
     })();
   </script>
 </body>
