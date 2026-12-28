@@ -31488,6 +31488,36 @@
       refreshRankedUI();
     })();
     })();
+
+    import { initializeApp } from "firebase/app";
+import { getFirestore, clearIndexedDbPersistence } from "firebase/firestore";
+
+const firebaseConfig = {
+  apiKey: "YOUR_API_KEY",
+  authDomain: "colore-rgb.firebaseapp.com",
+  projectId: "colore-rgb"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+async function svuotaCacheFirestore() {
+  try {
+    // Cancella tutta la cache locale salvata in IndexedDB
+    await clearIndexedDbPersistence(db);
+    console.log("Cache offline di Firestore cancellata con successo!");
+  } catch (error: any) {
+    if (error.code === 'failed-precondition') {
+      console.warn(
+        "Impossibile cancellare la cache: Firestore è già attivo in questa o in un'altra scheda. " +
+        "Assicurati di chiamare questa funzione all'avvio dell'app prima di fare qualsiasi query."
+      );
+    } else {
+      console.error("Errore durante la cancellazione della cache:", error);
+    }
+  }
+}
+
   </script>
 </body>
 </html>
