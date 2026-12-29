@@ -13868,21 +13868,24 @@
       pendingRemovedColorsSet.clear();
 
       // 2) Statistiche classiche (inclusa currentStreak): copia esatta dal server
-      const st = (cloudData.stats && typeof cloudData.stats === "object") ? cloudData.stats : {};
-      const nextRounds = Math.max(0, Math.floor(Number(st.rounds) || 0));
-      const nextTotalScore = Math.max(0, Number(st.totalScore) || 0);
-      const nextBestScore = (st.bestScore === null || st.bestScore === undefined || !Number.isFinite(Number(st.bestScore)))
-        ? null
-        : Math.min(100, Math.max(0, Number(st.bestScore)));
-      const nextCurrentStreak = Math.max(0, Math.floor(Number(st.currentStreak) || 0));
-      const nextBestStreak = Math.max(0, Math.floor(Number(st.bestStreak) || 0));
-      const nextPerfectCount = Math.max(0, Math.floor(Number(st.perfectCount) || 0));
-      if (nextRounds !== rounds) { rounds = nextRounds; changed = true; }
-      if (Math.abs(nextTotalScore - totalScore) > 0.0001) { totalScore = nextTotalScore; changed = true; }
-      if (nextBestScore !== bestScore) { bestScore = nextBestScore; changed = true; }
-      if (nextCurrentStreak !== currentStreak) { currentStreak = nextCurrentStreak; changed = true; }
-      if (nextBestStreak !== bestStreak) { bestStreak = nextBestStreak; changed = true; }
-      if (nextPerfectCount !== perfectCount) { perfectCount = nextPerfectCount; changed = true; }
+      // (saltata solo temporaneamente se un salvataggio stats locale è in errore/bloccato dalle rules)
+      if (!opts.preserveLocalStats) {
+        const st = (cloudData.stats && typeof cloudData.stats === "object") ? cloudData.stats : {};
+        const nextRounds = Math.max(0, Math.floor(Number(st.rounds) || 0));
+        const nextTotalScore = Math.max(0, Number(st.totalScore) || 0);
+        const nextBestScore = (st.bestScore === null || st.bestScore === undefined || !Number.isFinite(Number(st.bestScore)))
+          ? null
+          : Math.min(100, Math.max(0, Number(st.bestScore)));
+        const nextCurrentStreak = Math.max(0, Math.floor(Number(st.currentStreak) || 0));
+        const nextBestStreak = Math.max(0, Math.floor(Number(st.bestStreak) || 0));
+        const nextPerfectCount = Math.max(0, Math.floor(Number(st.perfectCount) || 0));
+        if (nextRounds !== rounds) { rounds = nextRounds; changed = true; }
+        if (Math.abs(nextTotalScore - totalScore) > 0.0001) { totalScore = nextTotalScore; changed = true; }
+        if (nextBestScore !== bestScore) { bestScore = nextBestScore; changed = true; }
+        if (nextCurrentStreak !== currentStreak) { currentStreak = nextCurrentStreak; changed = true; }
+        if (nextBestStreak !== bestStreak) { bestStreak = nextBestStreak; changed = true; }
+        if (nextPerfectCount !== perfectCount) { perfectCount = nextPerfectCount; changed = true; }
+      }
 
       // 3) Punti, statistiche Online & duelli già elaborati: copia esatta dal server
       const nextPts = Math.max(0, Math.floor(Number(cloudData.onlinePoints) || 0));
@@ -19613,6 +19616,7 @@
     let cloudSyncTimer = null;
     let cloudSyncRetryCount = 0;
     let cloudStateLoadedForUid = null;
+    let cloudSyncStatsBlocked = false;
 
     _gameBridge.isCloudSyncDirty = () => {
       return cloudSyncDirty || cloudSyncInFlight;
@@ -19861,6 +19865,7 @@
           await setDoc(userRef, basePayload, { merge: true });
           cloudSyncLastWriteMs = Date.now();
           cloudSyncRetryCount = 0;
+          cloudSyncStatsBlocked = false;
           lastCloudSyncError = null;
           if (ptsWasCapped && serverDataBefore) {
             pendingEarnedOnlinePoints = Math.max(0, pendingEarnedOnlinePoints - Math.max(0, ptsToWrite - svPtsPre));
@@ -19940,6 +19945,23 @@
                   wroteChunkColors = true;
                 }
 
+                const svCurStreak = Math.max(0, Math.floor(Number(svStats.currentStreak) || 0));
+                const svAvg = Number(svStats.avgAccuracy) || 0;
+                const svStatsCorruptReasons = [];
+                if (svStats.rounds !== undefined && !Number.isInteger(Number(svStats.rounds))) svStatsCorruptReasons.push("roundsType");
+                if (svBestStreak > svRounds) svStatsCorruptReasons.push(`bestStreak(${svBestStreak})>rounds(${svRounds})`);
+                if (svCurStreak > svRounds) svStatsCorruptReasons.push(`curStreak(${svCurStreak})>rounds(${svRounds})`);
+                if (svPerfect > svRounds) svStatsCorruptReasons.push(`perfect(${svPerfect})>rounds(${svRounds})`);
+                if (svTotal > svRounds * 100 + 0.01) svStatsCorruptReasons.push("totalScore");
+                if (svRounds === 0 && svAvg !== 0) svStatsCorruptReasons.push("avgAcc0");
+                if (svRounds > 0 && Math.abs(svAvg * svRounds - svTotal) > svRounds * 0.02 + 0.1) svStatsCorruptReasons.push("avgAcc");
+                const svStatsCorrupted = svStatsCorruptReasons.length > 0;
+
+                const svOnlineRaw = (sv.onlineStats && typeof sv.onlineStats === "object") ? sv.onlineStats : {};
+                const svOnlineCorrupted = (Number(svOnlineRaw.totalWins) || 0) > (Number(svOnlineRaw.totalMatches) || 0)
+                  || (Number(svOnlineRaw.bestWinStreak) || 0) > (Number(svOnlineRaw.totalWins) || 0)
+                  || (Number(svOnlineRaw.currentWinStreak) || 0) > (Number(svOnlineRaw.totalWins) || 0);
+
                 const dRounds = basePayload.stats.rounds - svRounds;
                 const statsOk = dRounds >= 0 && dRounds <= 10
                   && basePayload.stats.totalScore >= svTotal - 0.01
@@ -19952,12 +19974,19 @@
                       && basePayload.stats.bestScore >= svBestScore - 0.01
                       && (Math.abs(basePayload.stats.bestScore - svBestScore) < 0.0001 || dRounds >= 1)));
                 let statsSkippedAhead = false;
-                if (statsOk) {
+                if (statsOk || (svStatsCorrupted && dRounds >= 0 && dRounds <= 10)) {
                   chunkPayload.stats = basePayload.stats;
                 } else {
                   if (dRounds > 0) statsSkippedAhead = true;
-                  console.warn("Stats delta fuori limite rules:", { svRounds, nextRounds: basePayload.stats.rounds, svTotal, nextTotal: basePayload.stats.totalScore, svBestScore, nextBestScore: basePayload.stats.bestScore });
+                  console.warn("Stats delta fuori limite rules:", { svRounds, nextRounds: basePayload.stats.rounds, svTotal, nextTotal: basePayload.stats.totalScore, svBestScore, nextBestScore: basePayload.stats.bestScore, svStatsCorruptReasons });
                 }
+
+                const localStatsChangedFromServer = basePayload.stats.rounds !== svRounds
+                  || Math.abs(basePayload.stats.totalScore - svTotal) > 0.01
+                  || basePayload.stats.perfectCount !== svPerfect
+                  || basePayload.stats.bestStreak !== svBestStreak
+                  || basePayload.stats.currentStreak !== svCurStreak
+                  || (basePayload.stats.bestScore ?? null) !== (svBestScore ?? null);
 
                 let chunkPtsCapped = false;
                 if (basePayload.onlinePoints >= 0 && basePayload.onlinePoints <= svPts + 250) {
@@ -19970,31 +19999,55 @@
 
                 const dMatches = basePayload.onlineStats.totalMatches - svOnline.totalMatches;
                 const dWins = basePayload.onlineStats.totalWins - svOnline.totalWins;
-                if (dMatches >= 0 && dMatches <= 5 && dWins >= 0 && dWins <= dMatches
+                if ((dMatches >= 0 && dMatches <= 5 && dWins >= 0 && dWins <= dMatches
                     && basePayload.onlineStats.bestWinStreak >= svOnline.bestWinStreak
-                    && basePayload.onlineStats.bestWinStreak <= svOnline.bestWinStreak + dWins) {
+                    && basePayload.onlineStats.bestWinStreak <= svOnline.bestWinStreak + dWins)
+                    || (svOnlineCorrupted && dMatches >= 0 && dMatches <= 5)) {
                   chunkPayload.onlineStats = basePayload.onlineStats;
                 }
 
-                const attemptFallbackWrite = async (payloadToSend) => {
+                const attemptFallbackWrite = async (payloadToSend, overrideReason = "") => {
                   await setDoc(userRef, payloadToSend, { merge: true });
                   cloudSyncLastWriteMs = Date.now();
                   cloudSyncRetryCount = 0;
+                  const wroteStats = Boolean(payloadToSend.stats);
+                  if (wroteStats) {
+                    cloudSyncStatsBlocked = false;
+                  } else if (localStatsChangedFromServer) {
+                    cloudSyncStatsBlocked = true;
+                  }
                   if (chunkPtsCapped && Number.isFinite(payloadToSend.onlinePoints)) {
                     pendingEarnedOnlinePoints = Math.max(0, pendingEarnedOnlinePoints - Math.max(0, payloadToSend.onlinePoints - svPts));
                   } else if (payloadToSend.onlinePoints !== undefined) {
                     pendingEarnedOnlinePoints = 0;
                   }
-                  if (statsSkippedAhead) {
+                  if (overrideReason) {
                     lastCloudSyncError = {
                       code: "stats-sync",
-                      reason: "statsDelta",
+                      reason: overrideReason,
+                      message: "Stats blocked by Firestore rules",
+                      serverCount: trackedServerCount,
+                      localCount: basePayload ? basePayload.unlockedCount : null,
+                      at: Date.now()
+                    };
+                  } else if (statsSkippedAhead) {
+                    lastCloudSyncError = {
+                      code: "stats-sync",
+                      reason: svStatsCorruptReasons.length ? svStatsCorruptReasons.join(",") : `statsDelta(${svRounds}->${basePayload.stats.rounds})`,
                       message: "Stats blocked by rules",
                       serverCount: trackedServerCount,
                       localCount: basePayload ? basePayload.unlockedCount : null,
                       at: Date.now()
                     };
-                    cloudSyncDirty = true;
+                  } else if (!wroteStats && localStatsChangedFromServer) {
+                    lastCloudSyncError = {
+                      code: "stats-sync",
+                      reason: svStatsCorruptReasons.length ? svStatsCorruptReasons.join(",") : "statsOmitted",
+                      message: "Stats not saved to Firestore",
+                      serverCount: trackedServerCount,
+                      localCount: basePayload ? basePayload.unlockedCount : null,
+                      at: Date.now()
+                    };
                   } else {
                     lastCloudSyncError = null;
                   }
@@ -20010,12 +20063,48 @@
                   }
                 };
 
-                if (wroteChunkColors || chunkPayload.stats || chunkPayload.onlineStats) {
+                if (wroteChunkColors || chunkPayload.stats || chunkPayload.onlineStats || chunkPayload.onlinePoints !== undefined) {
                   try {
                     await attemptFallbackWrite(chunkPayload);
                     return;
                   } catch (chunkWriteErr) {
-                    console.warn("Salvataggio a blocchi fallito, provo solo colori:", chunkWriteErr?.code || chunkWriteErr?.message || chunkWriteErr);
+                    console.warn("Salvataggio a blocchi fallito:", chunkWriteErr?.code || chunkWriteErr?.message || chunkWriteErr);
+                    // Prova ad isolare SOLO stats per capire se sono le stats o un altro campo ad essere bloccato
+                    let statsSavedSeparately = false;
+                    let statsIsolateReason = "";
+                    if (chunkPayload.stats && localStatsChangedFromServer) {
+                      try {
+                        await setDoc(userRef, { stats: chunkPayload.stats, updatedAt: serverTimestamp() }, { merge: true });
+                        cloudSyncLastWriteMs = Date.now();
+                        cloudSyncRetryCount = 0;
+                        cloudSyncStatsBlocked = false;
+                        lastCloudSyncError = null;
+                        updateLeaderboardSyncAlertUI();
+                        statsSavedSeparately = true;
+                        upsertMyEntryInLeaderboardCache({ ...basePayload, stats: chunkPayload.stats, unlockedColors: null });
+                        if (wroteChunkColors || chunkPayload.onlineStats || chunkPayload.onlinePoints !== undefined || hasMoreChunks) {
+                          cloudSyncDirty = true;
+                          scheduleCloudSyncFlush(CLOUD_SYNC_MIN_GAP_MS + 150);
+                        }
+                        return;
+                      } catch (statsOnlyErr) {
+                        cloudSyncStatsBlocked = true;
+                        statsIsolateReason = svStatsCorruptReasons.length
+                          ? svStatsCorruptReasons.join(",")
+                          : `stats-rejected(${svRounds}->${basePayload.stats.rounds},bs:${svBestStreak}->${basePayload.stats.bestStreak})`;
+                        console.warn("Salvataggio isolato solo stats fallito:", statsOnlyErr?.code || statsOnlyErr?.message || statsOnlyErr, { svStats, nextStats: basePayload.stats });
+                      }
+                    }
+                    if (chunkPayload.stats && (svStatsCorrupted || statsIsolateReason)) {
+                      const noStatsPayload = { ...chunkPayload };
+                      delete noStatsPayload.stats;
+                      try {
+                        await attemptFallbackWrite(noStatsPayload, statsIsolateReason || svStatsCorruptReasons.join(","));
+                        return;
+                      } catch (noStatsErr) {
+                        console.warn("Salvataggio senza stats fallito:", noStatsErr?.code || noStatsErr?.message || noStatsErr);
+                      }
+                    }
                     if (wroteChunkColors) {
                       try {
                         const minimalColorsPayload = {
@@ -20023,7 +20112,10 @@
                           unlockedCount: chunkPayload.unlockedCount,
                           updatedAt: serverTimestamp()
                         };
-                        await attemptFallbackWrite(minimalColorsPayload);
+                        await attemptFallbackWrite(
+                          minimalColorsPayload,
+                          statsIsolateReason || (localStatsChangedFromServer ? "colorsOnlyStatsBlocked" : "")
+                        );
                         return;
                       } catch (minErr) {
                         const badReasons = [];
@@ -23486,7 +23578,7 @@
               }
               let gameChanged = false;
               if (typeof _gameBridge.mergeCloudDataIntoGame === "function") {
-                const mergeRes = _gameBridge.mergeCloudDataIntoGame(data, { allowShrink: true });
+                const mergeRes = _gameBridge.mergeCloudDataIntoGame(data, { allowShrink: true, preserveLocalStats: cloudSyncStatsBlocked });
                 if (isNewServerTradeSnapshot(user.uid, data)) setLastProcessedTradeId(user.uid, data.lastTradeId);
                 gameChanged = Boolean(mergeRes && mergeRes.changed);
               }
@@ -23584,6 +23676,7 @@
           } else {
             cloudStateLoadedForUid = null;
             cloudSyncDirty = false;
+            cloudSyncStatsBlocked = false;
             if (cloudSyncTimer) { clearTimeout(cloudSyncTimer); cloudSyncTimer = null; }
             customDisplayName = "";
             customPhotoDataUrl = null;
