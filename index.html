@@ -13876,7 +13876,9 @@
         const nextBestScore = (st.bestScore === null || st.bestScore === undefined || !Number.isFinite(Number(st.bestScore)))
           ? null
           : Math.min(100, Math.max(0, Number(st.bestScore)));
-        const nextCurrentStreak = Math.max(0, Math.floor(Number(st.currentStreak) || 0));
+        const nextCurrentStreak = (Object.prototype.hasOwnProperty.call(st, "currentStreak") || !opts.preserveMissingCurrentStreak)
+          ? Math.max(0, Math.floor(Number(st.currentStreak) || 0))
+          : currentStreak;
         const nextBestStreak = Math.max(0, Math.floor(Number(st.bestStreak) || 0));
         const nextPerfectCount = Math.max(0, Math.floor(Number(st.perfectCount) || 0));
         if (nextRounds !== rounds) { rounds = nextRounds; changed = true; }
@@ -13888,35 +13890,38 @@
       }
 
       // 3) Punti, statistiche Online & duelli già elaborati: copia esatta dal server
-      const nextPts = Math.max(0, Math.floor(Number(cloudData.onlinePoints) || 0));
-      if (nextPts !== onlinePoints) { onlinePoints = nextPts; changed = true; }
-      pendingEarnedOnlinePoints = 0;
-      if (Array.isArray(cloudData.processedDuelIds)) {
-        const nextProcessed = Array.from(new Set(
-          cloudData.processedDuelIds.filter((id) => typeof id === "string" && id.trim().length > 0).map((id) => id.trim().slice(0, 120))
-        )).slice(-100);
-        if (JSON.stringify(nextProcessed) !== JSON.stringify(processedDuelIds)) {
-          processedDuelIds = nextProcessed;
+      // (preservati solo temporaneamente se un salvataggio locale parziale ha avuto errore rules)
+      if (!opts.preserveLocalPartial) {
+        const nextPts = Math.max(0, Math.floor(Number(cloudData.onlinePoints) || 0));
+        if (nextPts !== onlinePoints) { onlinePoints = nextPts; changed = true; }
+        pendingEarnedOnlinePoints = 0;
+        if (Array.isArray(cloudData.processedDuelIds)) {
+          const nextProcessed = Array.from(new Set(
+            cloudData.processedDuelIds.filter((id) => typeof id === "string" && id.trim().length > 0).map((id) => id.trim().slice(0, 120))
+          )).slice(-100);
+          if (JSON.stringify(nextProcessed) !== JSON.stringify(processedDuelIds)) {
+            processedDuelIds = nextProcessed;
+          }
         }
-      }
-      const cs = (cloudData.onlineStats && typeof cloudData.onlineStats === "object") ? cloudData.onlineStats : {};
-      const nextOnline = {
-        totalMatches: Math.max(0, Math.floor(Number(cs.totalMatches) || 0)),
-        totalWins: Math.max(0, Math.floor(Number(cs.totalWins) || 0)),
-        currentWinStreak: Math.max(0, Math.floor(Number(cs.currentWinStreak) || 0)),
-        bestWinStreak: Math.max(0, Math.floor(Number(cs.bestWinStreak) || 0))
-      };
-      if (nextOnline.totalMatches !== onlineStats.totalMatches
-          || nextOnline.totalWins !== onlineStats.totalWins
-          || nextOnline.currentWinStreak !== onlineStats.currentWinStreak
-          || nextOnline.bestWinStreak !== onlineStats.bestWinStreak) {
-        onlineStats = nextOnline;
-        changed = true;
+        const cs = (cloudData.onlineStats && typeof cloudData.onlineStats === "object") ? cloudData.onlineStats : {};
+        const nextOnline = {
+          totalMatches: Math.max(0, Math.floor(Number(cs.totalMatches) || 0)),
+          totalWins: Math.max(0, Math.floor(Number(cs.totalWins) || 0)),
+          currentWinStreak: Math.max(0, Math.floor(Number(cs.currentWinStreak) || 0)),
+          bestWinStreak: Math.max(0, Math.floor(Number(cs.bestWinStreak) || 0))
+        };
+        if (nextOnline.totalMatches !== onlineStats.totalMatches
+            || nextOnline.totalWins !== onlineStats.totalWins
+            || nextOnline.currentWinStreak !== onlineStats.currentWinStreak
+            || nextOnline.bestWinStreak !== onlineStats.bestWinStreak) {
+          onlineStats = nextOnline;
+          changed = true;
+        }
       }
 
       // 4) Missioni (struttura pulita su cloudData.missions)
       const cm = (cloudData.missions && typeof cloudData.missions === "object") ? cloudData.missions : {};
-      if (typeof ensureDailyMissionsState === "function") {
+      if (!opts.preserveLocalPartial && typeof ensureDailyMissionsState === "function") {
         const todayKey = getLocalDateKey();
         const weekKey = getLocalWeekKey();
         const cloudChains = (cm.progress && cm.progress.chainLevels && typeof cm.progress.chainLevels === "object")
@@ -13951,33 +13956,37 @@
       }
 
       // 5) Shop giornaliero (top-level cloudData.shop con fallback legacy cloudData.missions.shopDaily)
-      const cloudShop = (cloudData.shop && typeof cloudData.shop === "object")
-        ? cloudData.shop
-        : ((cm.shopDaily && typeof cm.shopDaily === "object") ? cm.shopDaily : null);
-      const sState = ensureOnlineShopState();
-      const todayKeyShop = getLocalDateKey();
-      const nextCounts = createEmptyShopCounts();
-      if (cloudShop && cloudShop.dateKey === todayKeyShop && cloudShop.counts && typeof cloudShop.counts === "object") {
-        SHOP_BOX_KEYS.concat("bundle").forEach((k) => {
-          nextCounts[k] = Math.max(0, Math.floor(Number(cloudShop.counts[k]) || 0));
-        });
-      }
-      if (sState.dateKey !== todayKeyShop || JSON.stringify(sState.counts) !== JSON.stringify(nextCounts)) {
-        onlineShopState = {
-          dateKey: todayKeyShop,
-          counts: nextCounts,
-          pendingQueue: Array.isArray(sState.pendingQueue) ? sState.pendingQueue : []
-        };
-        changed = true;
+      if (!opts.preserveLocalPartial) {
+        const cloudShop = (cloudData.shop && typeof cloudData.shop === "object")
+          ? cloudData.shop
+          : ((cm.shopDaily && typeof cm.shopDaily === "object") ? cm.shopDaily : null);
+        const sState = ensureOnlineShopState();
+        const todayKeyShop = getLocalDateKey();
+        const nextCounts = createEmptyShopCounts();
+        if (cloudShop && cloudShop.dateKey === todayKeyShop && cloudShop.counts && typeof cloudShop.counts === "object") {
+          SHOP_BOX_KEYS.concat("bundle").forEach((k) => {
+            nextCounts[k] = Math.max(0, Math.floor(Number(cloudShop.counts[k]) || 0));
+          });
+        }
+        if (sState.dateKey !== todayKeyShop || JSON.stringify(sState.counts) !== JSON.stringify(nextCounts)) {
+          onlineShopState = {
+            dateKey: todayKeyShop,
+            counts: nextCounts,
+            pendingQueue: Array.isArray(sState.pendingQueue) ? sState.pendingQueue : []
+          };
+          changed = true;
+        }
       }
 
       // 6) Ranked (top-level cloudData.ranked con fallback legacy cloudData.missions.ranked)
-      const cloudRanked = (cloudData.ranked && typeof cloudData.ranked === "object")
-        ? cloudData.ranked
-        : ((cm.ranked && typeof cm.ranked === "object") ? cm.ranked : null);
-      if (typeof _gameBridge.mergeCloudRankedState === "function") {
-        const rkRes = _gameBridge.mergeCloudRankedState(cloudRanked || {});
-        if (rkRes && rkRes.changed) changed = true;
+      if (!opts.preserveLocalPartial) {
+        const cloudRanked = (cloudData.ranked && typeof cloudData.ranked === "object")
+          ? cloudData.ranked
+          : ((cm.ranked && typeof cm.ranked === "object") ? cm.ranked : null);
+        if (typeof _gameBridge.mergeCloudRankedState === "function") {
+          const rkRes = _gameBridge.mergeCloudRankedState(cloudRanked || {});
+          if (rkRes && rkRes.changed) changed = true;
+        }
       }
 
       if (changed) {
@@ -18846,7 +18855,7 @@
     ];
     let initializeApp, getApps, getAnalytics;
     let getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, signOut, deleteUser, onAuthStateChanged;
-    let getFirestore, doc, getDoc, setDoc, deleteDoc, runTransaction, getDocs, collection, serverTimestamp, onSnapshot, query, where;
+    let getFirestore, doc, getDoc, setDoc, deleteDoc, deleteField, runTransaction, getDocs, collection, serverTimestamp, onSnapshot, query, where;
     let firebaseLoaded = false;
 
     const firebaseReady = (async () => {
@@ -18860,7 +18869,7 @@
           const analyticsMod = await import(buildUrl("analytics")).catch(() => null);
           ({ initializeApp, getApps } = appMod);
           ({ getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, signOut, deleteUser, onAuthStateChanged } = authMod);
-          ({ getFirestore, doc, getDoc, setDoc, deleteDoc, runTransaction, getDocs, collection, serverTimestamp, onSnapshot, query, where } = fsMod);
+          ({ getFirestore, doc, getDoc, setDoc, deleteDoc, deleteField, runTransaction, getDocs, collection, serverTimestamp, onSnapshot, query, where } = fsMod);
           if (analyticsMod) ({ getAnalytics } = analyticsMod);
           firebaseLoaded = true;
           return true;
@@ -19605,9 +19614,9 @@
       } catch (e) {}
     }
 
-    // Scheduler di sincronizzazione cloud con cooldown 3.8s, coda dirty e retry automatico
-    // (evita scarti silenziosi del cooldown di firestore.rules e garantisce il salvataggio reale).
-    const CLOUD_SYNC_MIN_GAP_MS = 3800;
+    // Scheduler di sincronizzazione cloud con cooldown 1.8s (sopra al limite server di 1s),
+    // coda dirty e retry automatico per garantire salvataggi rapidi e affidabili su Firestore.
+    const CLOUD_SYNC_MIN_GAP_MS = 1800;
     const CLOUD_MAX_COLORS_PER_WRITE = 25;
     let cloudSyncInFlight = false;
     let cloudSyncInFlightPromise = null;
@@ -19617,6 +19626,8 @@
     let cloudSyncRetryCount = 0;
     let cloudStateLoadedForUid = null;
     let cloudSyncStatsBlocked = false;
+    let cloudSyncPartialBlocked = false;
+    let legacyRulesNoCurrentStreak = false;
 
     _gameBridge.isCloudSyncDirty = () => {
       return cloudSyncDirty || cloudSyncInFlight;
@@ -19639,6 +19650,22 @@
       return out;
     }
 
+    function sanitizeFirestoreValue(val) {
+      if (val === undefined) return null;
+      if (val === null || typeof val === "boolean" || typeof val === "string") return val;
+      if (typeof val === "number") return Number.isFinite(val) ? val : 0;
+      if (Array.isArray(val)) return val.map((item) => sanitizeFirestoreValue(item));
+      if (typeof val === "object") {
+        const clean = {};
+        Object.keys(val).forEach((k) => {
+          const v = val[k];
+          if (v !== undefined) clean[k] = sanitizeFirestoreValue(v);
+        });
+        return clean;
+      }
+      return null;
+    }
+
     function sanitizeStatsForFirestore(rawSnap) {
       const rounds = Math.max(0, Math.floor(Number(rawSnap.rounds) || 0));
       const maxTotal = rounds * 100;
@@ -19659,12 +19686,42 @@
     }
 
     let lastCloudSyncError = null;
+    function updateGlobalSyncToastUI(message, show) {
+      let toast = document.getElementById("globalCloudSyncAlert");
+      if (!show) {
+        if (toast) toast.classList.add("hidden");
+        return;
+      }
+      if (!toast) {
+        toast = document.createElement("div");
+        toast.id = "globalCloudSyncAlert";
+        toast.className = "fixed left-1/2 -translate-x-1/2 top-3 z-[9990] max-w-[92vw] px-3 py-1.5 rounded-xl border border-rose-400/55 bg-[#1b0c12]/95 backdrop-blur-md shadow-xl font-mono-code text-[10px] font-bold text-rose-100 flex items-center gap-2";
+        const span = document.createElement("span");
+        span.id = "globalCloudSyncAlertText";
+        span.className = "truncate";
+        const retryBtn = document.createElement("button");
+        retryBtn.type = "button";
+        retryBtn.id = "globalCloudSyncRetryBtn";
+        retryBtn.className = "shrink-0 px-2 py-0.5 rounded-lg bg-rose-500/30 border border-rose-300/40 text-white hover:bg-rose-500/45 cursor-pointer";
+        retryBtn.textContent = "↻";
+        retryBtn.addEventListener("click", () => {
+          flushCloudProgressNow(true);
+        });
+        toast.appendChild(span);
+        toast.appendChild(retryBtn);
+        document.body.appendChild(toast);
+      }
+      const span = document.getElementById("globalCloudSyncAlertText");
+      if (span) span.textContent = message;
+      toast.classList.remove("hidden");
+    }
+
     function updateLeaderboardSyncAlertUI() {
       const box = document.getElementById("leaderboardSyncAlert");
       const txt = document.getElementById("leaderboardSyncAlertText");
-      if (!box || !txt) return;
       if (!lastCloudSyncError || !currentCloudUser) {
-        box.classList.add("hidden");
+        if (box) box.classList.add("hidden");
+        updateGlobalSyncToastUI("", false);
         return;
       }
       const isEnAlert = ((typeof _gameBridge.getUiLang === "function" ? _gameBridge.getUiLang() : document.documentElement.lang) === "en");
@@ -19673,10 +19730,14 @@
       const diffPart = (Number.isFinite(lastCloudSyncError.localCount) && Number.isFinite(lastCloudSyncError.serverCount))
         ? ` ${lastCloudSyncError.serverCount}→${lastCloudSyncError.localCount}`
         : "";
-      txt.textContent = isEnAlert
+      const msg = isEnAlert
         ? `Cloud sync blocked${diffPart}${codePart}${reasonPart}`
-        : `Sync classifica bloccata${diffPart}${codePart}${reasonPart}`;
-      box.classList.remove("hidden");
+        : `Sync Firebase bloccata${diffPart}${codePart}${reasonPart}`;
+      if (box && txt) {
+        txt.textContent = msg;
+        box.classList.remove("hidden");
+      }
+      updateGlobalSyncToastUI(msg, true);
     }
 
     function sanitizeOnlineStatsForFirestore(rawOnline) {
@@ -19811,6 +19872,14 @@
           let ptsWasCapped = false;
           let svPtsPre = 0;
           if (serverDataBefore) {
+            if (serverDataBefore.updatedAt && typeof serverDataBefore.updatedAt.toMillis === "function") {
+              const serverElapsed = Date.now() - serverDataBefore.updatedAt.toMillis();
+              if (serverElapsed >= 0 && serverElapsed < 1250) {
+                cloudSyncDirty = true;
+                scheduleCloudSyncFlush(1350 - serverElapsed);
+                return;
+              }
+            }
             const svColorsPre = sanitizeColorIntsList(serverDataBefore.unlockedColors);
             const svColorsPreSet = new Set(svColorsPre);
             const addedColors = colorsToWrite.filter((c) => !svColorsPreSet.has(c));
@@ -19831,6 +19900,9 @@
           }
 
           const cleanStats = sanitizeStatsForFirestore(snap);
+          if (legacyRulesNoCurrentStreak) {
+            delete cleanStats.currentStreak;
+          }
           const cleanOnlineStats = sanitizeOnlineStatsForFirestore(snap.onlineStats);
           const cleanProcessedDuels = Array.isArray(snap.processedDuelIds)
             ? Array.from(new Set(snap.processedDuelIds.filter((id) => typeof id === "string" && id.trim()).map((id) => id.trim().slice(0, 120)))).slice(-100)
@@ -19854,19 +19926,36 @@
             updatedAt: serverTimestamp()
           };
           if (snap.missions && typeof snap.missions === "object" && !Array.isArray(snap.missions)) {
-            basePayload.missions = snap.missions;
+            const cleanMissions = sanitizeFirestoreValue(snap.missions);
+            if (serverDataBefore && serverDataBefore.missions && typeof serverDataBefore.missions === "object" && typeof deleteField === "function") {
+              if ("ranked" in serverDataBefore.missions) cleanMissions.ranked = deleteField();
+              if ("shopDaily" in serverDataBefore.missions) cleanMissions.shopDaily = deleteField();
+            }
+            basePayload.missions = cleanMissions;
           }
           if (snap.shop && typeof snap.shop === "object" && !Array.isArray(snap.shop)) {
-            basePayload.shop = snap.shop;
+            basePayload.shop = sanitizeFirestoreValue(snap.shop);
           }
           if (snap.ranked && typeof snap.ranked === "object" && !Array.isArray(snap.ranked)) {
-            basePayload.ranked = snap.ranked;
+            basePayload.ranked = sanitizeFirestoreValue(snap.ranked);
           }
           await setDoc(userRef, basePayload, { merge: true });
           cloudSyncLastWriteMs = Date.now();
           cloudSyncRetryCount = 0;
           cloudSyncStatsBlocked = false;
-          lastCloudSyncError = null;
+          cloudSyncPartialBlocked = false;
+          if (!legacyRulesNoCurrentStreak) {
+            lastCloudSyncError = null;
+          } else {
+            lastCloudSyncError = {
+              code: "rules-update",
+              reason: "pubblica firestore.rules per currentStreak",
+              message: "Saved without currentStreak",
+              serverCount: null,
+              localCount: null,
+              at: Date.now()
+            };
+          }
           if (ptsWasCapped && serverDataBefore) {
             pendingEarnedOnlinePoints = Math.max(0, pendingEarnedOnlinePoints - Math.max(0, ptsToWrite - svPtsPre));
           } else {
@@ -19888,16 +19977,16 @@
           }
         } catch (err) {
           const errCode = err?.code || "";
-          console.warn("Sincronizzazione cloud non riuscita, riprovo:", errCode || err?.message || err);
+          console.error("[Firebase Sync] setDoc basePayload fallito:", errCode || err?.message || err, basePayload ? { uid: basePayload.uid, unlockedCount: basePayload.unlockedCount, stats: basePayload.stats, onlinePoints: basePayload.onlinePoints, onlineStats: basePayload.onlineStats } : null);
           let trackedServerCount = null;
           // Se Firestore rifiuta il payload per limiti di incremento (es. +25 colori / +10 round / +5 duelli / +250 punti)
-          // o per un campo secondario, esegue prima un salvataggio a blocchi e poi uno minimo solo colori.
+          // o per un campo secondario, esegue prima un salvataggio a blocchi e poi uno isolato diagnostico.
           if (errCode === "permission-denied" && basePayload) {
             try {
               const serverSnap = await getDoc(userRef);
               if (serverSnap.exists()) {
                 const sv = serverSnap.data() || {};
-                if (sv.updatedAt && typeof sv.updatedAt.toMillis === "function" && (Date.now() - sv.updatedAt.toMillis()) < 2200) {
+                if (sv.updatedAt && typeof sv.updatedAt.toMillis === "function" && (Date.now() - sv.updatedAt.toMillis()) < 1300) {
                   throw Object.assign(new Error("cooldown"), { code: "permission-denied", _diagReason: "cooldown" });
                 }
                 const svColors = sanitizeColorIntsList(sv.unlockedColors);
@@ -19978,7 +20067,7 @@
                   chunkPayload.stats = basePayload.stats;
                 } else {
                   if (dRounds > 0) statsSkippedAhead = true;
-                  console.warn("Stats delta fuori limite rules:", { svRounds, nextRounds: basePayload.stats.rounds, svTotal, nextTotal: basePayload.stats.totalScore, svBestScore, nextBestScore: basePayload.stats.bestScore, svStatsCorruptReasons });
+                  console.warn("[Firebase Sync] Stats delta fuori limite rules:", { svRounds, nextRounds: basePayload.stats.rounds, svTotal, nextTotal: basePayload.stats.totalScore, svBestScore, nextBestScore: basePayload.stats.bestScore, svBestStreak, nextBestStreak: basePayload.stats.bestStreak, svStatsCorruptReasons });
                 }
 
                 const localStatsChangedFromServer = basePayload.stats.rounds !== svRounds
@@ -20006,7 +20095,7 @@
                   chunkPayload.onlineStats = basePayload.onlineStats;
                 }
 
-                const attemptFallbackWrite = async (payloadToSend, overrideReason = "") => {
+                const attemptFallbackWrite = async (payloadToSend, overrideReason = "", isPartial = false) => {
                   await setDoc(userRef, payloadToSend, { merge: true });
                   cloudSyncLastWriteMs = Date.now();
                   cloudSyncRetryCount = 0;
@@ -20015,6 +20104,11 @@
                     cloudSyncStatsBlocked = false;
                   } else if (localStatsChangedFromServer) {
                     cloudSyncStatsBlocked = true;
+                  }
+                  if (isPartial) {
+                    cloudSyncPartialBlocked = true;
+                  } else {
+                    cloudSyncPartialBlocked = false;
                   }
                   if (chunkPtsCapped && Number.isFinite(payloadToSend.onlinePoints)) {
                     pendingEarnedOnlinePoints = Math.max(0, pendingEarnedOnlinePoints - Math.max(0, payloadToSend.onlinePoints - svPts));
@@ -20048,6 +20142,15 @@
                       localCount: basePayload ? basePayload.unlockedCount : null,
                       at: Date.now()
                     };
+                  } else if (isPartial) {
+                    lastCloudSyncError = {
+                      code: "partial-sync",
+                      reason: "someFieldsBlocked",
+                      message: "Only part of your data was saved",
+                      serverCount: trackedServerCount,
+                      localCount: basePayload ? basePayload.unlockedCount : null,
+                      at: Date.now()
+                    };
                   } else {
                     lastCloudSyncError = null;
                   }
@@ -20068,9 +20171,8 @@
                     await attemptFallbackWrite(chunkPayload);
                     return;
                   } catch (chunkWriteErr) {
-                    console.warn("Salvataggio a blocchi fallito:", chunkWriteErr?.code || chunkWriteErr?.message || chunkWriteErr);
+                    console.error("[Firebase Sync] Salvataggio a blocchi fallito:", chunkWriteErr?.code || chunkWriteErr?.message || chunkWriteErr);
                     // Prova ad isolare SOLO stats per capire se sono le stats o un altro campo ad essere bloccato
-                    let statsSavedSeparately = false;
                     let statsIsolateReason = "";
                     if (chunkPayload.stats && localStatsChangedFromServer) {
                       try {
@@ -20080,30 +20182,99 @@
                         cloudSyncStatsBlocked = false;
                         lastCloudSyncError = null;
                         updateLeaderboardSyncAlertUI();
-                        statsSavedSeparately = true;
                         upsertMyEntryInLeaderboardCache({ ...basePayload, stats: chunkPayload.stats, unlockedColors: null });
                         if (wroteChunkColors || chunkPayload.onlineStats || chunkPayload.onlinePoints !== undefined || hasMoreChunks) {
+                          cloudSyncPartialBlocked = true;
                           cloudSyncDirty = true;
                           scheduleCloudSyncFlush(CLOUD_SYNC_MIN_GAP_MS + 150);
+                        } else {
+                          cloudSyncPartialBlocked = false;
                         }
                         return;
                       } catch (statsOnlyErr) {
+                        // Compatibilità con regole Firestore precedenti che non accettano stats.currentStreak:
+                        // prova a salvare le 6 chiavi classiche così round, media, bestScore e bestStreak si aggiornano subito!
+                        if (chunkPayload.stats && Object.prototype.hasOwnProperty.call(chunkPayload.stats, "currentStreak")) {
+                          const legacyStats = { ...chunkPayload.stats };
+                          delete legacyStats.currentStreak;
+                          try {
+                            const legacyFullPayload = { ...chunkPayload, stats: legacyStats, updatedAt: serverTimestamp() };
+                            await setDoc(userRef, legacyFullPayload, { merge: true });
+                            legacyRulesNoCurrentStreak = true;
+                            cloudSyncLastWriteMs = Date.now();
+                            cloudSyncRetryCount = 0;
+                            cloudSyncStatsBlocked = false;
+                            cloudSyncPartialBlocked = false;
+                            if (chunkPtsCapped && Number.isFinite(legacyFullPayload.onlinePoints)) {
+                              pendingEarnedOnlinePoints = Math.max(0, pendingEarnedOnlinePoints - Math.max(0, legacyFullPayload.onlinePoints - svPts));
+                            } else if (legacyFullPayload.onlinePoints !== undefined) {
+                              pendingEarnedOnlinePoints = 0;
+                            }
+                            lastCloudSyncError = {
+                              code: "rules-update",
+                              reason: "pubblica firestore.rules per currentStreak",
+                              message: "Saved with legacy 6-key stats",
+                              serverCount: trackedServerCount,
+                              localCount: basePayload ? basePayload.unlockedCount : null,
+                              at: Date.now()
+                            };
+                            updateLeaderboardSyncAlertUI();
+                            if (Array.isArray(legacyFullPayload.unlockedColors) && typeof _gameBridge.clearSyncedPendingColors === "function") {
+                              const syncedSet = new Set(legacyFullPayload.unlockedColors);
+                              _gameBridge.clearSyncedPendingColors(sentPendingColors.filter((c) => syncedSet.has(c)));
+                            }
+                            upsertMyEntryInLeaderboardCache(legacyFullPayload);
+                            if (hasMoreChunks) {
+                              cloudSyncDirty = true;
+                              scheduleCloudSyncFlush(CLOUD_SYNC_MIN_GAP_MS + 150);
+                            }
+                            return;
+                          } catch (legacyFullErr) {
+                            try {
+                              await setDoc(userRef, { stats: legacyStats, updatedAt: serverTimestamp() }, { merge: true });
+                              legacyRulesNoCurrentStreak = true;
+                              cloudSyncLastWriteMs = Date.now();
+                              cloudSyncRetryCount = 0;
+                              cloudSyncStatsBlocked = false;
+                              cloudSyncPartialBlocked = true;
+                              lastCloudSyncError = {
+                                code: "rules-update",
+                                reason: "pubblica firestore.rules per currentStreak",
+                                message: "Saved legacy 6-key stats only",
+                                serverCount: trackedServerCount,
+                                localCount: basePayload ? basePayload.unlockedCount : null,
+                                at: Date.now()
+                              };
+                              updateLeaderboardSyncAlertUI();
+                              upsertMyEntryInLeaderboardCache({ ...basePayload, stats: legacyStats, unlockedColors: null });
+                              if (wroteChunkColors || chunkPayload.onlineStats || chunkPayload.onlinePoints !== undefined || hasMoreChunks) {
+                                cloudSyncDirty = true;
+                                scheduleCloudSyncFlush(CLOUD_SYNC_MIN_GAP_MS + 150);
+                              }
+                              return;
+                            } catch (legacyOnlyErr) {
+                              console.error("[Firebase Sync] Salvataggio stats (senza currentStreak) fallito:", legacyOnlyErr?.code || legacyOnlyErr?.message || legacyOnlyErr, { svStats, legacyStats });
+                              statsIsolateReason = "pubblica firestore.rules in Firebase Console";
+                            }
+                          }
+                        }
                         cloudSyncStatsBlocked = true;
-                        statsIsolateReason = svStatsCorruptReasons.length
-                          ? svStatsCorruptReasons.join(",")
-                          : `stats-rejected(${svRounds}->${basePayload.stats.rounds},bs:${svBestStreak}->${basePayload.stats.bestStreak})`;
-                        console.warn("Salvataggio isolato solo stats fallito:", statsOnlyErr?.code || statsOnlyErr?.message || statsOnlyErr, { svStats, nextStats: basePayload.stats });
+                        if (!statsIsolateReason) {
+                          statsIsolateReason = svStatsCorruptReasons.length
+                            ? svStatsCorruptReasons.join(",")
+                            : `stats-rejected(${svRounds}->${basePayload.stats.rounds},bs:${svBestStreak}->${basePayload.stats.bestStreak})`;
+                        }
+                        console.error("[Firebase Sync] Salvataggio isolato solo stats fallito:", statsOnlyErr?.code || statsOnlyErr?.message || statsOnlyErr, { svStats, nextStats: basePayload.stats });
                       }
                     }
-                    if (chunkPayload.stats && (svStatsCorrupted || statsIsolateReason)) {
-                      const noStatsPayload = { ...chunkPayload };
-                      delete noStatsPayload.stats;
-                      try {
-                        await attemptFallbackWrite(noStatsPayload, statsIsolateReason || svStatsCorruptReasons.join(","));
-                        return;
-                      } catch (noStatsErr) {
-                        console.warn("Salvataggio senza stats fallito:", noStatsErr?.code || noStatsErr?.message || noStatsErr);
-                      }
+                    // NON salvare missions/unlockedColors senza stats: evita di disallineare missions.daily.rounds da stats.rounds!
+                    if (statsIsolateReason) {
+                      cloudSyncStatsBlocked = true;
+                      cloudSyncPartialBlocked = true;
+                      const errObj = new Error(statsIsolateReason);
+                      errObj.code = "permission-denied";
+                      errObj._diagReason = statsIsolateReason;
+                      throw errObj;
                     }
                     if (wroteChunkColors) {
                       try {
@@ -20114,7 +20285,8 @@
                         };
                         await attemptFallbackWrite(
                           minimalColorsPayload,
-                          statsIsolateReason || (localStatsChangedFromServer ? "colorsOnlyStatsBlocked" : "")
+                          localStatsChangedFromServer ? "colorsOnlyStatsBlocked" : "",
+                          true
                         );
                         return;
                       } catch (minErr) {
@@ -21303,7 +21475,13 @@
           allowFriendRequests = (typeof data.allowFriendRequests === "boolean") ? data.allowFriendRequests : true;
           updateFriendRequestsSwitchUI();
           if (typeof _gameBridge.mergeCloudDataIntoGame === "function") {
-            _gameBridge.mergeCloudDataIntoGame(data, { allowShrink: true });
+            const isSameUserRefresh = (cloudStateLoadedForUid === user.uid);
+            _gameBridge.mergeCloudDataIntoGame(data, {
+              allowShrink: true,
+              preserveLocalStats: isSameUserRefresh && cloudSyncStatsBlocked,
+              preserveLocalPartial: isSameUserRefresh && cloudSyncPartialBlocked,
+              preserveMissingCurrentStreak: legacyRulesNoCurrentStreak
+            });
           }
           if (isNewServerTradeSnapshot(user.uid, data)) {
             setLastProcessedTradeId(user.uid, data.lastTradeId);
@@ -23578,7 +23756,12 @@
               }
               let gameChanged = false;
               if (typeof _gameBridge.mergeCloudDataIntoGame === "function") {
-                const mergeRes = _gameBridge.mergeCloudDataIntoGame(data, { allowShrink: true, preserveLocalStats: cloudSyncStatsBlocked });
+                const mergeRes = _gameBridge.mergeCloudDataIntoGame(data, {
+                  allowShrink: true,
+                  preserveLocalStats: cloudSyncStatsBlocked,
+                  preserveLocalPartial: cloudSyncPartialBlocked,
+                  preserveMissingCurrentStreak: legacyRulesNoCurrentStreak
+                });
                 if (isNewServerTradeSnapshot(user.uid, data)) setLastProcessedTradeId(user.uid, data.lastTradeId);
                 gameChanged = Boolean(mergeRes && mergeRes.changed);
               }
@@ -23677,6 +23860,10 @@
             cloudStateLoadedForUid = null;
             cloudSyncDirty = false;
             cloudSyncStatsBlocked = false;
+            cloudSyncPartialBlocked = false;
+            legacyRulesNoCurrentStreak = false;
+            lastCloudSyncError = null;
+            updateLeaderboardSyncAlertUI();
             if (cloudSyncTimer) { clearTimeout(cloudSyncTimer); cloudSyncTimer = null; }
             customDisplayName = "";
             customPhotoDataUrl = null;
