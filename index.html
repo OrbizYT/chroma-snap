@@ -3749,6 +3749,174 @@
       border-color: rgba(251, 191, 36, 0.48);
       box-shadow: 0 4px 14px -4px rgba(245, 158, 11, 0.42);
     }
+    /* ===== ANIMAZIONE SBLOCCO OGGETTI PERSONALIZZABILI RANKED ===== */
+    .rk-unlock-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 68;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(4, 4, 9, 0.93);
+      overflow: hidden;
+      opacity: 0;
+      transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      user-select: none;
+    }
+    .rk-unlock-overlay.is-visible {
+      opacity: 1;
+    }
+    .rk-unlock-halo {
+      position: absolute;
+      width: 360px;
+      height: 360px;
+      border-radius: 999px;
+      pointer-events: none;
+      opacity: 0.65;
+      background: radial-gradient(circle, var(--rk-unl-glow, rgba(251, 191, 36, 0.45)) 0%, transparent 66%);
+      animation: rkUnlockHaloPulse 2.8s ease-in-out infinite;
+      will-change: transform, opacity;
+    }
+    .rk-unlock-rays {
+      position: absolute;
+      width: 520px;
+      height: 520px;
+      border-radius: 999px;
+      pointer-events: none;
+      opacity: 0.22;
+      background: repeating-conic-gradient(
+        from 0deg,
+        var(--rk-unl-c1, #facc15) 0deg 8deg,
+        transparent 8deg 30deg
+      );
+      -webkit-mask-image: radial-gradient(circle, rgba(0, 0, 0, 0.9) 12%, transparent 68%);
+      mask-image: radial-gradient(circle, rgba(0, 0, 0, 0.9) 12%, transparent 68%);
+      animation: rkUnlockRaysSpin 20s linear infinite;
+      will-change: transform;
+    }
+    .rk-unlock-overlay.is-immortale .rk-unlock-rays {
+      opacity: 0.28;
+      background: repeating-conic-gradient(
+        from 0deg,
+        #ff2a6d 0deg 10deg, transparent 10deg 26deg,
+        #ffde2a 26deg 36deg, transparent 36deg 52deg,
+        #2affc6 52deg 62deg, transparent 62deg 78deg,
+        #2ab8ff 78deg 88deg, transparent 88deg 104deg,
+        #d12aff 104deg 114deg, transparent 114deg 120deg
+      );
+    }
+    .rk-unlock-overlay.is-immortale .rk-unlock-halo {
+      background: radial-gradient(circle, rgba(42, 184, 255, 0.42) 0%, rgba(255, 42, 109, 0.24) 38%, transparent 68%);
+    }
+    .rk-unlock-card {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      border-radius: 26px;
+      border: 1.5px solid var(--rk-unl-border, rgba(255, 255, 255, 0.28));
+      background: linear-gradient(155deg, rgba(16, 16, 26, 0.96) 0%, rgba(26, 26, 40, 0.92) 100%);
+      box-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.85), 0 0 38px -8px var(--rk-unl-glow, rgba(251, 191, 36, 0.38));
+      transform: translate3d(0, 18px, 0) scale(0.86);
+      opacity: 0;
+    }
+    .rk-unlock-card.is-pop {
+      animation: rkUnlockCardPop 0.56s cubic-bezier(0.22, 1.38, 0.36, 1) forwards;
+    }
+    .rk-unlock-card.is-immortale-card {
+      border-color: rgba(255, 255, 255, 0.72);
+      background: #0b0816;
+    }
+    .rk-unlock-card.is-immortale-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      right: auto;
+      width: 200%;
+      background-image: var(--rk-rgb-linear-soft);
+      background-size: 100% 100%;
+      background-repeat: no-repeat;
+      opacity: 0.34;
+      pointer-events: none;
+      animation: rankedBarSlide 3.6s linear infinite;
+      will-change: transform;
+      z-index: 0;
+    }
+    .rk-unlock-card > * {
+      position: relative;
+      z-index: 1;
+    }
+    .rk-unlock-stage {
+      position: relative;
+      width: 100%;
+      min-height: 168px;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: radial-gradient(circle at 50% 42%, var(--rk-unl-glow, rgba(255, 255, 255, 0.14)) 0%, rgba(6, 6, 12, 0.9) 72%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 20px;
+    }
+    .rk-unlock-item-float {
+      animation: rkUnlockItemIn 0.62s cubic-bezier(0.22, 1.4, 0.36, 1) forwards, rkUnlockFloat 3.2s ease-in-out 0.62s infinite;
+      will-change: transform;
+    }
+    .rk-unlock-spark {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--rk-unl-c1, #ffffff);
+      box-shadow: 0 0 10px var(--rk-unl-c1, #ffffff);
+      opacity: 0;
+      pointer-events: none;
+      animation: rkUnlockSparkBurst 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      will-change: transform, opacity;
+    }
+    .rk-unlock-shimmer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.22) 50%, transparent 65%);
+      transform: translate3d(-120%, 0, 0);
+      animation: rkUnlockShimmer 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.18s forwards;
+      z-index: 2;
+    }
+    @keyframes rkUnlockCardPop {
+      0% { transform: translate3d(0, 26px, 0) scale(0.78); opacity: 0; }
+      62% { transform: translate3d(0, -4px, 0) scale(1.03); opacity: 1; }
+      100% { transform: translate3d(0, 0, 0) scale(1); opacity: 1; }
+    }
+    @keyframes rkUnlockItemIn {
+      0% { transform: scale(0.45) rotate(-8deg); opacity: 0; }
+      70% { transform: scale(1.08) rotate(2deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+    @keyframes rkUnlockFloat {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      50% { transform: translate3d(0, -6px, 0); }
+    }
+    @keyframes rkUnlockHaloPulse {
+      0%, 100% { transform: scale(0.92); opacity: 0.52; }
+      50% { transform: scale(1.08); opacity: 0.78; }
+    }
+    @keyframes rkUnlockRaysSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes rkUnlockSparkBurst {
+      0% { transform: translate3d(-50%, -50%, 0) scale(0.4); opacity: 1; }
+      100% { transform: translate3d(calc(-50% + var(--sx, 0px)), calc(-50% + var(--sy, 0px)), 0) scale(0); opacity: 0; }
+    }
+    @keyframes rkUnlockShimmer {
+      0% { transform: translate3d(-120%, 0, 0); }
+      100% { transform: translate3d(120%, 0, 0); }
+    }
     .rk-cosmetic-tile {
       position: relative;
       border-radius: 16px;
@@ -12030,6 +12198,51 @@
       </div>
     </div>
 
+    <!-- OVERLAY ANIMAZIONE SBLOCCO COSMETICI RANKED (Cornice / Sfondo / Badge) -->
+    <div id="rkCosmeticUnlockOverlay" class="rk-unlock-overlay" role="dialog" aria-modal="true" aria-labelledby="rkCosmeticUnlockTitle">
+      <div class="rk-unlock-rays" aria-hidden="true"></div>
+      <div class="rk-unlock-halo" aria-hidden="true"></div>
+      <div class="relative z-10 flex flex-col items-center gap-4 w-full max-w-[348px]">
+        <div class="flex items-center justify-between w-full px-1">
+          <span id="rkCosmeticUnlockTypeTag" class="font-mono-code text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-full bg-white/12 text-white border border-white/25">
+            Cornice Avatar
+          </span>
+          <span id="rkCosmeticUnlockCounter" class="font-mono-code text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-500/22 text-emerald-200 border border-emerald-300/45">
+            Nuovo!
+          </span>
+        </div>
+
+        <div id="rkCosmeticUnlockCard" class="rk-unlock-card p-4 sm:p-5 flex flex-col gap-3.5">
+          <div class="rk-unlock-shimmer" aria-hidden="true"></div>
+          <div class="flex items-center justify-between gap-2">
+            <span id="rkCosmeticUnlockLeagueKicker" class="font-mono-code text-[10px] uppercase tracking-widest text-zinc-400 font-bold">Oggetto Ranked</span>
+            <span id="rkCosmeticUnlockTierBadge" class="px-2.5 py-0.5 rounded-full font-mono-code text-[9.5px] font-black uppercase tracking-wider bg-amber-500/20 text-amber-200 border border-amber-300/45">
+              Sbloccato
+            </span>
+          </div>
+
+          <div id="rkCosmeticUnlockStage" class="rk-unlock-stage">
+            <div id="rkCosmeticUnlockSparks" class="absolute inset-0 pointer-events-none" aria-hidden="true"></div>
+            <div id="rkCosmeticUnlockPreview" class="rk-unlock-item-float relative z-10 flex items-center justify-center w-full"></div>
+          </div>
+
+          <div class="text-center flex flex-col gap-1">
+            <h3 id="rkCosmeticUnlockTitle" class="text-lg sm:text-xl font-black tracking-tight text-white">Cornice Bronzo</h3>
+            <p id="rkCosmeticUnlockSub" class="font-mono-code text-[10.5px] text-zinc-300/85">Disponibile per sempre nel tuo profilo</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 w-full">
+          <button type="button" id="rkCosmeticUnlockEquipBtn" class="glass-btn-secondary py-3.5 px-4 rounded-2xl font-black text-xs cursor-pointer shrink-0 whitespace-nowrap">
+            Equipaggia ora
+          </button>
+          <button type="button" id="rkCosmeticUnlockNextBtn" class="glass-btn-primary flex-1 py-3.5 px-5 rounded-2xl font-black text-sm tracking-wide cursor-pointer shadow-[0_12px_30px_rgba(255,255,255,0.2)]">
+            Continua
+          </button>
+        </div>
+      </div>
+    </div>
+
     <!-- MODAL RAPIDO SCELTA MODALITÀ DI GIOCO (Classica · Oggi · Online 1vs1) -->
     <div id="homeModePickerBackdrop" class="home-mode-picker-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="homeModePickerTitle">
       <div class="home-mode-picker-sheet">
@@ -13190,22 +13403,11 @@
     }
 
     function persistShowcaseQueue() {
-      try {
-        window.localStorage.setItem(SHOWCASE_QUEUE_KEY, JSON.stringify(pendingShowcaseQueue));
-      } catch (e) {}
+      // Solo in memoria (nessuna persistenza locale per evitare desync tra dispositivi)
     }
 
     function loadShowcaseQueue() {
-      try {
-        const raw = window.localStorage.getItem(SHOWCASE_QUEUE_KEY);
-        if (!raw) return;
-        const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed)) {
-          pendingShowcaseQueue = parsed.filter(
-            (item) => item && Number.isInteger(item.colorInt) && item.colorInt >= 0 && item.colorInt < 16777216
-          );
-        }
-      } catch (e) {}
+      // Solo in memoria
     }
 
     const PENDING_SYNC_COLORS_KEY = "rgb_pending_sync_colors_v1";
@@ -13215,45 +13417,15 @@
     let pendingRemovedColorsSet = new Set();
 
     function loadPendingSyncColors() {
-      try {
-        const raw = window.localStorage.getItem(PENDING_SYNC_COLORS_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed)) {
-            pendingSyncColorsSet = new Set(parsed.filter((n) => Number.isInteger(n) && n >= 0 && n < 16777216));
-          }
-        }
-      } catch (e) {}
-      try {
-        const rawRem = window.localStorage.getItem(PENDING_REMOVED_COLORS_KEY);
-        if (rawRem) {
-          const parsedRem = JSON.parse(rawRem);
-          if (Array.isArray(parsedRem)) {
-            pendingRemovedColorsSet = new Set(parsedRem.filter((n) => Number.isInteger(n) && n >= 0 && n < 16777216));
-          }
-        }
-      } catch (e) {}
+      // Solo in memoria: il server Firestore è l'unica fonte di verità
     }
-    loadPendingSyncColors();
 
     function persistPendingSyncColors() {
-      try {
-        if (pendingSyncColorsSet.size === 0) {
-          window.localStorage.removeItem(PENDING_SYNC_COLORS_KEY);
-        } else {
-          window.localStorage.setItem(PENDING_SYNC_COLORS_KEY, JSON.stringify(Array.from(pendingSyncColorsSet)));
-        }
-      } catch (e) {}
+      // Solo in memoria
     }
 
     function persistPendingRemovedColors() {
-      try {
-        if (pendingRemovedColorsSet.size === 0) {
-          window.localStorage.removeItem(PENDING_REMOVED_COLORS_KEY);
-        } else {
-          window.localStorage.setItem(PENDING_REMOVED_COLORS_KEY, JSON.stringify(Array.from(pendingRemovedColorsSet)));
-        }
-      } catch (e) {}
+      // Solo in memoria
     }
 
     function markColorPendingSync(colorInt) {
@@ -13293,10 +13465,34 @@
       if (changed) persistPendingRemovedColors();
     };
 
+    const LEGACY_GAME_STORAGE_KEYS = [
+      "rgb_calib_16m_unlocked_v1",
+      "rgb_pending_showcase_queue_v1",
+      "rgb_pending_sync_colors_v1",
+      "rgb_pending_removed_colors_v1",
+      "rgb_calib_player_stats_v1",
+      "rgb_online_meta_v1",
+      "rgb_daily_missions_v1",
+      "rgb_missions_hub_v2",
+      "rgb_ranked_state_v1",
+      "rgb_calib_profile_prefs_v1",
+      "rgb_daily_color_attempt_v1",
+      "rgb_referral_claimed_v1",
+      "rgb_daily_claimed_days_v1"
+    ];
+    function purgeLegacyGameLocalStorage() {
+      LEGACY_GAME_STORAGE_KEYS.forEach((k) => {
+        try { window.localStorage.removeItem(k); } catch (e) {}
+      });
+      try {
+        if (typeof window.name === "string" && window.name.startsWith("RGB16M:")) {
+          window.name = "";
+        }
+      } catch (e) {}
+    }
+
     function writeUnlockedColorsLocalOnly() {
-      const serialized = JSON.stringify(Array.from(unlockedSet));
-      try { window.localStorage.setItem(STORAGE_KEY, serialized); } catch (e) {}
-      try { window.name = "RGB16M:" + serialized; } catch (e) {}
+      // Nessuna scrittura in localStorage: Firestore è l'unica fonte di verità
       updateCollectionCounters();
     }
 
@@ -13304,19 +13500,16 @@
       if (Number.isInteger(receivedColorInt) && receivedColorInt >= 0 && receivedColorInt < 16777216) {
         const wasAlreadyUnlocked = unlockedSet.has(receivedColorInt);
         unlockedSet.add(receivedColorInt);
-        markColorPendingSync(receivedColorInt);
         if (!wasAlreadyUnlocked) {
           enqueueNewlyUnlockedShowcase(receivedColorInt, source);
         }
       }
       if (Number.isInteger(givenColorInt) && givenColorInt >= 0 && givenColorInt < 16777216) {
         unlockedSet.delete(givenColorInt);
-        markColorPendingRemoval(givenColorInt);
         pendingShowcaseQueue = pendingShowcaseQueue.filter((item) => item.colorInt !== givenColorInt);
-        persistShowcaseQueue();
       }
-      writeUnlockedColorsLocalOnly();
       filteredBucketCache.list = null;
+      updateCollectionCounters();
       updatePlayerStatsUI();
       if (!document.getElementById("collectionFamiliesView")?.classList.contains("hidden")) renderFamiliesGrid();
       if (!document.getElementById("collectionShadesView")?.classList.contains("hidden")) renderVirtualShades();
@@ -13326,83 +13519,27 @@
       if (!Number.isInteger(colorInt) || colorInt < 0 || colorInt >= 16777216) return;
       if (!pendingShowcaseQueue.some((item) => item.colorInt === colorInt)) {
         pendingShowcaseQueue.push({ colorInt, source });
-        persistShowcaseQueue();
       }
     }
 
     function saveUnlockedColors(skipCloudSync = false) {
-      writeUnlockedColorsLocalOnly();
+      updateCollectionCounters();
       if (!skipCloudSync && typeof _gameBridge.syncGameProgressToCloud === "function") {
         _gameBridge.syncGameProgressToCloud();
       }
     }
 
     function loadUnlockedColors() {
-      loadPendingSyncColors();
-      let raw = null;
-      try { raw = window.localStorage.getItem(STORAGE_KEY); } catch (e) {}
-      if (!raw) {
-        try {
-          if (typeof window.name === "string" && window.name.startsWith("RGB16M:")) {
-            raw = window.name.slice(7);
-          }
-        } catch (e) {}
-      }
-      if (raw) {
-        try {
-          const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed)) {
-            unlockedSet = new Set(parsed.filter((n) => Number.isInteger(n) && n >= 0 && n < 16777216));
-          }
-        } catch (e) {}
-      }
-      if (pendingSyncColorsSet.size > 0) {
-        for (const pCol of pendingSyncColorsSet) {
-          unlockedSet.add(pCol);
-        }
-      }
+      purgeLegacyGameLocalStorage();
       updateCollectionCounters();
     }
 
     function persistLocalStatsNow() {
-      const payload = {
-        rounds,
-        totalScore,
-        bestScore,
-        currentStreak,
-        bestStreak,
-        perfectCount
-      };
-      if (typeof _gameBridge.saveLocalPlayerStats === "function") {
-        _gameBridge.saveLocalPlayerStats(payload);
-      } else {
-        try { window.localStorage.setItem(FALLBACK_LOCAL_STATS_KEY, JSON.stringify(payload)); } catch (e) {}
-      }
+      // Solo in memoria: salvato direttamente su Firestore
     }
 
     function hydrateLocalStatsOnBoot() {
-      let saved = null;
-      if (typeof _gameBridge.loadLocalPlayerStats === "function") {
-        saved = _gameBridge.loadLocalPlayerStats();
-      } else {
-        try {
-          const raw = window.localStorage.getItem(FALLBACK_LOCAL_STATS_KEY);
-          if (raw) {
-            const parsed = JSON.parse(raw);
-            if (parsed && typeof parsed === "object") saved = parsed;
-          }
-        } catch (e) {}
-      }
-      if (!saved) return;
-      if (Number.isFinite(saved.rounds)) rounds = Math.max(rounds, Math.max(0, Math.floor(saved.rounds)));
-      if (Number.isFinite(saved.totalScore)) totalScore = Math.max(totalScore, Math.max(0, Number(saved.totalScore)));
-      if (saved.bestScore !== null && saved.bestScore !== undefined && Number.isFinite(Number(saved.bestScore))) {
-        const clamped = Math.max(0, Math.min(100, Number(saved.bestScore)));
-        bestScore = bestScore === null ? clamped : Math.max(bestScore, clamped);
-      }
-      if (Number.isFinite(saved.currentStreak)) currentStreak = Math.max(currentStreak, Math.max(0, Math.floor(saved.currentStreak)));
-      if (Number.isFinite(saved.bestStreak)) bestStreak = Math.max(bestStreak, Math.max(0, Math.floor(saved.bestStreak)));
-      if (Number.isFinite(saved.perfectCount)) perfectCount = Math.max(perfectCount, Math.max(0, Math.floor(saved.perfectCount)));
+      // Solo server: nessuna idratazione da localStorage
     }
 
     function refreshOpenCollectionViews() {
@@ -13596,50 +13733,12 @@
     }
 
     function loadOnlineMeta() {
-      try {
-        const raw = window.localStorage.getItem(ONLINE_META_KEY);
-        if (!raw) return;
-        const p = JSON.parse(raw);
-        if (p && typeof p === "object") {
-          onlinePoints = Math.max(0, Math.floor(Number(p.onlinePoints) || 0));
-          const st = p.onlineStats || {};
-          onlineStats = {
-            totalWins: Math.max(0, Math.floor(Number(st.totalWins) || 0)),
-            totalMatches: Math.max(0, Math.floor(Number(st.totalMatches) || 0)),
-            currentWinStreak: Math.max(0, Math.floor(Number(st.currentWinStreak) || 0)),
-            bestWinStreak: Math.max(0, Math.floor(Number(st.bestWinStreak) || 0))
-          };
-          processedDuelIds = Array.isArray(p.processedDuelIds) ? p.processedDuelIds.filter((x) => typeof x === "string").slice(-100) : [];
-          if (p.shopState && typeof p.shopState === "object") {
-            const todayKey = typeof getLocalDateKey === "function" ? getLocalDateKey() : new Date().toISOString().slice(0, 10);
-            const rawCounts = (p.shopState.dateKey === todayKey && p.shopState.counts && typeof p.shopState.counts === "object")
-              ? p.shopState.counts : {};
-            const loadedCounts = createEmptyShopCounts();
-            SHOP_BOX_KEYS.concat("bundle").forEach((k) => {
-              loadedCounts[k] = Math.max(0, Math.floor(Number(rawCounts[k]) || 0));
-            });
-            onlineShopState = {
-              dateKey: todayKey,
-              counts: loadedCounts,
-              pendingQueue: Array.isArray(p.shopState.pendingQueue)
-                ? p.shopState.pendingQueue.filter((x) => SHOP_BOX_KEYS.includes(x))
-                : []
-            };
-          }
-        }
-      } catch (e) {}
+      // Solo server: nessuna lettura da localStorage
     }
 
     function saveOnlineMeta() {
-      try {
-        ensureOnlineShopState();
-        window.localStorage.setItem(ONLINE_META_KEY, JSON.stringify({
-          onlinePoints,
-          onlineStats,
-          processedDuelIds: processedDuelIds.slice(-100),
-          shopState: onlineShopState
-        }));
-      } catch (e) {}
+      // Solo in memoria: salvato direttamente su Firestore
+      ensureOnlineShopState();
     }
 
     _gameBridge.getOnlinePointsValue = () => onlinePoints;
@@ -13660,10 +13759,16 @@
       const mSnap = typeof ensureDailyMissionsState === "function" ? ensureDailyMissionsState() : null;
       const sState = ensureOnlineShopState();
       const missionsPayload = mSnap ? JSON.parse(JSON.stringify(mSnap)) : {};
-      missionsPayload.shopDaily = { dateKey: sState.dateKey, counts: { ...sState.counts } };
-      if (typeof _gameBridge.getRankedSnapshot === "function") {
-        missionsPayload.ranked = _gameBridge.getRankedSnapshot();
-      }
+      // Mantieni missions pulito senza duplicare ranked o shopDaily
+      delete missionsPayload.ranked;
+      delete missionsPayload.shopDaily;
+      const shopPayload = {
+        dateKey: sState.dateKey,
+        counts: { ...sState.counts }
+      };
+      const rankedPayload = typeof _gameBridge.getRankedSnapshot === "function"
+        ? _gameBridge.getRankedSnapshot()
+        : null;
       return {
         rounds,
         totalScore,
@@ -13675,7 +13780,9 @@
         unlockedColors: Array.from(unlockedSet),
         onlinePoints,
         onlineStats: { ...onlineStats },
-        missions: missionsPayload
+        missions: missionsPayload,
+        shop: shopPayload,
+        ranked: rankedPayload
       };
     };
 
@@ -13700,185 +13807,125 @@
       return bestCnt > 0 ? { name: bestFam.name, count: bestCnt, accent: bestFam.dotColor } : null;
     };
 
+    _gameBridge.resetLocalGameStateForSignOut = () => {
+      unlockedSet = new Set();
+      pendingSyncColorsSet.clear();
+      pendingRemovedColorsSet.clear();
+      pendingShowcaseQueue = [];
+      activeShowcaseIndex = 0;
+      rounds = 0;
+      totalScore = 0;
+      bestScore = null;
+      currentStreak = 0;
+      bestStreak = 0;
+      perfectCount = 0;
+      onlinePoints = 0;
+      onlineStats = { totalWins: 0, totalMatches: 0, currentWinStreak: 0, bestWinStreak: 0 };
+      processedDuelIds = [];
+      onlineShopState = {
+        dateKey: typeof getLocalDateKey === "function" ? getLocalDateKey() : new Date().toISOString().slice(0, 10),
+        counts: createEmptyShopCounts(),
+        pendingQueue: []
+      };
+      missionsState = null;
+      if (typeof ensureDailyMissionsState === "function") ensureDailyMissionsState();
+      if (typeof _gameBridge.resetRankedState === "function") _gameBridge.resetRankedState();
+      filteredBucketCache.list = null;
+      purgeLegacyGameLocalStorage();
+      updateCollectionCounters();
+      updatePlayerStatsUI();
+      if (typeof updateMissionsBadgesUI === "function") updateMissionsBadgesUI();
+      if (typeof _gameBridge.renderOnlineUi === "function") _gameBridge.renderOnlineUi();
+      refreshOpenCollectionViews();
+    };
+
+    // Modalità 100% SERVER-AUTHORITATIVE: sostituisce integralmente lo stato in memoria
+    // con i dati presenti su Firestore (niente Math.max, niente blocchi timestamp).
     _gameBridge.mergeCloudDataIntoGame = (cloudData, opts = {}) => {
-      if (!cloudData || typeof cloudData !== "object") return { hasLocalNewer: false };
+      if (!cloudData || typeof cloudData !== "object") return { changed: false, hasLocalNewer: false };
       let changed = false;
-      let hasLocalNewer = false;
-      const allowShrink = Boolean(opts && opts.allowShrink);
-      const cloudColorsSet = new Set();
+
+      // 1) Colori sbloccati: copia esatta dal server
+      const nextUnlocked = new Set();
       if (Array.isArray(cloudData.unlockedColors)) {
-        const nextUnlocked = new Set();
         for (const c of cloudData.unlockedColors) {
-          if (Number.isInteger(c) && c >= 0 && c < 16777216) {
-            cloudColorsSet.add(c);
-            if (!pendingRemovedColorsSet.has(c)) {
-              nextUnlocked.add(c);
-            } else {
-              hasLocalNewer = true;
-            }
-          }
+          if (Number.isInteger(c) && c >= 0 && c < 16777216) nextUnlocked.add(c);
         }
-        // Rimuovi dalla coda di rimozione i colori già assenti sul server
-        let removedChanged = false;
-        for (const rCol of Array.from(pendingRemovedColorsSet)) {
-          if (!cloudColorsSet.has(rCol)) {
-            pendingRemovedColorsSet.delete(rCol);
-            removedChanged = true;
-          }
-        }
-        if (removedChanged) persistPendingRemovedColors();
-
-        // Rimuovi dalla coda pending solo i colori già confermati sul server
-        let pendingChanged = false;
-        for (const pCol of Array.from(pendingSyncColorsSet)) {
-          if (cloudColorsSet.has(pCol)) {
-            pendingSyncColorsSet.delete(pCol);
-            pendingChanged = true;
-          } else {
-            nextUnlocked.add(pCol);
-            hasLocalNewer = true;
-          }
-        }
-        if (pendingChanged) persistPendingSyncColors();
-
-        // Unione sicura: non cancellare MAI colori locali a causa di uno snapshot cloud più vecchio
-        // (l'unico shrink consentito arriva da scambio confermato con allowShrink: true o rimozioni esplicite).
-        if (!allowShrink) {
-          for (const localColor of unlockedSet) {
-            if (!pendingRemovedColorsSet.has(localColor) && !nextUnlocked.has(localColor)) {
-              nextUnlocked.add(localColor);
-              hasLocalNewer = true;
-            }
-          }
-        }
-        if (nextUnlocked.size !== unlockedSet.size || Array.from(nextUnlocked).some((v) => !unlockedSet.has(v))) {
-          unlockedSet = nextUnlocked;
-          if (allowShrink && Array.isArray(pendingShowcaseQueue) && pendingShowcaseQueue.length > 0) {
-            const nextQ = pendingShowcaseQueue.filter((item) => nextUnlocked.has(item.colorInt));
-            if (nextQ.length !== pendingShowcaseQueue.length) {
-              pendingShowcaseQueue = nextQ;
-              persistShowcaseQueue();
-            }
-          }
-          changed = true;
-          filteredBucketCache.list = null;
-          updateCollectionCounters();
-        }
-      } else if (unlockedSet.size > 0) {
-        hasLocalNewer = true;
       }
-
-      const st = cloudData.stats || {};
-      if (Number.isFinite(st.rounds) && st.rounds > rounds) { rounds = st.rounds; changed = true; }
-      else if (rounds > (Number(st.rounds) || 0)) { hasLocalNewer = true; }
-      if (Number.isFinite(st.totalScore) && st.totalScore > totalScore) { totalScore = st.totalScore; changed = true; }
-      if (Number.isFinite(st.bestScore) && (bestScore === null || st.bestScore > bestScore)) { bestScore = st.bestScore; changed = true; }
-      else if (bestScore !== null && (st.bestScore == null || bestScore > Number(st.bestScore))) { hasLocalNewer = true; }
-      if (Number.isFinite(st.bestStreak) && st.bestStreak > bestStreak) { bestStreak = st.bestStreak; changed = true; }
-      if (Number.isFinite(st.perfectCount) && st.perfectCount > perfectCount) { perfectCount = st.perfectCount; changed = true; }
-
-      // Merge Online Points & Online Stats (non rimborsare punti spesi se un sync è in attesa)
-      const isSyncDirtyPts = typeof _gameBridge.isCloudSyncDirty === "function" && _gameBridge.isCloudSyncDirty();
-      const cloudPts = Number.isFinite(cloudData.onlinePoints) ? Math.floor(cloudData.onlinePoints) : 0;
-      if (!isSyncDirtyPts && cloudPts > onlinePoints) {
-        onlinePoints = cloudPts;
+      if (nextUnlocked.size !== unlockedSet.size || Array.from(nextUnlocked).some((v) => !unlockedSet.has(v))) {
+        unlockedSet = nextUnlocked;
+        if (Array.isArray(pendingShowcaseQueue) && pendingShowcaseQueue.length > 0) {
+          pendingShowcaseQueue = pendingShowcaseQueue.filter((item) => nextUnlocked.has(item.colorInt));
+        }
+        filteredBucketCache.list = null;
         changed = true;
-      } else if (onlinePoints !== cloudPts) {
-        hasLocalNewer = true;
       }
-      if (cloudData.onlineStats && typeof cloudData.onlineStats === "object") {
-        const cs = cloudData.onlineStats;
-        if (Number.isFinite(cs.totalWins) && cs.totalWins > onlineStats.totalWins) { onlineStats.totalWins = cs.totalWins; changed = true; }
-        if (Number.isFinite(cs.totalMatches) && cs.totalMatches > onlineStats.totalMatches) { onlineStats.totalMatches = cs.totalMatches; changed = true; }
-        else if (onlineStats.totalMatches > (Number(cs.totalMatches) || 0)) { hasLocalNewer = true; }
-        if (Number.isFinite(cs.bestWinStreak) && cs.bestWinStreak > onlineStats.bestWinStreak) { onlineStats.bestWinStreak = cs.bestWinStreak; changed = true; }
-        if (Number.isFinite(cs.currentWinStreak) && cs.currentWinStreak > onlineStats.currentWinStreak) { onlineStats.currentWinStreak = cs.currentWinStreak; changed = true; }
+      pendingSyncColorsSet.clear();
+      pendingRemovedColorsSet.clear();
+
+      // 2) Statistiche classiche (inclusa currentStreak): copia esatta dal server
+      const st = (cloudData.stats && typeof cloudData.stats === "object") ? cloudData.stats : {};
+      const nextRounds = Math.max(0, Math.floor(Number(st.rounds) || 0));
+      const nextTotalScore = Math.max(0, Number(st.totalScore) || 0);
+      const nextBestScore = (st.bestScore === null || st.bestScore === undefined || !Number.isFinite(Number(st.bestScore)))
+        ? null
+        : Math.min(100, Math.max(0, Number(st.bestScore)));
+      const nextCurrentStreak = Math.max(0, Math.floor(Number(st.currentStreak) || 0));
+      const nextBestStreak = Math.max(0, Math.floor(Number(st.bestStreak) || 0));
+      const nextPerfectCount = Math.max(0, Math.floor(Number(st.perfectCount) || 0));
+      if (nextRounds !== rounds) { rounds = nextRounds; changed = true; }
+      if (Math.abs(nextTotalScore - totalScore) > 0.0001) { totalScore = nextTotalScore; changed = true; }
+      if (nextBestScore !== bestScore) { bestScore = nextBestScore; changed = true; }
+      if (nextCurrentStreak !== currentStreak) { currentStreak = nextCurrentStreak; changed = true; }
+      if (nextBestStreak !== bestStreak) { bestStreak = nextBestStreak; changed = true; }
+      if (nextPerfectCount !== perfectCount) { perfectCount = nextPerfectCount; changed = true; }
+
+      // 3) Punti & statistiche Online: copia esatta dal server
+      const nextPts = Math.max(0, Math.floor(Number(cloudData.onlinePoints) || 0));
+      if (nextPts !== onlinePoints) { onlinePoints = nextPts; changed = true; }
+      const cs = (cloudData.onlineStats && typeof cloudData.onlineStats === "object") ? cloudData.onlineStats : {};
+      const nextOnline = {
+        totalMatches: Math.max(0, Math.floor(Number(cs.totalMatches) || 0)),
+        totalWins: Math.max(0, Math.floor(Number(cs.totalWins) || 0)),
+        currentWinStreak: Math.max(0, Math.floor(Number(cs.currentWinStreak) || 0)),
+        bestWinStreak: Math.max(0, Math.floor(Number(cs.bestWinStreak) || 0))
+      };
+      if (nextOnline.totalMatches !== onlineStats.totalMatches
+          || nextOnline.totalWins !== onlineStats.totalWins
+          || nextOnline.currentWinStreak !== onlineStats.currentWinStreak
+          || nextOnline.bestWinStreak !== onlineStats.bestWinStreak) {
+        onlineStats = nextOnline;
+        changed = true;
       }
 
-      // Merge ALL Missions & Milestones (claimed flags NEVER revert across devices!)
-      if (cloudData.missions && typeof cloudData.missions === "object" && typeof ensureDailyMissionsState === "function") {
-        const localM = ensureDailyMissionsState();
-        const cm = cloudData.missions;
-        let missionsChanged = false;
-
-        // 1) Progress Milestones (chainLevels): always take Math.max
+      // 4) Missioni (struttura pulita su cloudData.missions)
+      const cm = (cloudData.missions && typeof cloudData.missions === "object") ? cloudData.missions : {};
+      if (typeof ensureDailyMissionsState === "function") {
+        const todayKey = getLocalDateKey();
+        const weekKey = getLocalWeekKey();
         const cloudChains = (cm.progress && cm.progress.chainLevels && typeof cm.progress.chainLevels === "object")
           ? cm.progress.chainLevels : {};
-        if (!localM.progress) localM.progress = { chainLevels: {} };
-        if (!localM.progress.chainLevels) localM.progress.chainLevels = {};
+        const cleanChains = {};
         Object.keys(cloudChains).forEach((chainId) => {
-          const cLvl = Math.max(0, Math.min(5, Math.floor(Number(cloudChains[chainId]) || 0)));
-          const lLvl = Math.max(0, Math.min(5, Math.floor(Number(localM.progress.chainLevels[chainId]) || 0)));
-          if (cLvl > lLvl) {
-            localM.progress.chainLevels[chainId] = cLvl;
-            missionsChanged = true;
-          }
+          cleanChains[chainId] = Math.max(0, Math.min(5, Math.floor(Number(cloudChains[chainId]) || 0)));
         });
-
-        // 2) Period buckets (daily, weekly, onlineDaily): merge progress max + UNION claimed map!
-        const mergePeriod = (bucketName, expectedKey, isOnline) => {
-          const cRaw = cm[bucketName];
-          if (!cRaw || typeof cRaw !== "object" || cRaw.key !== expectedKey) return;
-          const lB = localM[bucketName];
-          if (!lB || lB.key !== expectedKey) {
-            localM[bucketName] = sanitizePeriodBucket(cRaw, expectedKey, isOnline);
-            missionsChanged = true;
-            return;
-          }
-          const numFields = isOnline
-            ? ["rounds", "wins", "higherScore", "bestStreak", "perfects"]
-            : ["rounds", "wins", "elite", "bestStreak"];
-          numFields.forEach((f) => {
-            const cv = Math.max(0, Number(cRaw[f]) || 0);
-            const lv = Math.max(0, Number(lB[f]) || 0);
-            if (cv > lv) {
-              lB[f] = cv;
-              missionsChanged = true;
-            }
-          });
-          if (Number(cRaw.currentStreak) > Number(lB.currentStreak)) {
-            lB.currentStreak = Math.max(0, Number(cRaw.currentStreak) || 0);
-            missionsChanged = true;
-          }
-          if (cRaw.claimed && typeof cRaw.claimed === "object") {
-            if (!lB.claimed || typeof lB.claimed !== "object") lB.claimed = {};
-            Object.keys(cRaw.claimed).forEach((mId) => {
-              if (cRaw.claimed[mId] && !lB.claimed[mId]) {
-                lB.claimed[mId] = true;
-                missionsChanged = true;
-              }
-            });
-          }
+        const nextDaily = (cm.daily && typeof cm.daily === "object" && cm.daily.key === todayKey)
+          ? sanitizePeriodBucket(cm.daily, todayKey, false)
+          : createFreshPeriodBucket(todayKey, false);
+        const nextOnlineDaily = (cm.onlineDaily && typeof cm.onlineDaily === "object" && cm.onlineDaily.key === todayKey)
+          ? sanitizePeriodBucket(cm.onlineDaily, todayKey, true)
+          : createFreshPeriodBucket(todayKey, true);
+        const nextWeekly = (cm.weekly && typeof cm.weekly === "object" && cm.weekly.key === weekKey)
+          ? sanitizePeriodBucket(cm.weekly, weekKey, false)
+          : createFreshPeriodBucket(weekKey, false);
+        const nextMissions = {
+          daily: nextDaily,
+          onlineDaily: nextOnlineDaily,
+          weekly: nextWeekly,
+          progress: { chainLevels: cleanChains }
         };
-        mergePeriod("daily", getLocalDateKey(), false);
-        mergePeriod("onlineDaily", getLocalDateKey(), true);
-        mergePeriod("weekly", getLocalWeekKey(), false);
-
-        // 3) Shop daily purchase limits (sync across devices so limits never reset on switch)
-        if (cm.shopDaily && typeof cm.shopDaily === "object" && cm.shopDaily.dateKey === getLocalDateKey() && cm.shopDaily.counts) {
-          const sState = ensureOnlineShopState();
-          let shopChanged = false;
-          SHOP_BOX_KEYS.concat("bundle").forEach((k) => {
-            const cv = Math.max(0, Math.floor(Number(cm.shopDaily.counts[k]) || 0));
-            if (cv > (sState.counts[k] || 0)) {
-              sState.counts[k] = cv;
-              shopChanged = true;
-            }
-          });
-          if (shopChanged) {
-            saveOnlineMeta();
-            changed = true;
-          }
-        }
-
-        if (cm.ranked && typeof cm.ranked === "object" && typeof _gameBridge.mergeCloudRankedState === "function") {
-          const rkRes = _gameBridge.mergeCloudRankedState(cm.ranked);
-          if (rkRes && rkRes.changed) changed = true;
-          if (rkRes && rkRes.hasLocalNewer) hasLocalNewer = true;
-        }
-
-        if (missionsChanged) {
-          saveMissionsState();
+        if (JSON.stringify(missionsState) !== JSON.stringify(nextMissions)) {
+          missionsState = nextMissions;
           changed = true;
           if (typeof updateMissionsBadgesUI === "function") updateMissionsBadgesUI();
           if (document.getElementById("phaseMissions")?.classList.contains("active") && typeof renderDailyMissionsUI === "function") {
@@ -13887,16 +13934,43 @@
         }
       }
 
+      // 5) Shop giornaliero (top-level cloudData.shop con fallback legacy cloudData.missions.shopDaily)
+      const cloudShop = (cloudData.shop && typeof cloudData.shop === "object")
+        ? cloudData.shop
+        : ((cm.shopDaily && typeof cm.shopDaily === "object") ? cm.shopDaily : null);
+      const sState = ensureOnlineShopState();
+      const todayKeyShop = getLocalDateKey();
+      const nextCounts = createEmptyShopCounts();
+      if (cloudShop && cloudShop.dateKey === todayKeyShop && cloudShop.counts && typeof cloudShop.counts === "object") {
+        SHOP_BOX_KEYS.concat("bundle").forEach((k) => {
+          nextCounts[k] = Math.max(0, Math.floor(Number(cloudShop.counts[k]) || 0));
+        });
+      }
+      if (sState.dateKey !== todayKeyShop || JSON.stringify(sState.counts) !== JSON.stringify(nextCounts)) {
+        onlineShopState = {
+          dateKey: todayKeyShop,
+          counts: nextCounts,
+          pendingQueue: Array.isArray(sState.pendingQueue) ? sState.pendingQueue : []
+        };
+        changed = true;
+      }
+
+      // 6) Ranked (top-level cloudData.ranked con fallback legacy cloudData.missions.ranked)
+      const cloudRanked = (cloudData.ranked && typeof cloudData.ranked === "object")
+        ? cloudData.ranked
+        : ((cm.ranked && typeof cm.ranked === "object") ? cm.ranked : null);
+      if (typeof _gameBridge.mergeCloudRankedState === "function") {
+        const rkRes = _gameBridge.mergeCloudRankedState(cloudRanked || {});
+        if (rkRes && rkRes.changed) changed = true;
+      }
+
       if (changed) {
-        // Scrivi solo in locale per non far scattare un altro write cloud inutile al boot
-        saveUnlockedColors(true);
-        persistLocalStatsNow();
-        saveOnlineMeta();
+        updateCollectionCounters();
         updatePlayerStatsUI();
         if (typeof _gameBridge.renderOnlineUi === "function") _gameBridge.renderOnlineUi();
         refreshOpenCollectionViews();
       }
-      return { changed, hasLocalNewer: hasLocalNewer || pendingSyncColorsSet.size > 0 || pendingRemovedColorsSet.size > 0 };
+      return { changed, hasLocalNewer: false };
     };
 
     function renderNewlyUnlockedShowcaseCard() {
@@ -15924,39 +15998,22 @@
       return u && u.uid ? u.uid : "guest";
     }
 
+    const _memDailyAttempts = {};
     function loadLocalDailyAttempt(dateKey = getUtcDateKey(), scopeUid = null) {
-      try {
-        const raw = window.localStorage.getItem(DAILY_COLOR_STORAGE_KEY);
-        if (!raw) return null;
-        const parsed = JSON.parse(raw);
-        if (!parsed || typeof parsed !== "object") return null;
-        const scope = scopeUid || getDailyStorageScopeUid();
-        const rec = parsed[`${dateKey}|${scope}`];
-        if (!rec || rec.dateKey !== dateKey) return null;
-        return rec;
-      } catch (e) {
-        return null;
-      }
+      const scope = scopeUid || getDailyStorageScopeUid();
+      const rec = _memDailyAttempts[`${dateKey}|${scope}`];
+      if (!rec || rec.dateKey !== dateKey) return null;
+      return rec;
     }
 
     function saveLocalDailyAttempt(record, scopeUid = null) {
       if (!record || !record.dateKey) return;
-      try {
-        const raw = window.localStorage.getItem(DAILY_COLOR_STORAGE_KEY);
-        let store = {};
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (parsed && typeof parsed === "object") store = parsed;
-        }
-        // Pulizia vecchie chiavi più vecchie di qualche giorno
-        const today = getUtcDateKey();
-        Object.keys(store).forEach((k) => {
-          if (!k.startsWith(`${today}|`)) delete store[k];
-        });
-        const scope = scopeUid || record.uid || getDailyStorageScopeUid();
-        store[`${record.dateKey}|${scope}`] = record;
-        window.localStorage.setItem(DAILY_COLOR_STORAGE_KEY, JSON.stringify(store));
-      } catch (e) {}
+      const today = getUtcDateKey();
+      Object.keys(_memDailyAttempts).forEach((k) => {
+        if (!k.startsWith(`${today}|`)) delete _memDailyAttempts[k];
+      });
+      const scope = scopeUid || record.uid || getDailyStorageScopeUid();
+      _memDailyAttempts[`${record.dateKey}|${scope}`] = record;
     }
 
     function clearDailyRoundUiDecorations() {
@@ -16687,55 +16744,19 @@
     }
 
     function saveMissionsState() {
-      try {
-        window.localStorage.setItem(MISSIONS_HUB_KEY, JSON.stringify(missionsState));
-      } catch (e) {}
+      // Solo in memoria: salvato direttamente su Firestore
     }
 
     function ensureDailyMissionsState() {
       const todayKey = getLocalDateKey();
       const weekKey = getLocalWeekKey();
       if (!missionsState) {
-        try {
-          const rawV2 = window.localStorage.getItem(MISSIONS_HUB_KEY);
-          if (rawV2) {
-            const p = JSON.parse(rawV2);
-            if (p && typeof p === "object") {
-              missionsState = {
-                daily: sanitizePeriodBucket(p.daily ? { ...p.daily, key: p.daily.key || p.daily.dateKey } : null, todayKey, false),
-                onlineDaily: sanitizePeriodBucket(p.onlineDaily, todayKey, true),
-                weekly: sanitizePeriodBucket(p.weekly, weekKey, false),
-                progress: {
-                  chainLevels: (p.progress && p.progress.chainLevels && typeof p.progress.chainLevels === "object") ? p.progress.chainLevels : {}
-                }
-              };
-            }
-          }
-          if (!missionsState) {
-            let dailyBucket = createFreshPeriodBucket(todayKey, false);
-            const rawV1 = window.localStorage.getItem(DAILY_MISSIONS_KEY);
-            if (rawV1) {
-              const p1 = JSON.parse(rawV1);
-              if (p1 && p1.dateKey === todayKey) {
-                dailyBucket = sanitizePeriodBucket({ ...p1, key: todayKey }, todayKey, false);
-              }
-            }
-            missionsState = {
-              daily: dailyBucket,
-              onlineDaily: createFreshPeriodBucket(todayKey, true),
-              weekly: createFreshPeriodBucket(weekKey, false),
-              progress: { chainLevels: {} }
-            };
-            saveMissionsState();
-          }
-        } catch (e) {
-          missionsState = {
-            daily: createFreshPeriodBucket(todayKey, false),
-            onlineDaily: createFreshPeriodBucket(todayKey, true),
-            weekly: createFreshPeriodBucket(weekKey, false),
-            progress: { chainLevels: {} }
-          };
-        }
+        missionsState = {
+          daily: createFreshPeriodBucket(todayKey, false),
+          onlineDaily: createFreshPeriodBucket(todayKey, true),
+          weekly: createFreshPeriodBucket(weekKey, false),
+          progress: { chainLevels: {} }
+        };
       }
       if (!missionsState.progress || !missionsState.progress.chainLevels) {
         missionsState.progress = { chainLevels: {} };
@@ -18862,19 +18883,10 @@
 
     _gameBridge.currentFirebaseUser = null;
     _gameBridge.loadLocalPlayerStats = function () {
-      try {
-        const raw = window.localStorage.getItem(LOCAL_STATS_KEY);
-        if (!raw) return null;
-        const parsed = JSON.parse(raw);
-        return parsed && typeof parsed === "object" ? parsed : null;
-      } catch (e) {
-        return null;
-      }
+      return null;
     };
-    _gameBridge.saveLocalPlayerStats = function (statsPayload) {
-      try {
-        window.localStorage.setItem(LOCAL_STATS_KEY, JSON.stringify(statsPayload));
-      } catch (e) {}
+    _gameBridge.saveLocalPlayerStats = function () {
+      // Solo server: nessuna scrittura in localStorage
     };
 
     function hexFromColorInt(val) {
@@ -19020,38 +19032,12 @@
     }
 
     function loadLocalProfilePrefs() {
-      try {
-        const raw = window.localStorage.getItem(LOCAL_PREFS_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (parsed && typeof parsed === "object") {
-            if (typeof parsed.customDisplayName === "string" && parsed.customDisplayName.trim()) {
-              customDisplayName = parsed.customDisplayName.trim().slice(0, 24);
-            }
-            if (typeof parsed.customPhotoDataUrl === "string" && parsed.customPhotoDataUrl.startsWith("data:image/")) {
-              customPhotoDataUrl = parsed.customPhotoDataUrl;
-            }
-            if (Number.isInteger(parsed.favoriteColor) && parsed.favoriteColor >= 0 && parsed.favoriteColor < 16777216) {
-              favoriteColorInt = parsed.favoriteColor;
-            }
-            if (typeof parsed.allowFriendRequests === "boolean") {
-              allowFriendRequests = parsed.allowFriendRequests;
-            }
-          }
-        }
-      } catch (e) {}
+      // Solo server: nessuna lettura preferenze profilo da localStorage
       updateFriendRequestsSwitchUI();
     }
 
     function saveLocalProfilePrefs() {
-      try {
-        window.localStorage.setItem(LOCAL_PREFS_KEY, JSON.stringify({
-          customDisplayName,
-          customPhotoDataUrl,
-          favoriteColor: favoriteColorInt,
-          allowFriendRequests
-        }));
-      } catch (e) {}
+      // Solo server: nessuna scrittura preferenze profilo in localStorage
     }
 
     function applyFavoriteColorTheme() {
@@ -19603,10 +19589,10 @@
     let cloudSyncLastWriteMs = 0;
     let cloudSyncTimer = null;
     let cloudSyncRetryCount = 0;
+    let cloudStateLoadedForUid = null;
 
     _gameBridge.isCloudSyncDirty = () => {
-      const hasPending = typeof _gameBridge.getPendingSyncColors === "function" && _gameBridge.getPendingSyncColors().length > 0;
-      return cloudSyncDirty || cloudSyncInFlight || hasPending;
+      return cloudSyncDirty || cloudSyncInFlight;
     };
 
     function sanitizeColorIntsList(rawList) {
@@ -19629,7 +19615,9 @@
       let totalScore = Math.max(0, Number(rawSnap.totalScore) || 0);
       if (totalScore > maxTotal) totalScore = maxTotal;
       const avgAccuracy = rounds > 0 ? Math.min(100, Math.max(0, Number((totalScore / rounds).toFixed(2)))) : 0;
-      const bestStreak = Math.min(rounds, Math.max(0, Math.floor(Number(rawSnap.bestStreak) || 0)));
+      const rawCurrentStreak = Math.max(0, Math.floor(Number(rawSnap.currentStreak) || 0));
+      const currentStreak = Math.min(rounds, rawCurrentStreak);
+      const bestStreak = Math.min(rounds, Math.max(currentStreak, Math.floor(Number(rawSnap.bestStreak) || 0)));
       const perfectCount = Math.min(rounds, Math.max(0, Math.floor(Number(rawSnap.perfectCount) || 0)));
       const rawBest = rawSnap.bestScore;
       const bestScore = rounds === 0
@@ -19637,7 +19625,7 @@
         : (rawBest === null || rawBest === undefined || !Number.isFinite(Number(rawBest))
           ? null
           : Math.min(100, Math.max(0, Number(rawBest))));
-      return { rounds, totalScore, avgAccuracy, bestScore, bestStreak, perfectCount };
+      return { rounds, totalScore, avgAccuracy, bestScore, currentStreak, bestStreak, perfectCount };
     }
 
     let lastCloudSyncError = null;
@@ -19680,9 +19668,11 @@
       const avgVal = Number.isFinite(st.avgAccuracy)
         ? st.avgAccuracy
         : (roundsVal > 0 ? (Number(st.totalScore || 0) / roundsVal) : 0);
-      const rankedSnap = (payload.missions && payload.missions.ranked && typeof payload.missions.ranked === "object")
-        ? payload.missions.ranked
-        : (typeof _gameBridge.getRankedSnapshot === "function" ? _gameBridge.getRankedSnapshot() : null);
+      const rankedSnap = (payload.ranked && typeof payload.ranked === "object")
+        ? payload.ranked
+        : ((payload.missions && payload.missions.ranked && typeof payload.missions.ranked === "object")
+          ? payload.missions.ranked
+          : (typeof _gameBridge.getRankedSnapshot === "function" ? _gameBridge.getRankedSnapshot() : null));
       const nextEntry = {
         uid,
         customDisplayName: (typeof payload.customDisplayName === "string" && payload.customDisplayName.trim())
@@ -19752,6 +19742,10 @@
 
     async function flushCloudProgressNow(forceImmediate = false) {
       if (!firebaseDb || !currentCloudUser || typeof _gameBridge.getGameStatsSnapshot !== "function") return;
+      if (cloudStateLoadedForUid !== currentCloudUser.uid) {
+        // Non sovrascrivere MAI il server prima del caricamento iniziale del profilo
+        return;
+      }
       if (cloudSyncInFlight && cloudSyncInFlightPromise) {
         cloudSyncDirty = true;
         return cloudSyncInFlightPromise;
@@ -19775,45 +19769,22 @@
         let preWriteHasMoreChunks = false;
         const userRef = doc(firebaseDb, "users", currentCloudUser.uid);
         try {
-          // MERGE-BEFORE-WRITE: leggi sempre lo stato reale sul server prima di scrivere,
-          // così un dispositivo rimasto indietro (es. PC 380) NON potrà mai sovrascrivere colori più nuovi (es. telefono 385).
+          const snap = _gameBridge.getGameStatsSnapshot();
+          let colorsToWrite = sanitizeColorIntsList(snap.unlockedColors);
+          // Se un'azione aggiunge più di CLOUD_MAX_COLORS_PER_WRITE colori rispetto al server, salva a blocchi
           let serverDataBefore = null;
-          let serverHasNewTrade = false;
           try {
             const preSnap = await getDoc(userRef);
-            if (preSnap.exists()) {
-              serverDataBefore = preSnap.data() || {};
-              serverHasNewTrade = isNewServerTradeSnapshot(currentCloudUser.uid, serverDataBefore);
-              if (typeof _gameBridge.mergeCloudDataIntoGame === "function") {
-                _gameBridge.mergeCloudDataIntoGame(serverDataBefore, { allowShrink: serverHasNewTrade });
-              }
-              if (serverHasNewTrade) {
-                setLastProcessedTradeId(currentCloudUser.uid, serverDataBefore.lastTradeId);
-              }
+            if (preSnap.exists()) serverDataBefore = preSnap.data() || {};
+          } catch (preReadErr) {}
+          if (serverDataBefore) {
+            const svColorsPre = sanitizeColorIntsList(serverDataBefore.unlockedColors);
+            const svColorsPreSet = new Set(svColorsPre);
+            const addedColors = colorsToWrite.filter((c) => !svColorsPreSet.has(c));
+            if (addedColors.length > CLOUD_MAX_COLORS_PER_WRITE) {
+              colorsToWrite = colorsToWrite.filter((c) => svColorsPreSet.has(c)).concat(addedColors.slice(0, CLOUD_MAX_COLORS_PER_WRITE));
+              preWriteHasMoreChunks = true;
             }
-          } catch (preReadErr) {
-            console.warn("Lettura pre-sync non riuscita, procedo con snapshot locale:", preReadErr?.code || preReadErr?.message || preReadErr);
-          }
-
-          const snap = _gameBridge.getGameStatsSnapshot();
-          const removedSetNow = new Set(typeof _gameBridge.getPendingRemovedColors === "function" ? _gameBridge.getPendingRemovedColors() : sentRemovedColors);
-          const svColorsPre = serverDataBefore ? sanitizeColorIntsList(serverDataBefore.unlockedColors) : [];
-          const svColorsPreSet = new Set(svColorsPre);
-          const mergedSet = new Set();
-          if (serverHasNewTrade) {
-            // Se il server ha uno scambio più recente, NON re-inserire vecchi colori locali appena ceduti:
-            // snap.unlockedColors è già stato riallineato allo stato post-scambio (+ eventuali pendingSync locali).
-            sanitizeColorIntsList(snap.unlockedColors).forEach((c) => { if (!removedSetNow.has(c)) mergedSet.add(c); });
-          } else {
-            svColorsPre.forEach((c) => { if (!removedSetNow.has(c)) mergedSet.add(c); });
-            sanitizeColorIntsList(snap.unlockedColors).forEach((c) => { if (!removedSetNow.has(c)) mergedSet.add(c); });
-          }
-          const fullMergedColors = Array.from(mergedSet);
-          const missingFromServer = fullMergedColors.filter((c) => !svColorsPreSet.has(c));
-          let colorsToWrite = fullMergedColors;
-          if (serverDataBefore && missingFromServer.length > CLOUD_MAX_COLORS_PER_WRITE) {
-            colorsToWrite = svColorsPre.filter((c) => !removedSetNow.has(c)).concat(missingFromServer.slice(0, CLOUD_MAX_COLORS_PER_WRITE));
-            preWriteHasMoreChunks = true;
           }
 
           const cleanStats = sanitizeStatsForFirestore(snap);
@@ -19837,6 +19808,12 @@
           };
           if (snap.missions && typeof snap.missions === "object" && !Array.isArray(snap.missions)) {
             basePayload.missions = snap.missions;
+          }
+          if (snap.shop && typeof snap.shop === "object" && !Array.isArray(snap.shop)) {
+            basePayload.shop = snap.shop;
+          }
+          if (snap.ranked && typeof snap.ranked === "object" && !Array.isArray(snap.ranked)) {
+            basePayload.ranked = snap.ranked;
           }
           await setDoc(userRef, basePayload, { merge: true });
           cloudSyncLastWriteMs = Date.now();
@@ -19891,6 +19868,8 @@
                   updatedAt: serverTimestamp()
                 };
                 if (basePayload.missions) chunkPayload.missions = basePayload.missions;
+                if (basePayload.shop) chunkPayload.shop = basePayload.shop;
+                if (basePayload.ranked) chunkPayload.ranked = basePayload.ranked;
 
                 let hasMoreChunks = false;
                 let wroteChunkColors = false;
@@ -21122,13 +21101,13 @@
 
     async function pullAndMergeCloudData(user) {
       if (!firebaseDb || !user) return;
+      if (cloudStateLoadedForUid === user.uid && (cloudSyncDirty || cloudSyncInFlight)) return;
       try {
         const userRef = doc(firebaseDb, "users", user.uid);
         const snapDoc = await getDoc(userRef);
         const userExisted = snapDoc.exists();
-        let shouldPush = false;
         if (userExisted) {
-          const data = snapDoc.data();
+          const data = snapDoc.data() || {};
           if (typeof data.customDisplayName === "string" && data.customDisplayName.trim()) {
             customDisplayName = data.customDisplayName.trim().slice(0, 24);
             const candidateKey = normalizeUsernameKey(customDisplayName);
@@ -21142,31 +21121,38 @@
                 }
               } catch (e) {}
             }
+          } else {
+            customDisplayName = "";
           }
-          if (typeof data.customPhotoDataUrl === "string" && data.customPhotoDataUrl.startsWith("data:image/")) {
-            customPhotoDataUrl = data.customPhotoDataUrl;
-          }
-          if (Number.isInteger(data.favoriteColor) && data.favoriteColor >= 0 && data.favoriteColor < 16777216) {
-            favoriteColorInt = data.favoriteColor;
-          }
-          if (typeof data.allowFriendRequests === "boolean") {
-            allowFriendRequests = data.allowFriendRequests;
-          }
-          saveLocalProfilePrefs();
+          customPhotoDataUrl = (typeof data.customPhotoDataUrl === "string" && data.customPhotoDataUrl.startsWith("data:image/"))
+            ? data.customPhotoDataUrl
+            : null;
+          favoriteColorInt = (Number.isInteger(data.favoriteColor) && data.favoriteColor >= 0 && data.favoriteColor < 16777216)
+            ? data.favoriteColor
+            : null;
+          allowFriendRequests = (typeof data.allowFriendRequests === "boolean") ? data.allowFriendRequests : true;
           updateFriendRequestsSwitchUI();
           if (typeof _gameBridge.mergeCloudDataIntoGame === "function") {
-            const isNewTrade = isNewServerTradeSnapshot(user.uid, data);
-            const mergeRes = _gameBridge.mergeCloudDataIntoGame(data, { allowShrink: isNewTrade });
-            if (isNewTrade) setLastProcessedTradeId(user.uid, data.lastTradeId);
-            shouldPush = Boolean(!isNewTrade && mergeRes && mergeRes.hasLocalNewer);
+            _gameBridge.mergeCloudDataIntoGame(data, { allowShrink: true });
           }
+          if (isNewServerTradeSnapshot(user.uid, data)) {
+            setLastProcessedTradeId(user.uid, data.lastTradeId);
+          }
+          cloudStateLoadedForUid = user.uid;
         } else {
-          shouldPush = true;
-        }
-        // Registra il referral PRIMA di creare il documento /users/{uid} così le regole verificano !exists(/users/{uid})
-        await tryRegisterPendingReferral(user, userExisted);
-        if (shouldPush || _gameBridge.isCloudSyncDirty()) {
-          await syncProgressToCloud();
+          // Nuovo account: parte pulito dai valori di default sul server
+          if (typeof _gameBridge.resetLocalGameStateForSignOut === "function") {
+            _gameBridge.resetLocalGameStateForSignOut();
+          }
+          customDisplayName = String(user.displayName || "").trim().slice(0, 24);
+          customPhotoDataUrl = null;
+          favoriteColorInt = null;
+          allowFriendRequests = true;
+          updateFriendRequestsSwitchUI();
+          // Registra il referral PRIMA di creare il documento /users/{uid} così le regole verificano !exists(/users/{uid})
+          await tryRegisterPendingReferral(user, false);
+          cloudStateLoadedForUid = user.uid;
+          await flushCloudProgressNow(true);
         }
         updateProfileAccountUI();
         renderLeaderboard();
@@ -21241,7 +21227,9 @@
             bestStreak: stats.bestStreak || 0,
             bestScore: stats.bestScore ?? null,
             perfectCount: stats.perfectCount || 0,
-            ranked: (d.missions && d.missions.ranked && typeof d.missions.ranked === "object") ? d.missions.ranked : null
+            ranked: (d.ranked && typeof d.ranked === "object")
+              ? d.ranked
+              : ((d.missions && d.missions.ranked && typeof d.missions.ranked === "object") ? d.missions.ranked : null)
           });
         });
 
@@ -23384,39 +23372,47 @@
           try {
             unsubUserProfile = onSnapshot(doc(firebaseDb, "users", user.uid), (snap) => {
               if (!snap.exists() || snap.metadata?.hasPendingWrites) return;
+              // Non sovrascrivere una modifica locale in attesa di invio al server
+              if (cloudSyncDirty || cloudSyncInFlight) return;
               const data = snap.data() || {};
               let profileChanged = false;
-              if (Number.isInteger(data.favoriteColor) && data.favoriteColor >= 0 && data.favoriteColor < 16777216 && data.favoriteColor !== favoriteColorInt) {
-                favoriteColorInt = data.favoriteColor;
+              const nextFav = (Number.isInteger(data.favoriteColor) && data.favoriteColor >= 0 && data.favoriteColor < 16777216)
+                ? data.favoriteColor
+                : null;
+              if (nextFav !== favoriteColorInt) {
+                favoriteColorInt = nextFav;
                 profileChanged = true;
               }
-              if (typeof data.customDisplayName === "string" && data.customDisplayName.trim()) {
-                const nextName = data.customDisplayName.trim().slice(0, 24);
-                if (nextName !== customDisplayName) {
-                  customDisplayName = nextName;
-                  profileChanged = true;
-                }
-              }
-              if (typeof data.customPhotoDataUrl === "string" && data.customPhotoDataUrl.startsWith("data:image/") && data.customPhotoDataUrl !== customPhotoDataUrl) {
-                customPhotoDataUrl = data.customPhotoDataUrl;
+              const nextName = (typeof data.customDisplayName === "string" && data.customDisplayName.trim())
+                ? data.customDisplayName.trim().slice(0, 24)
+                : "";
+              if (nextName !== customDisplayName) {
+                customDisplayName = nextName;
                 profileChanged = true;
               }
-              if (typeof data.allowFriendRequests === "boolean" && data.allowFriendRequests !== allowFriendRequests) {
-                allowFriendRequests = data.allowFriendRequests;
+              const nextPhoto = (typeof data.customPhotoDataUrl === "string" && data.customPhotoDataUrl.startsWith("data:image/"))
+                ? data.customPhotoDataUrl
+                : null;
+              if (nextPhoto !== customPhotoDataUrl) {
+                customPhotoDataUrl = nextPhoto;
+                profileChanged = true;
+              }
+              const nextAllowReqs = (typeof data.allowFriendRequests === "boolean") ? data.allowFriendRequests : true;
+              if (nextAllowReqs !== allowFriendRequests) {
+                allowFriendRequests = nextAllowReqs;
                 profileChanged = true;
               }
               let gameChanged = false;
               if (typeof _gameBridge.mergeCloudDataIntoGame === "function") {
-                const isNewTrade = isNewServerTradeSnapshot(user.uid, data);
-                const mergeRes = _gameBridge.mergeCloudDataIntoGame(data, { allowShrink: isNewTrade });
-                if (isNewTrade) setLastProcessedTradeId(user.uid, data.lastTradeId);
+                const mergeRes = _gameBridge.mergeCloudDataIntoGame(data, { allowShrink: true });
+                if (isNewServerTradeSnapshot(user.uid, data)) setLastProcessedTradeId(user.uid, data.lastTradeId);
                 gameChanged = Boolean(mergeRes && mergeRes.changed);
-                if (!isNewTrade && mergeRes && mergeRes.hasLocalNewer && !cloudSyncInFlight) {
-                  syncProgressToCloud();
-                }
               }
               if (profileChanged || gameChanged) {
-                if (profileChanged) saveLocalProfilePrefs();
+                if (profileChanged) {
+                  updateFriendRequestsSwitchUI();
+                  applyFavoriteColorTheme();
+                }
                 upsertMyEntryInLeaderboardCache({ ...data, uid: user.uid });
                 updateProfileAccountUI();
               }
@@ -23504,6 +23500,17 @@
             }
             if (typeof _gameBridge.renderOnlineUi === "function") _gameBridge.renderOnlineUi();
           } else {
+            cloudStateLoadedForUid = null;
+            cloudSyncDirty = false;
+            if (cloudSyncTimer) { clearTimeout(cloudSyncTimer); cloudSyncTimer = null; }
+            customDisplayName = "";
+            customPhotoDataUrl = null;
+            favoriteColorInt = null;
+            allowFriendRequests = true;
+            updateFriendRequestsSwitchUI();
+            if (typeof _gameBridge.resetLocalGameStateForSignOut === "function") {
+              _gameBridge.resetLocalGameStateForSignOut();
+            }
             stopUserProfileListener();
             stopPresenceHeartbeat();
             stopColorGiftsListener();
@@ -24598,10 +24605,11 @@
           await deleteDoc(doc(firebaseDb, "users", myUid));
           try { await deleteDoc(doc(firebaseDb, "dailyColors", getUtcDateKey(), "entries", myUid)); } catch (e) {}
 
-          // 4) Pulisce cache locali e stato in memoria
-          ["rgb_calib_16m_unlocked_v1", "rgb_online_meta_v1", "rgb_daily_missions_v1", "rgb_calib_player_stats_v1", "rgb_calib_profile_prefs_v1", "rgb_daily_color_attempt_v1"].forEach((k) => {
-            try { window.localStorage.removeItem(k); } catch (e) {}
-          });
+          // 4) Pulisce cache locali residue e resetta stato in memoria
+          cloudStateLoadedForUid = null;
+          if (typeof _gameBridge.resetLocalGameStateForSignOut === "function") {
+            _gameBridge.resetLocalGameStateForSignOut();
+          }
           myDailyCloudAttempt = null;
           myDailyRankCached = null;
           cachedDailyLeaderboardDocs = cachedDailyLeaderboardDocs.filter((x) => x.uid !== myUid);
@@ -24808,7 +24816,9 @@
               perfectCount: data.stats?.perfectCount || 0,
               lastSeenAtMs: Number(data.lastSeenAtMs || 0),
               lastSeenAt: data.lastSeenAt || null,
-              ranked: (data.missions && data.missions.ranked && typeof data.missions.ranked === "object") ? data.missions.ranked : null
+              ranked: (data.ranked && typeof data.ranked === "object")
+                ? data.ranked
+                : ((data.missions && data.missions.ranked && typeof data.missions.ranked === "object") ? data.missions.ranked : null)
             });
           });
           allUsersMap = usersById;
@@ -29428,15 +29438,9 @@
       }
 
       let rankedState = createDefaultRankedState();
-      try {
-        const saved = window.localStorage.getItem(RANKED_STORAGE_KEY);
-        if (saved) rankedState = sanitizeRankedState(JSON.parse(saved));
-      } catch (e) {}
 
       function saveRankedState() {
-        try {
-          window.localStorage.setItem(RANKED_STORAGE_KEY, JSON.stringify(rankedState));
-        } catch (e) {}
+        // Solo in memoria: salvato direttamente su Firestore
       }
 
       function getRankInfo(totalPr) {
@@ -30311,7 +30315,7 @@
                   customDisplayName: customDisplayName || currentCloudUser.displayName || "Giocatore RGB",
                   photoURL: customPhotoDataUrl || currentCloudUser.photoURL || null,
                   favoriteColor: favoriteColorInt,
-                  missions: { ranked: _gameBridge.getRankedSnapshot() }
+                  ranked: _gameBridge.getRankedSnapshot()
                 });
               }
             }
@@ -30371,6 +30375,194 @@
         </svg>`;
       }
 
+      let rkUnlockQueue = [];
+      let rkUnlockIdx = 0;
+      let rkUnlockOnComplete = null;
+      let rkUnlockBound = false;
+
+      function getCosmeticKindsForTier(leagueIdx, tier) {
+        const lg = RANKED_LEAGUES[leagueIdx];
+        if (!lg) return [];
+        if (lg.tiers === 1) return ["frame", "banner", "badge"];
+        if (tier === 1) return ["frame"];
+        if (tier === 2) return ["banner"];
+        if (tier === 3) return ["badge"];
+        return [];
+      }
+
+      function renderCurrentCosmeticUnlockSlide() {
+        const overlay = document.getElementById("rkCosmeticUnlockOverlay");
+        const item = rkUnlockQueue[rkUnlockIdx];
+        if (!overlay || !item) return;
+
+        const { lg, kind } = item;
+        const en = isEn();
+        const lgName = en ? lg.nameEn : lg.name;
+        const isImm = Boolean(lg.immortal);
+        const typeLabels = {
+          frame: en ? "Avatar Frame" : "Cornice Avatar",
+          banner: en ? "Profile Banner" : "Sfondo Profilo",
+          badge: en ? "Name Badge" : "Badge Nome"
+        };
+        const subLabels = {
+          frame: en ? "Visible around your avatar everywhere" : "Visibile attorno al tuo avatar ovunque",
+          banner: en ? "Customizes your profile & ranking strip" : "Personalizza profilo e striscia classifica",
+          badge: en ? "Shown right below your player name" : "Visibile subito sotto il tuo nome"
+        };
+
+        overlay.classList.toggle("is-immortale", isImm);
+        overlay.style.setProperty("--rk-unl-c1", lg.c1 || "#facc15");
+        overlay.style.setProperty("--rk-unl-glow", isImm ? "rgba(42,184,255,0.48)" : (lg.glow || "rgba(251,191,36,0.42)"));
+        overlay.style.setProperty("--rk-unl-border", isImm ? "rgba(255,255,255,0.82)" : (lg.border || "rgba(255,255,255,0.32)"));
+
+        const typeTag = document.getElementById("rkCosmeticUnlockTypeTag");
+        const counterTag = document.getElementById("rkCosmeticUnlockCounter");
+        const kickerEl = document.getElementById("rkCosmeticUnlockLeagueKicker");
+        const tierBadge = document.getElementById("rkCosmeticUnlockTierBadge");
+        const titleEl = document.getElementById("rkCosmeticUnlockTitle");
+        const subEl = document.getElementById("rkCosmeticUnlockSub");
+        const previewEl = document.getElementById("rkCosmeticUnlockPreview");
+        const sparksEl = document.getElementById("rkCosmeticUnlockSparks");
+        const cardEl = document.getElementById("rkCosmeticUnlockCard");
+        const equipBtn = document.getElementById("rkCosmeticUnlockEquipBtn");
+        const nextBtn = document.getElementById("rkCosmeticUnlockNextBtn");
+
+        if (typeTag) typeTag.textContent = typeLabels[kind] || typeLabels.frame;
+        if (counterTag) {
+          counterTag.textContent = rkUnlockQueue.length > 1
+            ? `${rkUnlockIdx + 1} / ${rkUnlockQueue.length}`
+            : (en ? "New!" : "Nuovo!");
+        }
+        if (kickerEl) kickerEl.textContent = isImm ? (en ? "Immortal Cosmetic" : "Cosmetico Immortale") : (en ? "Ranked Cosmetic" : "Cosmetico Ranked");
+        if (tierBadge) tierBadge.textContent = en ? "Unlocked" : "Sbloccato";
+        if (titleEl) titleEl.textContent = `${typeLabels[kind]} · ${lgName}`;
+        if (subEl) subEl.textContent = subLabels[kind] || "";
+
+        if (previewEl) {
+          if (kind === "frame") {
+            const fm = getAvatarFrameMeta(lg);
+            const selfPhoto = (typeof currentCloudUser !== "undefined" && currentCloudUser)
+              ? ((typeof customPhotoDataUrl !== "undefined" && customPhotoDataUrl) || currentCloudUser.photoURL || null)
+              : null;
+            const innerAvatar = selfPhoto
+              ? `<img src="${escapeHtml(selfPhoto)}" alt="" class="w-24 h-24 rounded-full object-cover block bg-zinc-900" />`
+              : `<div class="w-24 h-24 rounded-full bg-[#13131d] flex items-center justify-center text-zinc-400"><svg class="w-11 h-11" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"/><path stroke-linecap="round" d="M5.5 19.5c1.5-3 4-4.5 6.5-4.5s5 1.5 6.5 4.5"/></svg></div>`;
+            previewEl.innerHTML = `<div class="relative inline-flex items-center justify-center"><div class="rk-avatar-frame rk-avatar-frame--round ${fm.cls}" style="padding:5px;${fm.style}">${innerAvatar}</div><span class="rk-frame-corner-crest rk-frame-corner-crest--hero" aria-hidden="true">${buildCrestSvg(lg, 46, 3)}</span></div>`;
+          } else if (kind === "banner") {
+            const bCss = getLeagueBannerCss(lg, "hero");
+            const immCls = isImm ? " is-immortale-banner" : "";
+            previewEl.innerHTML = `<div class="relative w-full max-w-[270px] h-[94px] rounded-2xl border overflow-hidden shadow-2xl flex items-center px-4 gap-3${immCls}" style="${isImm ? "" : bCss}"><div class="rk-banner-watermark" style="opacity:0.9;right:-34px;top:50%;transform:translateY(-50%);width:150px;height:150px;" aria-hidden="true">${buildCrestSvg(lg, 150, 3)}</div><div class="relative z-10 flex flex-col gap-1"><span class="text-sm font-black text-white drop-shadow">${lgName}</span><span class="font-mono-code text-[9.5px] font-bold text-white/75 uppercase tracking-wider">${en ? "Profile Banner" : "Sfondo Profilo"}</span></div></div>`;
+          } else {
+            previewEl.innerHTML = `<div class="transform scale-[1.65] flex items-center justify-center py-4">${getLeagueBadgeHtml(lg, false)}</div>`;
+          }
+        }
+
+        // Riavvia animazione card & particelle
+        if (cardEl) {
+          cardEl.classList.toggle("is-immortale-card", isImm);
+          cardEl.classList.remove("is-pop");
+          void cardEl.offsetWidth;
+          cardEl.classList.add("is-pop");
+        }
+        if (previewEl) {
+          previewEl.classList.remove("rk-unlock-item-float");
+          void previewEl.offsetWidth;
+          previewEl.classList.add("rk-unlock-item-float");
+        }
+        if (sparksEl) {
+          const sparkColors = isImm
+            ? ["#ff2a6d", "#ffde2a", "#5aff2a", "#2affc6", "#2ab8ff", "#d12aff"]
+            : [lg.c1 || "#fff", lg.c3 || "#fff", lg.c1 || "#fff"];
+          sparksEl.innerHTML = Array.from({ length: 14 }, (_, i) => {
+            const ang = (i / 14) * Math.PI * 2 + (i % 2) * 0.14;
+            const dist = 78 + (i % 3) * 26;
+            const sx = Math.round(Math.cos(ang) * dist);
+            const sy = Math.round(Math.sin(ang) * dist);
+            const col = sparkColors[i % sparkColors.length];
+            const delay = (i * 0.025).toFixed(3);
+            return `<span class="rk-unlock-spark" style="--sx:${sx}px;--sy:${sy}px;background:${col};box-shadow:0 0 10px ${col};animation-delay:${delay}s;"></span>`;
+          }).join("");
+        }
+
+        const field = RK_COS_FIELD[kind];
+        const isEquipped = rankedState[field] === lg.id;
+        if (equipBtn) {
+          equipBtn.disabled = isEquipped;
+          equipBtn.textContent = isEquipped
+            ? (en ? "Equipped ✓" : "Equipaggiato ✓")
+            : (en ? "Equip now" : "Equipaggia ora");
+        }
+        if (nextBtn) {
+          const hasMore = rkUnlockIdx < rkUnlockQueue.length - 1;
+          nextBtn.textContent = hasMore
+            ? (en ? "Next ›" : "Prossimo ›")
+            : (en ? "Continue" : "Continua");
+        }
+      }
+
+      function advanceCosmeticUnlockSequence() {
+        if (rkUnlockIdx < rkUnlockQueue.length - 1) {
+          rkUnlockIdx++;
+          if (typeof _gameBridge.playSfx === "function") _gameBridge.playSfx("reward");
+          renderCurrentCosmeticUnlockSlide();
+          return;
+        }
+        const overlay = document.getElementById("rkCosmeticUnlockOverlay");
+        const cb = rkUnlockOnComplete;
+        rkUnlockQueue = [];
+        rkUnlockIdx = 0;
+        rkUnlockOnComplete = null;
+        if (overlay) {
+          overlay.classList.remove("is-visible");
+          setTimeout(() => {
+            if (!overlay.classList.contains("is-visible")) overlay.style.display = "none";
+          }, 280);
+        }
+        if (typeof cb === "function") {
+          setTimeout(cb, 260);
+        }
+      }
+
+      function openCosmeticUnlockSequence(items, onComplete) {
+        const overlay = document.getElementById("rkCosmeticUnlockOverlay");
+        if (!overlay || !Array.isArray(items) || items.length === 0) {
+          if (typeof onComplete === "function") onComplete();
+          return;
+        }
+        if (!rkUnlockBound) {
+          rkUnlockBound = true;
+          const equipBtn = document.getElementById("rkCosmeticUnlockEquipBtn");
+          const nextBtn = document.getElementById("rkCosmeticUnlockNextBtn");
+          if (equipBtn) {
+            equipBtn.addEventListener("click", () => {
+              const cur = rkUnlockQueue[rkUnlockIdx];
+              if (!cur) return;
+              const field = RK_COS_FIELD[cur.kind];
+              rankedState[field] = cur.lg.id;
+              rankedState.updatedAtMs = Date.now();
+              if (typeof _gameBridge.playSfx === "function") _gameBridge.playSfx("click");
+              if (typeof applyFavoriteColorTheme === "function") applyFavoriteColorTheme();
+              else applyAccountCosmeticsToProfileHero();
+              renderRankedCosmeticsPicker();
+              if (typeof _gameBridge.syncGameProgressToCloud === "function") {
+                try { _gameBridge.syncGameProgressToCloud(); } catch (e) {}
+              }
+              equipBtn.disabled = true;
+              equipBtn.textContent = isEn() ? "Equipped ✓" : "Equipaggiato ✓";
+            });
+          }
+          if (nextBtn) {
+            nextBtn.addEventListener("click", advanceCosmeticUnlockSequence);
+          }
+        }
+        rkUnlockQueue = items;
+        rkUnlockIdx = 0;
+        rkUnlockOnComplete = typeof onComplete === "function" ? onComplete : null;
+        overlay.style.display = "flex";
+        requestAnimationFrame(() => overlay.classList.add("is-visible"));
+        renderCurrentCosmeticUnlockSlide();
+      }
+
       function claimRankedTierReward(leagueId, tierNum) {
         const idx = RANKED_LEAGUES.findIndex((l) => l.id === leagueId);
         if (idx < 0) return;
@@ -30382,7 +30574,6 @@
         if (!rankedState.claimedRewards.includes(key)) rankedState.claimedRewards.push(key);
         const isMain = isLeagueMainRewardTier(idx, tier);
         rankedState.updatedAtMs = Date.now();
-        saveRankedState();
         if (isMain && lg.rewardPts > 0 && typeof _gameBridge.awardRankedOnlinePoints === "function") {
           _gameBridge.awardRankedOnlinePoints(lg.rewardPts);
         }
@@ -30391,12 +30582,20 @@
         }
         refreshRankedUI();
         if (typeof _gameBridge.playSfx === "function") _gameBridge.playSfx("reward");
+        const unlockedItems = getCosmeticKindsForTier(idx, tier).map((kind) => ({ lg, kind }));
         const boxesToOpen = isMain ? [lg.rewardBox] : ["common", "common"];
-        if (typeof _gameBridge.enqueueDailyRewardBoxes === "function" && typeof _gameBridge.openNextQueuedShopBox === "function" && boxesToOpen.length > 1) {
-          _gameBridge.enqueueDailyRewardBoxes(boxesToOpen);
-          _gameBridge.openNextQueuedShopBox();
-        } else if (typeof _gameBridge.openShopBoxSession === "function") {
-          _gameBridge.openShopBoxSession(boxesToOpen[0], false);
+        const startBoxes = () => {
+          if (typeof _gameBridge.enqueueDailyRewardBoxes === "function" && typeof _gameBridge.openNextQueuedShopBox === "function" && boxesToOpen.length > 1) {
+            _gameBridge.enqueueDailyRewardBoxes(boxesToOpen);
+            _gameBridge.openNextQueuedShopBox();
+          } else if (typeof _gameBridge.openShopBoxSession === "function") {
+            _gameBridge.openShopBoxSession(boxesToOpen[0], false);
+          }
+        };
+        if (unlockedItems.length > 0) {
+          openCosmeticUnlockSequence(unlockedItems, startBoxes);
+        } else {
+          startBoxes();
         }
       }
 
@@ -31439,42 +31638,21 @@
         promotedLeagues: [...rankedState.promotedLeagues],
         claimedRewards: [...rankedState.claimedRewards]
       });
+      _gameBridge.resetRankedState = () => {
+        rankedState = createDefaultRankedState();
+        refreshRankedUI();
+        if (typeof applyFavoriteColorTheme === "function") applyFavoriteColorTheme();
+      };
+      // Modalità 100% SERVER-AUTHORITATIVE: sostituisce rankedState integralmente col valore di Firestore
       _gameBridge.mergeCloudRankedState = (cloudRaw) => {
         const c = sanitizeRankedState(cloudRaw);
-        let changed = false;
-        let hasLocalNewer = false;
-        if (c.updatedAtMs > rankedState.updatedAtMs) {
-          if (c.totalPr !== rankedState.totalPr) { rankedState.totalPr = c.totalPr; changed = true; }
-          if (c.shieldMatches !== rankedState.shieldMatches) { rankedState.shieldMatches = c.shieldMatches; changed = true; }
-          if (c.currentStreak !== rankedState.currentStreak) { rankedState.currentStreak = c.currentStreak; changed = true; }
-          if (c.equippedFrame !== rankedState.equippedFrame) { rankedState.equippedFrame = c.equippedFrame; changed = true; }
-          if (c.equippedBanner !== rankedState.equippedBanner) { rankedState.equippedBanner = c.equippedBanner; changed = true; }
-          if (c.equippedBadge !== rankedState.equippedBadge) { rankedState.equippedBadge = c.equippedBadge; changed = true; }
-          rankedState.updatedAtMs = c.updatedAtMs;
-        } else if (rankedState.updatedAtMs > c.updatedAtMs) {
-          hasLocalNewer = true;
-        }
-        if (c.peakTotalPr > rankedState.peakTotalPr) { rankedState.peakTotalPr = c.peakTotalPr; changed = true; }
-        if (c.matches > rankedState.matches) { rankedState.matches = c.matches; changed = true; }
-        if (c.roundsWon > rankedState.roundsWon) { rankedState.roundsWon = c.roundsWon; changed = true; }
-        if (c.perfectManches > rankedState.perfectManches) { rankedState.perfectManches = c.perfectManches; changed = true; }
-        if (c.bestStreak > rankedState.bestStreak) { rankedState.bestStreak = c.bestStreak; changed = true; }
-        const mergedPromos = Array.from(new Set([...rankedState.promotedLeagues, ...c.promotedLeagues]));
-        if (mergedPromos.length > rankedState.promotedLeagues.length) {
-          rankedState.promotedLeagues = mergedPromos;
-          changed = true;
-        }
-        const mergedClaims = Array.from(new Set([...rankedState.claimedRewards, ...c.claimedRewards]));
-        if (mergedClaims.length > rankedState.claimedRewards.length) {
-          rankedState.claimedRewards = mergedClaims;
-          changed = true;
-        }
+        const changed = JSON.stringify(rankedState) !== JSON.stringify(c);
+        rankedState = c;
         if (changed) {
-          saveRankedState();
           refreshRankedUI();
           if (typeof applyFavoriteColorTheme === "function") applyFavoriteColorTheme();
         }
-        return { changed, hasLocalNewer };
+        return { changed, hasLocalNewer: false };
       };
       _gameBridge.getRankedCompactTagHtml = (totalPr) => {
         const info = getRankInfo(totalPr);
@@ -31488,9 +31666,6 @@
       refreshRankedUI();
     })();
     })();
-
-  
-
   </script>
 </body>
 </html>
