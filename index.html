@@ -8301,7 +8301,7 @@
     #tutorialOverlay {
       position: fixed;
       inset: 0;
-      z-index: 95;
+      z-index: 102;
       pointer-events: none;
       opacity: 0;
       transition: opacity 0.22s ease;
@@ -13599,6 +13599,7 @@
     let onlinePoints = 0;
     let onlineStats = { totalWins: 0, totalMatches: 0, currentWinStreak: 0, bestWinStreak: 0 };
     let processedDuelIds = [];
+    let pendingEarnedOnlinePoints = 0;
     let onlineShopState = {
       dateKey: "",
       counts: createEmptyShopCounts(),
@@ -13743,9 +13744,10 @@
 
     _gameBridge.getOnlinePointsValue = () => onlinePoints;
     _gameBridge.awardRankedOnlinePoints = (delta) => {
-      const add = Math.max(0, Math.min(200, Math.floor(Number(delta) || 0)));
+      const add = Math.max(0, Math.min(250, Math.floor(Number(delta) || 0)));
       if (add <= 0) return 0;
       onlinePoints += add;
+      pendingEarnedOnlinePoints += add;
       saveOnlineMeta();
       if (typeof _gameBridge.renderOnlineUi === "function") _gameBridge.renderOnlineUi();
       if (typeof _gameBridge.refreshProfileAccountUI === "function") _gameBridge.refreshProfileAccountUI();
@@ -13780,6 +13782,7 @@
         unlockedColors: Array.from(unlockedSet),
         onlinePoints,
         onlineStats: { ...onlineStats },
+        processedDuelIds: Array.isArray(processedDuelIds) ? processedDuelIds.slice(-100) : [],
         missions: missionsPayload,
         shop: shopPayload,
         ranked: rankedPayload
@@ -13820,6 +13823,7 @@
       bestStreak = 0;
       perfectCount = 0;
       onlinePoints = 0;
+      pendingEarnedOnlinePoints = 0;
       onlineStats = { totalWins: 0, totalMatches: 0, currentWinStreak: 0, bestWinStreak: 0 };
       processedDuelIds = [];
       onlineShopState = {
@@ -13880,9 +13884,18 @@
       if (nextBestStreak !== bestStreak) { bestStreak = nextBestStreak; changed = true; }
       if (nextPerfectCount !== perfectCount) { perfectCount = nextPerfectCount; changed = true; }
 
-      // 3) Punti & statistiche Online: copia esatta dal server
+      // 3) Punti, statistiche Online & duelli già elaborati: copia esatta dal server
       const nextPts = Math.max(0, Math.floor(Number(cloudData.onlinePoints) || 0));
       if (nextPts !== onlinePoints) { onlinePoints = nextPts; changed = true; }
+      pendingEarnedOnlinePoints = 0;
+      if (Array.isArray(cloudData.processedDuelIds)) {
+        const nextProcessed = Array.from(new Set(
+          cloudData.processedDuelIds.filter((id) => typeof id === "string" && id.trim().length > 0).map((id) => id.trim().slice(0, 120))
+        )).slice(-100);
+        if (JSON.stringify(nextProcessed) !== JSON.stringify(processedDuelIds)) {
+          processedDuelIds = nextProcessed;
+        }
+      }
       const cs = (cloudData.onlineStats && typeof cloudData.onlineStats === "object") ? cloudData.onlineStats : {};
       const nextOnline = {
         totalMatches: Math.max(0, Math.floor(Number(cs.totalMatches) || 0)),
@@ -17805,6 +17818,7 @@
         return;
       }
       onlinePoints -= cfg.price;
+      pendingEarnedOnlinePoints = Math.max(0, pendingEarnedOnlinePoints - cfg.price);
       sState.counts[cfg.id] = used + 1;
       if (isBundle) {
         sState.pendingQueue = [...sState.pendingQueue, ...SHOP_BUNDLE.contents];
@@ -18018,11 +18032,19 @@
     }
 
     const _sessionDuelRewardCache = new Map();
-    _gameBridge.recordOnlineDuelResult = ({ duelId, isWin, isDraw, myAcc, oppAcc, targetRgb }) => {
+    _gameBridge.recordOnlineDuelResult = ({ duelId, isWin, isDraw, myAcc, oppAcc, targetRgb, finishedAtMs }) => {
       if (!duelId) return null;
       if (_sessionDuelRewardCache.has(duelId)) return _sessionDuelRewardCache.get(duelId);
       const pointsEarned = isWin ? 10 : (isDraw ? 5 : 0);
-      if (processedDuelIds.includes(duelId)) {
+      const cloudReady = typeof _gameBridge.isCloudStateLoaded === "function" ? _gameBridge.isCloudStateLoaded() : true;
+      const startedAt = typeof _gameBridge.getDuelsListenersStartedAt === "function" ? Number(_gameBridge.getDuelsListenersStartedAt() || 0) : 0;
+      const finMs = Number(finishedAtMs) || 0;
+      const isStaleLegacyDuel = finMs > 0 && startedAt > 0 && finMs < startedAt - 600000;
+      if (processedDuelIds.includes(duelId) || !cloudReady || isStaleLegacyDuel) {
+        if (cloudReady && isStaleLegacyDuel && !processedDuelIds.includes(duelId)) {
+          processedDuelIds.push(duelId);
+          if (processedDuelIds.length > 100) processedDuelIds = processedDuelIds.slice(-100);
+        }
         let healedNew = false;
         const existingInt = targetRgb ? rgbToInt(Math.round(targetRgb.r), Math.round(targetRgb.g), Math.round(targetRgb.b)) : null;
         if (myAcc >= 85 && targetRgb && existingInt !== null && !unlockedSet.has(existingInt)) {
@@ -18040,6 +18062,7 @@
       if (processedDuelIds.length > 100) processedDuelIds = processedDuelIds.slice(-100);
 
       onlinePoints += pointsEarned;
+      pendingEarnedOnlinePoints += pointsEarned;
       onlineStats.totalMatches += 1;
       if (isWin) {
         onlineStats.totalWins += 1;
@@ -19594,6 +19617,9 @@
     _gameBridge.isCloudSyncDirty = () => {
       return cloudSyncDirty || cloudSyncInFlight;
     };
+    _gameBridge.isCloudStateLoaded = () => {
+      return Boolean(currentCloudUser && cloudStateLoadedForUid === currentCloudUser.uid);
+    };
 
     function sanitizeColorIntsList(rawList) {
       const out = [];
@@ -19612,7 +19638,7 @@
     function sanitizeStatsForFirestore(rawSnap) {
       const rounds = Math.max(0, Math.floor(Number(rawSnap.rounds) || 0));
       const maxTotal = rounds * 100;
-      let totalScore = Math.max(0, Number(rawSnap.totalScore) || 0);
+      let totalScore = Math.max(0, Math.round((Number(rawSnap.totalScore) || 0) * 100) / 100);
       if (totalScore > maxTotal) totalScore = maxTotal;
       const avgAccuracy = rounds > 0 ? Math.min(100, Math.max(0, Number((totalScore / rounds).toFixed(2)))) : 0;
       const rawCurrentStreak = Math.max(0, Math.floor(Number(rawSnap.currentStreak) || 0));
@@ -19624,7 +19650,7 @@
         ? null
         : (rawBest === null || rawBest === undefined || !Number.isFinite(Number(rawBest))
           ? null
-          : Math.min(100, Math.max(0, Number(rawBest))));
+          : Math.min(100, Math.max(0, Math.round(Number(rawBest) * 10) / 10)));
       return { rounds, totalScore, avgAccuracy, bestScore, currentStreak, bestStreak, perfectCount };
     }
 
@@ -19777,6 +19803,9 @@
             const preSnap = await getDoc(userRef);
             if (preSnap.exists()) serverDataBefore = preSnap.data() || {};
           } catch (preReadErr) {}
+          let ptsToWrite = Math.max(0, Math.floor(Number(snap.onlinePoints) || 0));
+          let ptsWasCapped = false;
+          let svPtsPre = 0;
           if (serverDataBefore) {
             const svColorsPre = sanitizeColorIntsList(serverDataBefore.unlockedColors);
             const svColorsPreSet = new Set(svColorsPre);
@@ -19785,10 +19814,23 @@
               colorsToWrite = colorsToWrite.filter((c) => svColorsPreSet.has(c)).concat(addedColors.slice(0, CLOUD_MAX_COLORS_PER_WRITE));
               preWriteHasMoreChunks = true;
             }
+            svPtsPre = Math.max(0, Math.floor(Number(serverDataBefore.onlinePoints) || 0));
+            if (ptsToWrite > svPtsPre + 250) {
+              if (pendingEarnedOnlinePoints > 0) {
+                ptsToWrite = svPtsPre + 250;
+                ptsWasCapped = true;
+                preWriteHasMoreChunks = true;
+              } else {
+                ptsToWrite = svPtsPre;
+              }
+            }
           }
 
           const cleanStats = sanitizeStatsForFirestore(snap);
           const cleanOnlineStats = sanitizeOnlineStatsForFirestore(snap.onlineStats);
+          const cleanProcessedDuels = Array.isArray(snap.processedDuelIds)
+            ? Array.from(new Set(snap.processedDuelIds.filter((id) => typeof id === "string" && id.trim()).map((id) => id.trim().slice(0, 120)))).slice(-100)
+            : [];
           const publicName = String(customDisplayName || currentCloudUser.displayName || "Giocatore RGB").trim().slice(0, 60) || "Giocatore RGB";
           const publicPhoto = customPhotoDataUrl || currentCloudUser.photoURL || null;
           basePayload = {
@@ -19800,8 +19842,9 @@
             allowFriendRequests: Boolean(allowFriendRequests),
             unlockedColors: colorsToWrite,
             unlockedCount: colorsToWrite.length,
-            onlinePoints: Math.max(0, Math.floor(Number(snap.onlinePoints) || 0)),
+            onlinePoints: ptsToWrite,
             onlineStats: cleanOnlineStats,
+            processedDuelIds: cleanProcessedDuels,
             lastSeenAtMs: Date.now(),
             stats: cleanStats,
             updatedAt: serverTimestamp()
@@ -19819,6 +19862,11 @@
           cloudSyncLastWriteMs = Date.now();
           cloudSyncRetryCount = 0;
           lastCloudSyncError = null;
+          if (ptsWasCapped && serverDataBefore) {
+            pendingEarnedOnlinePoints = Math.max(0, pendingEarnedOnlinePoints - Math.max(0, ptsToWrite - svPtsPre));
+          } else {
+            pendingEarnedOnlinePoints = 0;
+          }
           updateLeaderboardSyncAlertUI();
           if (typeof _gameBridge.clearSyncedPendingColors === "function") {
             const writtenSet = new Set(colorsToWrite);
@@ -19844,6 +19892,9 @@
               const serverSnap = await getDoc(userRef);
               if (serverSnap.exists()) {
                 const sv = serverSnap.data() || {};
+                if (sv.updatedAt && typeof sv.updatedAt.toMillis === "function" && (Date.now() - sv.updatedAt.toMillis()) < 2200) {
+                  throw Object.assign(new Error("cooldown"), { code: "permission-denied", _diagReason: "cooldown" });
+                }
                 const svColors = sanitizeColorIntsList(sv.unlockedColors);
                 trackedServerCount = svColors.length;
                 const svColorsSet = new Set(svColors);
@@ -19853,8 +19904,10 @@
                 const svTotal = Math.max(0, Number(svStats.totalScore) || 0);
                 const svPerfect = Math.max(0, Math.floor(Number(svStats.perfectCount) || 0));
                 const svBestStreak = Math.max(0, Math.floor(Number(svStats.bestStreak) || 0));
-                const svBestScore = svStats.bestScore == null ? null : Number(svStats.bestScore);
-                const svPts = Math.max(0, Number(sv.onlinePoints) || 0);
+                const svBestScore = (svStats.bestScore === null || svStats.bestScore === undefined || !Number.isFinite(Number(svStats.bestScore)))
+                  ? null
+                  : Number(svStats.bestScore);
+                const svPts = Math.max(0, Math.floor(Number(sv.onlinePoints) || 0));
                 const svOnline = sanitizeOnlineStatsForFirestore(sv.onlineStats);
 
                 const chunkPayload = {
@@ -19864,6 +19917,7 @@
                   customPhotoDataUrl: basePayload.customPhotoDataUrl,
                   favoriteColor: basePayload.favoriteColor,
                   allowFriendRequests: basePayload.allowFriendRequests,
+                  processedDuelIds: basePayload.processedDuelIds,
                   lastSeenAtMs: Date.now(),
                   updatedAt: serverTimestamp()
                 };
@@ -19888,25 +19942,29 @@
 
                 const dRounds = basePayload.stats.rounds - svRounds;
                 const statsOk = dRounds >= 0 && dRounds <= 10
-                  && basePayload.stats.totalScore >= svTotal
-                  && basePayload.stats.totalScore <= svTotal + dRounds * 100 + 0.01
+                  && basePayload.stats.totalScore >= svTotal - 0.01
+                  && basePayload.stats.totalScore <= svTotal + dRounds * 100 + 0.1
                   && basePayload.stats.perfectCount >= svPerfect
                   && basePayload.stats.perfectCount <= svPerfect + dRounds
                   && basePayload.stats.bestStreak >= svBestStreak
                   && basePayload.stats.bestStreak <= svBestStreak + dRounds
                   && (svBestScore === null || (basePayload.stats.bestScore !== null
-                      && basePayload.stats.bestScore >= svBestScore
-                      && (basePayload.stats.bestScore === svBestScore || dRounds >= 1)));
+                      && basePayload.stats.bestScore >= svBestScore - 0.01
+                      && (Math.abs(basePayload.stats.bestScore - svBestScore) < 0.0001 || dRounds >= 1)));
+                let statsSkippedAhead = false;
                 if (statsOk) {
                   chunkPayload.stats = basePayload.stats;
                 } else {
+                  if (dRounds > 0) statsSkippedAhead = true;
                   console.warn("Stats delta fuori limite rules:", { svRounds, nextRounds: basePayload.stats.rounds, svTotal, nextTotal: basePayload.stats.totalScore, svBestScore, nextBestScore: basePayload.stats.bestScore });
                 }
 
+                let chunkPtsCapped = false;
                 if (basePayload.onlinePoints >= 0 && basePayload.onlinePoints <= svPts + 250) {
                   chunkPayload.onlinePoints = basePayload.onlinePoints;
-                } else {
+                } else if (pendingEarnedOnlinePoints > 0) {
                   chunkPayload.onlinePoints = Math.min(basePayload.onlinePoints, svPts + 250);
+                  chunkPtsCapped = true;
                   hasMoreChunks = true;
                 }
 
@@ -19922,7 +19980,24 @@
                   await setDoc(userRef, payloadToSend, { merge: true });
                   cloudSyncLastWriteMs = Date.now();
                   cloudSyncRetryCount = 0;
-                  lastCloudSyncError = null;
+                  if (chunkPtsCapped && Number.isFinite(payloadToSend.onlinePoints)) {
+                    pendingEarnedOnlinePoints = Math.max(0, pendingEarnedOnlinePoints - Math.max(0, payloadToSend.onlinePoints - svPts));
+                  } else if (payloadToSend.onlinePoints !== undefined) {
+                    pendingEarnedOnlinePoints = 0;
+                  }
+                  if (statsSkippedAhead) {
+                    lastCloudSyncError = {
+                      code: "stats-sync",
+                      reason: "statsDelta",
+                      message: "Stats blocked by rules",
+                      serverCount: trackedServerCount,
+                      localCount: basePayload ? basePayload.unlockedCount : null,
+                      at: Date.now()
+                    };
+                    cloudSyncDirty = true;
+                  } else {
+                    lastCloudSyncError = null;
+                  }
                   updateLeaderboardSyncAlertUI();
                   if (Array.isArray(payloadToSend.unlockedColors) && typeof _gameBridge.clearSyncedPendingColors === "function") {
                     const syncedChunkSet = new Set(payloadToSend.unlockedColors);
@@ -20067,6 +20142,9 @@
     }
 
     function syncProgressToCloud() {
+      if (!currentCloudUser || cloudStateLoadedForUid !== currentCloudUser.uid) {
+        return Promise.resolve();
+      }
       cloudSyncDirty = true;
       const elapsed = Date.now() - cloudSyncLastWriteMs;
       if (cloudSyncLastWriteMs === 0 || elapsed >= CLOUD_SYNC_MIN_GAP_MS) {
@@ -21137,6 +21215,10 @@
           }
           if (isNewServerTradeSnapshot(user.uid, data)) {
             setLastProcessedTradeId(user.uid, data.lastTradeId);
+          }
+          if (!cloudSyncInFlight) {
+            cloudSyncDirty = false;
+            if (cloudSyncTimer) { clearTimeout(cloudSyncTimer); cloudSyncTimer = null; }
           }
           cloudStateLoadedForUid = user.uid;
         } else {
@@ -23485,8 +23567,8 @@
           syncReferralHomeWelcomeBanner();
           if (user) {
             closeReferralInviteEntryModal(false);
-            if (typeof _gameBridge.startDuelsListeners === "function") _gameBridge.startDuelsListeners(user);
             await pullAndMergeCloudData(user);
+            if (typeof _gameBridge.startDuelsListeners === "function") _gameBridge.startDuelsListeners(user);
             startUserProfileListener(user);
             startPresenceHeartbeat();
             startColorGiftsListener(user);
@@ -26974,7 +27056,8 @@
               isDraw,
               myAcc,
               oppAcc,
-              targetRgb
+              targetRgb,
+              finishedAtMs: Number(d.finishedAtMs || (d.finishedAt?.toMillis ? d.finishedAt.toMillis() : 0))
             });
           }
 
@@ -27355,6 +27438,7 @@
       _gameBridge.loadFriendsAndTradesData = loadFriendsAndTradesData;
       _gameBridge.startDuelsListeners = startDuelsListeners;
       _gameBridge.stopDuelsListeners = stopDuelsListeners;
+      _gameBridge.getDuelsListenersStartedAt = () => duelsListenersStartedAt;
       if (currentCloudUser) startDuelsListeners(currentCloudUser);
 
       const dockOnlineBtnEl = document.getElementById("dockOnlineBtn");
@@ -27707,19 +27791,23 @@
         "col_grid_preview",
         "col_equip_card",
         "col_back_to_families",
-        "dock_go_missions",
+        "col_back_home",
+        "home_mode_switch",
+        "mode_picker_sheet",
+        "ranked_hub",
+        "home_go_missions",
         "missions_hub",
-        "dock_go_online",
-        "online_friends",
-        "online_play_btn",
-        "online_open_shop",
+        "missions_open_shop",
         "shop_bundle",
         "shop_boxes",
-        "dock_go_leaderboard",
+        "home_go_social",
+        "social_tabs",
+        "social_friends",
+        "home_go_leaderboard",
         "lb_tabs",
         "lb_podium_scroll",
         "dock_go_home",
-        "home_hud_bar",
+        "home_stats_rail",
         "home_account",
         "home_settings"
       ];
@@ -27739,8 +27827,10 @@
         spark: `<svg class="tut-main-ico w-6 h-6 text-amber-200" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4L12 2z"/></svg>`,
         cloud: `<svg class="tut-main-ico w-6 h-6 text-sky-200" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 18a4 4 0 01-.8-7.92A5.5 5.5 0 0117 9a3.5 3.5 0 011.5 6.67"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 12v8m0-8l-3 3m3-3l3 3"/></svg>`,
         palette: `<svg class="tut-main-ico w-6 h-6 text-pink-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3a9 9 0 100 18c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.2 0-1.1.9-2 2-2h2a4 4 0 004-4c0-4.4-4-7.5-9-7.5z"/><circle cx="7.5" cy="11.5" r="1.2" fill="#f43f5e"/><circle cx="10.5" cy="7.5" r="1.2" fill="#facc15"/><circle cx="15" cy="7.5" r="1.2" fill="#10b981"/></svg>`,
-        box: `<svg class="tut-main-ico w-6 h-6 text-amber-200" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>`,
+        box: `<svg class="tut-main-ico w-6 h-6 text-emerald-200" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>`,
         bolt: `<svg class="tut-main-ico w-6 h-6 text-purple-200" fill="currentColor" viewBox="0 0 24 24"><path d="M13 2L4 14h6l-1 8 11-12h-6l-1-8z"/></svg>`,
+        users: `<svg class="tut-main-ico w-6 h-6 text-sky-200" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M16 11a4 4 0 10-8 0 4 4 0 008 0z"/><path d="M3 20c1.4-3.2 4.6-5 9-5s7.6 1.8 9 5"/></svg>`,
+        shield: `<svg class="tut-main-ico w-6 h-6 text-amber-200" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8.4-7 10-4-1.6-7-5.5-7-10V6l7-3z"/><path d="M9.5 12l1.8 1.8L15 10"/></svg>`,
         gem: `<svg class="tut-main-ico w-6 h-6 text-fuchsia-200" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 3h12l4 6-10 12L2 9l4-6z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2 9h20M12 21L8 9l4-6 4 6-4 12z"/></svg>`,
         trophy: `<svg class="tut-main-ico w-6 h-6 text-amber-300" fill="currentColor" viewBox="0 0 24 24"><path d="M18 3h-2V2a1 1 0 00-1-1H9a1 1 0 00-1 1v1H6a2 2 0 00-2 2v2a4 4 0 003.44 3.96A5.01 5.01 0 0011 14.9V18H8a1 1 0 00-1 1v2h10v-2a1 1 0 00-1-1h-3v-3.1a5.01 5.01 0 003.56-3.94A4 4 0 0020 7V5a2 2 0 00-2-2z"/></svg>`,
         gear: `<svg class="tut-main-ico w-6 h-6 text-zinc-100" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><circle cx="12" cy="12" r="3"/></svg>`
@@ -27765,13 +27855,23 @@
       }
 
       function closeAllAuxModalsForTutorial() {
-        ["settingsModal", "accountProfileModal", "rarityLegendModal", "colorDetailModal", "publicPlayerModal"].forEach((id) => {
+        ["settingsModal", "accountProfileModal", "rarityLegendModal", "colorDetailModal", "publicPlayerModal", "colorBoxModal"].forEach((id) => {
           const node = document.getElementById(id);
           if (node && node.style.display && node.style.display !== "none") {
             if (typeof _gameBridge.closeFluidModal === "function") _gameBridge.closeFluidModal(node);
             else node.style.display = "none";
           }
         });
+        const rkUnlock = document.getElementById("rkCosmeticUnlockOverlay");
+        if (rkUnlock) {
+          rkUnlock.classList.remove("is-visible");
+          rkUnlock.style.display = "none";
+        }
+        if (typeof _gameBridge.closeHomeModePicker === "function") {
+          _gameBridge.closeHomeModePicker();
+        } else {
+          document.getElementById("homeModePickerBackdrop")?.classList.add("hidden");
+        }
         if (typeof _gameBridge.dismissNewlyUnlockedShowcase === "function") {
           _gameBridge.dismissNewlyUnlockedShowcase();
         }
@@ -28086,7 +28186,7 @@
         return spotRect;
       }
 
-      function scheduleSpotlight(targetSpec, cfg, maxWaitMs = 780) {
+      function scheduleSpotlight(targetSpec, cfg, maxWaitMs = 950) {
         if (tutorialSpotRaf) { cancelAnimationFrame(tutorialSpotRaf); tutorialSpotRaf = null; }
         const myToken = ++tutorialSpotToken;
         const radius = cfg && typeof cfg.radius === "number" ? cfg.radius : 20;
@@ -28114,6 +28214,15 @@
             tutSpotlight.classList.remove("is-visible", "is-interactive");
             tutBackdrop.classList.add("is-visible");
             clearClickShields();
+            // Protezione anti-blocco: se il bersaglio di uno step obbligatorio non è visibile, mostra il pulsante Avanti
+            if (targetSpec && cfg && cfg.mustTapTarget) {
+              if (tutTapHint) { tutTapHint.textContent = ""; tutTapHint.classList.add("hidden"); }
+              if (tutPrimaryBtn) {
+                tutPrimaryBtn.classList.remove("hidden");
+                tutPrimaryBtn.disabled = false;
+                tutPrimaryBtn.textContent = cfg.primaryText || (isTutEn() ? "Continue →" : "Avanti →");
+              }
+            }
             positionTutorialCardSmart(null, cfg);
             tutorialSpotRaf = null;
             return;
@@ -28410,17 +28519,17 @@
               primaryText: en ? "Sign in with Google" : "Accedi con Google"
             };
 
-          // ===== TOUR COMPLETO GUIDATO DALLA BARRA IN BASSO =====
+          // ===== TOUR COMPLETO GUIDATO (UI AGGIORNATA: DOCK 3 TASTI · SCORCIATOIE HOME · RANKED · MISSIONI & SHOP · SOCIAL · 4 CLASSIFICHE) =====
           case "dock_intro":
             return {
               ...baseTour,
-              pill: stepBadge(en ? "Bottom Bar" : "Barra in Basso"),
+              pill: stepBadge(en ? "Bottom Dock" : "Barra in Basso"),
               icon: "spark", anim: "anim-float",
-              title: en ? "Your Navigation Bar" : "Ecco come ti muovi nel gioco",
+              title: en ? "Your 3-Button Dock" : "La nuova barra in basso",
               desc: en
-                ? "Use this bottom bar to jump between all 5 pages anytime: Leaderboard, Online 1vs1, Home, Collection and Missions!"
-                : "Da questa barra in basso entri subito in tutte le 5 sezioni del gioco: Classifica, Online 1vs1, Home, Collezione e Missioni!",
-              chips: en ? ["Leaderboard", "Online", "Home", "Collection", "Missions"] : ["Classifica", "Online", "Home", "Collezione", "Missioni"],
+                ? "Move fast between Modes (Classic, Daily, Ranked, 1vs1), Home and Collection! Missions & Shop, Leaderboard and Social live on the right side of Home."
+                : "Dalla barra in basso accedi a Modalità (Classica, Oggi, Ranked, 1vs1), Home e Collezione! A destra in Home trovi subito Missioni & Shop, Classifica e Social.",
+              chips: en ? ["Modes", "Home", "Collection"] : ["Modalità", "Home", "Collezione"],
               preferSide: "above",
               anchorBottom: false,
               compact: true,
@@ -28438,8 +28547,8 @@
               icon: "palette", anim: "anim-zap",
               title: en ? "Open your Collection!" : "Apri la Collezione!",
               desc: en
-                ? "Every shade you unlock is stored inside Collection. Tap the glowing «Collection» icon in the bottom bar!"
-                : "Tutti i colori che sblocchi finiscono qui! Tocca direttamente l'icona «Collezione» illuminata nella barra in basso.",
+                ? "Every shade you unlock is stored inside Collection. Tap the glowing «Collection» icon on the right of the bottom bar!"
+                : "Tutti i colori che sblocchi finiscono qui! Tocca «Collezione» a destra nella barra in basso.",
               preferSide: "above",
               anchorBottom: false,
               compact: true,
@@ -28460,7 +28569,7 @@
               title: en ? `Open «${famLabel}»!` : `Apri «${famLabel}»!`,
               desc: en
                 ? "Swipe left or right to browse all color families! We scrolled right to the family of the color you unlocked — tap this card to open it!"
-                : "Scorrendo a destra o sinistra trovi tutte le famiglie di colori! Siamo arrivati proprio alla famiglia del colore che hai sbloccato: tocca la carta per aprirla!",
+                : "Scorri a destra o sinistra per esplorare tutte le famiglie! Siamo arrivati alla famiglia del colore appena sbloccato: tocca la carta per aprirla!",
               preferSide: "below",
               anchorBottom: true,
               compact: true,
@@ -28524,7 +28633,7 @@
               title: en ? "3D Swatch & Equip" : "Carta 3D & Equipaggia",
               desc: en
                 ? "Tap this 3D swatch card to open full RGB/HSL details, equip the shade as your favorite Home color, or offer it in trades with friends!"
-                : "Tocca questa carta 3D per aprire i dettagli RGB/HSL, equipaggiare il colore nella tua Home (cambia anche il tema!) o proporlo negli scambi.",
+                : "Tocca questa carta 3D per aprire i dettagli RGB/HSL, equipaggiare il colore nella tua Home (adatta anche il tema!) o proporlo negli scambi.",
               chips: en ? ["Equip on Home", "RGB & HSL", "Trade"] : ["Equipaggia", "RGB & HSL", "Scambi"],
               preferSide: "above",
               anchorBottom: false,
@@ -28543,8 +28652,8 @@
               icon: "palette", anim: "anim-zap",
               title: en ? "Return to Families" : "Torna alle Famiglie",
               desc: en
-                ? "Tap «Families» right up top to exit this family and bring back the bottom navigation bar!"
-                : "Tocca «Famiglie» qui in alto per uscire da questa sezione e far riapparire la barra di navigazione in basso!",
+                ? "Tap «Families» right up top to exit this family and bring back the bottom dock!"
+                : "Tocca «Famiglie» qui in alto per uscire da questa famiglia e far riapparire la barra in basso!",
               preferSide: "below",
               anchorBottom: false,
               compact: true,
@@ -28556,23 +28665,106 @@
               secondaryText: null,
               primaryText: null
             };
-          case "dock_go_missions":
+          case "col_back_home":
             return {
               ...baseTour,
-              pill: stepBadge(en ? "Missions" : "Missioni"),
-              icon: "box", anim: "anim-zap",
-              title: en ? "Open Missions!" : "Vai alle Missioni!",
+              pill: stepBadge(en ? "Home" : "Torna in Home"),
+              icon: "prism", anim: "anim-zap",
+              title: en ? "Back to Home!" : "Torniamo in Home!",
               desc: en
-                ? "Time to earn free Color Boxes! Tap «Missions» right in the bottom bar."
-                : "Ora vediamo dove vinci le Color Box gratis! Tocca «Missioni» nella barra in basso.",
+                ? "Tap «Home» in the center of the bottom dock so we can explore Modes, Ranked, Missions & Shop, Social and Leaderboard!"
+                : "Tocca «Home» al centro della barra in basso per scoprire Modalità, Ranked, Missioni & Shop, Social e Classifica!",
               preferSide: "above",
               anchorBottom: false,
               compact: true,
               allowTargetTap: true,
               mustTapTarget: true,
-              tapHintLabel: en ? "Tap «Rewards» on the right" : "Tocca «Premi» a destra",
-              target: "#homeSideMissionsBtn",
+              tapHintLabel: en ? "Tap «Home» below" : "Tocca «Home» nella barra",
+              target: "#dockHomeBtn",
               pad: 6, radius: 22,
+              secondaryText: null,
+              primaryText: null
+            };
+          case "home_mode_switch":
+            return {
+              ...baseTour,
+              pill: stepBadge(en ? "Game Modes" : "Modalità"),
+              icon: "sliders", anim: "anim-zap",
+              title: en ? "Switch Game Mode" : "Cambia Modalità di Gioco",
+              desc: en
+                ? "Tap this left button in the bottom dock to pick between Classic, Color of the Day, Ranked and 1vs1 Online!"
+                : "Tocca questo pulsante a sinistra nella barra in basso per scegliere tra Classica, Colore del Giorno, Ranked e Online 1vs1!",
+              preferSide: "above",
+              anchorBottom: false,
+              compact: true,
+              allowTargetTap: true,
+              mustTapTarget: true,
+              tapHintLabel: en ? "Tap «Classic» on the left" : "Tocca «Classica» a sinistra",
+              target: "#homeModeSwitchBtn",
+              pad: 6, radius: 22,
+              secondaryText: null,
+              primaryText: null
+            };
+          case "mode_picker_sheet":
+            return {
+              ...baseTour,
+              pill: stepBadge(en ? "4 Modes" : "4 Modalità"),
+              icon: "shield", anim: "anim-trophy",
+              title: en ? "All 4 Ways to Play" : "4 Modi di Giocare",
+              desc: en
+                ? "Classic (RGB/RYB), Color of the Day (1 try daily for Box rewards), Ranked (12 leagues up to Immortal) and Online 1vs1 duels with friends!"
+                : "Classica (RGB/RYB), Colore del Giorno (1 tentativo al giorno, Top 5 vince Box), Ranked (12 leghe fino a Immortale) e Duelli 1vs1 con amici!",
+              chips: en ? ["Classic", "Daily", "Ranked", "1vs1"] : ["Classica", "Oggi", "Ranked", "1vs1"],
+              preferSide: "above",
+              anchorBottom: false,
+              compact: true,
+              allowTargetTap: false,
+              mustTapTarget: false,
+              target: "#homeModePickerBackdrop .home-mode-picker-sheet",
+              pad: 6, radius: 28,
+              gold: true,
+              secondaryText: null,
+              primaryText: en ? "Explore Ranked →" : "Esplora Ranked →"
+            };
+          case "ranked_hub":
+            return {
+              ...baseTour,
+              pill: stepBadge(en ? "Ranked" : "Ranked"),
+              icon: "shield", anim: "anim-trophy",
+              title: en ? "12 Leagues & Cosmetics" : "12 Leghe & Cosmetici",
+              desc: en
+                ? "Swipe through all 34 divisions from Bronze up to RGB Immortal (3300 PR). Claim tier bundles right here to unlock Color Boxes plus Avatar Frames, Profile Banners & Badges!"
+                : "Scorri tutte le 34 divisioni da Bronzo fino a Immortale RGB (3300 PR). Riscatta i bundle di lega direttamente qui per sbloccare Casse Colore più Cornici, Sfondi e Badge esclusivi!",
+              chips: en ? ["12 Leagues", "Frames · Banners · Badges"] : ["12 Leghe", "Cornici · Sfondi · Badge"],
+              preferSide: "below",
+              anchorBottom: true,
+              compact: true,
+              reserveBottomPx: 215,
+              allowTargetTap: false,
+              mustTapTarget: false,
+              target: "#rankedRoadScroll",
+              pad: 6, radius: 22,
+              gold: true,
+              secondaryText: null,
+              primaryText: en ? "Back to Home →" : "Torna in Home →"
+            };
+          case "home_go_missions":
+            return {
+              ...baseTour,
+              pill: stepBadge(en ? "Missions & Shop" : "Missioni & Shop"),
+              icon: "box", anim: "anim-zap",
+              title: en ? "Open Missions & Shop!" : "Apri Missioni & Shop!",
+              desc: en
+                ? "On the right rail of Home, tap the emerald «Missions & Shop» button to complete challenges and spend Lightning Points!"
+                : "Sulla colonna destra della Home, tocca il pulsante verde «Missioni & Shop» per completare le sfide e aprire il Negozio!",
+              preferSide: "auto",
+              anchorBottom: true,
+              compact: true,
+              allowTargetTap: true,
+              mustTapTarget: true,
+              tapHintLabel: en ? "Tap «Missions & Shop»" : "Tocca «Missioni & Shop»",
+              target: "#homeSideMissionsBtn",
+              pad: 6, radius: 20,
               secondaryText: null,
               primaryText: null
             };
@@ -28581,11 +28773,11 @@
               ...baseTour,
               pill: stepBadge(en ? "Missions" : "Missioni"),
               icon: "box", anim: "anim-trophy",
-              title: en ? "4 Hubs, Free Color Boxes" : "4 Categorie di Sfide",
+              title: en ? "3 Hubs, Free Color Boxes" : "3 Categorie di Sfide",
               desc: en
-                ? "Daily, Online 1vs1, Weekly and Milestone challenges each award free Color Boxes — from Common all the way up to Legendary & Ultra!"
-                : "Giornaliere, Giornaliere Online, Settimanali e Traguardi: completa gli obiettivi per aprire gratis casse Comuni, Rare, Epiche, Leggendarie e Ultra!",
-              chips: en ? ["Daily", "Online", "Weekly", "Milestones"] : ["Giornaliere", "Online", "Settimanali", "Traguardi"],
+                ? "Today (Solo + 1vs1 combined), Weekly and Milestones (4 lines × 5 levels): complete objectives to open free Common to Ultra Color Boxes!"
+                : "Oggi (Solo + 1vs1 insieme), Settimanali e Traguardi (4 linee × 5 livelli): completa gli obiettivi per aprire gratis casse Comuni fino a Ultra!",
+              chips: en ? ["Today", "Weekly", "Milestones"] : ["Oggi", "Settimanali", "Traguardi"],
               preferSide: "below",
               anchorBottom: true,
               compact: true,
@@ -28597,86 +28789,21 @@
               secondaryText: null,
               primaryText: en ? "Next →" : "Avanti →"
             };
-          case "dock_go_online":
-            return {
-              ...baseTour,
-              pill: stepBadge("Social & Online"),
-              icon: "bolt", anim: "anim-zap",
-              title: en ? "Open Social & Friends!" : "Apri la scheda Social!",
-              desc: en
-                ? "Manage friends, trades, invites and live 1v1 challenges right inside the Social tab below!"
-                : "Gestisci amici, scambi, inviti e sfide 1vs1 dalla scheda «Social» in basso!",
-              preferSide: "above",
-              anchorBottom: false,
-              compact: true,
-              allowTargetTap: true,
-              mustTapTarget: false,
-              tapHintLabel: en ? "Tap «Social» below" : "Tocca «Social» in basso",
-              target: "#dockOnlineBtn",
-              pad: 6, radius: 22,
-              secondaryText: null,
-              primaryText: en ? "Open Social →" : "Apri Social →"
-            };
-          case "online_friends":
-            return {
-              ...baseTour,
-              pill: stepBadge(en ? "Friends & Invites" : "Amici & Inviti"),
-              icon: "bolt", anim: "anim-float",
-              title: en ? "Challenge Friends 1vs1" : "Sfida gli Amici in tempo reale",
-              desc: en
-                ? (currentCloudUser
-                  ? "Check your Win/Loss/Draw record, see who's online, tap «Manage friends» to add rivals and send 60-second duel invites!"
-                  : "Sign in with Google to add friends and battle in real-time 60-second duels!")
-                : (currentCloudUser
-                  ? "Qui controlli il bilancio V/S/P, vedi chi è online, tocchi «Gestisci amici» per aggiungerne di nuovi e invii sfide da 60 secondi!"
-                  : "Accedi con Google per aggiungere amici e sfidarli in duelli 1vs1 da 60 secondi!"),
-              chips: en ? ["W/L/D Record", "Add Friends", "60s Duels"] : ["Bilancio V/S/P", "Gestisci Amici", "Duelli 60s"],
-              preferSide: "below",
-              anchorBottom: true,
-              compact: true,
-              reserveBottomPx: 215,
-              allowTargetTap: false,
-              mustTapTarget: false,
-              target: currentCloudUser ? ["#onlineStatsStrip", "#onlineFriendsPanel"] : "#onlineDuelsAuthGate",
-              pad: 6, radius: 22,
-              secondaryText: null,
-              primaryText: en ? "Next →" : "Avanti →"
-            };
-          case "online_play_btn":
-            return {
-              ...baseTour,
-              pill: stepBadge(en ? "Duel Start" : "Avvio Duello"),
-              icon: "bolt", anim: "anim-zap",
-              title: en ? "The Lightning Play Button" : "Il Pulsante Gioca Viola",
-              desc: en
-                ? "When a friend joins your lobby, this violet button lights up with lightning! Win = +10 pts, Draw = +5, Loss = 0 — spend points in the Shop."
-                : "Quando un amico entra in lobby, questo pulsante viola si accende con i fulmini! Vittoria +10 punti, Pareggio +5, Sconfitta 0.",
-              chips: en ? ["Win +10 ⚡", "Draw +5", "Loss 0"] : ["Vittoria +10 ⚡", "Pareggio +5", "Sconfitta 0"],
-              preferSide: "above",
-              anchorBottom: false,
-              compact: true,
-              allowTargetTap: false,
-              mustTapTarget: false,
-              target: "#onlinePlayLobbyBtn",
-              pad: 8, radius: 28,
-              secondaryText: null,
-              primaryText: en ? "Next →" : "Avanti →"
-            };
-          case "online_open_shop":
+          case "missions_open_shop":
             return {
               ...baseTour,
               pill: stepBadge(en ? "Shop" : "Negozio"),
               icon: "gem", anim: "anim-zap",
-              title: en ? "Enter the Color Box Shop!" : "Entra nel Negozio!",
+              title: en ? "Switch to the Shop Tab!" : "Passa alla scheda Negozio!",
               desc: en
-                ? "The Shop now lives right inside Rewards! Tap the Shop tab above to buy Color Boxes and daily Bundles with your Lightning Points."
-                : "Il Negozio ora si trova nella sezione Premi! Tocca la scheda «Negozio» qui sopra per aprire Color Box e Bundle con i tuoi punti fulmine.",
+                ? "The Shop lives right here alongside Missions! Tap the «Shop» tab above to spend your Lightning Points on Bundles and Color Boxes."
+                : "Il Negozio si trova proprio qui insieme alle Missioni! Tocca la scheda «Negozio» in alto per usare i tuoi Punti Fulmine.",
               preferSide: "below",
               anchorBottom: false,
               compact: true,
               allowTargetTap: true,
               mustTapTarget: true,
-              tapHintLabel: en ? "Tap the Shop tab above" : "Tocca la scheda «Negozio»",
+              tapHintLabel: en ? "Tap the «Shop» tab above" : "Tocca la scheda «Negozio»",
               target: "#premiTabShopBtn",
               pad: 6, radius: 18,
               secondaryText: null,
@@ -28710,8 +28837,8 @@
               icon: "box", anim: "anim-float",
               title: en ? "Single Rarity Color Boxes" : "Box per Rarità & Cassa Ultra",
               desc: en
-                ? "Pick any rarity box (up to 3 per day each) or save up your Lightning Points for the Ultra box with the highest drop odds!"
-                : "Scegli una cassa singola per rarità (max 3 al giorno ciascuna) oppure risparmia i punti fulmine per la cassa Ultra!",
+                ? "Buy up to 3 boxes per rarity each day using Lightning Points earned from 1vs1 duels, or save up for the Unique/Ultra box!"
+                : "Acquista fino a 3 casse per rarità al giorno con i Punti Fulmine vinti nei duelli 1vs1, oppure risparmia per la cassa Ultra!",
               chips: en ? ["Max 3 / day", "Ultra Box"] : ["Max 3 / giorno", "Cassa Ultra"],
               preferSide: "below",
               anchorBottom: true,
@@ -28722,25 +28849,86 @@
               target: "#shopBoxesGrid",
               pad: 6, radius: 22,
               secondaryText: null,
+              primaryText: en ? "Go to Social →" : "Vai a Social →"
+            };
+          case "home_go_social":
+            return {
+              ...baseTour,
+              pill: stepBadge("Social"),
+              icon: "users", anim: "anim-zap",
+              title: en ? "Open Social!" : "Apri la scheda Social!",
+              desc: en
+                ? "On the right rail of Home, tap «Social» to manage friends, trade shades, invite players for free boxes and challenge rivals in 1vs1!"
+                : "A destra in Home tocca «Social» per gestire amici, scambiare colori, invitare persone per casse gratis e lanciare sfide 1vs1!",
+              preferSide: "auto",
+              anchorBottom: true,
+              compact: true,
+              allowTargetTap: true,
+              mustTapTarget: true,
+              tapHintLabel: en ? "Tap «Social» on the right" : "Tocca «Social» a destra",
+              target: "#dockOnlineBtn",
+              pad: 6, radius: 20,
+              secondaryText: null,
+              primaryText: null
+            };
+          case "social_tabs":
+            return {
+              ...baseTour,
+              pill: stepBadge(en ? "Social Hub" : "Hub Social"),
+              icon: "users", anim: "anim-float",
+              title: en ? "Friends · Trades · Invite" : "Amici · Scambi · Invita",
+              desc: en
+                ? "Switch tabs right in the top bar: manage Friends, swap unlocked shades in Trades, or share your Invite link to earn free Rare & Ultra boxes!"
+                : "Usa la barra in alto per spostarti tra Amici, Scambi (per barattare sfumature) e Invita (per ottenere casse Rare e Ultra gratis)!",
+              chips: en ? ["Friends", "Trades", "Invite"] : ["Amici", "Scambi", "Invita"],
+              preferSide: "below",
+              anchorBottom: false,
+              compact: true,
+              allowTargetTap: false,
+              mustTapTarget: false,
+              target: "#hudSocialTabsLayer",
+              pad: 6, radius: 22,
+              secondaryText: null,
               primaryText: en ? "Next →" : "Avanti →"
             };
-          case "dock_go_leaderboard":
+          case "social_friends":
+            return {
+              ...baseTour,
+              pill: stepBadge(en ? "Friends & Link" : "Link Amicizia"),
+              icon: "bolt", anim: "anim-float",
+              title: en ? "Share Your Link & Duel" : "Condividi il link e sfida 1vs1",
+              desc: en
+                ? "Copy or share your personal friend link anytime! Once added, challenge friends to 60-second 1vs1 duels from the Online mode in Home."
+                : "Copia o condividi il tuo link amicizia quando vuoi! Poi sfida gli amici in duelli 1vs1 da 60 secondi dalla modalità Online in Home.",
+              chips: en ? ["Copy / Share", "1vs1 · +10 ⚡"] : ["Copia / Condividi", "1vs1 · +10 ⚡"],
+              preferSide: "below",
+              anchorBottom: true,
+              compact: true,
+              reserveBottomPx: 210,
+              allowTargetTap: false,
+              mustTapTarget: false,
+              target: currentCloudUser ? "#myFriendShareCard" : "#onlineAuthGate",
+              pad: 6, radius: 22,
+              secondaryText: null,
+              primaryText: en ? "Go to Leaderboard →" : "Vai in Classifica →"
+            };
+          case "home_go_leaderboard":
             return {
               ...baseTour,
               pill: stepBadge(en ? "Leaderboard" : "Classifica"),
               icon: "trophy", anim: "anim-zap",
               title: en ? "Open the Leaderboard!" : "Apri la Classifica!",
               desc: en
-                ? "See who's leading the world! Tap the golden «Leaderboard» trophy in the bottom bar."
-                : "Scopri chi è in cima al mondo! Tocca la coppa «Classifica» nella barra in basso.",
-              preferSide: "above",
-              anchorBottom: false,
+                ? "Tap «Leaderboard» right on the Home side rail to check your live global rank and see who leads the world!"
+                : "Tocca «Classifica» a destra in Home per vedere la tua posizione globale e scoprire chi guida il podio!",
+              preferSide: "auto",
+              anchorBottom: true,
               compact: true,
               allowTargetTap: true,
               mustTapTarget: true,
-              tapHintLabel: en ? "Tap «Leaderboard» below" : "Tocca «Classifica» nella barra",
+              tapHintLabel: en ? "Tap «Leaderboard»" : "Tocca «Classifica»",
               target: "#dockLeaderboardBtn",
-              pad: 6, radius: 22,
+              pad: 6, radius: 20,
               gold: true,
               secondaryText: null,
               primaryText: null
@@ -28748,13 +28936,13 @@
           case "lb_tabs":
             return {
               ...baseTour,
-              pill: stepBadge(en ? "Categories" : "Categorie"),
+              pill: stepBadge(en ? "4 Rankings" : "4 Classifiche"),
               icon: "trophy", anim: "anim-float",
-              title: en ? "3 Global Rankings" : "3 Classifiche Globali",
+              title: en ? "4 Global Rankings" : "4 Classifiche Globali",
               desc: en
-                ? "Switch tabs to compete on Total Unlocked Colors, Average Precision, or your Best ≥85% Streak!"
-                : "Cambia scheda per sfidare tutti su Colori Sbloccati, Precisione media oppure Streak consecutiva ≥85%!",
-              chips: en ? ["Colors", "Precision", "Streak"] : ["Colori", "Precisione", "Streak"],
+                ? "Switch tabs to compete on Total Colors, Average Precision, Best ≥85% Streak, or the Daily Color challenge!"
+                : "Cambia scheda per sfidare tutti su Colori Sbloccati, Precisione media, Streak ≥85% oppure il Colore di Oggi!",
+              chips: en ? ["Colors", "Precision", "Streak", "Today"] : ["Colori", "Precisione", "Streak", "Oggi"],
               preferSide: "below",
               anchorBottom: false,
               compact: true,
@@ -28773,9 +28961,9 @@
               icon: "trophy", anim: "anim-trophy",
               title: en ? "Climb to the #1 Spot!" : "Scala fino al #1!",
               desc: en
-                ? "Here are the top champions! Tap any player card to inspect their favorite color, stats, add them as a friend or propose a trade."
-                : "Ecco i campioni in vetta! Tocca qualsiasi giocatore per vedere il suo colore preferito, le statistiche, aggiungerlo agli amici o proporre scambi.",
-              chips: en ? ["Tap = Profile", "Add Friend", "Trades"] : ["Tocca = Profilo", "Amici", "Scambi"],
+                ? "Top players show off their Ranked frames, banners and favorite color! Tap any player to inspect their card, add them or propose a trade."
+                : "I migliori mostrano cornici, sfondi e badge Ranked! Tocca qualsiasi giocatore per aprire il profilo, aggiungerlo agli amici o proporre scambi.",
+              chips: en ? ["Tap = Profile", "Ranked Cosmetics"] : ["Tocca = Profilo", "Cosmetici Ranked"],
               preferSide: "below",
               anchorBottom: true,
               compact: true,
@@ -28795,8 +28983,8 @@
               icon: "prism", anim: "anim-zap",
               title: en ? "Head back Home!" : "Torna in Home!",
               desc: en
-                ? "Last stop! Tap «Home» in the bottom bar so we can show you your status bar, profile and settings."
-                : "Ultima tappa! Tocca «Home» nella barra in basso per scoprire barra di stato, profilo e impostazioni.",
+                ? "Last stop! Tap «Home» in the center of the bottom dock to see your live stats, Ranked customization and settings."
+                : "Ultima tappa! Tocca «Home» al centro della barra in basso per scoprire statistiche, personalizzazione Ranked e impostazioni.",
               preferSide: "above",
               anchorBottom: false,
               compact: true,
@@ -28808,37 +28996,37 @@
               secondaryText: null,
               primaryText: null
             };
-          case "home_hud_bar":
+          case "home_stats_rail":
             return {
               ...baseTour,
-              pill: stepBadge(en ? "Status Bar" : "Barra di Stato"),
+              pill: stepBadge(en ? "Live Stats" : "Statistiche"),
               icon: "spark", anim: "anim-float",
-              title: en ? "Your Live Stats Bar" : "Le tue Statistiche Live",
+              title: en ? "Your Live Stats on Home" : "Le tue Statistiche Live",
               desc: en
-                ? "Always at the top: your average accuracy (Ø), active streak (🔥), and global rank (#). Tap any stat for quick details!"
-                : "Sempre in alto: la media precisione (Ø), la streak attiva (🔥) e la tua posizione mondiale (#). Tocca ogni voce per i dettagli!",
-              chips: en ? ["Ø Average", "🔥 Streak", "# Rank"] : ["Ø Media", "🔥 Streak", "# Posizione"],
-              preferSide: "below",
-              anchorBottom: false,
+                ? "On the left rail you see your average accuracy and total rounds played. Your active ≥85% Streak glows right inside the Play button below!"
+                : "A sinistra trovi sempre la media precisione e i round giocati, mentre la Streak attiva (≥85%) è integrata dentro il pulsante Gioca in basso!",
+              chips: en ? ["Average %", "Rounds", "🔥 Streak"] : ["Media %", "Round", "🔥 Streak"],
+              preferSide: "auto",
+              anchorBottom: true,
               compact: true,
               allowTargetTap: false,
               mustTapTarget: false,
-              target: "#unifiedTopHudPill",
-              pad: 6, radius: 26,
+              target: ["#homeStatsBubbleBtn", "#homeRoundsBubbleBtn"],
+              pad: 6, radius: 22,
               secondaryText: null,
               primaryText: en ? "Next →" : "Avanti →"
             };
           case "home_account":
             return {
               ...baseTour,
-              pill: stepBadge(en ? "Profile" : "Account & Amici"),
+              pill: stepBadge(en ? "Profile" : "Profilo & Ranked"),
               icon: "cloud", anim: "anim-float",
-              title: en ? "Your Profile & Trades" : "Profilo, Amici & Scambi",
+              title: en ? "Profile & Cosmetics" : "Profilo & Cosmetici Ranked",
               desc: en
-                ? "Tap here anytime to view your player card, manage friends, accept or send color trades and sync your cloud account."
-                : "Tocca qui per aprire il tuo profilo pubblico, gestire gli amici, accettare scambi di colori e controllare il salvataggio cloud.",
-              chips: en ? ["Profile", "Friends", "Trades"] : ["Profilo", "Amici", "Scambi"],
-              preferSide: "auto",
+                ? "Tap here anytime to view your player card, equip unlocked Ranked Frames, Banners & Badges, manage your cloud account and sync across devices."
+                : "Tocca qui per aprire il tuo profilo, equipaggiare Cornici, Sfondi e Badge sbloccati in Ranked e controllare il salvataggio cloud sincronizzato!",
+              chips: en ? ["Frames · Banners · Badges", "Cloud Sync"] : ["Cornici · Sfondi · Badge", "Sync Cloud"],
+              preferSide: "below",
               anchorBottom: true,
               compact: true,
               allowTargetTap: false,
@@ -28855,10 +29043,10 @@
               icon: "gear", anim: "anim-spin",
               title: en ? "Settings & Replay Tour" : "Impostazioni & Replay",
               desc: en
-                ? "Change language (IT/EN), toggle sound, adapt the app theme to your favorite color, and replay this full tutorial anytime you want!"
+                ? "Switch language (IT/EN), toggle sound, adapt the app theme to your favorite color, and replay this updated tutorial anytime!"
                 : "Cambia lingua (IT/EN), audio, adatta tutto il tema al tuo colore preferito e trovi sempre «Rigioca tutorial» per rivedere questa guida!",
               chips: en ? ["IT / EN", "Sound", "Theme", "↻ Replay"] : ["IT / EN", "Audio", "Tema", "↻ Rigioca"],
-              preferSide: "auto",
+              preferSide: "below",
               anchorBottom: true,
               compact: true,
               allowTargetTap: false,
@@ -28906,9 +29094,26 @@
           return;
         }
 
-        // Protezione se non loggato: salta le schermate che richiedono il negozio cloud
-        if (!currentCloudUser && (step === "online_play_btn" || step === "online_open_shop" || step === "shop_bundle" || step === "shop_boxes")) {
-          enterTutorialStep("dock_go_leaderboard");
+        // Protezione se non loggato: salta le schermate che richiedono il cloud (Collezione, Missioni/Shop, Social)
+        if (!currentCloudUser && (
+          step === "dock_go_collection" ||
+          step === "col_open_family" ||
+          step === "col_filters" ||
+          step === "col_grid_preview" ||
+          step === "col_equip_card" ||
+          step === "col_back_to_families" ||
+          step === "col_back_home" ||
+          step === "home_go_missions" ||
+          step === "missions_hub" ||
+          step === "missions_open_shop" ||
+          step === "shop_bundle" ||
+          step === "shop_boxes" ||
+          step === "home_go_social" ||
+          step === "social_tabs" ||
+          step === "social_friends"
+        )) {
+          const nextUnauth = step === "dock_go_collection" ? "home_mode_switch" : "home_go_leaderboard";
+          enterTutorialStep(nextUnauth);
           return;
         }
 
@@ -28918,17 +29123,51 @@
           const shopV = document.getElementById("onlineShopView");
           if (shopV && !shopV.classList.contains("hidden")) closeOnlineShopView();
         };
+        const safeCloseModePicker = () => {
+          if (typeof _gameBridge.closeHomeModePicker === "function") _gameBridge.closeHomeModePicker();
+          else document.getElementById("homeModePickerBackdrop")?.classList.add("hidden");
+        };
+        const ensureHomeClassic = () => {
+          _gameBridge.homePlayMode = "classic";
+          if (typeof _gameBridge.syncHomePlayModeUI === "function") _gameBridge.syncHomePlayModeUI();
+        };
+        const ensureOnHome = (forceClassic = false) => {
+          safeCloseShopIfOpen();
+          safeCloseModePicker();
+          if (typeof _gameBridge.dismissNewlyUnlockedShowcase === "function") _gameBridge.dismissNewlyUnlockedShowcase();
+          if (forceClassic) ensureHomeClassic();
+          const curPhase = document.querySelector(".phase.active")?.id;
+          if (curPhase !== "phaseStart" && typeof _gameBridge.showPhase === "function") {
+            _gameBridge.showPhase("phaseStart");
+          }
+        };
 
-        // Preparazione vista per ogni step
-        if (step === "home_intro" || step === "home_modes" || step === "home_play" || step === "dock_intro" || step === "dock_go_collection" || step === "home_hud_bar" || step === "home_account" || step === "home_settings") {
+        // Preparazione vista esatta per ogni step (zero teletrasporti imprevisti)
+        if (step === "home_intro" || step === "home_modes" || step === "home_play") {
+          ensureOnHome(true);
+        } else if (step === "dock_intro" || step === "dock_go_collection" || step === "home_mode_switch" || step === "home_go_missions" || step === "home_go_social" || step === "home_go_leaderboard" || step === "home_stats_rail" || step === "home_account" || step === "home_settings") {
+          ensureOnHome(step === "home_stats_rail" || step === "dock_intro" || step === "dock_go_collection");
+        } else if (step === "mode_picker_sheet") {
           safeCloseShopIfOpen();
           if (typeof _gameBridge.dismissNewlyUnlockedShowcase === "function") _gameBridge.dismissNewlyUnlockedShowcase();
           const curPhase = document.querySelector(".phase.active")?.id;
           if (curPhase !== "phaseStart" && typeof _gameBridge.showPhase === "function") {
             _gameBridge.showPhase("phaseStart");
           }
+          const mp = document.getElementById("homeModePickerBackdrop");
+          if (mp && mp.classList.contains("hidden")) {
+            mp.classList.remove("hidden");
+            document.getElementById("homeModeSwitchBtn")?.setAttribute("aria-expanded", "true");
+          }
+        } else if (step === "ranked_hub") {
+          safeCloseShopIfOpen();
+          safeCloseModePicker();
+          if (document.querySelector(".phase.active")?.id !== "phaseRanked" && typeof _gameBridge.openRankedHub === "function") {
+            _gameBridge.openRankedHub();
+          }
         } else if (step === "col_open_family") {
           safeCloseShopIfOpen();
+          safeCloseModePicker();
           if (typeof _gameBridge.dismissNewlyUnlockedShowcase === "function") _gameBridge.dismissNewlyUnlockedShowcase();
           const { famId } = resolveTutorialTargetFamily();
           const curPhase = document.querySelector(".phase.active")?.id;
@@ -28938,7 +29177,6 @@
           const famIdx = (typeof _gameBridge.getFamilyCarouselIndex === "function")
             ? _gameBridge.getFamilyCarouselIndex(famId)
             : 0;
-          // Anima il carosello partendo da sinistra fino alla famiglia del colore sbloccato!
           if (typeof _gameBridge.scrollFamilyCarouselTo === "function") {
             if (famIdx > 0) {
               _gameBridge.scrollFamilyCarouselTo(0, false);
@@ -28964,23 +29202,31 @@
               if (typeof _gameBridge.syncCollectionCenterButton === "function") _gameBridge.syncCollectionCenterButton();
             }
           }
+        } else if (step === "col_back_home") {
+          const shadesView = document.getElementById("collectionShadesView");
+          const famView = document.getElementById("collectionFamiliesView");
+          if (document.querySelector(".phase.active")?.id !== "phaseCollection") {
+            document.getElementById("openCollectionBtn")?.click();
+          } else if (shadesView && !shadesView.classList.contains("hidden")) {
+            shadesView.classList.add("hidden");
+            shadesView.classList.remove("flex");
+            if (famView) famView.classList.remove("hidden");
+            if (typeof _gameBridge.syncCollectionCenterButton === "function") _gameBridge.syncCollectionCenterButton();
+          }
         } else if (step === "missions_hub") {
           safeCloseShopIfOpen();
+          safeCloseModePicker();
           if (document.querySelector(".phase.active")?.id !== "phaseMissions") {
-            document.getElementById("homeSideMissionsBtn")?.click();
+            if (typeof _gameBridge.setPremiTab === "function") _gameBridge.setPremiTab("missions");
+            if (typeof _gameBridge.showPhase === "function") _gameBridge.showPhase("phaseMissions");
           }
           const hubEl = document.getElementById("missionsHubView");
           if (hubEl) hubEl.scrollTop = 0;
-        } else if (step === "online_friends" || step === "online_play_btn") {
-          safeCloseShopIfOpen();
-          if (document.querySelector(".phase.active")?.id !== "phaseOnlineDuels") openOnlinePage("duels");
-          if (step === "online_friends") {
-            scrollOnlineToElement("#onlineStatsStrip", 8);
-          }
-        } else if (step === "online_open_shop") {
+        } else if (step === "missions_open_shop") {
           safeCloseShopIfOpen();
           if (document.querySelector(".phase.active")?.id !== "phaseMissions") {
-            document.getElementById("homeSideMissionsBtn")?.click();
+            if (typeof _gameBridge.setPremiTab === "function") _gameBridge.setPremiTab("missions");
+            if (typeof _gameBridge.showPhase === "function") _gameBridge.showPhase("phaseMissions");
           }
         } else if (step === "shop_bundle") {
           const shopV = document.getElementById("onlineShopView");
@@ -28999,8 +29245,17 @@
             openOnlineShopView();
           }
           document.getElementById("shopBoxesGrid")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        } else if (step === "social_tabs" || step === "social_friends") {
+          safeCloseShopIfOpen();
+          safeCloseModePicker();
+          if (document.querySelector(".phase.active")?.id !== "phaseOnline") {
+            openOnlinePage("friends");
+          }
+          const sc = document.getElementById("onlineScrollArea");
+          if (sc) sc.scrollTop = 0;
         } else if (step === "lb_tabs") {
           safeCloseShopIfOpen();
+          safeCloseModePicker();
           if (document.querySelector(".phase.active")?.id !== "phaseLeaderboard" && typeof _gameBridge.openLeaderboardPage === "function") {
             _gameBridge.openLeaderboardPage();
           }
@@ -29008,6 +29263,7 @@
           if (sc) sc.scrollTop = 0;
         } else if (step === "lb_podium_scroll") {
           safeCloseShopIfOpen();
+          safeCloseModePicker();
           tutorialLbHighlightTarget = "#leaderboardScrollArea";
           if (document.querySelector(".phase.active")?.id !== "phaseLeaderboard" && typeof _gameBridge.openLeaderboardPage === "function") {
             _gameBridge.openLeaderboardPage();
@@ -29124,6 +29380,8 @@
 
       function startTutorialFromBeginning() {
         closeAllAuxModalsForTutorial();
+        _gameBridge.homePlayMode = "classic";
+        if (typeof _gameBridge.syncHomePlayModeUI === "function") _gameBridge.syncHomePlayModeUI();
         tutorialUnlockedInfo = null;
         tutorialActiveTargetFamId = "my_all";
         tutorialCardWasHidden = true;
@@ -29131,7 +29389,7 @@
         enterTutorialStep("home_intro");
       }
 
-      // ===== ASCOLTATORI INTERAZIONE REALE (BOTTONI, DOCK, FAMIGLIA, NEGOZIO) =====
+      // ===== ASCOLTATORI INTERAZIONE REALE (BOTTONI, DOCK, FAMIGLIA, NEGOZIO, MODALITÀ) =====
       const bindTutRealTap = (id, expectedStep, nextStep, extraFn) => {
         const el = document.getElementById(id);
         if (!el) return;
@@ -29140,7 +29398,7 @@
             if (typeof extraFn === "function") extraFn();
             setTimeout(() => {
               if (tutorialActive && tutorialStep === expectedStep) enterTutorialStep(nextStep);
-            }, 60);
+            }, 80);
           }
         });
       };
@@ -29148,15 +29406,17 @@
       bindTutRealTap("startBtn", "home_play", "playing_match");
       bindTutRealTap("nextRoundBtn", "retry_match", "playing_match");
       bindTutRealTap("openCollectionBtn", "dock_go_collection", "col_open_family");
-      bindTutRealTap("collectionCenterMenuBtn", "col_back_to_families", "dock_go_missions");
-      bindTutRealTap("homeSideMissionsBtn", "dock_go_missions", "missions_hub");
-      bindTutRealTap("dockOnlineBtn", "dock_go_online", "online_friends");
-      bindTutRealTap("premiTabShopBtn", "online_open_shop", "shop_bundle");
-      bindTutRealTap("dockLeaderboardBtn", "dock_go_leaderboard", "lb_tabs", () => {
+      bindTutRealTap("collectionCenterMenuBtn", "col_back_to_families", "col_back_home");
+      bindTutRealTap("dockHomeBtn", "col_back_home", "home_mode_switch");
+      bindTutRealTap("homeModeSwitchBtn", "home_mode_switch", "mode_picker_sheet");
+      bindTutRealTap("homeSideMissionsBtn", "home_go_missions", "missions_hub");
+      bindTutRealTap("premiTabShopBtn", "missions_open_shop", "shop_bundle");
+      bindTutRealTap("dockOnlineBtn", "home_go_social", "social_tabs");
+      bindTutRealTap("dockLeaderboardBtn", "home_go_leaderboard", "lb_tabs", () => {
         const shopV = document.getElementById("onlineShopView");
         if (shopV && !shopV.classList.contains("hidden")) closeOnlineShopView();
       });
-      bindTutRealTap("dockHomeBtn", "dock_go_home", "home_hud_bar");
+      bindTutRealTap("dockHomeBtn", "dock_go_home", "home_stats_rail");
 
       _gameBridge.onTutorialFamilyOpened = () => {
         if (tutorialActive && tutorialStep === "col_open_family") {
@@ -29181,13 +29441,6 @@
             }
           } else if (tutorialStep === "login_gate") {
             handleTutorialGoogleLogin();
-          } else if (tutorialStep === "dock_go_online") {
-            _gameBridge.homePlayMode = "online";
-            if (typeof _gameBridge.syncHomePlayModeUI === "function") _gameBridge.syncHomePlayModeUI();
-            if (typeof _gameBridge.openOnlinePage === "function") _gameBridge.openOnlinePage("duels");
-            setTimeout(() => {
-              if (tutorialActive && tutorialStep === "dock_go_online") enterTutorialStep("online_friends");
-            }, 80);
           } else {
             const idx = FULL_TOUR_STEPS.indexOf(tutorialStep);
             if (idx >= 0 && idx < FULL_TOUR_STEPS.length - 1) {
