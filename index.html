@@ -301,7 +301,6 @@
     [role="button"] {
       -webkit-user-select: none;
       user-select: none;
-      will-change: transform;
     }
 
     .smooth-action-btn {
@@ -1507,7 +1506,7 @@
       padding: 0 2px 4px;
     }
 
-    /* ===== SFONDO LOBBY PERSONALIZZATO (COSMETICO RANKED — FULL VIEWPORT) ===== */
+    /* ===== SFONDO LOBBY PERSONALIZZATO (COSMETICO RANKED — FULL VIEWPORT, LEGGERO) ===== */
     .home-lobby-bg-layer {
       position: fixed;
       inset: 0;
@@ -1518,8 +1517,9 @@
       pointer-events: none;
       opacity: 0;
       visibility: hidden;
-      transition: opacity 0.45s ease, visibility 0.45s ease;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
       overflow: hidden;
+      contain: layout paint style;
     }
     body.has-rk-lobby-bg.is-lobby-bg-visible .home-lobby-bg-layer.is-active {
       opacity: 1;
@@ -1527,22 +1527,21 @@
     }
     .home-lobby-bg-art {
       position: absolute;
-      inset: -8%;
+      inset: 0;
       background:
-        radial-gradient(ellipse 96% 58% at 50% -6%, var(--rk-lbg-top, rgba(255,255,255,0.14)) 0%, transparent 64%),
-        radial-gradient(ellipse 118% 72% at 50% 106%, var(--rk-lbg-bot, rgba(255,255,255,0.22)) 0%, transparent 68%),
-        radial-gradient(circle 360px at 14% 38%, var(--rk-lbg-orb1, transparent) 0%, transparent 74%),
-        radial-gradient(circle 340px at 88% 62%, var(--rk-lbg-orb2, transparent) 0%, transparent 74%),
+        radial-gradient(ellipse 96% 58% at 50% -4%, var(--rk-lbg-top, rgba(255,255,255,0.14)) 0%, transparent 64%),
+        radial-gradient(ellipse 118% 72% at 50% 104%, var(--rk-lbg-bot, rgba(255,255,255,0.22)) 0%, transparent 68%),
+        radial-gradient(circle 340px at 14% 38%, var(--rk-lbg-orb1, transparent) 0%, transparent 74%),
+        radial-gradient(circle 320px at 88% 62%, var(--rk-lbg-orb2, transparent) 0%, transparent 74%),
         linear-gradient(180deg, var(--rk-lbg-sky, #080810) 0%, var(--rk-lbg-mid, #0d0d16) 52%, var(--rk-lbg-floor, #06060b) 100%);
     }
     .home-lobby-bg-pattern {
       position: absolute;
-      inset: -14%;
+      inset: 0;
       opacity: 0.65;
       background-image:
         repeating-linear-gradient(125deg, transparent 0 42px, var(--rk-lbg-line, rgba(255,255,255,0.06)) 42px 44px),
         radial-gradient(circle at 50% 45%, var(--rk-lbg-core, transparent) 0%, transparent 58%);
-      animation: rkLobbyGlowShift 14s ease-in-out infinite alternate;
     }
     /* --- Signature art per ciascuna delle 12 leghe --- */
     .home-lobby-bg-layer[data-rk-lobby-bg="bronzo"] .home-lobby-bg-pattern {
@@ -1560,16 +1559,10 @@
         repeating-linear-gradient(180deg, transparent 0 48px, rgba(226,232,240,0.05) 48px 49.5px);
     }
     .home-lobby-bg-layer[data-rk-lobby-bg="oro"] .home-lobby-bg-pattern {
-      inset: auto;
-      left: 50%;
-      top: 46%;
-      width: 160vmax;
-      height: 160vmax;
-      margin: -80vmax 0 0 -80vmax;
-      opacity: 0.72;
+      inset: 0;
+      opacity: 0.7;
       background-image:
-        conic-gradient(from 0deg at 50% 50%, rgba(250,204,21,0.2) 0deg 14deg, transparent 14deg 36deg, rgba(254,240,138,0.16) 36deg 48deg, transparent 48deg 72deg, rgba(250,204,21,0.2) 72deg 86deg, transparent 86deg 108deg, rgba(254,240,138,0.14) 108deg 120deg, transparent 120deg 144deg, rgba(250,204,21,0.2) 144deg 158deg, transparent 158deg 180deg, rgba(254,240,138,0.16) 180deg 192deg, transparent 192deg 216deg, rgba(250,204,21,0.2) 216deg 230deg, transparent 230deg 252deg, rgba(254,240,138,0.14) 252deg 264deg, transparent 264deg 288deg, rgba(250,204,21,0.2) 288deg 302deg, transparent 302deg 324deg, rgba(254,240,138,0.16) 324deg 338deg, transparent 338deg 360deg);
-      animation: rkLobbySlowRotate 64s linear infinite;
+        conic-gradient(from 0deg at 50% 46%, rgba(250,204,21,0.2) 0deg 14deg, transparent 14deg 36deg, rgba(254,240,138,0.16) 36deg 48deg, transparent 48deg 72deg, rgba(250,204,21,0.2) 72deg 86deg, transparent 86deg 108deg, rgba(254,240,138,0.14) 108deg 120deg, transparent 120deg 144deg, rgba(250,204,21,0.2) 144deg 158deg, transparent 158deg 180deg, rgba(254,240,138,0.16) 180deg 192deg, transparent 192deg 216deg, rgba(250,204,21,0.2) 216deg 230deg, transparent 230deg 252deg, rgba(254,240,138,0.14) 252deg 264deg, transparent 264deg 288deg, rgba(250,204,21,0.2) 288deg 302deg, transparent 302deg 324deg, rgba(254,240,138,0.16) 324deg 338deg, transparent 338deg 360deg);
     }
     .home-lobby-bg-layer[data-rk-lobby-bg="platino"] .home-lobby-bg-pattern {
       opacity: 0.78;
@@ -1600,16 +1593,10 @@
         linear-gradient(155deg, rgba(255,107,0,0.2) 0%, transparent 40%, rgba(255,146,43,0.18) 65%, transparent 100%);
     }
     .home-lobby-bg-layer[data-rk-lobby-bg="leggenda"] .home-lobby-bg-pattern {
-      inset: auto;
-      left: 50%;
-      top: 46%;
-      width: 160vmax;
-      height: 160vmax;
-      margin: -80vmax 0 0 -80vmax;
-      opacity: 0.8;
+      inset: 0;
+      opacity: 0.78;
       background-image:
-        conic-gradient(from 40deg at 50% 50%, rgba(184,41,255,0.24) 0deg 24deg, transparent 24deg 72deg, rgba(240,171,252,0.2) 72deg 92deg, transparent 92deg 144deg, rgba(126,34,206,0.24) 144deg 172deg, transparent 172deg 220deg, rgba(240,171,252,0.18) 220deg 244deg, transparent 244deg 300deg, rgba(184,41,255,0.24) 300deg 326deg, transparent 326deg 360deg);
-      animation: rkLobbySlowRotate 48s linear infinite reverse;
+        conic-gradient(from 40deg at 50% 46%, rgba(184,41,255,0.24) 0deg 24deg, transparent 24deg 72deg, rgba(240,171,252,0.2) 72deg 92deg, transparent 92deg 144deg, rgba(126,34,206,0.24) 144deg 172deg, transparent 172deg 220deg, rgba(240,171,252,0.18) 220deg 244deg, transparent 244deg 300deg, rgba(184,41,255,0.24) 300deg 326deg, transparent 326deg 360deg);
     }
     .home-lobby-bg-layer[data-rk-lobby-bg="eterno"] .home-lobby-bg-pattern {
       opacity: 0.84;
@@ -1624,8 +1611,6 @@
         linear-gradient(90deg, rgba(57,255,20,0.14) 1px, transparent 1px),
         radial-gradient(circle at 50% 46%, rgba(57,255,20,0.22) 0%, transparent 56%);
       background-size: 34px 34px, 34px 34px, 100% 100%;
-      -webkit-mask-image: radial-gradient(ellipse 92% 88% at 50% 48%, #000 32%, transparent 94%);
-      mask-image: radial-gradient(ellipse 92% 88% at 50% 48%, #000 32%, transparent 94%);
     }
     .home-lobby-bg-layer[data-rk-lobby-bg="pro"] .home-lobby-bg-pattern {
       opacity: 0.88;
@@ -1638,21 +1623,14 @@
       background:
         conic-gradient(from 190deg at 50% 46%, rgba(255,42,109,0.38), rgba(255,222,42,0.26), rgba(90,255,42,0.24), rgba(42,255,198,0.32), rgba(42,184,255,0.4), rgba(108,90,255,0.38), rgba(209,42,255,0.4), rgba(255,42,109,0.38)),
         linear-gradient(180deg, #07060f 0%, #0d0920 55%, #05050b 100%);
-      animation: rkLobbyImmSpin 18s linear infinite;
     }
     .home-lobby-bg-layer[data-rk-lobby-bg="immortale"] .home-lobby-bg-pattern {
-      inset: auto;
-      left: 50%;
-      top: 46%;
-      width: 160vmax;
-      height: 160vmax;
-      margin: -80vmax 0 0 -80vmax;
-      opacity: 0.56;
+      inset: 0;
+      opacity: 0.48;
       background-image:
-        conic-gradient(from 0deg at 50% 50%, rgba(255,255,255,0.16) 0deg 10deg, transparent 10deg 45deg, rgba(255,255,255,0.12) 45deg 52deg, transparent 52deg 90deg, rgba(255,255,255,0.16) 90deg 100deg, transparent 100deg 135deg, rgba(255,255,255,0.12) 135deg 142deg, transparent 142deg 180deg, rgba(255,255,255,0.16) 180deg 190deg, transparent 190deg 225deg, rgba(255,255,255,0.12) 225deg 232deg, transparent 232deg 270deg, rgba(255,255,255,0.16) 270deg 280deg, transparent 280deg 315deg, rgba(255,255,255,0.12) 315deg 322deg, transparent 322deg 360deg);
-      animation: rkLobbySlowRotate 52s linear infinite;
+        conic-gradient(from 0deg at 50% 46%, rgba(255,255,255,0.14) 0deg 10deg, transparent 10deg 45deg, rgba(255,255,255,0.1) 45deg 52deg, transparent 52deg 90deg, rgba(255,255,255,0.14) 90deg 100deg, transparent 100deg 135deg, rgba(255,255,255,0.1) 135deg 142deg, transparent 142deg 180deg, rgba(255,255,255,0.14) 180deg 190deg, transparent 190deg 225deg, rgba(255,255,255,0.1) 225deg 232deg, transparent 232deg 270deg, rgba(255,255,255,0.14) 270deg 280deg, transparent 280deg 315deg, rgba(255,255,255,0.1) 315deg 322deg, transparent 322deg 360deg);
     }
-    /* Anelli araldici & grande emblema lega chiaro in sfondo */
+    /* Anelli araldici & grande emblema lega chiaro in sfondo (senza filter costosi) */
     .home-lobby-bg-rings {
       position: absolute;
       left: 50%;
@@ -1662,10 +1640,8 @@
       transform: translate(-50%, -50%);
       border-radius: 999px;
       border: 1.5px solid var(--rk-lbg-line, rgba(255,255,255,0.16));
-      box-shadow:
-        0 0 60px var(--rk-lbg-core, transparent),
-        inset 0 0 50px var(--rk-lbg-orb2, transparent);
-      opacity: 0.42;
+      background: radial-gradient(circle, var(--rk-lbg-core, transparent) 0%, transparent 62%);
+      opacity: 0.44;
       pointer-events: none;
     }
     .home-lobby-bg-rings::before,
@@ -1678,8 +1654,7 @@
     .home-lobby-bg-rings::before {
       inset: 9%;
       border: 1.5px dashed var(--rk-lbg-c1, rgba(255,255,255,0.28));
-      opacity: 0.62;
-      animation: rkLobbySlowRotate 56s linear infinite;
+      opacity: 0.58;
     }
     .home-lobby-bg-rings::after {
       inset: 20%;
@@ -1690,15 +1665,13 @@
       position: absolute;
       left: 50%;
       top: 46%;
-      width: min(86vw, 430px);
-      height: min(86vw, 430px);
+      width: min(84vw, 410px);
+      height: min(84vw, 410px);
       transform: translate(-50%, -50%);
       display: flex;
       align-items: center;
       justify-content: center;
       opacity: 0.34;
-      filter: drop-shadow(0 0 38px var(--rk-lbg-c1, rgba(255,255,255,0.35))) drop-shadow(0 0 18px var(--rk-lbg-orb1, transparent));
-      animation: rkLobbyCrestBreath 7.5s ease-in-out infinite;
       pointer-events: none;
     }
     .home-lobby-bg-crest-wrap svg {
@@ -1706,36 +1679,49 @@
       height: 100%;
       display: block;
     }
+    .home-lobby-bg-crest-wrap .rk-imm-svg-slide,
+    .home-lobby-bg-crest-wrap .ranked-crest-halo-spin,
+    .home-fav-card-crest-3d .rk-imm-svg-slide,
+    .home-fav-card-crest-3d .ranked-crest-halo-spin,
+    .home-fav-card-back-crest-3d .rk-imm-svg-slide,
+    .home-fav-card-back-crest-3d .ranked-crest-halo-spin,
+    .fav-mini-card-crest .rk-imm-svg-slide,
+    .fav-mini-card-crest .ranked-crest-halo-spin {
+      animation: none !important;
+      will-change: auto !important;
+    }
     .home-lobby-bg-layer[data-rk-lobby-bg="immortale"] .home-lobby-bg-crest-wrap {
       opacity: 0.4;
-      filter: drop-shadow(0 0 42px rgba(42,184,255,0.65)) drop-shadow(0 0 28px rgba(255,42,109,0.55));
     }
     .home-lobby-bg-layer[data-rk-lobby-bg="pro"] .home-lobby-bg-crest-wrap {
       opacity: 0.42;
-      filter: drop-shadow(0 0 36px rgba(255,23,68,0.75)) drop-shadow(0 0 16px rgba(255,69,105,0.5));
     }
     .home-lobby-bg-vignette {
       position: absolute;
       inset: 0;
       background:
-        radial-gradient(ellipse 80% 62% at 50% 46%, transparent 28%, rgba(4,4,8,0.46) 82%, rgba(3,3,7,0.74) 100%);
+        radial-gradient(ellipse 82% 64% at 50% 46%, transparent 28%, rgba(4,4,8,0.44) 82%, rgba(3,3,7,0.72) 100%);
       pointer-events: none;
     }
-    @keyframes rkLobbyGlowShift {
-      0% { transform: translate3d(-1.5%, -1%, 0) scale(1); }
-      100% { transform: translate3d(1.5%, 1.2%, 0) scale(1.045); }
+    @media (min-width: 769px) and (prefers-reduced-motion: no-preference) {
+      .home-lobby-bg-rings::before {
+        animation: rkLobbySlowRotate 64s linear infinite;
+      }
+      .home-lobby-bg-layer[data-rk-lobby-bg="oro"] .home-lobby-bg-pattern,
+      .home-lobby-bg-layer[data-rk-lobby-bg="leggenda"] .home-lobby-bg-pattern,
+      .home-lobby-bg-layer[data-rk-lobby-bg="immortale"] .home-lobby-bg-pattern {
+        inset: auto;
+        left: 50%;
+        top: 46%;
+        width: 160vmax;
+        height: 160vmax;
+        margin: -80vmax 0 0 -80vmax;
+        animation: rkLobbySlowRotate 70s linear infinite;
+      }
     }
     @keyframes rkLobbySlowRotate {
       0% { transform: rotate(0deg); }
       100% { transform: rotate(360deg); }
-    }
-    @keyframes rkLobbyCrestBreath {
-      0%, 100% { transform: translate(-50%, -50%) scale(1); }
-      50% { transform: translate(-50%, -51.2%) scale(1.035); }
-    }
-    @keyframes rkLobbyImmSpin {
-      0% { filter: hue-rotate(0deg); }
-      100% { filter: hue-rotate(360deg); }
     }
     body.has-rk-lobby-bg.is-lobby-bg-visible .liquid-glass {
       background: transparent !important;
@@ -1932,16 +1918,16 @@
     }
     .home-header-social-badge {
       position: absolute;
-      top: -4px;
+      bottom: -4px;
       right: -4px;
-      min-width: 19px;
-      height: 19px;
+      min-width: 18px;
+      height: 18px;
       padding: 0 5px;
       border-radius: 999px;
       background: #fb7185;
       color: #09090d;
       font-family: "JetBrains Mono", ui-monospace, monospace;
-      font-size: 9.5px;
+      font-size: 9px;
       font-weight: 900;
       display: inline-flex;
       align-items: center;
@@ -1949,8 +1935,27 @@
       border: 2px solid #09090e;
       box-shadow: 0 4px 10px rgba(0, 0, 0, 0.65);
       line-height: 1;
-      z-index: 5;
+      z-index: 26;
       pointer-events: none;
+    }
+    .home-account-btn-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .home-account-btn-wrap .home-header-icon-btn--account.has-rk-home-frame {
+      border-width: 2.5px;
+    }
+    .home-account-btn-wrap .home-header-icon-btn--account.is-immortale-avatar-btn {
+      padding: 2.5px !important;
+      overflow: hidden !important;
+    }
+    .home-account-btn-wrap .home-header-icon-btn--account.is-immortale-avatar-btn .home-header-avatar-clip {
+      position: relative;
+      z-index: 2;
+      background: #0d0d14;
     }
     .home-header-icon-btn:active {
       transform: scale(0.92);
@@ -2450,7 +2455,7 @@
       display: none;
     }
 
-    /* ===== STILI PERSONALIZZATI CARTA COLORE PREFERITO (COSMETICO RANKED) ===== */
+    /* ===== STILI PERSONALIZZATI CARTA COLORE PREFERITO (BORDO PULITO, CENTRO PURO) ===== */
     .fav-card-style-overlay {
       position: absolute;
       inset: 0;
@@ -2458,113 +2463,45 @@
       z-index: 2;
       opacity: 0;
       border-radius: inherit;
-      transition: opacity 0.35s ease;
+      transition: opacity 0.3s ease;
     }
     [data-rk-fav-style] .fav-card-face {
       background: var(--rk-fav-face-bg, var(--lobby-accent-diag));
-      background-size: 260% 260%;
+      background-size: 200% 200%;
       padding: 3.5px;
       box-shadow:
-        0 26px 50px -12px rgba(0, 0, 0, 0.94),
-        0 0 26px -4px var(--rk-fav-glow, rgba(255,255,255,0.22)),
-        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+        0 20px 38px -12px rgba(0, 0, 0, 0.9),
+        0 0 22px -4px var(--rk-fav-glow, rgba(255,255,255,0.22)),
+        inset 0 1px 0 rgba(255, 255, 255, 0.78);
     }
     [data-rk-fav-style] .fav-card-style-overlay {
       opacity: 1;
-      background: var(--rk-fav-overlay, none);
-      box-shadow: inset 0 0 0 1px var(--rk-fav-inner-rim, rgba(255,255,255,0.24));
-    }
-    [data-rk-fav-style="diamante"] .fav-card-style-overlay,
-    [data-rk-fav-style="platino"] .fav-card-style-overlay {
-      background-image:
-        linear-gradient(135deg, rgba(255,255,255,0.28) 0%, transparent 32%, rgba(255,255,255,0.14) 55%, transparent 72%),
-        linear-gradient(45deg, transparent 40%, var(--rk-fav-c1, rgba(255,255,255,0.2)) 50%, transparent 60%);
-      mix-blend-mode: screen;
-    }
-    [data-rk-fav-style="oro"] .fav-card-style-overlay,
-    [data-rk-fav-style="bronzo"] .fav-card-style-overlay,
-    [data-rk-fav-style="argento"] .fav-card-style-overlay {
-      background-image:
-        linear-gradient(125deg, var(--rk-fav-tint, rgba(255,255,255,0.18)) 0%, transparent 36%, rgba(255,255,255,0.26) 50%, transparent 66%, var(--rk-fav-tint, rgba(255,255,255,0.14)) 100%);
-      mix-blend-mode: screen;
-    }
-    [data-rk-fav-style="imbattibile"] .fav-card-style-overlay {
-      background-image:
-        linear-gradient(rgba(57,255,20,0.18) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(57,255,20,0.18) 1px, transparent 1px);
-      background-size: 16px 16px;
-      mix-blend-mode: screen;
-      opacity: 0.65;
-    }
-    [data-rk-fav-style="pro"] .fav-card-style-overlay {
-      background-image:
-        repeating-linear-gradient(45deg, rgba(0,0,0,0.24) 0 3px, transparent 3px 6px),
-        linear-gradient(132deg, transparent 44%, rgba(255,23,68,0.48) 50%, transparent 56%);
-      opacity: 0.85;
-    }
-    [data-rk-fav-style="leggenda"] .fav-card-style-overlay,
-    [data-rk-fav-style="campione"] .fav-card-style-overlay,
-    [data-rk-fav-style="eterno"] .fav-card-style-overlay,
-    [data-rk-fav-style="elite"] .fav-card-style-overlay {
-      background-image:
-        radial-gradient(circle at 22% 20%, var(--rk-fav-tint, rgba(255,255,255,0.34)) 0%, transparent 45%),
-        radial-gradient(circle at 80% 82%, var(--rk-fav-tint2, rgba(255,255,255,0.24)) 0%, transparent 48%);
-      mix-blend-mode: screen;
+      background: none;
+      box-shadow: inset 0 0 0 1.5px var(--rk-fav-inner-rim, rgba(255,255,255,0.28));
     }
     [data-rk-fav-style="immortale"] .fav-card-face {
       background: linear-gradient(125deg, #ff2a6d, #ffde2a, #5aff2a, #2affc6, #2ab8ff, #6c5aff, #d12aff, #ff2a6d);
-      background-size: 320% 320%;
-      animation: vibrantRainbowFlow 3.4s linear infinite;
-      box-shadow:
-        0 26px 52px -10px rgba(0,0,0,0.96),
-        0 0 32px rgba(42,184,255,0.52),
-        0 0 22px rgba(255,42,109,0.42),
-        inset 0 1px 0 rgba(255,255,255,0.95);
-    }
-    [data-rk-fav-style="immortale"] .fav-card-style-overlay {
-      background-image: linear-gradient(130deg, rgba(255,42,109,0.28) 0%, rgba(255,222,42,0.18) 28%, rgba(42,255,198,0.22) 52%, rgba(42,184,255,0.28) 76%, rgba(209,42,255,0.3) 100%);
       background-size: 260% 260%;
-      mix-blend-mode: screen;
-      animation: vibrantRainbowFlow 4.2s linear infinite;
-      opacity: 0.72;
+      box-shadow:
+        0 22px 44px -12px rgba(0,0,0,0.94),
+        0 0 26px rgba(42,184,255,0.44),
+        0 0 18px rgba(255,42,109,0.34),
+        inset 0 1px 0 rgba(255,255,255,0.9);
     }
     #favMiniCardBtn[data-rk-fav-style] {
       border-width: 2px !important;
       border-color: var(--rk-fav-c1, rgba(255,255,255,0.45)) !important;
-      box-shadow: 0 14px 28px -10px rgba(0,0,0,0.8), 0 0 20px -4px var(--rk-fav-glow, rgba(255,255,255,0.28)) !important;
+      box-shadow: 0 12px 24px -10px rgba(0,0,0,0.8), 0 0 18px -4px var(--rk-fav-glow, rgba(255,255,255,0.28)) !important;
     }
     #favMiniCardBtn[data-rk-fav-style="immortale"] {
       border-color: rgba(255,255,255,0.9) !important;
-      box-shadow: 0 14px 30px -8px rgba(0,0,0,0.9), 0 0 24px rgba(42,184,255,0.55), 0 0 18px rgba(255,42,109,0.45) !important;
+      box-shadow: 0 12px 26px -8px rgba(0,0,0,0.9), 0 0 20px rgba(42,184,255,0.48), 0 0 14px rgba(255,42,109,0.38) !important;
     }
 
-    /* ===== STEMMA 3D DELLA LEGA SULLA CARTA PREFERITO (COME CORNICE PROFILO) ===== */
+    /* ===== STEMMA 3D DELLA LEGA SULLA CARTA PREFERITO (SOPRA & RETRO, ZERO WATERMARK AL CENTRO) ===== */
     .fav-card-style-watermark {
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      width: 146px;
-      height: 146px;
-      transform: translate(-50%, -50%);
-      z-index: 3;
-      opacity: 0;
-      pointer-events: none;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: opacity 0.35s ease;
-      filter: drop-shadow(0 0 14px rgba(0,0,0,0.55));
-    }
-    .fav-card-style-watermark svg {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-    [data-rk-fav-style] .fav-card-style-watermark {
-      opacity: 0.24;
-    }
-    .fav-card-face--back .fav-card-style-watermark {
-      opacity: 0;
+      display: none !important;
+      opacity: 0 !important;
     }
     .home-fav-card-crest-3d {
       position: absolute;
@@ -9608,6 +9545,352 @@
       white-space: nowrap;
       flex-shrink: 0;
     }
+
+    /* ===== OTTIMIZZAZIONE PERFORMANCE MOBILE (60FPS FLUIDO) ===== */
+    .rk-frame-corner-crest--home-sm {
+      width: 22px;
+      height: 22px;
+      top: -6px;
+      right: -7px;
+      z-index: 28;
+    }
+    @media (max-width: 768px) {
+      .home-header-icon-btn,
+      .home-side-chip,
+      .home-top-hud-pill,
+      .home-bottom-dock,
+      .home-mode-pill.gamut-selector-track,
+      .home-play-mode-btn,
+      .glass-panel,
+      .glass-btn-secondary,
+      .family-vibrant-card {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+      }
+      .home-header-icon-btn {
+        background: linear-gradient(180deg, rgba(28, 28, 38, 0.94) 0%, rgba(14, 14, 22, 0.96) 100%);
+      }
+      .home-side-chip {
+        background: linear-gradient(180deg, rgba(26, 26, 36, 0.92) 0%, rgba(14, 14, 22, 0.95) 100%);
+      }
+      .home-top-hud-pill {
+        background: linear-gradient(180deg, rgba(26, 26, 36, 0.92) 0%, rgba(12, 12, 18, 0.96) 100%);
+      }
+      .home-bottom-dock {
+        background: linear-gradient(180deg, rgba(22, 22, 32, 0.94) 0%, rgba(10, 10, 16, 0.97) 100%);
+      }
+      .home-mode-pill.gamut-selector-track {
+        background: rgba(18, 18, 26, 0.92);
+      }
+      .home-fav-halo {
+        filter: none !important;
+        inset: -14px;
+        background: radial-gradient(circle at 50% 50%, var(--rk-fav-glow, rgba(168, 85, 247, 0.34)) 0%, transparent 68%);
+        animation: none !important;
+      }
+      .home-play-rgb-aura {
+        filter: none !important;
+        inset: -6px -4px;
+        opacity: 0.42;
+        background: radial-gradient(ellipse 85% 90% at 50% 50%, var(--rkt-glow, rgba(168, 85, 247, 0.45)) 0%, transparent 72%);
+        animation: none !important;
+      }
+      .home-cube-shadow {
+        filter: none !important;
+        animation: none !important;
+        opacity: 0.5;
+      }
+      .fav-card-face,
+      .fav-card-sheen,
+      .home-play-ribbon,
+      .home-play-band-wrap,
+      .home-top-hud-pill::after,
+      .home-brand-rgb-bar,
+      .dock-active-indicator,
+      .sector-dock-btn.is-active .sector-bubble-icon,
+      .home-fav-card-crest-3d,
+      .home-fav-card-back-crest-3d::before,
+      .mission-hub-slot,
+      .mission-hub-slot-inner::after,
+      .mission-hub-icon-orb,
+      .mission-card.is-ready::after,
+      .mission-card.is-ready .mission-progress-fill,
+      .shop-hero-card::before,
+      .shop-bundle-card::before,
+      .shop-box-card--unique::before,
+      .shop-box-art-wrap,
+      #timerFill,
+      .rgb-trophy-icon {
+        animation: none !important;
+      }
+      .home-fav-card-crest-3d,
+      .home-fav-card-back-crest-3d,
+      .fav-mini-card-crest,
+      .home-brand-logo-img {
+        filter: none !important;
+      }
+      .home-fav-card-crest-3d {
+        transform: translateX(-50%) translateZ(34px);
+      }
+      .mission-hub-slot-inner {
+        background-blend-mode: normal !important;
+      }
+      .col-ambient-orb,
+      .online-ambient-orb {
+        opacity: 0.16 !important;
+        animation: none !important;
+      }
+    }
+
+    /* ===== ULTRAPERSONALIZZAZIONE COMPLETA DEL GIOCO DA STILE CARTA (body.has-rk-theme) ===== */
+    body.has-rk-theme {
+      --lobby-accent-grad: var(--rkt-accent-grad);
+      --lobby-accent-diag: var(--rkt-accent-grad);
+      --lobby-glow-soft: var(--rkt-glow);
+      --lobby-glow-alt: var(--rkt-glow-soft);
+    }
+
+    /* Header, Top HUD Pill, Logo Bar & Side Chips */
+    body.has-rk-theme .home-brand-rgb-bar {
+      background: var(--rkt-accent-grad);
+      box-shadow: 0 0 12px var(--rkt-glow);
+    }
+    body.has-rk-theme .home-top-hud-pill {
+      border-color: var(--rkt-border);
+      box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.85), 0 0 18px -10px var(--rkt-glow), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    }
+    body.has-rk-theme .home-top-hud-pill::after {
+      background: var(--rkt-accent-grad);
+      opacity: 0.95;
+    }
+    body.has-rk-theme .home-header-icon-btn:not(.has-rk-home-frame):not(.is-immortale-avatar-btn) {
+      border-color: var(--rkt-border);
+      box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.8), 0 0 14px -6px var(--rkt-glow-soft), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+    }
+    body.has-rk-theme .home-side-chip {
+      border-color: var(--rkt-border);
+      background: linear-gradient(180deg, var(--rkt-surface) 0%, rgba(12, 12, 18, 0.9) 100%);
+      box-shadow: 0 8px 20px -10px rgba(0, 0, 0, 0.85), 0 0 14px -8px var(--rkt-glow-soft), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    }
+    body.has-rk-theme .home-side-chip-val {
+      color: #ffffff;
+    }
+    body.has-rk-theme .home-side-chip-lbl {
+      color: var(--rkt-c3);
+      opacity: 0.9;
+    }
+
+    /* Pulsante GIOCA, Aura & Selettore Modalità */
+    body.has-rk-theme .home-play-rgb-aura:not(.is-daily-mode):not(.is-online-mode):not(.is-ranked-mode) {
+      background: var(--rkt-accent-grad);
+      opacity: 0.62;
+    }
+    body.has-rk-theme .home-play-ribbon:not(.is-daily-mode):not(.is-online-mode):not(.is-ranked-mode) {
+      background:
+        linear-gradient(180deg, #ffffff 0%, #f1f1f6 100%) padding-box,
+        var(--rkt-accent-grad) border-box;
+      border-width: 3px;
+      box-shadow:
+        0 16px 34px -8px rgba(0, 0, 0, 0.85),
+        0 6px 0 rgba(8, 8, 12, 0.92),
+        0 0 26px -6px var(--rkt-glow),
+        inset 0 2px 0 #ffffff;
+    }
+    body.has-rk-theme .home-play-ribbon.has-active-streak:not(.is-daily-mode):not(.is-online-mode):not(.is-ranked-mode) {
+      background:
+        linear-gradient(90deg, var(--rkt-c1) 0%, var(--rkt-c3) 26%, #ffffff 54%, #f4f4f8 100%) padding-box,
+        var(--rkt-accent-grad) border-box;
+      box-shadow:
+        0 16px 34px -8px rgba(0, 0, 0, 0.85),
+        0 6px 0 rgba(8, 8, 12, 0.92),
+        -10px 0 28px -4px var(--rkt-glow),
+        inset 0 2px 0 rgba(255, 255, 255, 0.92);
+    }
+    body.has-rk-theme .home-play-ribbon.has-active-streak .home-play-streak-val {
+      color: var(--rkt-on-accent, #09090d);
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+    }
+    body.has-rk-theme .home-play-mode-btn {
+      border-color: var(--rkt-border);
+      background: linear-gradient(180deg, var(--rkt-surface) 0%, rgba(12, 12, 18, 0.94) 100%);
+      box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.86), 0 0 16px -8px var(--rkt-glow-soft), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    }
+    body.has-rk-theme .home-mode-pill.gamut-selector-track {
+      border-color: var(--rkt-border);
+    }
+    body.has-rk-theme .home-mode-pill .gamut-sliding-pill {
+      background: var(--rkt-accent-grad);
+      border-color: rgba(255, 255, 255, 0.72);
+    }
+    body.has-rk-theme .home-mode-pill .gamut-option.is-selected {
+      color: var(--rkt-on-accent, #060609);
+    }
+    body.has-rk-theme .home-mode-status-badge {
+      border-color: var(--rkt-border);
+      color: var(--rkt-c3);
+    }
+
+    /* Fuoco della Streak personalizzato nel colore della lega */
+    body.has-rk-theme .home-play-streak-flame.is-hot,
+    body.has-rk-theme #gameHudStreakFlame:not(.grayscale),
+    body.has-rk-theme #headerStreakFlame:not(.grayscale) {
+      filter: var(--rkt-flame-filter, none) !important;
+      text-shadow: 0 0 10px var(--rkt-flame-glow, var(--rkt-glow));
+    }
+    body.has-rk-theme #headerStreakPill.text-amber-300,
+    body.has-rk-theme #headerStreakPill:not(.text-zinc-500) {
+      color: var(--rkt-c3) !important;
+    }
+    body.has-rk-theme #homeStreakBubbleBtn .home-play-streak-slot {
+      border-right-color: var(--rkt-border);
+    }
+
+    /* Dock inferiore */
+    body.has-rk-theme .home-bottom-dock {
+      border-color: var(--rkt-border);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.82), 0 0 22px -12px var(--rkt-glow), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    }
+    body.has-rk-theme .dock-active-indicator {
+      background:
+        linear-gradient(180deg, #ffffff 0%, #eaeaf2 100%) padding-box,
+        var(--rkt-accent-grad) border-box;
+      box-shadow: 0 8px 22px -6px var(--rkt-glow), inset 0 1px 0 #ffffff;
+    }
+    body.has-rk-theme #sharedSectorDock .sector-dock-btn:not(.is-active) .sector-bubble-icon {
+      border-color: var(--rkt-border);
+      background: linear-gradient(180deg, var(--rkt-surface) 0%, rgba(16, 16, 24, 0.65) 100%);
+    }
+    body.has-rk-theme #sharedSectorDock .sector-dock-btn.is-active .sector-bubble-icon {
+      background:
+        linear-gradient(180deg, #ffffff 0%, #ededf4 100%) padding-box,
+        var(--rkt-accent-grad) border-box;
+      box-shadow: 0 8px 22px -6px var(--rkt-glow), inset 0 1px 0 #ffffff;
+    }
+    body.has-rk-theme .dock-missions-badge {
+      background: var(--rkt-accent-grad);
+      color: var(--rkt-on-accent, #09090d);
+      box-shadow: 0 0 10px var(--rkt-glow);
+    }
+    body.has-rk-theme #dockShopDot {
+      background: var(--rkt-c1) !important;
+      box-shadow: 0 0 8px var(--rkt-glow) !important;
+    }
+
+    /* Box di gioco, Timer, Slider, Profilo, Social, Duelli & Collezione (senza toccare gli swatch RGB puri!) */
+    body.has-rk-theme .game-timer-shell {
+      border-color: var(--rkt-border);
+      background: linear-gradient(180deg, var(--rkt-surface) 0%, rgba(10, 10, 16, 0.9) 100%);
+      box-shadow: 0 12px 26px -12px rgba(0, 0, 0, 0.85), 0 0 18px -12px var(--rkt-glow);
+    }
+    body.has-rk-theme #timerFill {
+      background: var(--rkt-accent-grad);
+      box-shadow: 0 0 10px var(--rkt-glow);
+    }
+    body.has-rk-theme .game-slider-card {
+      border-color: var(--rkt-border);
+      background: linear-gradient(160deg, var(--rkt-surface) 0%, rgba(10, 10, 16, 0.88) 100%);
+    }
+    body.has-rk-theme .acc-card-glass,
+    body.has-rk-theme .social-box-card,
+    body.has-rk-theme .duel-panel,
+    body.has-rk-theme .col-all-colors-card {
+      border-color: var(--rkt-border) !important;
+      background-image: linear-gradient(160deg, var(--rkt-surface) 0%, rgba(10, 10, 16, 0.94) 100%);
+      box-shadow: 0 12px 28px -14px rgba(0, 0, 0, 0.88), 0 0 18px -14px var(--rkt-glow), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+    body.has-rk-theme .col-ambient-orb--accent,
+    body.has-rk-theme .online-ambient-orb--a {
+      background: var(--rkt-c1) !important;
+    }
+    body.has-rk-theme .col-ambient-orb--alt,
+    body.has-rk-theme .online-ambient-orb--b {
+      background: var(--rkt-c2) !important;
+    }
+
+    /* Negozio (Shop) */
+    body.has-rk-theme #phaseMissions.is-shop-open {
+      background:
+        radial-gradient(ellipse 96% 70% at 14% 4%, var(--rkt-glow) 0%, transparent 62%),
+        radial-gradient(ellipse 90% 66% at 86% 10%, var(--rkt-glow-soft) 0%, transparent 60%),
+        #050508 !important;
+    }
+    body.has-rk-theme .premi-hub-tab[data-premi-tab="shop"].is-active,
+    body.has-rk-theme .premi-hub-tab[data-premi-tab="missions"].is-active {
+      color: var(--rkt-on-accent, #ffffff);
+      background: var(--rkt-accent-grad);
+      border-color: rgba(255, 255, 255, 0.6);
+      box-shadow: 0 6px 18px -6px var(--rkt-glow), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    }
+    body.has-rk-theme .shop-hero-card,
+    body.has-rk-theme .shop-bundle-card,
+    body.has-rk-theme .shop-box-card--unique {
+      border-color: var(--rkt-border) !important;
+      background:
+        radial-gradient(circle at 18% 0%, var(--rkt-glow) 0%, transparent 56%),
+        radial-gradient(circle at 86% 100%, var(--rkt-glow-soft) 0%, transparent 60%),
+        linear-gradient(155deg, rgba(16, 16, 24, 0.96) 0%, rgba(8, 8, 13, 0.98) 100%) !important;
+      box-shadow: 0 16px 36px -16px rgba(0, 0, 0, 0.92), 0 0 26px -12px var(--rkt-glow), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+    }
+    body.has-rk-theme .shop-box-card:not(.shop-box-card--unique) {
+      border-color: var(--rkt-border);
+      background:
+        radial-gradient(circle at 50% 18%, var(--rkt-glow-soft) 0%, transparent 62%),
+        linear-gradient(160deg, var(--rkt-surface) 0%, rgba(9, 9, 15, 0.96) 100%);
+      box-shadow: 0 12px 26px -14px rgba(0, 0, 0, 0.9), 0 0 16px -10px var(--rkt-glow-soft), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    }
+    body.has-rk-theme .shop-buy-btn:not(:disabled) {
+      background: var(--rkt-accent-grad);
+      border-color: rgba(255, 255, 255, 0.65);
+      color: var(--rkt-on-accent, #ffffff);
+      box-shadow: 0 8px 18px -8px var(--rkt-glow), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+
+    /* Hub Missioni & Singole Missioni */
+    body.has-rk-theme .mission-hub-slot {
+      --slot-rgb-1: var(--rkt-c1);
+      --slot-rgb-2: var(--rkt-c3);
+      --slot-rgb-3: var(--rkt-c2);
+      --slot-glow: var(--rkt-glow);
+      background: var(--rkt-accent-grad);
+    }
+    body.has-rk-theme .mission-hub-slot-inner {
+      background:
+        radial-gradient(circle at 14% 50%, var(--rkt-glow) 0%, transparent 56%),
+        radial-gradient(circle at 86% 24%, var(--rkt-glow-soft) 0%, transparent 54%),
+        rgba(8, 9, 15, 0.92);
+    }
+    body.has-rk-theme .mission-hub-icon-orb {
+      border-color: var(--rkt-border);
+      background: linear-gradient(145deg, var(--rkt-surface) 0%, rgba(16, 16, 26, 0.85) 100%);
+      box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.8), 0 0 18px -6px var(--rkt-glow), inset 0 1px 0 rgba(255, 255, 255, 0.34);
+    }
+    body.has-rk-theme .mission-card {
+      border-color: var(--rkt-border);
+      background: linear-gradient(150deg, var(--rkt-surface) 0%, rgba(10, 10, 16, 0.94) 100%);
+      box-shadow: 0 12px 26px -14px rgba(0, 0, 0, 0.9), 0 0 16px -12px var(--rkt-glow-soft), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    }
+    body.has-rk-theme .mission-card.is-ready {
+      border-color: var(--rkt-c1);
+      background: linear-gradient(145deg, var(--rkt-glow-soft) 0%, rgba(14, 14, 22, 0.96) 72%);
+      box-shadow: 0 14px 30px -12px var(--rkt-glow), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+    body.has-rk-theme .mission-progress-fill {
+      background: var(--rkt-accent-grad);
+      box-shadow: 0 0 10px var(--rkt-glow);
+    }
+    body.has-rk-theme .mission-level-dot.is-active {
+      background: var(--rkt-c1);
+      border-color: var(--rkt-c3);
+      box-shadow: 0 0 8px var(--rkt-glow);
+    }
+    body.has-rk-theme.is-rk-theme-immortale .home-play-ribbon:not(.is-daily-mode):not(.is-online-mode):not(.is-ranked-mode) {
+      box-shadow: 0 16px 34px -8px rgba(0, 0, 0, 0.88), 0 6px 0 rgba(8, 8, 12, 0.92), 0 0 26px -4px rgba(42, 184, 255, 0.55), 0 0 18px -6px rgba(255, 42, 109, 0.45);
+    }
+    body.has-rk-theme.is-rk-theme-pro .home-play-streak-flame.is-hot,
+    body.has-rk-theme.is-rk-theme-pro #gameHudStreakFlame:not(.grayscale),
+    body.has-rk-theme.is-rk-theme-pro #headerStreakFlame:not(.grayscale) {
+      filter: hue-rotate(-24deg) saturate(2.1) contrast(1.15) !important;
+    }
   </style>
 </head>
 <body class="is-lobby-bg-visible">
@@ -10013,17 +10296,20 @@
             </h1>
           </div>
 
-          <button type="button" id="homeAccountBtn" title="Account e Social" aria-label="Account e Social" aria-haspopup="dialog" aria-expanded="false" class="home-header-icon-btn home-header-icon-btn--account">
-            <span class="home-header-avatar-clip">
-              <img id="homeAccountAvatarImg" src="" alt="" class="hidden w-full h-full object-cover" />
-              <svg id="homeAccountFallbackIcon" class="w-5 h-5 text-zinc-100" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <circle cx="12" cy="8" r="3.5" />
-                <path stroke-linecap="round" d="M5 19.5c1.6-3.2 4.1-4.8 7-4.8s5.4 1.6 7 4.8" />
-              </svg>
-            </span>
+          <div class="home-account-btn-wrap">
+            <button type="button" id="homeAccountBtn" title="Account e Social" aria-label="Account e Social" aria-haspopup="dialog" aria-expanded="false" class="home-header-icon-btn home-header-icon-btn--account">
+              <span class="home-header-avatar-clip">
+                <img id="homeAccountAvatarImg" src="" alt="" class="hidden w-full h-full object-cover" />
+                <svg id="homeAccountFallbackIcon" class="w-5 h-5 text-zinc-100" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <circle cx="12" cy="8" r="3.5" />
+                  <path stroke-linecap="round" d="M5 19.5c1.6-3.2 4.1-4.8 7-4.8s5.4 1.6 7 4.8" />
+                </svg>
+              </span>
+              <span id="homeAccountLabel" class="sr-only">Account</span>
+            </button>
+            <span id="homeAccountFrameCrest" class="rk-frame-corner-crest rk-frame-corner-crest--home-sm hidden" aria-hidden="true"></span>
             <span id="homeAccountSocialBadge" class="home-header-social-badge hidden">0</span>
-            <span id="homeAccountLabel" class="sr-only">Account</span>
-          </button>
+          </div>
         </header>
 
         <!-- ARENA CENTRALE: COLONNA STATISTICHE A SINISTRA · CARTA PROTAGONISTA · SCORCIATOIE A DESTRA -->
@@ -10061,7 +10347,6 @@
                       <div id="homeFavCardFront" class="fav-card-inner">
                         <div id="homeFavCardPrismArt" class="fav-card-prism-art"></div>
                         <div class="fav-card-style-overlay" aria-hidden="true"></div>
-                        <div id="homeFavCardWatermark" class="fav-card-style-watermark" aria-hidden="true"></div>
                         <div class="fav-card-sheen" aria-hidden="true"></div>
                         <div class="fav-card-glare" aria-hidden="true"></div>
 
@@ -31521,11 +31806,12 @@
 
       let _rkCrestUidSeq = 0;
 
-      function buildCrestSvg(league, size = 80, tier = 1) {
+      function buildCrestSvg(league, size = 80, tier = 1, opts = null) {
         const uid = `rkc_${++_rkCrestUidSeq}`;
         const t = league.tiers === 1 ? 3 : Math.max(1, Math.min(3, Number(tier) || 1));
         const id = league.id;
-        const isHero = size >= 64;
+        const staticOnly = Boolean(opts && opts.staticOnly);
+        const isHero = !staticOnly && size >= 64;
         const isImm = Boolean(league.immortal);
 
         // Symmetric sculpted diamond pip helper (centered at cx, cy)
@@ -31764,7 +32050,7 @@
           `<stop offset="88.889%" stop-color="#ff2ac4"/>` +
           `<stop offset="100%" stop-color="#ff2a6d"/>`;
 
-        if (isImm && !isMini) {
+        if (isImm && !isMini && !staticOnly) {
           return `<svg viewBox="0 0 120 120" width="${size}" height="${size}" class="ranked-crest-svg is-immortale-crest" aria-hidden="true">
             <defs>
               <linearGradient id="${uid}_pr" x1="0" y1="0" x2="120" y2="0" gradientUnits="userSpaceOnUse" spreadMethod="repeat">
@@ -32135,9 +32421,8 @@
         const txt = isUnl
           ? `<span class="relative z-10 font-mono-code text-sm font-black text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]">${hex}</span><span class="relative z-10 font-mono-code text-[8px] font-bold text-white/85 mt-0.5 uppercase tracking-wider">${escapeHtml(isEn() ? lg.nameEn : lg.name)}</span>`
           : `<span class="relative z-10 text-[9px] text-white drop-shadow">★</span>`;
-        const crestEl = `<span class="rk-mini-fav-crest" style="top:${crestTop};width:${crestSz}px;height:${crestSz}px;filter:drop-shadow(0 5px 8px rgba(0,0,0,0.85)) drop-shadow(0 0 10px ${lg.glow});">${buildCrestSvg(lg, crestSz, 3)}</span>`;
-        const wmEl = `<div style="position:absolute;left:50%;top:50%;width:${wmSz}px;height:${wmSz}px;transform:translate(-50%,-50%);opacity:0.26;pointer-events:none;">${buildCrestSvg(lg, wmSz, 3)}</div>`;
-        return `<div class="rk-mini-fav-wrap" style="${wrapPad}">${crestEl}<div class="rk-mini-fav-preview" style="${szStyle}background:${faceBg};box-shadow:0 0 ${isUnl ? "26px" : "10px"} ${lg.glow};"><div class="rk-mini-fav-preview-inner" style="${innerStyle}background:${innerBg};">${wmEl}<div style="position:absolute;inset:0;background:linear-gradient(125deg,rgba(255,255,255,0.28) 0%,transparent 48%,rgba(255,255,255,0.18) 100%);pointer-events:none;"></div>${txt}</div></div></div>`;
+        const crestEl = `<span class="rk-mini-fav-crest" style="top:${crestTop};width:${crestSz}px;height:${crestSz}px;filter:drop-shadow(0 5px 8px rgba(0,0,0,0.85)) drop-shadow(0 0 10px ${lg.glow});">${buildCrestSvg(lg, crestSz, 3, { staticOnly: true })}</span>`;
+        return `<div class="rk-mini-fav-wrap" style="${wrapPad}">${crestEl}<div class="rk-mini-fav-preview" style="${szStyle}background:${faceBg};box-shadow:0 0 ${isUnl ? "26px" : "10px"} ${lg.glow};"><div class="rk-mini-fav-preview-inner" style="${innerStyle}background:${innerBg};"><div style="position:absolute;inset:0;background:linear-gradient(125deg,rgba(255,255,255,0.22) 0%,transparent 48%,rgba(255,255,255,0.14) 100%);pointer-events:none;"></div>${txt}</div></div></div>`;
       }
 
       function applyLobbyBgCosmetic() {
@@ -32167,11 +32452,32 @@
         layer.style.setProperty("--rk-lbg-c1", v.c1);
         layer.style.setProperty("--rk-lbg-c3", v.c3);
         if (crestWrap) {
-          crestWrap.innerHTML = buildCrestSvg(lg, 360, 3);
+          crestWrap.innerHTML = buildCrestSvg(lg, 360, 3, { staticOnly: true });
         }
         layer.classList.add("is-active");
         document.body.classList.add("has-rk-lobby-bg");
       }
+
+      const RK_THEME_META = {
+        bronzo:      { hue: "-12deg", onAccent: "#09090d", surface: "rgba(205,127,50,0.13)" },
+        argento:     { hue: "0deg",   sat: "0.08", bri: "1.45", onAccent: "#09090d", surface: "rgba(203,213,225,0.12)" },
+        oro:         { hue: "28deg",  onAccent: "#09090d", surface: "rgba(250,204,21,0.13)" },
+        platino:     { hue: "164deg", onAccent: "#041216", surface: "rgba(103,232,249,0.13)" },
+        diamante:    { hue: "194deg", onAccent: "#041024", surface: "rgba(96,165,250,0.14)" },
+        elite:       { hue: "242deg", onAccent: "#ffffff", surface: "rgba(167,158,204,0.15)" },
+        campione:    { hue: "6deg",   onAccent: "#09090d", surface: "rgba(255,107,0,0.14)" },
+        leggenda:    { hue: "262deg", onAccent: "#ffffff", surface: "rgba(184,41,255,0.15)" },
+        eterno:      { hue: "-20deg", sat: "1.6", onAccent: "#ffffff", surface: "rgba(220,38,38,0.16)" },
+        imbattibile: { hue: "92deg",  sat: "1.4", onAccent: "#041206", surface: "rgba(57,255,20,0.12)" },
+        pro:         { hue: "-24deg", sat: "2.1", onAccent: "#ffffff", surface: "rgba(255,23,68,0.16)" },
+        immortale:   { hue: "180deg", sat: "1.35", onAccent: "#06060a", surface: "rgba(42,184,255,0.15)" }
+      };
+
+      const RKT_PROPS = [
+        "--rkt-c1", "--rkt-c2", "--rkt-c3", "--rkt-glow", "--rkt-glow-soft",
+        "--rkt-border", "--rkt-surface", "--rkt-accent-grad", "--rkt-on-accent",
+        "--rkt-flame-filter", "--rkt-flame-glow"
+      ];
 
       function applyFavoriteCardCosmetic() {
         const stage = document.getElementById("homeFavCardStage");
@@ -32180,10 +32486,10 @@
         const crestFront = document.getElementById("homeFavCardCrest3d");
         const crestBack = document.getElementById("homeFavCardBackCrest3d");
         const bottomOrn = document.getElementById("homeFavCardBottomOrnament");
-        const wmEl = document.getElementById("homeFavCardWatermark");
         const miniCrest = document.getElementById("favMiniCardCrest");
         const entry = getUnlockedLeagueForCosmetic(rankedState, "favStyle", true);
         const targets = [stage, mini].filter(Boolean);
+        const rootStyle = document.documentElement.style;
         if (!entry) {
           targets.forEach((el) => {
             el.removeAttribute("data-rk-fav-style");
@@ -32197,8 +32503,10 @@
           if (crestFront) { crestFront.classList.add("hidden"); crestFront.innerHTML = ""; }
           if (crestBack) { crestBack.classList.add("hidden"); crestBack.innerHTML = ""; }
           if (bottomOrn) bottomOrn.classList.add("hidden");
-          if (wmEl) wmEl.innerHTML = "";
           if (miniCrest) { miniCrest.classList.add("hidden"); miniCrest.innerHTML = ""; miniCrest.style.removeProperty("--rk-fav-glow"); }
+          document.body.removeAttribute("data-rk-theme");
+          document.body.classList.remove("has-rk-theme", "is-rk-theme-immortale", "is-rk-theme-pro");
+          RKT_PROPS.forEach((p) => rootStyle.removeProperty(p));
           return;
         }
         const lg = entry.league;
@@ -32207,6 +32515,14 @@
           : (lg.isPro
             ? "linear-gradient(135deg,#0d0d14 0%,#ff1744 50%,#0d0d14 100%)"
             : `linear-gradient(135deg,${lg.c3 || lg.c1} 0%,${lg.c1} 50%,${lg.c2} 100%)`);
+        const accentGrad = lg.immortal
+          ? "linear-gradient(115deg,#ff2a6d 0%,#ffde2a 22%,#5aff2a 42%,#2affc6 58%,#2ab8ff 76%,#d12aff 100%)"
+          : (lg.isPro
+            ? "linear-gradient(120deg,#12070a 0%,#ff1744 50%,#ff4569 100%)"
+            : `linear-gradient(120deg,${lg.c2} 0%,${lg.c1} 52%,${lg.c3 || lg.c1} 100%)`);
+        const tm = RK_THEME_META[lg.id] || { hue: "0deg", onAccent: "#09090d", surface: "rgba(255,255,255,0.09)" };
+        const flameFilter = `hue-rotate(${tm.hue}) saturate(${tm.sat || "1.35"}) brightness(${tm.bri || "1.08"})`;
+
         targets.forEach((el) => {
           el.setAttribute("data-rk-fav-style", lg.id);
           el.style.setProperty("--rk-fav-face-bg", faceBg);
@@ -32217,24 +32533,38 @@
           el.style.setProperty("--rk-fav-tint2", lg.glowB || lg.glow);
         });
         if (crestFront) {
-          crestFront.innerHTML = buildCrestSvg(lg, 68, 3);
+          crestFront.innerHTML = buildCrestSvg(lg, 68, 3, { staticOnly: true });
           crestFront.classList.remove("hidden");
         }
         if (crestBack) {
-          crestBack.innerHTML = buildCrestSvg(lg, 110, 3);
+          crestBack.innerHTML = buildCrestSvg(lg, 110, 3, { staticOnly: true });
           crestBack.classList.remove("hidden");
         }
         if (bottomOrn) bottomOrn.classList.remove("hidden");
-        if (wmEl) wmEl.innerHTML = buildCrestSvg(lg, 150, 3);
         if (miniCrest) {
-          miniCrest.innerHTML = buildCrestSvg(lg, 36, 3);
+          miniCrest.innerHTML = buildCrestSvg(lg, 36, 3, { staticOnly: true });
           miniCrest.style.setProperty("--rk-fav-glow", lg.glow);
           miniCrest.classList.remove("hidden");
         }
         if (halo && !(typeof favoriteColorInt !== "undefined" && Number.isInteger(favoriteColorInt) && favoriteColorInt >= 0 && favoriteColorInt < 16777216)) {
           halo.style.background = `radial-gradient(circle, ${lg.glow} 0%, transparent 72%)`;
-          halo.style.opacity = "0.78";
+          halo.style.opacity = "0.68";
         }
+        document.body.setAttribute("data-rk-theme", lg.id);
+        document.body.classList.add("has-rk-theme");
+        document.body.classList.toggle("is-rk-theme-immortale", Boolean(lg.immortal));
+        document.body.classList.toggle("is-rk-theme-pro", Boolean(lg.isPro));
+        rootStyle.setProperty("--rkt-c1", lg.c1);
+        rootStyle.setProperty("--rkt-c2", lg.c2);
+        rootStyle.setProperty("--rkt-c3", lg.c3 || lg.c1);
+        rootStyle.setProperty("--rkt-glow", lg.glow);
+        rootStyle.setProperty("--rkt-glow-soft", lg.glowB || lg.glow);
+        rootStyle.setProperty("--rkt-border", lg.border);
+        rootStyle.setProperty("--rkt-surface", tm.surface);
+        rootStyle.setProperty("--rkt-accent-grad", accentGrad);
+        rootStyle.setProperty("--rkt-on-accent", tm.onAccent);
+        rootStyle.setProperty("--rkt-flame-filter", flameFilter);
+        rootStyle.setProperty("--rkt-flame-glow", lg.glow);
       }
 
       function getCosmeticMetaForRankedObj(rkObj, requireClaim = false) {
@@ -32370,13 +32700,38 @@
           }
         }
 
-        // 2. Pulsante Account in alto a sinistra nella Home (#homeAccountBtn): sempre pulito, senza cornice né stemma
+        // 2. Pulsante Account in alto a destra nella Home (#homeAccountBtn): mostra la cornice Ranked equipaggiata
         const homeBtn = document.getElementById("homeAccountBtn");
         if (homeBtn) {
-          homeBtn.classList.remove("is-immortale-avatar-btn");
+          homeBtn.classList.remove("is-immortale-avatar-btn", "has-rk-home-frame");
           homeBtn.style.removeProperty("border-color");
           homeBtn.style.removeProperty("border-width");
           homeBtn.style.removeProperty("box-shadow");
+          if (fl) {
+            if (fl.immortal) {
+              homeBtn.classList.add("is-immortale-avatar-btn");
+            } else if (fl.isPro) {
+              homeBtn.classList.add("has-rk-home-frame");
+              homeBtn.style.borderColor = "#ff1744";
+              homeBtn.style.borderWidth = "2.5px";
+              homeBtn.style.boxShadow = "0 0 14px -2px rgba(255,23,68,0.68), 0 8px 20px -8px rgba(0,0,0,0.85)";
+            } else {
+              homeBtn.classList.add("has-rk-home-frame");
+              homeBtn.style.borderColor = fl.c1;
+              homeBtn.style.borderWidth = "2.5px";
+              homeBtn.style.boxShadow = `0 0 14px -2px ${fl.glow}, 0 8px 20px -8px rgba(0,0,0,0.85)`;
+            }
+          }
+        }
+        const homeCrestEl = document.getElementById("homeAccountFrameCrest");
+        if (homeCrestEl) {
+          if (hudCrestHtml && fl) {
+            homeCrestEl.className = "rk-frame-corner-crest rk-frame-corner-crest--home-sm";
+            homeCrestEl.innerHTML = hudCrestHtml;
+          } else {
+            homeCrestEl.innerHTML = "";
+            homeCrestEl.classList.add("hidden");
+          }
         }
       }
 
