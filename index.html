@@ -1495,6 +1495,7 @@
 
     .home-stage {
       position: relative;
+      z-index: 2;
       flex: 1;
       display: flex;
       flex-direction: column;
@@ -1504,6 +1505,243 @@
       margin: 0 auto;
       min-height: 0;
       padding: 0 2px 4px;
+    }
+
+    /* ===== SFONDO LOBBY PERSONALIZZATO (COSMETICO RANKED — FULL VIEWPORT) ===== */
+    .home-lobby-bg-layer {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100dvh;
+      min-height: 100svh;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+      overflow: hidden;
+    }
+    body.has-rk-lobby-bg.is-lobby-bg-visible .home-lobby-bg-layer.is-active {
+      opacity: 1;
+      visibility: visible;
+    }
+    .home-lobby-bg-art {
+      position: absolute;
+      inset: -8%;
+      background:
+        radial-gradient(ellipse 96% 58% at 50% -6%, var(--rk-lbg-top, rgba(255,255,255,0.14)) 0%, transparent 64%),
+        radial-gradient(ellipse 118% 72% at 50% 106%, var(--rk-lbg-bot, rgba(255,255,255,0.22)) 0%, transparent 68%),
+        radial-gradient(circle 360px at 14% 38%, var(--rk-lbg-orb1, transparent) 0%, transparent 74%),
+        radial-gradient(circle 340px at 88% 62%, var(--rk-lbg-orb2, transparent) 0%, transparent 74%),
+        linear-gradient(180deg, var(--rk-lbg-sky, #080810) 0%, var(--rk-lbg-mid, #0d0d16) 52%, var(--rk-lbg-floor, #06060b) 100%);
+    }
+    .home-lobby-bg-pattern {
+      position: absolute;
+      inset: -14%;
+      opacity: 0.65;
+      background-image:
+        repeating-linear-gradient(125deg, transparent 0 42px, var(--rk-lbg-line, rgba(255,255,255,0.06)) 42px 44px),
+        radial-gradient(circle at 50% 45%, var(--rk-lbg-core, transparent) 0%, transparent 58%);
+      animation: rkLobbyGlowShift 14s ease-in-out infinite alternate;
+    }
+    /* --- Signature art per ciascuna delle 12 leghe --- */
+    .home-lobby-bg-layer[data-rk-lobby-bg="bronzo"] .home-lobby-bg-pattern {
+      opacity: 0.72;
+      background-image:
+        repeating-linear-gradient(135deg, transparent 0 34px, rgba(205,127,50,0.14) 34px 37px, transparent 37px 70px),
+        radial-gradient(circle at 20% 82%, rgba(232,159,84,0.34) 0%, transparent 40%),
+        radial-gradient(circle at 82% 20%, rgba(180,83,9,0.28) 0%, transparent 42%);
+    }
+    .home-lobby-bg-layer[data-rk-lobby-bg="argento"] .home-lobby-bg-pattern {
+      opacity: 0.76;
+      background-image:
+        linear-gradient(120deg, transparent 22%, rgba(255,255,255,0.18) 34%, transparent 46%),
+        repeating-linear-gradient(90deg, transparent 0 48px, rgba(226,232,240,0.07) 48px 49.5px),
+        repeating-linear-gradient(180deg, transparent 0 48px, rgba(226,232,240,0.05) 48px 49.5px);
+    }
+    .home-lobby-bg-layer[data-rk-lobby-bg="oro"] .home-lobby-bg-pattern {
+      inset: auto;
+      left: 50%;
+      top: 46%;
+      width: 160vmax;
+      height: 160vmax;
+      margin: -80vmax 0 0 -80vmax;
+      opacity: 0.72;
+      background-image:
+        conic-gradient(from 0deg at 50% 50%, rgba(250,204,21,0.2) 0deg 14deg, transparent 14deg 36deg, rgba(254,240,138,0.16) 36deg 48deg, transparent 48deg 72deg, rgba(250,204,21,0.2) 72deg 86deg, transparent 86deg 108deg, rgba(254,240,138,0.14) 108deg 120deg, transparent 120deg 144deg, rgba(250,204,21,0.2) 144deg 158deg, transparent 158deg 180deg, rgba(254,240,138,0.16) 180deg 192deg, transparent 192deg 216deg, rgba(250,204,21,0.2) 216deg 230deg, transparent 230deg 252deg, rgba(254,240,138,0.14) 252deg 264deg, transparent 264deg 288deg, rgba(250,204,21,0.2) 288deg 302deg, transparent 302deg 324deg, rgba(254,240,138,0.16) 324deg 338deg, transparent 338deg 360deg);
+      animation: rkLobbySlowRotate 64s linear infinite;
+    }
+    .home-lobby-bg-layer[data-rk-lobby-bg="platino"] .home-lobby-bg-pattern {
+      opacity: 0.78;
+      background-image:
+        linear-gradient(142deg, rgba(103,232,249,0.2) 0%, transparent 28%, rgba(236,254,255,0.16) 46%, transparent 62%, rgba(14,116,144,0.24) 100%),
+        repeating-linear-gradient(60deg, transparent 0 46px, rgba(165,243,252,0.09) 46px 47.5px),
+        repeating-linear-gradient(-60deg, transparent 0 46px, rgba(165,243,252,0.07) 46px 47.5px);
+    }
+    .home-lobby-bg-layer[data-rk-lobby-bg="diamante"] .home-lobby-bg-pattern {
+      opacity: 0.82;
+      background-image:
+        linear-gradient(135deg, rgba(96,165,250,0.24) 0%, transparent 26%, rgba(219,234,254,0.18) 49%, transparent 56%, rgba(37,99,235,0.26) 100%),
+        linear-gradient(45deg, transparent 34%, rgba(147,197,253,0.16) 50%, transparent 66%),
+        repeating-linear-gradient(45deg, transparent 0 38px, rgba(147,197,253,0.08) 38px 39.5px),
+        repeating-linear-gradient(-45deg, transparent 0 38px, rgba(147,197,253,0.08) 38px 39.5px);
+    }
+    .home-lobby-bg-layer[data-rk-lobby-bg="elite"] .home-lobby-bg-pattern {
+      opacity: 0.78;
+      background-image:
+        radial-gradient(ellipse 68% 45% at 50% 42%, rgba(196,181,253,0.2) 0%, transparent 72%),
+        repeating-linear-gradient(45deg, transparent 0 30px, rgba(167,158,204,0.09) 30px 31.5px),
+        repeating-linear-gradient(-45deg, transparent 0 30px, rgba(167,158,204,0.07) 30px 31.5px);
+    }
+    .home-lobby-bg-layer[data-rk-lobby-bg="campione"] .home-lobby-bg-pattern {
+      opacity: 0.8;
+      background-image:
+        conic-gradient(from -40deg at 50% 96%, transparent 0deg 22deg, rgba(255,107,0,0.26) 22deg 34deg, transparent 34deg 52deg, rgba(255,209,102,0.18) 52deg 60deg, transparent 60deg 360deg),
+        linear-gradient(155deg, rgba(255,107,0,0.2) 0%, transparent 40%, rgba(255,146,43,0.18) 65%, transparent 100%);
+    }
+    .home-lobby-bg-layer[data-rk-lobby-bg="leggenda"] .home-lobby-bg-pattern {
+      inset: auto;
+      left: 50%;
+      top: 46%;
+      width: 160vmax;
+      height: 160vmax;
+      margin: -80vmax 0 0 -80vmax;
+      opacity: 0.8;
+      background-image:
+        conic-gradient(from 40deg at 50% 50%, rgba(184,41,255,0.24) 0deg 24deg, transparent 24deg 72deg, rgba(240,171,252,0.2) 72deg 92deg, transparent 92deg 144deg, rgba(126,34,206,0.24) 144deg 172deg, transparent 172deg 220deg, rgba(240,171,252,0.18) 220deg 244deg, transparent 244deg 300deg, rgba(184,41,255,0.24) 300deg 326deg, transparent 326deg 360deg);
+      animation: rkLobbySlowRotate 48s linear infinite reverse;
+    }
+    .home-lobby-bg-layer[data-rk-lobby-bg="eterno"] .home-lobby-bg-pattern {
+      opacity: 0.84;
+      background-image:
+        radial-gradient(circle 42% at 50% 46%, transparent 34%, rgba(220,38,38,0.34) 41%, rgba(153,27,27,0.16) 49%, transparent 66%),
+        repeating-linear-gradient(125deg, transparent 0 46px, rgba(252,165,165,0.06) 46px 48px);
+    }
+    .home-lobby-bg-layer[data-rk-lobby-bg="imbattibile"] .home-lobby-bg-pattern {
+      opacity: 0.72;
+      background-image:
+        linear-gradient(rgba(57,255,20,0.14) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(57,255,20,0.14) 1px, transparent 1px),
+        radial-gradient(circle at 50% 46%, rgba(57,255,20,0.22) 0%, transparent 56%);
+      background-size: 34px 34px, 34px 34px, 100% 100%;
+      -webkit-mask-image: radial-gradient(ellipse 92% 88% at 50% 48%, #000 32%, transparent 94%);
+      mask-image: radial-gradient(ellipse 92% 88% at 50% 48%, #000 32%, transparent 94%);
+    }
+    .home-lobby-bg-layer[data-rk-lobby-bg="pro"] .home-lobby-bg-pattern {
+      opacity: 0.88;
+      background-image:
+        linear-gradient(132deg, transparent 38%, rgba(255,23,68,0.34) 46%, rgba(255,69,105,0.18) 49.5%, transparent 53%),
+        linear-gradient(132deg, transparent 55%, rgba(255,23,68,0.16) 57.5%, transparent 60%),
+        repeating-linear-gradient(45deg, rgba(255,255,255,0.032) 0 3px, transparent 3px 9px);
+    }
+    .home-lobby-bg-layer[data-rk-lobby-bg="immortale"] .home-lobby-bg-art {
+      background:
+        conic-gradient(from 190deg at 50% 46%, rgba(255,42,109,0.38), rgba(255,222,42,0.26), rgba(90,255,42,0.24), rgba(42,255,198,0.32), rgba(42,184,255,0.4), rgba(108,90,255,0.38), rgba(209,42,255,0.4), rgba(255,42,109,0.38)),
+        linear-gradient(180deg, #07060f 0%, #0d0920 55%, #05050b 100%);
+      animation: rkLobbyImmSpin 18s linear infinite;
+    }
+    .home-lobby-bg-layer[data-rk-lobby-bg="immortale"] .home-lobby-bg-pattern {
+      inset: auto;
+      left: 50%;
+      top: 46%;
+      width: 160vmax;
+      height: 160vmax;
+      margin: -80vmax 0 0 -80vmax;
+      opacity: 0.56;
+      background-image:
+        conic-gradient(from 0deg at 50% 50%, rgba(255,255,255,0.16) 0deg 10deg, transparent 10deg 45deg, rgba(255,255,255,0.12) 45deg 52deg, transparent 52deg 90deg, rgba(255,255,255,0.16) 90deg 100deg, transparent 100deg 135deg, rgba(255,255,255,0.12) 135deg 142deg, transparent 142deg 180deg, rgba(255,255,255,0.16) 180deg 190deg, transparent 190deg 225deg, rgba(255,255,255,0.12) 225deg 232deg, transparent 232deg 270deg, rgba(255,255,255,0.16) 270deg 280deg, transparent 280deg 315deg, rgba(255,255,255,0.12) 315deg 322deg, transparent 322deg 360deg);
+      animation: rkLobbySlowRotate 52s linear infinite;
+    }
+    /* Anelli araldici & grande emblema lega chiaro in sfondo */
+    .home-lobby-bg-rings {
+      position: absolute;
+      left: 50%;
+      top: 46%;
+      width: min(94vw, 560px);
+      height: min(94vw, 560px);
+      transform: translate(-50%, -50%);
+      border-radius: 999px;
+      border: 1.5px solid var(--rk-lbg-line, rgba(255,255,255,0.16));
+      box-shadow:
+        0 0 60px var(--rk-lbg-core, transparent),
+        inset 0 0 50px var(--rk-lbg-orb2, transparent);
+      opacity: 0.42;
+      pointer-events: none;
+    }
+    .home-lobby-bg-rings::before,
+    .home-lobby-bg-rings::after {
+      content: "";
+      position: absolute;
+      border-radius: 999px;
+      pointer-events: none;
+    }
+    .home-lobby-bg-rings::before {
+      inset: 9%;
+      border: 1.5px dashed var(--rk-lbg-c1, rgba(255,255,255,0.28));
+      opacity: 0.62;
+      animation: rkLobbySlowRotate 56s linear infinite;
+    }
+    .home-lobby-bg-rings::after {
+      inset: 20%;
+      border: 1px solid var(--rk-lbg-c3, rgba(255,255,255,0.26));
+      opacity: 0.44;
+    }
+    .home-lobby-bg-crest-wrap {
+      position: absolute;
+      left: 50%;
+      top: 46%;
+      width: min(86vw, 430px);
+      height: min(86vw, 430px);
+      transform: translate(-50%, -50%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.34;
+      filter: drop-shadow(0 0 38px var(--rk-lbg-c1, rgba(255,255,255,0.35))) drop-shadow(0 0 18px var(--rk-lbg-orb1, transparent));
+      animation: rkLobbyCrestBreath 7.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .home-lobby-bg-crest-wrap svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .home-lobby-bg-layer[data-rk-lobby-bg="immortale"] .home-lobby-bg-crest-wrap {
+      opacity: 0.4;
+      filter: drop-shadow(0 0 42px rgba(42,184,255,0.65)) drop-shadow(0 0 28px rgba(255,42,109,0.55));
+    }
+    .home-lobby-bg-layer[data-rk-lobby-bg="pro"] .home-lobby-bg-crest-wrap {
+      opacity: 0.42;
+      filter: drop-shadow(0 0 36px rgba(255,23,68,0.75)) drop-shadow(0 0 16px rgba(255,69,105,0.5));
+    }
+    .home-lobby-bg-vignette {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 62% at 50% 46%, transparent 28%, rgba(4,4,8,0.46) 82%, rgba(3,3,7,0.74) 100%);
+      pointer-events: none;
+    }
+    @keyframes rkLobbyGlowShift {
+      0% { transform: translate3d(-1.5%, -1%, 0) scale(1); }
+      100% { transform: translate3d(1.5%, 1.2%, 0) scale(1.045); }
+    }
+    @keyframes rkLobbySlowRotate {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    @keyframes rkLobbyCrestBreath {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); }
+      50% { transform: translate(-50%, -51.2%) scale(1.035); }
+    }
+    @keyframes rkLobbyImmSpin {
+      0% { filter: hue-rotate(0deg); }
+      100% { filter: hue-rotate(360deg); }
+    }
+    body.has-rk-lobby-bg.is-lobby-bg-visible .liquid-glass {
+      background: transparent !important;
+    }
+    body.has-rk-lobby-bg.is-lobby-bg-visible #phaseStart {
+      background: transparent !important;
     }
 
     :root {
@@ -2114,10 +2352,14 @@
 
     .fav-card-face--front {
       transform: translateZ(1px);
+      transform-style: preserve-3d;
+      overflow: visible;
     }
 
     .fav-card-face--back {
       transform: rotateY(180deg) translateZ(1px);
+      transform-style: preserve-3d;
+      overflow: visible;
     }
 
     .fav-card-inner {
@@ -2206,6 +2448,238 @@
     }
     .fav-card-prism-art.hidden {
       display: none;
+    }
+
+    /* ===== STILI PERSONALIZZATI CARTA COLORE PREFERITO (COSMETICO RANKED) ===== */
+    .fav-card-style-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      opacity: 0;
+      border-radius: inherit;
+      transition: opacity 0.35s ease;
+    }
+    [data-rk-fav-style] .fav-card-face {
+      background: var(--rk-fav-face-bg, var(--lobby-accent-diag));
+      background-size: 260% 260%;
+      padding: 3.5px;
+      box-shadow:
+        0 26px 50px -12px rgba(0, 0, 0, 0.94),
+        0 0 26px -4px var(--rk-fav-glow, rgba(255,255,255,0.22)),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    }
+    [data-rk-fav-style] .fav-card-style-overlay {
+      opacity: 1;
+      background: var(--rk-fav-overlay, none);
+      box-shadow: inset 0 0 0 1px var(--rk-fav-inner-rim, rgba(255,255,255,0.24));
+    }
+    [data-rk-fav-style="diamante"] .fav-card-style-overlay,
+    [data-rk-fav-style="platino"] .fav-card-style-overlay {
+      background-image:
+        linear-gradient(135deg, rgba(255,255,255,0.28) 0%, transparent 32%, rgba(255,255,255,0.14) 55%, transparent 72%),
+        linear-gradient(45deg, transparent 40%, var(--rk-fav-c1, rgba(255,255,255,0.2)) 50%, transparent 60%);
+      mix-blend-mode: screen;
+    }
+    [data-rk-fav-style="oro"] .fav-card-style-overlay,
+    [data-rk-fav-style="bronzo"] .fav-card-style-overlay,
+    [data-rk-fav-style="argento"] .fav-card-style-overlay {
+      background-image:
+        linear-gradient(125deg, var(--rk-fav-tint, rgba(255,255,255,0.18)) 0%, transparent 36%, rgba(255,255,255,0.26) 50%, transparent 66%, var(--rk-fav-tint, rgba(255,255,255,0.14)) 100%);
+      mix-blend-mode: screen;
+    }
+    [data-rk-fav-style="imbattibile"] .fav-card-style-overlay {
+      background-image:
+        linear-gradient(rgba(57,255,20,0.18) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(57,255,20,0.18) 1px, transparent 1px);
+      background-size: 16px 16px;
+      mix-blend-mode: screen;
+      opacity: 0.65;
+    }
+    [data-rk-fav-style="pro"] .fav-card-style-overlay {
+      background-image:
+        repeating-linear-gradient(45deg, rgba(0,0,0,0.24) 0 3px, transparent 3px 6px),
+        linear-gradient(132deg, transparent 44%, rgba(255,23,68,0.48) 50%, transparent 56%);
+      opacity: 0.85;
+    }
+    [data-rk-fav-style="leggenda"] .fav-card-style-overlay,
+    [data-rk-fav-style="campione"] .fav-card-style-overlay,
+    [data-rk-fav-style="eterno"] .fav-card-style-overlay,
+    [data-rk-fav-style="elite"] .fav-card-style-overlay {
+      background-image:
+        radial-gradient(circle at 22% 20%, var(--rk-fav-tint, rgba(255,255,255,0.34)) 0%, transparent 45%),
+        radial-gradient(circle at 80% 82%, var(--rk-fav-tint2, rgba(255,255,255,0.24)) 0%, transparent 48%);
+      mix-blend-mode: screen;
+    }
+    [data-rk-fav-style="immortale"] .fav-card-face {
+      background: linear-gradient(125deg, #ff2a6d, #ffde2a, #5aff2a, #2affc6, #2ab8ff, #6c5aff, #d12aff, #ff2a6d);
+      background-size: 320% 320%;
+      animation: vibrantRainbowFlow 3.4s linear infinite;
+      box-shadow:
+        0 26px 52px -10px rgba(0,0,0,0.96),
+        0 0 32px rgba(42,184,255,0.52),
+        0 0 22px rgba(255,42,109,0.42),
+        inset 0 1px 0 rgba(255,255,255,0.95);
+    }
+    [data-rk-fav-style="immortale"] .fav-card-style-overlay {
+      background-image: linear-gradient(130deg, rgba(255,42,109,0.28) 0%, rgba(255,222,42,0.18) 28%, rgba(42,255,198,0.22) 52%, rgba(42,184,255,0.28) 76%, rgba(209,42,255,0.3) 100%);
+      background-size: 260% 260%;
+      mix-blend-mode: screen;
+      animation: vibrantRainbowFlow 4.2s linear infinite;
+      opacity: 0.72;
+    }
+    #favMiniCardBtn[data-rk-fav-style] {
+      border-width: 2px !important;
+      border-color: var(--rk-fav-c1, rgba(255,255,255,0.45)) !important;
+      box-shadow: 0 14px 28px -10px rgba(0,0,0,0.8), 0 0 20px -4px var(--rk-fav-glow, rgba(255,255,255,0.28)) !important;
+    }
+    #favMiniCardBtn[data-rk-fav-style="immortale"] {
+      border-color: rgba(255,255,255,0.9) !important;
+      box-shadow: 0 14px 30px -8px rgba(0,0,0,0.9), 0 0 24px rgba(42,184,255,0.55), 0 0 18px rgba(255,42,109,0.45) !important;
+    }
+
+    /* ===== STEMMA 3D DELLA LEGA SULLA CARTA PREFERITO (COME CORNICE PROFILO) ===== */
+    .fav-card-style-watermark {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 146px;
+      height: 146px;
+      transform: translate(-50%, -50%);
+      z-index: 3;
+      opacity: 0;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.35s ease;
+      filter: drop-shadow(0 0 14px rgba(0,0,0,0.55));
+    }
+    .fav-card-style-watermark svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    [data-rk-fav-style] .fav-card-style-watermark {
+      opacity: 0.24;
+    }
+    .fav-card-face--back .fav-card-style-watermark {
+      opacity: 0;
+    }
+    .home-fav-card-crest-3d {
+      position: absolute;
+      top: -28px;
+      left: 50%;
+      width: 60px;
+      height: 60px;
+      z-index: 24;
+      pointer-events: none;
+      transform: translateX(-50%) translateZ(34px);
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      filter:
+        drop-shadow(0 10px 14px rgba(0,0,0,0.85))
+        drop-shadow(0 0 14px var(--rk-fav-glow, rgba(255,255,255,0.5)));
+      animation: favCrestFloat3d 3.8s ease-in-out infinite;
+    }
+    .home-fav-card-crest-3d svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .home-fav-card-crest-3d.hidden {
+      display: none;
+    }
+    .home-fav-card-bottom-ornament {
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      z-index: 20;
+      pointer-events: none;
+      transform: translateX(-50%) translateZ(22px);
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .home-fav-card-bottom-ornament.hidden {
+      display: none;
+    }
+    .fav-card-bottom-gem {
+      width: 14px;
+      height: 14px;
+      transform: rotate(45deg);
+      border-radius: 3px;
+      background: var(--rk-fav-face-bg, #fff);
+      border: 1.5px solid rgba(255,255,255,0.88);
+      box-shadow: 0 0 12px var(--rk-fav-glow, rgba(255,255,255,0.65)), 0 4px 10px rgba(0,0,0,0.8);
+    }
+    .fav-card-bottom-wing {
+      width: 26px;
+      height: 3.5px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, transparent, var(--rk-fav-c1, #fff), rgba(255,255,255,0.92));
+      box-shadow: 0 0 10px var(--rk-fav-glow, rgba(255,255,255,0.5));
+    }
+    .fav-card-bottom-wing--r {
+      transform: scaleX(-1);
+    }
+    .home-fav-card-back-crest-3d {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 96px;
+      height: 96px;
+      z-index: 24;
+      pointer-events: none;
+      transform: translate(-50%, -50%) translateZ(28px);
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      filter:
+        drop-shadow(0 12px 20px rgba(0,0,0,0.82))
+        drop-shadow(0 0 22px var(--rk-fav-glow, rgba(255,255,255,0.55)));
+    }
+    .home-fav-card-back-crest-3d::before {
+      content: "";
+      position: absolute;
+      inset: -10px;
+      border-radius: 999px;
+      border: 1.5px dashed rgba(255,255,255,0.45);
+      box-shadow: 0 0 18px var(--rk-fav-glow, transparent);
+      animation: rkLobbySlowRotate 20s linear infinite;
+    }
+    .home-fav-card-back-crest-3d svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      position: relative;
+      z-index: 2;
+    }
+    .home-fav-card-back-crest-3d.hidden {
+      display: none;
+    }
+    .fav-mini-card-crest {
+      position: absolute;
+      top: -11px;
+      right: -6px;
+      width: 34px;
+      height: 34px;
+      z-index: 12;
+      pointer-events: none;
+      filter: drop-shadow(0 5px 8px rgba(0,0,0,0.85)) drop-shadow(0 0 10px var(--rk-fav-glow, rgba(255,255,255,0.45)));
+    }
+    .fav-mini-card-crest svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    @keyframes favCrestFloat3d {
+      0%, 100% { transform: translateX(-50%) translateZ(34px) translateY(0); }
+      50% { transform: translateX(-50%) translateZ(38px) translateY(-3px); }
     }
 
     .fav-card-swatch-chip {
@@ -3883,15 +4357,19 @@
       z-index: 1;
     }
     .rk-cosmetic-tab {
-      flex: 1;
-      padding: 8px 6px;
+      flex: 1 1 0;
+      min-width: 0;
+      padding: 7px 3px;
       border-radius: 12px;
       font-family: "JetBrains Mono", ui-monospace, monospace;
-      font-size: 10px;
+      font-size: 8.8px;
       font-weight: 800;
       color: rgba(212, 212, 216, 0.72);
       background: transparent;
       border: 1px solid transparent;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
       cursor: pointer;
       transition: all 0.2s ease;
     }
@@ -4068,6 +4546,97 @@
     @keyframes rkUnlockShimmer {
       0% { transform: translate3d(-120%, 0, 0); }
       100% { transform: translate3d(120%, 0, 0); }
+    }
+    .rk-unlock-shockwave {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 64px;
+      height: 64px;
+      border-radius: 999px;
+      border: 2.5px solid var(--rk-unl-c1, #facc15);
+      box-shadow: 0 0 22px var(--rk-unl-glow, rgba(250,204,21,0.55));
+      transform: translate(-50%, -50%) scale(0.3);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .rk-unlock-shockwave.is-burst {
+      animation: rkUnlockShockwave 0.78s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes rkUnlockShockwave {
+      0% { transform: translate(-50%, -50%) scale(0.35); opacity: 0.95; }
+      100% { transform: translate(-50%, -50%) scale(3.4); opacity: 0; }
+    }
+    /* Anteprime miniaturizzate Lobby & Carta 3D (Picker e Unlock Overlay) */
+    .rk-mini-lobby-preview {
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1.5px solid rgba(255,255,255,0.22);
+      background: #06060b;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px;
+    }
+    .rk-mini-lobby-bg {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .rk-mini-lobby-crest {
+      position: absolute;
+      left: 50%;
+      top: 46%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.62;
+    }
+    .rk-mini-lobby-crest svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .rk-mini-fav-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      overflow: visible;
+    }
+    .rk-mini-fav-preview {
+      position: relative;
+      border-radius: 11px;
+      padding: 2.5px;
+      display: flex;
+      overflow: hidden;
+    }
+    .rk-mini-fav-preview-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 8.5px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .rk-mini-fav-crest {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 6;
+      pointer-events: none;
+    }
+    .rk-mini-fav-crest svg {
+      width: 100%;
+      height: 100%;
+      display: block;
     }
     .rk-cosmetic-tile {
       position: relative;
@@ -4392,10 +4961,10 @@
       left: 50%;
       bottom: max(12px, env(safe-area-inset-bottom));
       transform: translateX(-50%);
-      width: min(calc(100% - 36px), 308px);
+      width: min(calc(100% - 16px), 372px);
       margin-top: 0;
-      padding: 7px 10px;
-      gap: 6px;
+      padding: 6px 8px;
+      gap: 2px;
       justify-content: space-between;
       border-radius: 26px;
       z-index: 25;
@@ -4442,11 +5011,17 @@
       z-index: 1;
     }
     #sharedSectorDock .sector-dock-label {
-      font-size: 8.5px;
+      font-size: 7.5px;
       letter-spacing: 0.01em;
       max-width: 100%;
       overflow: hidden;
       text-overflow: ellipsis;
+    }
+    @media (max-width: 365px) {
+      #sharedSectorDock .sector-dock-label {
+        font-size: 7px;
+        letter-spacing: 0;
+      }
     }
     #sharedSectorDock .sector-bubble-icon {
       width: 40px;
@@ -4467,6 +5042,11 @@
       color: #07070b !important;
       transform: scale(1.04);
     }
+    #sharedSectorDock .sector-dock-btn.is-active .rgb-trophy-icon {
+      color: #07070b !important;
+      animation: none !important;
+      filter: none !important;
+    }
     #sharedSectorDock .sector-dock-btn--rarity .sector-bubble-icon {
       background: transparent;
       border-color: transparent;
@@ -4475,8 +5055,16 @@
     #sharedSectorDock .sector-dock-btn--rarity.is-active .sector-bubble-icon {
       color: #09090d !important;
     }
+    #sharedSectorDock .sector-dock-btn--lb .sector-badge-count {
+      font-size: 8px;
+      min-width: 19px;
+      height: 16px;
+      padding: 0 4px;
+      right: -7px;
+      top: -3px;
+    }
     #sharedSectorDock .sector-dock-btn--shop:not(.is-active) .sector-bubble-icon {
-      color: #6ee7b7;
+      color: #fb923c;
     }
     #sharedSectorDock .sector-dock-btn--missions:not(.is-active) .sector-bubble-icon {
       color: #5eead4;
@@ -4488,9 +5076,9 @@
       width: 8px;
       height: 8px;
       border-radius: 999px;
-      background: #34d399;
+      background: #fb923c;
       border: 1.5px solid #09090e;
-      box-shadow: 0 0 8px rgba(52, 211, 153, 0.8);
+      box-shadow: 0 0 8px rgba(251, 146, 60, 0.85);
     }
     .sector-dock-badge-alert {
       position: absolute;
@@ -4532,18 +5120,19 @@
       position: absolute;
       top: 0;
       bottom: 0;
-      left: 0;
+      right: 0;
+      left: auto;
       width: min(88vw, 344px);
       display: flex;
       flex-direction: column;
       background: linear-gradient(180deg, rgba(16, 17, 26, 0.97) 0%, rgba(8, 9, 14, 0.98) 100%);
-      border-right: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow: 24px 0 60px -12px rgba(0, 0, 0, 0.9);
+      border-left: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: -24px 0 60px -12px rgba(0, 0, 0, 0.9);
       padding-top: max(14px, env(safe-area-inset-top));
       padding-bottom: max(16px, env(safe-area-inset-bottom));
-      padding-left: max(14px, env(safe-area-inset-left));
-      padding-right: 14px;
-      transform: translate3d(-104%, 0, 0);
+      padding-right: max(14px, env(safe-area-inset-right));
+      padding-left: 14px;
+      transform: translate3d(104%, 0, 0);
       transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
       will-change: transform;
       overflow: hidden;
@@ -4601,13 +5190,24 @@
     }
     .fn-drawer-scroll::-webkit-scrollbar { display: none; }
     .fn-identity-card {
+      width: 100%;
       display: flex;
       align-items: center;
       gap: 11px;
       padding: 12px;
       border-radius: 18px;
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.03) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      text-align: left;
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.16) 0%, rgba(255, 255, 255, 0.04) 100%);
+      border: 1px solid rgba(192, 132, 252, 0.28);
+      cursor: pointer;
+      transition: transform 0.16s ease, background 0.18s ease, border-color 0.18s ease;
+    }
+    .fn-identity-card:hover {
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.24) 0%, rgba(255, 255, 255, 0.08) 100%);
+      border-color: rgba(192, 132, 252, 0.5);
+    }
+    .fn-identity-card:active {
+      transform: scale(0.97);
     }
     .fn-social-grid {
       display: grid;
@@ -6765,9 +7365,28 @@
       gap: 3px;
       align-items: stretch;
     }
-    .hud-capsule-layer.hud-social-tabs-layer.is-signed-out {
+    .hud-capsule-layer.hud-social-tabs-layer.is-signed-out .online-hub-tab {
       opacity: 0.48;
       pointer-events: none;
+    }
+    .hud-social-back-btn {
+      flex: 0 0 34px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #f4f4f5;
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.14s ease;
+    }
+    .hud-social-back-btn:hover {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+    .hud-social-back-btn:active {
+      transform: scale(0.92);
     }
     .online-hub-tab {
       position: relative;
@@ -8991,7 +9610,15 @@
     }
   </style>
 </head>
-<body>
+<body class="is-lobby-bg-visible">
+  <!-- Sfondo Lobby Ranked a TUTTA PAGINA (fuori da .phase/.liquid-glass così non viene mai tagliato) -->
+  <div id="homeLobbyBgLayer" class="home-lobby-bg-layer" aria-hidden="true">
+    <div class="home-lobby-bg-art"></div>
+    <div class="home-lobby-bg-pattern"></div>
+    <div class="home-lobby-bg-rings"></div>
+    <div id="homeLobbyBgCrest" class="home-lobby-bg-crest-wrap"></div>
+    <div class="home-lobby-bg-vignette"></div>
+  </div>
   <div id="ambientOrbTop" class="ambient-orb -top-24 -left-24 bg-white"></div>
   <div id="ambientOrbBottom" class="ambient-orb -bottom-28 -right-24 bg-zinc-400"></div>
 
@@ -9116,8 +9743,13 @@
         </button>
       </div>
 
-      <!-- Stato Social: Amici · Scambi · Invita direttamente nella barra superiore -->
+      <!-- Stato Social: Indietro · Amici · Scambi · Invita direttamente nella barra superiore -->
       <div id="hudSocialTabsLayer" class="hud-capsule-layer hud-social-tabs-layer" data-hud-mode="online" role="tablist" aria-label="Sezioni Social">
+        <button type="button" id="hudSocialBackBtn" class="hud-social-back-btn" title="Indietro" aria-label="Indietro">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M15 19l-7-7 7-7" />
+          </svg>
+        </button>
         <button type="button" role="tab" aria-selected="true" data-online-tab="friends" class="online-hub-tab is-active">
           <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 11a4 4 0 10-8 0 4 4 0 008 0z" /><path d="M3 20c1.4-3.2 4.6-5 9-5s7.6 1.8 9 5" /></svg>
           <span id="onlineTabFriendsLabel">Amici</span>
@@ -9362,18 +9994,14 @@
     <!-- 2. SCHERMATA INIZIALE VERTICALE (STILE FLUFFY FALL B&W + RGB) -->
     <section id="phaseStart" class="phase active visible">
       <div class="home-stage">
-        <!-- HEADER MOBILE NATIVO: Account · Titolo · Opzioni -->
+        <!-- HEADER MOBILE NATIVO: Opzioni · Logo · Account -->
         <header class="home-top-header home-stagger-1">
-          <button type="button" id="homeAccountBtn" title="Account e Social" aria-label="Account e Social" aria-haspopup="dialog" aria-expanded="false" class="home-header-icon-btn home-header-icon-btn--account">
-            <span class="home-header-avatar-clip">
-              <img id="homeAccountAvatarImg" src="" alt="" class="hidden w-full h-full object-cover" />
-              <svg id="homeAccountFallbackIcon" class="w-5 h-5 text-zinc-100" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <circle cx="12" cy="8" r="3.5" />
-                <path stroke-linecap="round" d="M5 19.5c1.6-3.2 4.1-4.8 7-4.8s5.4 1.6 7 4.8" />
-              </svg>
-            </span>
-            <span id="homeAccountSocialBadge" class="home-header-social-badge hidden">0</span>
-            <span id="homeAccountLabel" class="sr-only">Account</span>
+          <button type="button" id="homeSettingsBtn" title="Opzioni" aria-label="Opzioni" class="home-header-icon-btn">
+            <svg class="w-5 h-5 text-zinc-100" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+              <circle cx="12" cy="12" r="3" />
+            </svg>
+            <span id="homeSettingsLabel" class="sr-only">Opzioni</span>
           </button>
 
           <div class="home-brand-block min-w-0">
@@ -9385,12 +10013,16 @@
             </h1>
           </div>
 
-          <button type="button" id="homeSettingsBtn" title="Opzioni" aria-label="Opzioni" class="home-header-icon-btn">
-            <svg class="w-5 h-5 text-zinc-100" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
-              <circle cx="12" cy="12" r="3" />
-            </svg>
-            <span id="homeSettingsLabel" class="sr-only">Opzioni</span>
+          <button type="button" id="homeAccountBtn" title="Account e Social" aria-label="Account e Social" aria-haspopup="dialog" aria-expanded="false" class="home-header-icon-btn home-header-icon-btn--account">
+            <span class="home-header-avatar-clip">
+              <img id="homeAccountAvatarImg" src="" alt="" class="hidden w-full h-full object-cover" />
+              <svg id="homeAccountFallbackIcon" class="w-5 h-5 text-zinc-100" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <circle cx="12" cy="8" r="3.5" />
+                <path stroke-linecap="round" d="M5 19.5c1.6-3.2 4.1-4.8 7-4.8s5.4 1.6 7 4.8" />
+              </svg>
+            </span>
+            <span id="homeAccountSocialBadge" class="home-header-social-badge hidden">0</span>
+            <span id="homeAccountLabel" class="sr-only">Account</span>
           </button>
         </header>
 
@@ -9420,8 +10052,16 @@
                   <div id="homeFavCard3d" class="home-fav-card-3d" role="button" tabindex="0" aria-label="Carta 3D colore preferito">
                     <!-- FRONTE CARTA 3D -->
                     <div class="fav-card-face fav-card-face--front">
+                      <span id="homeFavCardCrest3d" class="home-fav-card-crest-3d hidden" aria-hidden="true"></span>
+                      <span id="homeFavCardBottomOrnament" class="home-fav-card-bottom-ornament hidden" aria-hidden="true">
+                        <span class="fav-card-bottom-wing"></span>
+                        <span class="fav-card-bottom-gem"></span>
+                        <span class="fav-card-bottom-wing fav-card-bottom-wing--r"></span>
+                      </span>
                       <div id="homeFavCardFront" class="fav-card-inner">
                         <div id="homeFavCardPrismArt" class="fav-card-prism-art"></div>
+                        <div class="fav-card-style-overlay" aria-hidden="true"></div>
+                        <div id="homeFavCardWatermark" class="fav-card-style-watermark" aria-hidden="true"></div>
                         <div class="fav-card-sheen" aria-hidden="true"></div>
                         <div class="fav-card-glare" aria-hidden="true"></div>
 
@@ -9444,10 +10084,12 @@
                       </div>
                     </div>
 
-                    <!-- RETRO CARTA 3D (SOLO COLORE PURO SENZA SCRITTE) -->
+                    <!-- RETRO CARTA 3D (SOLO COLORE PURO + MEDAGLIONE 3D LEGA SE EQUIPAGGIATO) -->
                     <div class="fav-card-face fav-card-face--back" aria-hidden="true">
+                      <span id="homeFavCardBackCrest3d" class="home-fav-card-back-crest-3d hidden" aria-hidden="true"></span>
                       <div id="homeFavCardBackInner" class="fav-card-inner fav-card-inner--back">
                         <div id="homeFavCardBackPrism" class="fav-card-prism-art"></div>
+                        <div class="fav-card-style-overlay" aria-hidden="true"></div>
                         <div class="fav-card-sheen" aria-hidden="true"></div>
                       </div>
                     </div>
@@ -9542,17 +10184,6 @@
                 </div>
               </button>
             </div>
-          </div>
-
-          <!-- Destra: scorciatoia Classifica -->
-          <div class="home-side-rail home-side-rail--actions" aria-label="Scorciatoie rapide">
-            <button type="button" id="dockLeaderboardBtn" title="Classifica Globale e Posizione" class="home-side-chip home-side-chip--action-lb">
-              <svg class="w-[16px] h-[16px] rgb-trophy-icon shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M18 3h-2V2a1 1 0 00-1-1H9a1 1 0 00-1 1v1H6a2 2 0 00-2 2v2a4 4 0 003.44 3.96A5.01 5.01 0 0011 14.9V18H8a1 1 0 00-1 1v2h10v-2a1 1 0 00-1-1h-3v-3.1a5.01 5.01 0 003.56-3.94A4 4 0 0020 7V5a2 2 0 00-2-2zM6 7V5h2v4a2 2 0 01-2-2zm12 0a2 2 0 01-2 2V5h2v2z" />
-              </svg>
-              <strong id="homeGlobalRankVal" class="home-side-chip-val">#—</strong>
-              <span id="dockLeaderboardLabel" class="home-side-chip-lbl">Classifica</span>
-            </button>
           </div>
         </div>
 
@@ -10457,6 +11088,7 @@
                       <span id="favCardRgbText" class="font-mono-code text-[10px] opacity-85 truncate">rgb(0, 0, 0)</span>
                     </div>
                   </button>
+                  <span id="favMiniCardCrest" class="fav-mini-card-crest hidden" aria-hidden="true"></span>
                 </div>
 
                 <button type="button" id="removeFavColorBtn" class="hidden w-full py-2 px-3 rounded-xl font-mono-code text-[10px] font-bold uppercase tracking-wider text-rose-200 bg-rose-500/12 border border-rose-400/25 hover:bg-rose-500/20 active:scale-[0.985] transition cursor-pointer items-center justify-center gap-1.5">
@@ -10506,32 +11138,41 @@
               </div>
 
               <div>
-                <div class="font-mono-code text-[10px] uppercase tracking-wider text-zinc-300/75 mb-1.5">
-                  I tuoi colori sbloccati (<span id="favUnlockedCountLabel">0</span>)
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <div class="font-mono-code text-[10px] uppercase tracking-wider text-zinc-300/75">
+                    I tuoi colori sbloccati (<span id="favUnlockedCountLabel">0</span>)
+                  </div>
+                  <span id="favUnlockedShownHint" class="hidden font-mono-code text-[9.5px] text-zinc-400 tabular-nums"></span>
                 </div>
-                <div id="favUnlockedSwatchesGrid" class="grid grid-cols-7 gap-1.5 max-h-36 overflow-y-auto vault-scroll p-2 rounded-2xl bg-black/45 border border-white/15"></div>
+                <div id="favUnlockedSwatchesGrid" class="grid grid-cols-7 sm:grid-cols-8 gap-1.5 max-h-64 overflow-y-auto vault-scroll p-2 rounded-2xl bg-black/45 border border-white/15"></div>
+                <div id="favUnlockedMoreWrap" class="hidden mt-2 flex items-center gap-2"></div>
               </div>
             </div>
           </div>
 
-          <!-- PERSONALIZZAZIONE RANKED (CORNICI · SFONDI · BADGE COLLEZIONABILI) -->
+          <!-- PERSONALIZZAZIONE RANKED (5 CATEGORIE: CORNICI · SFONDI · BADGE · LOBBY · CARTA) -->
           <div id="rankedCosmeticsCard" class="rounded-[24px] border border-white/12 bg-gradient-to-b from-white/[0.05] to-[#0a0a10]/95 p-4 space-y-3 shadow-[0_16px_38px_-14px_rgba(0,0,0,0.85)]">
             <div class="flex items-center justify-between gap-2">
               <div class="min-w-0">
                 <h3 id="rkCosmeticsTitle" class="text-xs font-black uppercase tracking-widest text-white">Personalizzazione Ranked</h3>
-                <p id="rkCosmeticsSub" class="font-mono-code text-[9.5px] text-zinc-400 mt-0.5 truncate">Sblocchi permanenti · visibili a tutti i giocatori</p>
+                <p id="rkCosmeticsSub" class="font-mono-code text-[9.5px] text-zinc-400 mt-0.5 truncate">5 tipi · sblocchi permanenti dalle Ranked</p>
               </div>
-              <span id="rkCosmeticsCountPill" class="font-mono-code text-[9.5px] font-black px-2 py-0.5 rounded-full bg-amber-500/18 border border-amber-300/35 text-amber-200 shrink-0 tabular-nums">0 / 36</span>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" id="rkCosmeticsReplayBtn" class="hidden w-6 h-6 rounded-full bg-white/[0.08] hover:bg-white/[0.16] border border-white/15 flex items-center justify-center text-[11px] leading-none cursor-pointer active:scale-90 transition" title="Rivedi animazione sblocco" aria-label="Rivedi animazione sblocco">✨</button>
+                <span id="rkCosmeticsCountPill" class="font-mono-code text-[9.5px] font-black px-2 py-0.5 rounded-full bg-amber-500/18 border border-amber-300/35 text-amber-200 tabular-nums">0 / 60</span>
+              </div>
             </div>
 
-            <div class="flex items-center gap-1 p-1 rounded-2xl bg-black/55 border border-white/10">
+            <div class="flex items-center gap-0.5 p-1 rounded-2xl bg-black/55 border border-white/10">
               <button type="button" data-rk-cos-tab="frame" class="rk-cosmetic-tab is-active">Cornici</button>
               <button type="button" data-rk-cos-tab="banner" class="rk-cosmetic-tab">Sfondi</button>
               <button type="button" data-rk-cos-tab="badge" class="rk-cosmetic-tab">Badge</button>
+              <button type="button" data-rk-cos-tab="lobbyBg" class="rk-cosmetic-tab">Lobby</button>
+              <button type="button" data-rk-cos-tab="favStyle" class="rk-cosmetic-tab">Carta</button>
             </div>
 
             <div id="rkCosmeticsHint" class="font-mono-code text-[9.5px] text-zinc-400 text-center">
-              Le cornici si sbloccano al rango I di ogni lega (Immortale sblocca tutto insieme)
+              Riscatta le cornici dai bundle Rango I nella scheda Ranghi
             </div>
 
             <div id="rkCosmeticsGrid" class="grid grid-cols-3 gap-2 max-h-[268px] overflow-y-auto vault-scroll pr-0.5"></div>
@@ -12577,6 +13218,7 @@
           </div>
 
           <div id="rkCosmeticUnlockStage" class="rk-unlock-stage">
+            <div id="rkCosmeticUnlockShockwave" class="rk-unlock-shockwave" aria-hidden="true"></div>
             <div id="rkCosmeticUnlockSparks" class="absolute inset-0 pointer-events-none" aria-hidden="true"></div>
             <div id="rkCosmeticUnlockPreview" class="rk-unlock-item-float relative z-10 flex items-center justify-center w-full"></div>
           </div>
@@ -12674,9 +13316,19 @@
     <!-- LAYER PORTAL EXPAND (apertura fluida della pagina dal pulsante toccato) -->
     <div id="portalExpandLayer" aria-hidden="true"></div>
 
-    <!-- DOCK CONDIVISO IN BASSO (4 pulsanti: Shop · Home · Collezione · Missioni) -->
+    <!-- DOCK CONDIVISO IN BASSO (5 pulsanti: Classifica · Shop · Home · Collezione · Missioni) -->
     <nav id="sharedSectorDock" class="home-bottom-dock shrink-0" aria-label="Settori principali">
       <div id="dockActiveIndicator" class="dock-active-indicator" aria-hidden="true"></div>
+
+      <button type="button" id="dockLeaderboardBtn" class="sector-dock-btn sector-dock-btn--lb" title="Classifica Globale e Posizione" aria-label="Classifica">
+        <span class="sector-bubble-icon">
+          <svg class="w-[18px] h-[18px] rgb-trophy-icon" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M18 3h-2V2a1 1 0 00-1-1H9a1 1 0 00-1 1v1H6a2 2 0 00-2 2v2a4 4 0 003.44 3.96A5.01 5.01 0 0011 14.9V18H8a1 1 0 00-1 1v2h10v-2a1 1 0 00-1-1h-3v-3.1a5.01 5.01 0 003.56-3.94A4 4 0 0020 7V5a2 2 0 00-2-2zM6 7V5h2v4a2 2 0 01-2-2zm12 0a2 2 0 01-2 2V5h2v2z" />
+          </svg>
+          <span id="homeGlobalRankVal" class="sector-badge-count">#—</span>
+        </span>
+        <span id="dockLeaderboardLabel" class="sector-dock-label">Classifica</span>
+      </button>
 
       <button type="button" id="dockShopBtn" class="sector-dock-btn sector-dock-btn--shop" aria-label="Shop">
         <span class="sector-bubble-icon">
@@ -12720,29 +13372,11 @@
     </nav>
   </div>
 
-  <!-- PANNELLO LATERALE ACCOUNT & SOCIAL (stile Fortnite: Impostazioni a sinistra, Profilo a destra) -->
+  <!-- PANNELLO LATERALE ACCOUNT & SOCIAL (apertura da destra con box profilo cliccabile) -->
   <div id="fortniteAccountDrawer" class="fn-drawer-backdrop" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Account e Social">
     <aside class="fn-drawer-panel">
-      <div class="fn-drawer-topbar">
-        <button type="button" id="drawerSettingsBtn" class="fn-drawer-top-btn">
-          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
-            <circle cx="12" cy="12" r="3" />
-          </svg>
-          <span id="drawerSettingsLabel">Impostazioni</span>
-        </button>
-
-        <button type="button" id="drawerProfileBtn" class="fn-drawer-top-btn fn-drawer-top-btn--profile">
-          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <circle cx="12" cy="8" r="3.5" />
-            <path stroke-linecap="round" d="M5 19.5c1.6-3.2 4.1-4.8 7-4.8s5.4 1.6 7 4.8" />
-          </svg>
-          <span id="drawerProfileLabel">Profilo</span>
-        </button>
-      </div>
-
       <div class="fn-drawer-scroll">
-        <div class="fn-identity-card">
+        <button type="button" id="drawerProfileCardBtn" class="fn-identity-card" aria-label="Apri profilo">
           <div class="w-12 h-12 rounded-2xl overflow-hidden bg-white/[0.08] border border-white/15 flex items-center justify-center shrink-0">
             <img id="drawerAvatarImg" src="" alt="" class="hidden w-full h-full object-cover" />
             <span id="drawerAvatarFallback" class="font-mono-code text-sm font-black text-white">RG</span>
@@ -12751,7 +13385,10 @@
             <div id="drawerPlayerName" class="text-[14px] font-black text-white truncate leading-tight">Giocatore Ospite</div>
             <div id="drawerPlayerMeta" class="font-mono-code text-[10px] text-zinc-400 truncate mt-0.5">Accedi per sincronizzare e giocare online</div>
           </div>
-        </div>
+          <svg class="w-4 h-4 text-purple-200/80 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
 
         <button type="button" id="drawerSignInBtn" class="hidden w-full py-2.5 px-3 rounded-xl bg-white text-zinc-950 font-extrabold text-[12.5px] active:scale-[0.98] transition cursor-pointer">
           Accedi con Google
@@ -16410,6 +17047,7 @@
       } else if (prevPhaseId && prevPhaseId !== "phaseStart" && phaseId === "phaseStart" && prevHudMode && morphPillStart) {
         playTopHudMorphReverse(morphPillStart, prevHudMode);
       }
+      document.body.classList.toggle("is-lobby-bg-visible", phaseId === "phaseStart");
       requestAnimationFrame(() => targetEl.classList.add("visible"));
       if (typeof _gameBridge.onTutorialPhaseChange === "function") _gameBridge.onTutorialPhaseChange(phaseId);
     }
@@ -19312,20 +19950,9 @@
     });
     const drawerCloseBtnEl = document.getElementById("drawerCloseBtn");
     if (drawerCloseBtnEl) drawerCloseBtnEl.addEventListener("click", closeFortniteAccountDrawer);
-    const drawerSettingsBtnEl = document.getElementById("drawerSettingsBtn");
-    if (drawerSettingsBtnEl) {
-      drawerSettingsBtnEl.addEventListener("click", () => {
-        closeFortniteAccountDrawer();
-        const sm = document.getElementById("settingsModal");
-        if (sm) {
-          if (typeof _gameBridge.openFluidModal === "function") _gameBridge.openFluidModal(sm);
-          else sm.style.display = "flex";
-        }
-      });
-    }
-    const drawerProfileBtnEl = document.getElementById("drawerProfileBtn");
-    if (drawerProfileBtnEl) {
-      drawerProfileBtnEl.addEventListener("click", () => {
+    const drawerProfileCardBtnEl = document.getElementById("drawerProfileCardBtn");
+    if (drawerProfileCardBtnEl) {
+      drawerProfileCardBtnEl.addEventListener("click", () => {
         closeFortniteAccountDrawer();
         document.getElementById("openAccountModalBtn")?.click();
       });
@@ -19534,10 +20161,24 @@
       showAccountNotice(isEn ? "Favorite color removed." : "Colore preferito rimosso.");
     }
 
-    function renderFavoriteSwatchesDrawer(customList = null) {
+    let _favSwatchesBound = false;
+    let _favSwatchesActiveList = null;
+    let _favSwatchesLimit = 1200;
+
+    function renderFavoriteSwatchesDrawer(customList = null, keepLimit = false) {
       const grid = document.getElementById("favUnlockedSwatchesGrid");
       const countEl = document.getElementById("favUnlockedCountLabel");
+      const hintEl = document.getElementById("favUnlockedShownHint");
+      const moreWrap = document.getElementById("favUnlockedMoreWrap");
       if (!grid) return;
+
+      if (!_favSwatchesBound) {
+        _favSwatchesBound = true;
+        grid.addEventListener("click", (ev) => {
+          const btn = ev.target.closest("[data-fav-swatch]");
+          if (btn) setFavoriteColor(Number(btn.dataset.favSwatch));
+        });
+      }
 
       const allUnlocked = typeof _gameBridge.getGameStatsSnapshot === "function"
         ? (_gameBridge.getGameStatsSnapshot().unlockedColors || [])
@@ -19545,9 +20186,13 @@
 
       if (countEl) countEl.textContent = allUnlocked.length.toLocaleString("it-IT");
 
-      const listToShow = Array.isArray(customList) ? customList : allUnlocked.slice(0, 120);
+      const sourceList = Array.isArray(customList) ? customList : allUnlocked;
+      _favSwatchesActiveList = customList;
+      if (!keepLimit) _favSwatchesLimit = 1200;
 
-      if (listToShow.length === 0) {
+      if (sourceList.length === 0) {
+        if (hintEl) hintEl.classList.add("hidden");
+        if (moreWrap) { moreWrap.classList.add("hidden"); moreWrap.innerHTML = ""; }
         grid.innerHTML = `<div class="col-span-full py-3 text-center font-mono-code text-[10px] text-zinc-400">${
           Array.isArray(customList)
             ? "Nessun colore sbloccato corrisponde al filtro."
@@ -19556,7 +20201,21 @@
         return;
       }
 
-      grid.innerHTML = listToShow.slice(0, 120).map((cInt) => {
+      const visibleSlice = sourceList.length > _favSwatchesLimit
+        ? sourceList.slice(0, _favSwatchesLimit)
+        : sourceList;
+
+      const isEn = typeof _gameBridge.getUiLang === "function" && _gameBridge.getUiLang() === "en";
+      if (hintEl) {
+        if (visibleSlice.length < sourceList.length || Array.isArray(customList)) {
+          hintEl.textContent = `${visibleSlice.length.toLocaleString(isEn ? "en-US" : "it-IT")} / ${sourceList.length.toLocaleString(isEn ? "en-US" : "it-IT")}`;
+          hintEl.classList.remove("hidden");
+        } else {
+          hintEl.classList.add("hidden");
+        }
+      }
+
+      grid.innerHTML = visibleSlice.map((cInt) => {
         const r = (cInt >> 16) & 255;
         const g = (cInt >> 8) & 255;
         const b = cInt & 255;
@@ -19565,11 +20224,32 @@
         return `<button type="button" data-fav-swatch="${cInt}" title="${hex}" class="w-full aspect-square rounded-lg border ${isCurrent ? "border-white ring-2 ring-white/70 scale-105" : "border-white/25 hover:scale-110"} transition cursor-pointer" style="background: rgb(${r}, ${g}, ${b});"></button>`;
       }).join("");
 
-      grid.querySelectorAll("[data-fav-swatch]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          setFavoriteColor(Number(btn.dataset.favSwatch));
-        });
-      });
+      if (moreWrap) {
+        const remaining = sourceList.length - visibleSlice.length;
+        if (remaining > 0) {
+          const step = Math.min(remaining, 1200);
+          moreWrap.innerHTML = `
+            <button type="button" id="favLoadMoreSwatchesBtn" class="flex-1 py-2 px-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 font-mono-code text-[10px] font-bold text-white transition cursor-pointer">
+              ${isEn ? `Show more (+${step.toLocaleString("en-US")})` : `Mostra altri (+${step.toLocaleString("it-IT")})`}
+            </button>
+            <button type="button" id="favShowAllSwatchesBtn" class="py-2 px-3 rounded-xl bg-white/5 hover:bg-white/12 border border-white/15 font-mono-code text-[10px] font-bold text-zinc-200 transition cursor-pointer shrink-0">
+              ${isEn ? "Show all" : "Mostra tutti"}
+            </button>
+          `;
+          moreWrap.classList.remove("hidden");
+          document.getElementById("favLoadMoreSwatchesBtn")?.addEventListener("click", () => {
+            _favSwatchesLimit += 1200;
+            renderFavoriteSwatchesDrawer(_favSwatchesActiveList, true);
+          });
+          document.getElementById("favShowAllSwatchesBtn")?.addEventListener("click", () => {
+            _favSwatchesLimit = sourceList.length;
+            renderFavoriteSwatchesDrawer(_favSwatchesActiveList, true);
+          });
+        } else {
+          moreWrap.classList.add("hidden");
+          moreWrap.innerHTML = "";
+        }
+      }
     }
 
     function normalizeUsernameKey(rawName) {
@@ -24752,10 +25432,9 @@
           const nb = document.getElementById("nextRoundBtn");
           if (nb) nb.textContent = currentUiLang === "en" ? "Today's Leaderboard →" : "Classifica di Oggi →";
         }
+        setText("dockLeaderboardLabel", currentUiLang === "en" ? "Rank" : "Classifica");
         setText("dockShopLabel", "Shop");
         setText("dockMissionsLabel", currentUiLang === "en" ? "Missions" : "Missioni");
-        setText("drawerSettingsLabel", currentUiLang === "en" ? "Settings" : "Impostazioni");
-        setText("drawerProfileLabel", currentUiLang === "en" ? "Profile" : "Profilo");
         setText("drawerSocialSectionTitle", "Social");
         setText("drawerFriendsLabel", currentUiLang === "en" ? "Friends" : "Amici");
         setText("drawerDuelsLabel", currentUiLang === "en" ? "Duels" : "Duelli");
@@ -28372,8 +29051,14 @@
         }
       }
 
+      let lastNonSocialPhase = "phaseStart";
+
       function openOnlinePage(targetTab) {
         if (typeof _gameBridge.closeRarityLegendModalIfOpen === "function") _gameBridge.closeRarityLegendModalIfOpen();
+        const curPhaseId = document.querySelector(".phase.active")?.id;
+        if (curPhaseId && curPhaseId !== "phaseOnline") {
+          lastNonSocialPhase = curPhaseId;
+        }
         const isSocialTab = targetTab === "friends" || targetTab === "trades" || targetTab === "invite";
         if (isSocialTab) {
           const phaseEl = document.getElementById("phaseOnline");
@@ -28588,6 +29273,11 @@
       if (onlineOpenFriendsBtnEl) {
         onlineOpenFriendsBtnEl.addEventListener("click", () => openOnlinePage("friends"));
       }
+      document.getElementById("hudSocialBackBtn")?.addEventListener("click", () => {
+        if (typeof _gameBridge.playSfx === "function") _gameBridge.playSfx("nav");
+        const target = (lastNonSocialPhase && document.getElementById(lastNonSocialPhase)) ? lastNonSocialPhase : "phaseStart";
+        if (typeof _gameBridge.showPhase === "function") _gameBridge.showPhase(target);
+      });
       document.querySelectorAll(".online-hub-tab").forEach((btn) => {
         btn.addEventListener("click", () => {
           if (typeof _gameBridge.playSfx === "function") _gameBridge.playSfx("click");
@@ -29605,11 +30295,11 @@
               ...baseTour,
               pill: stepBadge(en ? "Bottom Dock" : "Barra in Basso"),
               icon: "spark", anim: "anim-float",
-              title: en ? "Your 4-Button Dock" : "La nuova barra in basso",
+              title: en ? "Your 5-Button Dock" : "La nuova barra in basso",
               desc: en
-                ? "Jump fast between Shop, Home, Collection and Missions! Leaderboard lives on the right side of Home."
-                : "Dalla barra in basso accedi a Shop (a sinistra), Home, Collezione e Missioni (a destra)! In Home a destra trovi la Classifica.",
-              chips: en ? ["Shop", "Home", "Collection", "Missions"] : ["Shop", "Home", "Collezione", "Missioni"],
+                ? "Jump fast between Leaderboard, Shop, Home, Collection and Missions right from the bottom bar!"
+                : "Dalla barra in basso accedi subito a Classifica, Shop (a sinistra), Home, Collezione e Missioni (a destra)!",
+              chips: en ? ["Rank", "Shop", "Home", "Collection", "Missions"] : ["Classifica", "Shop", "Home", "Collezione", "Missioni"],
               preferSide: "above",
               anchorBottom: false,
               compact: true,
@@ -29938,14 +30628,14 @@
               icon: "users", anim: "anim-zap",
               title: en ? "Open Account & Social!" : "Apri Account e Social!",
               desc: en
-                ? "Tap your account icon in the top-left to open the side panel with Settings (left), Profile (right) and Social friends!"
-                : "Tocca l'icona Account in alto a sinistra per aprire il pannello con Impostazioni (sinistra), Profilo (destra) e tutta la sezione Social!",
+                ? "Tap your account icon in the top-right to open your side panel! Tap your profile card inside for cosmetics, or jump into Social."
+                : "Tocca l'icona Account in alto a destra per aprire il pannello laterale! Tocca il box profilo per personalizzarlo o entra nella sezione Social.",
               preferSide: "below",
               anchorBottom: true,
               compact: true,
               allowTargetTap: true,
               mustTapTarget: true,
-              tapHintLabel: en ? "Tap your account top-left" : "Tocca l'account in alto a sinistra",
+              tapHintLabel: en ? "Tap your account top-right" : "Tocca l'account in alto a destra",
               target: "#homeAccountBtn",
               pad: 8, radius: 24,
               secondaryText: null,
@@ -29999,14 +30689,14 @@
               icon: "trophy", anim: "anim-zap",
               title: en ? "Open the Leaderboard!" : "Apri la Classifica!",
               desc: en
-                ? "Tap «Leaderboard» right on the Home side rail to check your live global rank and see who leads the world!"
-                : "Tocca «Classifica» a destra in Home per vedere la tua posizione globale e scoprire chi guida il podio!",
-              preferSide: "auto",
-              anchorBottom: true,
+                ? "Tap «Rank» on the bottom-left dock next to Shop to check your live global rank and see who leads the world!"
+                : "Tocca «Classifica» nella barra in basso a sinistra vicino allo Shop per vedere la tua posizione globale e il podio!",
+              preferSide: "above",
+              anchorBottom: false,
               compact: true,
               allowTargetTap: true,
               mustTapTarget: true,
-              tapHintLabel: en ? "Tap «Leaderboard»" : "Tocca «Classifica»",
+              tapHintLabel: en ? "Tap «Rank» below" : "Tocca «Classifica» nella barra",
               target: "#dockLeaderboardBtn",
               pad: 6, radius: 20,
               gold: true,
@@ -30101,11 +30791,11 @@
               ...baseTour,
               pill: stepBadge(en ? "Account & Social" : "Account & Social"),
               icon: "cloud", anim: "anim-float",
-              title: en ? "Account, Settings & Social" : "Account, Impostazioni & Social",
+              title: en ? "Account & Social" : "Account & Social",
               desc: en
-                ? "Tap here anytime to open your side panel with Settings on the left, Profile & Cosmetics on the right, and all your friends, duels and trades!"
-                : "Tocca qui per aprire il pannello laterale con Impostazioni a sinistra, Profilo e Cosmetici a destra, e tutti i tuoi amici, duelli e scambi!",
-              chips: en ? ["Settings", "Profile", "Social"] : ["Impostazioni", "Profilo", "Social"],
+                ? "Tap here top-right anytime to open your side panel! Tap your profile card inside for cosmetics, and manage friends, duels and trades."
+                : "Tocca qui in alto a destra per aprire il pannello laterale! Tocca il tuo box profilo per i cosmetici e gestisci amici, duelli e scambi.",
+              chips: en ? ["Profile", "Friends", "Duels"] : ["Profilo", "Amici", "Duelli"],
               preferSide: "below",
               anchorBottom: true,
               compact: true,
@@ -30736,6 +31426,8 @@
           equippedFrame: null,
           equippedBanner: null,
           equippedBadge: null,
+          equippedLobbyBg: null,
+          equippedFavStyle: null,
           updatedAtMs: 0
         };
       }
@@ -30766,6 +31458,8 @@
         d.equippedFrame = (typeof raw.equippedFrame === "string" && validIds.has(raw.equippedFrame)) ? raw.equippedFrame : null;
         d.equippedBanner = (typeof raw.equippedBanner === "string" && validIds.has(raw.equippedBanner)) ? raw.equippedBanner : null;
         d.equippedBadge = (typeof raw.equippedBadge === "string" && validIds.has(raw.equippedBadge)) ? raw.equippedBadge : null;
+        d.equippedLobbyBg = (typeof raw.equippedLobbyBg === "string" && validIds.has(raw.equippedLobbyBg)) ? raw.equippedLobbyBg : null;
+        d.equippedFavStyle = (typeof raw.equippedFavStyle === "string" && validIds.has(raw.equippedFavStyle)) ? raw.equippedFavStyle : null;
         d.updatedAtMs = Math.max(0, Math.floor(Number(raw.updatedAtMs) || 0));
         return d;
       }
@@ -31213,21 +31907,28 @@
         if (recEl) recEl.textContent = `${rankedState.perfectManches} 3/3 · ${rankedState.matches} m`;
       }
 
-      // ===== COSMETICI RANKED COLLEZIONABILI (CORNICI · SFONDI · BADGE) =====
+      // ===== COSMETICI RANKED COLLEZIONABILI (5 TIPI: CORNICI · SFONDI · BADGE · LOBBY · CARTA) =====
       // Sblocchi permanenti basati su peakTotalPr (non si perdono se si retrocede):
       // - Cornice Avatar (frame): Rango I di ogni lega (Immortale = 3300 PR)
-      // - Sfondo Profilo (banner): Rango II di ogni lega (Immortale = 3300 PR)
-      // - Badge sotto il nome (badge): Rango III di ogni lega (Immortale = 3300 PR)
+      // - Sfondo Profilo (banner) + Sfondo Lobby (lobbyBg): Rango II di ogni lega (Immortale = 3300 PR)
+      // - Badge sotto il nome (badge) + Stile Carta Preferito (favStyle): Rango III di ogni lega (Immortale = 3300 PR)
       let activeCosmeticsTab = "frame";
-      const RK_COS_FIELD = { frame: "equippedFrame", banner: "equippedBanner", badge: "equippedBadge" };
+      const RK_COS_FIELD = {
+        frame: "equippedFrame",
+        banner: "equippedBanner",
+        badge: "equippedBadge",
+        lobbyBg: "equippedLobbyBg",
+        favStyle: "equippedFavStyle"
+      };
+      const RK_COS_KINDS = ["frame", "banner", "badge", "lobbyBg", "favStyle"];
 
       function getCosmeticReqPr(leagueIdx, kind) {
         const lg = RANKED_LEAGUES[leagueIdx];
         if (!lg) return 999999;
         const base = LEAGUE_STARTS[leagueIdx];
-        if (lg.tiers === 1) return base; // Immortale: tutti e 3 assieme a 3300 PR
-        if (kind === "banner") return base + PR_PER_TIER;
-        if (kind === "badge") return base + PR_PER_TIER * 2;
+        if (lg.tiers === 1) return base; // Immortale: tutti e 5 assieme a 3300 PR
+        if (kind === "banner" || kind === "lobbyBg") return base + PR_PER_TIER;
+        if (kind === "badge" || kind === "favStyle") return base + PR_PER_TIER * 2;
         return base;
       }
 
@@ -31236,7 +31937,7 @@
         if (!lg) return "";
         const nm = isEn() ? lg.nameEn : lg.name;
         if (lg.tiers === 1) return nm;
-        const tierNum = kind === "banner" ? "II" : (kind === "badge" ? "III" : "I");
+        const tierNum = (kind === "banner" || kind === "lobbyBg") ? "II" : ((kind === "badge" || kind === "favStyle") ? "III" : "I");
         return `${nm} ${tierNum}`;
       }
 
@@ -31248,8 +31949,8 @@
       function getCosmeticReqTier(leagueIdx, kind) {
         const lg = RANKED_LEAGUES[leagueIdx];
         if (!lg || lg.tiers === 1) return 1;
-        if (kind === "banner") return 2;
-        if (kind === "badge") return 3;
+        if (kind === "banner" || kind === "lobbyBg") return 2;
+        if (kind === "badge" || kind === "favStyle") return 3;
         return 1;
       }
 
@@ -31351,10 +32052,197 @@
         return `<span class="rk-name-badge${szCls}" style="--rk-badge-bg:${lg.glowB};--rk-badge-border:${lg.border};--rk-badge-text:${textCol};--rk-badge-glow:${lg.glow};"><span class="rk-name-badge-dot" style="background:${lg.c1};"></span><span>${label}</span></span>`;
       }
 
+      function getLobbyBgVars(lg) {
+        if (!lg) return null;
+        const palMap = {
+          bronzo: { sky: "#130b06", mid: "#1c0e06", floor: "#0c0603", top: "rgba(205,127,50,0.4)", bot: "rgba(180,83,9,0.44)" },
+          argento: { sky: "#0b0f16", mid: "#141a24", floor: "#07090f", top: "rgba(226,232,240,0.34)", bot: "rgba(148,163,184,0.38)" },
+          oro: { sky: "#140f04", mid: "#1d1404", floor: "#0b0802", top: "rgba(250,204,21,0.38)", bot: "rgba(202,138,4,0.44)" },
+          platino: { sky: "#041218", mid: "#06202a", floor: "#030b0f", top: "rgba(103,232,249,0.36)", bot: "rgba(14,116,144,0.46)" },
+          diamante: { sky: "#050b1d", mid: "#0a1738", floor: "#040814", top: "rgba(96,165,250,0.42)", bot: "rgba(37,99,235,0.48)" },
+          elite: { sky: "#0d0b16", mid: "#181328", floor: "#07060c", top: "rgba(167,158,204,0.38)", bot: "rgba(88,81,112,0.48)" },
+          campione: { sky: "#170903", mid: "#240d04", floor: "#0e0502", top: "rgba(255,107,0,0.42)", bot: "rgba(234,88,12,0.48)" },
+          leggenda: { sky: "#12061e", mid: "#1e0936", floor: "#090312", top: "rgba(184,41,255,0.44)", bot: "rgba(126,34,206,0.48)" },
+          eterno: { sky: "#160406", mid: "#26060a", floor: "#0b0204", top: "rgba(185,28,28,0.44)", bot: "rgba(127,29,29,0.5)" },
+          imbattibile: { sky: "#041207", mid: "#07200c", floor: "#020b04", top: "rgba(57,255,20,0.32)", bot: "rgba(22,163,74,0.42)" },
+          pro: { sky: "#0b070a", mid: "#17070b", floor: "#060406", top: "rgba(255,23,68,0.42)", bot: "rgba(185,28,28,0.42)" },
+          immortale: { sky: "#080614", mid: "#120a24", floor: "#05040d", top: "rgba(42,184,255,0.42)", bot: "rgba(255,42,109,0.46)" }
+        };
+        const p = palMap[lg.id] || { sky: "#080810", mid: "#0f0f18", floor: "#06060b", top: lg.glowB || lg.glow, bot: lg.glow };
+        return {
+          ...p,
+          orb1: lg.glow || "transparent",
+          orb2: lg.glowB || lg.glow || "transparent",
+          core: lg.glow || "transparent",
+          line: lg.border || "rgba(255,255,255,0.14)",
+          c1: lg.c1 || "#ffffff",
+          c3: lg.c3 || "#ffffff"
+        };
+      }
+
+      function buildMiniLobbyPreviewHtml(lg, size = "tile") {
+        const isImm = Boolean(lg.immortal);
+        const isPro = Boolean(lg.isPro);
+        const v = getLobbyBgVars(lg);
+        const isUnl = size === "unlock";
+        const szStyle = isUnl ? "width:136px;height:178px;border-radius:18px;padding:12px;" : "width:54px;height:44px;";
+        let bgStyle = `background:radial-gradient(ellipse 96% 62% at 50% 102%, ${v.bot} 0%, ${v.mid} 55%, ${v.sky} 100%);`;
+        if (isImm) {
+          bgStyle = "background:conic-gradient(from 190deg at 50% 46%, rgba(255,42,109,0.62), rgba(255,222,42,0.42), rgba(42,255,198,0.48), rgba(42,184,255,0.6), rgba(209,42,255,0.6), rgba(255,42,109,0.62));";
+        } else if (isPro) {
+          bgStyle = "background:linear-gradient(132deg,#09090f 0%,#1f060c 46%,#ff1744 52%,#140609 62%,#07070c 100%);";
+        } else if (lg.id === "imbattibile") {
+          bgStyle = `background:linear-gradient(rgba(57,255,20,0.22) 1px,transparent 1px) 0 0/8px 8px,linear-gradient(90deg,rgba(57,255,20,0.22) 1px,transparent 1px) 0 0/8px 8px,radial-gradient(ellipse 96% 64% at 50% 100%, ${v.bot}, ${v.sky});`;
+        } else if (lg.id === "oro" || lg.id === "leggenda") {
+          bgStyle = `background:conic-gradient(from 0deg at 50% 46%, ${lg.glow} 0deg 20deg, transparent 20deg 60deg, ${lg.glow} 60deg 80deg, transparent 80deg 120deg, ${lg.glow} 120deg 140deg, transparent 140deg 180deg, ${lg.glow} 180deg 200deg, transparent 200deg 240deg, ${lg.glow} 240deg 260deg, transparent 260deg 300deg, ${lg.glow} 300deg 320deg, transparent 320deg 360deg),linear-gradient(180deg,${v.sky},${v.mid},${v.floor});`;
+        }
+        const crestSz = isUnl ? 96 : 30;
+        const crestWrapStyle = `width:${crestSz}px;height:${crestSz}px;filter:drop-shadow(0 0 ${isUnl ? "14px" : "5px"} ${lg.c1});`;
+        const crestHtml = `<div class="rk-mini-lobby-crest" style="${crestWrapStyle}">${buildCrestSvg(lg, crestSz, 3)}</div>`;
+        const innerCard = isUnl
+          ? `<div class="relative z-10 flex items-center justify-between w-full opacity-80"><span class="w-4 h-4 rounded-full bg-white/25"></span><span class="w-12 h-2 rounded-full bg-white/75"></span><span class="w-4 h-4 rounded-full bg-white/25"></span></div><div class="relative z-10 w-10 h-14 rounded-lg border border-white/45 bg-white/10 backdrop-blur-[2px] shadow-lg my-auto"></div><div class="relative z-10 w-20 h-3.5 rounded-full bg-white/85"></div>`
+          : `<div class="relative z-10 w-3 h-4 rounded-[3px] border border-white/40 bg-white/10 my-auto"></div><div class="relative z-10 w-7 h-1 rounded-full bg-white/75"></div>`;
+        return `<div class="rk-mini-lobby-preview" style="${szStyle}border-color:${isImm ? "rgba(255,255,255,0.72)" : lg.border};box-shadow:0 0 ${isUnl ? "26px" : "8px"} ${lg.glow};"><div class="rk-mini-lobby-bg" style="${bgStyle}"></div>${crestHtml}${innerCard}</div>`;
+      }
+
+      function buildMiniFavPreviewHtml(lg, size = "tile") {
+        const isImm = Boolean(lg.immortal);
+        const isPro = Boolean(lg.isPro);
+        const isUnl = size === "unlock";
+        const hasFav = typeof favoriteColorInt !== "undefined" && Number.isInteger(favoriteColorInt) && favoriteColorInt >= 0 && favoriteColorInt < 16777216;
+        const r = hasFav ? ((favoriteColorInt >> 16) & 255) : 99;
+        const g = hasFav ? ((favoriteColorInt >> 8) & 255) : 102;
+        const b = hasFav ? (favoriteColorInt & 255) : 241;
+        const hex = hasFav
+          ? `#${r.toString(16).padStart(2, "0")}${g.toString(16).padStart(2, "0")}${b.toString(16).padStart(2, "0")}`.toUpperCase()
+          : "#RGB";
+        const faceBg = isImm
+          ? "linear-gradient(125deg,#ff2a6d,#ffde2a,#5aff2a,#2affc6,#2ab8ff,#6c5aff,#d12aff)"
+          : (isPro
+            ? "linear-gradient(135deg,#0b0b10,#ff1744,#181820)"
+            : `linear-gradient(135deg,${lg.c3 || lg.c1},${lg.c1},${lg.c2})`);
+        const innerBg = hasFav
+          ? `linear-gradient(155deg, rgb(${r},${g},${b}) 0%, rgb(${Math.max(0, r - 30)},${Math.max(0, g - 30)},${Math.max(0, b - 30)}) 100%)`
+          : "conic-gradient(from 0deg at 50% 48%, #ff1744, #ff9100, #ffd600, #00e676, #00e5ff, #2979ff, #d500f9, #ff1744)";
+        const szStyle = isUnl
+          ? "width:122px;height:152px;border-radius:18px;padding:4px;"
+          : "width:36px;height:44px;";
+        const innerStyle = isUnl ? "border-radius:14px;" : "";
+        const crestSz = isUnl ? 48 : 20;
+        const crestTop = isUnl ? "-20px" : "-9px";
+        const wrapPad = isUnl ? "padding-top:16px;" : "padding-top:7px;";
+        const wmSz = isUnl ? 92 : 28;
+        const txt = isUnl
+          ? `<span class="relative z-10 font-mono-code text-sm font-black text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]">${hex}</span><span class="relative z-10 font-mono-code text-[8px] font-bold text-white/85 mt-0.5 uppercase tracking-wider">${escapeHtml(isEn() ? lg.nameEn : lg.name)}</span>`
+          : `<span class="relative z-10 text-[9px] text-white drop-shadow">★</span>`;
+        const crestEl = `<span class="rk-mini-fav-crest" style="top:${crestTop};width:${crestSz}px;height:${crestSz}px;filter:drop-shadow(0 5px 8px rgba(0,0,0,0.85)) drop-shadow(0 0 10px ${lg.glow});">${buildCrestSvg(lg, crestSz, 3)}</span>`;
+        const wmEl = `<div style="position:absolute;left:50%;top:50%;width:${wmSz}px;height:${wmSz}px;transform:translate(-50%,-50%);opacity:0.26;pointer-events:none;">${buildCrestSvg(lg, wmSz, 3)}</div>`;
+        return `<div class="rk-mini-fav-wrap" style="${wrapPad}">${crestEl}<div class="rk-mini-fav-preview" style="${szStyle}background:${faceBg};box-shadow:0 0 ${isUnl ? "26px" : "10px"} ${lg.glow};"><div class="rk-mini-fav-preview-inner" style="${innerStyle}background:${innerBg};">${wmEl}<div style="position:absolute;inset:0;background:linear-gradient(125deg,rgba(255,255,255,0.28) 0%,transparent 48%,rgba(255,255,255,0.18) 100%);pointer-events:none;"></div>${txt}</div></div></div>`;
+      }
+
+      function applyLobbyBgCosmetic() {
+        const layer = document.getElementById("homeLobbyBgLayer");
+        const crestWrap = document.getElementById("homeLobbyBgCrest");
+        if (!layer) return;
+        const entry = getUnlockedLeagueForCosmetic(rankedState, "lobbyBg", true);
+        if (!entry) {
+          layer.classList.remove("is-active");
+          layer.removeAttribute("data-rk-lobby-bg");
+          if (crestWrap) crestWrap.innerHTML = "";
+          document.body.classList.remove("has-rk-lobby-bg");
+          return;
+        }
+        const lg = entry.league;
+        const v = getLobbyBgVars(lg);
+        layer.setAttribute("data-rk-lobby-bg", lg.id);
+        layer.style.setProperty("--rk-lbg-sky", v.sky);
+        layer.style.setProperty("--rk-lbg-mid", v.mid);
+        layer.style.setProperty("--rk-lbg-floor", v.floor);
+        layer.style.setProperty("--rk-lbg-top", v.top);
+        layer.style.setProperty("--rk-lbg-bot", v.bot);
+        layer.style.setProperty("--rk-lbg-orb1", v.orb1);
+        layer.style.setProperty("--rk-lbg-orb2", v.orb2);
+        layer.style.setProperty("--rk-lbg-core", v.core);
+        layer.style.setProperty("--rk-lbg-line", v.line);
+        layer.style.setProperty("--rk-lbg-c1", v.c1);
+        layer.style.setProperty("--rk-lbg-c3", v.c3);
+        if (crestWrap) {
+          crestWrap.innerHTML = buildCrestSvg(lg, 360, 3);
+        }
+        layer.classList.add("is-active");
+        document.body.classList.add("has-rk-lobby-bg");
+      }
+
+      function applyFavoriteCardCosmetic() {
+        const stage = document.getElementById("homeFavCardStage");
+        const mini = document.getElementById("favMiniCardBtn");
+        const halo = document.getElementById("homeFavCardHalo");
+        const crestFront = document.getElementById("homeFavCardCrest3d");
+        const crestBack = document.getElementById("homeFavCardBackCrest3d");
+        const bottomOrn = document.getElementById("homeFavCardBottomOrnament");
+        const wmEl = document.getElementById("homeFavCardWatermark");
+        const miniCrest = document.getElementById("favMiniCardCrest");
+        const entry = getUnlockedLeagueForCosmetic(rankedState, "favStyle", true);
+        const targets = [stage, mini].filter(Boolean);
+        if (!entry) {
+          targets.forEach((el) => {
+            el.removeAttribute("data-rk-fav-style");
+            el.style.removeProperty("--rk-fav-face-bg");
+            el.style.removeProperty("--rk-fav-glow");
+            el.style.removeProperty("--rk-fav-c1");
+            el.style.removeProperty("--rk-fav-inner-rim");
+            el.style.removeProperty("--rk-fav-tint");
+            el.style.removeProperty("--rk-fav-tint2");
+          });
+          if (crestFront) { crestFront.classList.add("hidden"); crestFront.innerHTML = ""; }
+          if (crestBack) { crestBack.classList.add("hidden"); crestBack.innerHTML = ""; }
+          if (bottomOrn) bottomOrn.classList.add("hidden");
+          if (wmEl) wmEl.innerHTML = "";
+          if (miniCrest) { miniCrest.classList.add("hidden"); miniCrest.innerHTML = ""; miniCrest.style.removeProperty("--rk-fav-glow"); }
+          return;
+        }
+        const lg = entry.league;
+        const faceBg = lg.immortal
+          ? "linear-gradient(125deg,#ff2a6d,#ffde2a,#5aff2a,#2affc6,#2ab8ff,#6c5aff,#d12aff,#ff2a6d)"
+          : (lg.isPro
+            ? "linear-gradient(135deg,#0d0d14 0%,#ff1744 50%,#0d0d14 100%)"
+            : `linear-gradient(135deg,${lg.c3 || lg.c1} 0%,${lg.c1} 50%,${lg.c2} 100%)`);
+        targets.forEach((el) => {
+          el.setAttribute("data-rk-fav-style", lg.id);
+          el.style.setProperty("--rk-fav-face-bg", faceBg);
+          el.style.setProperty("--rk-fav-glow", lg.glow);
+          el.style.setProperty("--rk-fav-c1", lg.c1);
+          el.style.setProperty("--rk-fav-inner-rim", lg.border);
+          el.style.setProperty("--rk-fav-tint", lg.glow);
+          el.style.setProperty("--rk-fav-tint2", lg.glowB || lg.glow);
+        });
+        if (crestFront) {
+          crestFront.innerHTML = buildCrestSvg(lg, 68, 3);
+          crestFront.classList.remove("hidden");
+        }
+        if (crestBack) {
+          crestBack.innerHTML = buildCrestSvg(lg, 110, 3);
+          crestBack.classList.remove("hidden");
+        }
+        if (bottomOrn) bottomOrn.classList.remove("hidden");
+        if (wmEl) wmEl.innerHTML = buildCrestSvg(lg, 150, 3);
+        if (miniCrest) {
+          miniCrest.innerHTML = buildCrestSvg(lg, 36, 3);
+          miniCrest.style.setProperty("--rk-fav-glow", lg.glow);
+          miniCrest.classList.remove("hidden");
+        }
+        if (halo && !(typeof favoriteColorInt !== "undefined" && Number.isInteger(favoriteColorInt) && favoriteColorInt >= 0 && favoriteColorInt < 16777216)) {
+          halo.style.background = `radial-gradient(circle, ${lg.glow} 0%, transparent 72%)`;
+          halo.style.opacity = "0.78";
+        }
+      }
+
       function getCosmeticMetaForRankedObj(rkObj, requireClaim = false) {
         const fr = getUnlockedLeagueForCosmetic(rkObj, "frame", requireClaim);
         const bn = getUnlockedLeagueForCosmetic(rkObj, "banner", requireClaim);
         const bd = getUnlockedLeagueForCosmetic(rkObj, "badge", requireClaim);
+        const lb = getUnlockedLeagueForCosmetic(rkObj, "lobbyBg", requireClaim);
+        const fs = getUnlockedLeagueForCosmetic(rkObj, "favStyle", requireClaim);
         return {
           frame: fr ? { league: fr.league, ...getAvatarFrameMeta(fr.league) } : null,
           banner: bn ? {
@@ -31369,7 +32257,9 @@
             league: bd.league,
             html: getLeagueBadgeHtml(bd.league, false),
             htmlSm: getLeagueBadgeHtml(bd.league, true)
-          } : null
+          } : null,
+          lobbyBg: lb ? { league: lb.league } : null,
+          favStyle: fs ? { league: fs.league } : null
         };
       }
 
@@ -31499,6 +32389,8 @@
           badge: "accountRankedBadgeSlot"
         }, rankedState, true);
         applyGlobalSelfAvatarCosmetics();
+        applyLobbyBgCosmetic();
+        applyFavoriteCardCosmetic();
       }
 
       function applyPublicCosmeticsToHero(entry) {
@@ -31520,20 +32412,22 @@
         const peakPr = getPeakPrForObj(rankedState);
         const setT = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
         setT("rkCosmeticsTitle", en ? "Ranked Customization" : "Personalizzazione Ranked");
-        setT("rkCosmeticsSub", en ? "Permanent unlocks · visible to all players" : "Sblocchi permanenti · visibili a tutti i giocatori");
+        setT("rkCosmeticsSub", en ? "5 types · permanent Ranked unlocks" : "5 tipi · sblocchi permanenti dalle Ranked");
 
         let unlockedTotal = 0;
-        ["frame", "banner", "badge"].forEach((k) => {
+        RK_COS_KINDS.forEach((k) => {
           RANKED_LEAGUES.forEach((_, idx) => {
             if (isCosmeticClaimed(rankedState, idx, k)) unlockedTotal++;
           });
         });
-        setT("rkCosmeticsCountPill", `${unlockedTotal} / ${RANKED_LEAGUES.length * 3}`);
+        setT("rkCosmeticsCountPill", `${unlockedTotal} / ${RANKED_LEAGUES.length * RK_COS_KINDS.length}`);
 
         const tabLabels = {
           frame: en ? "Frames" : "Cornici",
           banner: en ? "Banners" : "Sfondi",
-          badge: en ? "Badges" : "Badge"
+          badge: en ? "Badges" : "Badge",
+          lobbyBg: "Lobby",
+          favStyle: en ? "Card" : "Carta"
         };
         card.querySelectorAll("[data-rk-cos-tab]").forEach((btn) => {
           const t = btn.dataset.rkCosTab;
@@ -31542,19 +32436,41 @@
         });
 
         const hints = {
-          frame: en ? "Claim frames directly from Rank I bundles in the Ranks tab" : "Riscatta le cornici dai bundle Rango I nella scheda Ranghi",
-          banner: en ? "Claim banners directly from Rank II bundles in the Ranks tab" : "Riscatta gli sfondi dai bundle Rango II nella scheda Ranghi",
-          badge: en ? "Claim badges directly from Rank III bundles in the Ranks tab" : "Riscatta i badge dai bundle Rango III nella scheda Ranghi"
+          frame: en ? "Claim frames from Rank I bundles in the Ranks tab" : "Riscatta le cornici dai bundle Rango I nella scheda Ranghi",
+          banner: en ? "Claim banners from Rank II bundles in the Ranks tab" : "Riscatta gli sfondi dai bundle Rango II nella scheda Ranghi",
+          badge: en ? "Claim badges from Rank III bundles in the Ranks tab" : "Riscatta i badge dai bundle Rango III nella scheda Ranghi",
+          lobbyBg: en ? "Claim lobby backgrounds from Rank II bundles" : "Riscatta gli sfondi lobby dai bundle Rango II",
+          favStyle: en ? "Claim favorite-color 3D card styles from Rank III bundles" : "Riscatta gli stili della carta preferita dai bundle Rango III"
         };
         setT("rkCosmeticsHint", hints[activeCosmeticsTab] || hints.frame);
 
         const field = RK_COS_FIELD[activeCosmeticsTab];
         const currentEquipped = rankedState[field] || null;
 
+        // Mostra il pulsante ✨ per rivedere l'animazione di sblocco di un cosmetico già sbloccato nella scheda attiva
+        const replayBtn = document.getElementById("rkCosmeticsReplayBtn");
+        const replayLeague = (currentEquipped && RANKED_LEAGUES.find((l, i) => l.id === currentEquipped && isCosmeticClaimed(rankedState, i, activeCosmeticsTab)))
+          || RANKED_LEAGUES.find((l, i) => isCosmeticClaimed(rankedState, i, activeCosmeticsTab))
+          || null;
+        if (replayBtn) {
+          replayBtn.classList.toggle("hidden", !replayLeague);
+          replayBtn.title = en ? "Replay unlock animation" : "Rivedi animazione sblocco";
+          replayBtn.setAttribute("aria-label", replayBtn.title);
+          replayBtn.onclick = replayLeague
+            ? () => {
+                if (typeof _gameBridge.playSfx === "function") _gameBridge.playSfx("reward");
+                openCosmeticUnlockSequence([{ lg: replayLeague, kind: activeCosmeticsTab }]);
+              }
+            : null;
+        }
+
+        const noneBoxCls = activeCosmeticsTab === "frame"
+          ? "w-12 h-12 rounded-full mt-1"
+          : (activeCosmeticsTab === "favStyle" ? "w-9 h-11 rounded-lg" : "w-12 h-9 rounded-lg");
         const noneTile = `
           <button type="button" data-rk-cos-pick="" class="rk-cosmetic-tile ${!currentEquipped ? "is-selected" : ""}">
             ${!currentEquipped ? `<span class="rk-cosmetic-tile-check">✓</span>` : ""}
-            <div class="${activeCosmeticsTab === "frame" ? "w-12 h-12 rounded-full mt-1" : "w-10 h-8 rounded-lg"} border border-dashed border-white/25 bg-black/40 flex items-center justify-center font-mono-code text-[11px] text-zinc-400">∅</div>
+            <div class="${noneBoxCls} border border-dashed border-white/25 bg-black/40 flex items-center justify-center font-mono-code text-[11px] text-zinc-400">∅</div>
             <div class="text-[9.5px] font-black text-zinc-200 leading-tight">${en ? "None" : "Nessuno"}</div>
             <div class="font-mono-code text-[8px] text-zinc-500 leading-none">${en ? "Default" : "Predef."}</div>
           </button>
@@ -31585,6 +32501,10 @@
             const bCss = getLeagueBannerCss(lg, "row");
             const immCls = lg.immortal ? " is-immortale-banner" : "";
             previewHtml = `<div class="relative w-full h-9 rounded-lg border overflow-hidden${immCls}" style="${lg.immortal ? "" : bCss}"><div class="rk-banner-watermark rk-banner-watermark--picker" aria-hidden="true">${buildCrestSvg(lg, 48, 3)}</div></div>`;
+          } else if (activeCosmeticsTab === "lobbyBg") {
+            previewHtml = `<div class="flex items-center justify-center py-0.5">${buildMiniLobbyPreviewHtml(lg, "tile")}</div>`;
+          } else if (activeCosmeticsTab === "favStyle") {
+            previewHtml = `<div class="flex items-center justify-center py-0.5">${buildMiniFavPreviewHtml(lg, "tile")}</div>`;
           } else {
             previewHtml = `<div class="h-8 flex items-center justify-center max-w-full overflow-hidden">${getLeagueBadgeHtml(lg, true)}</div>`;
           }
@@ -31632,6 +32552,8 @@
             saveRankedState();
             if (typeof _gameBridge.playSfx === "function") _gameBridge.playSfx("click");
             renderRankedCosmeticsPicker();
+            applyLobbyBgCosmetic();
+            applyFavoriteCardCosmetic();
             // Aggiorna la card hero profilo ripristinando il colore preferito se si deseleziona lo sfondo
             if (typeof applyFavoriteColorTheme === "function") {
               applyFavoriteColorTheme();
@@ -31691,9 +32613,9 @@
       }
 
       function getTierCosmeticShortLabel(lg, tier, en) {
-        if (lg.tiers === 1) return en ? "Frame+Banner+Badge" : "Cornice+Sfondo+Badge";
-        if (tier === 2) return en ? "Banner" : "Sfondo";
-        if (tier === 3) return en ? "Badge" : "Badge";
+        if (lg.tiers === 1) return en ? "All 5 Cosmetics!" : "Tutti i 5!";
+        if (tier === 2) return en ? "Banner + Lobby" : "Sfondo + Lobby";
+        if (tier === 3) return en ? "Badge + Card" : "Badge + Carta";
         return en ? "Frame" : "Cornice";
       }
 
@@ -31716,10 +32638,10 @@
       function getCosmeticKindsForTier(leagueIdx, tier) {
         const lg = RANKED_LEAGUES[leagueIdx];
         if (!lg) return [];
-        if (lg.tiers === 1) return ["frame", "banner", "badge"];
+        if (lg.tiers === 1) return ["frame", "banner", "badge", "lobbyBg", "favStyle"];
         if (tier === 1) return ["frame"];
-        if (tier === 2) return ["banner"];
-        if (tier === 3) return ["badge"];
+        if (tier === 2) return ["banner", "lobbyBg"];
+        if (tier === 3) return ["badge", "favStyle"];
         return [];
       }
 
@@ -31735,12 +32657,16 @@
         const typeLabels = {
           frame: en ? "Avatar Frame" : "Cornice Avatar",
           banner: en ? "Profile Banner" : "Sfondo Profilo",
-          badge: en ? "Name Badge" : "Badge Nome"
+          badge: en ? "Name Badge" : "Badge Nome",
+          lobbyBg: en ? "Lobby Background" : "Sfondo Lobby",
+          favStyle: en ? "Favorite Card Style" : "Stile Carta Preferita"
         };
         const subLabels = {
           frame: en ? "Visible around your avatar everywhere" : "Visibile attorno al tuo avatar ovunque",
           banner: en ? "Customizes your profile & ranking strip" : "Personalizza profilo e striscia classifica",
-          badge: en ? "Shown right below your player name" : "Visibile subito sotto il tuo nome"
+          badge: en ? "Shown right below your player name" : "Visibile subito sotto il tuo nome",
+          lobbyBg: en ? "Transforms your Home lobby backdrop" : "Trasforma lo sfondo della tua Lobby Home",
+          favStyle: en ? "Frames & shines your 3D favorite color card" : "Decora la tua carta 3D del colore preferito"
         };
 
         overlay.classList.toggle("is-immortale", isImm);
@@ -31755,6 +32681,7 @@
         const titleEl = document.getElementById("rkCosmeticUnlockTitle");
         const subEl = document.getElementById("rkCosmeticUnlockSub");
         const previewEl = document.getElementById("rkCosmeticUnlockPreview");
+        const shockwaveEl = document.getElementById("rkCosmeticUnlockShockwave");
         const sparksEl = document.getElementById("rkCosmeticUnlockSparks");
         const cardEl = document.getElementById("rkCosmeticUnlockCard");
         const equipBtn = document.getElementById("rkCosmeticUnlockEquipBtn");
@@ -31785,12 +32712,16 @@
             const bCss = getLeagueBannerCss(lg, "hero");
             const immCls = isImm ? " is-immortale-banner" : "";
             previewEl.innerHTML = `<div class="relative w-full max-w-[270px] h-[94px] rounded-2xl border overflow-hidden shadow-2xl flex items-center px-4 gap-3${immCls}" style="${isImm ? "" : bCss}"><div class="rk-banner-watermark" style="opacity:0.9;right:-34px;top:50%;transform:translateY(-50%);width:150px;height:150px;" aria-hidden="true">${buildCrestSvg(lg, 150, 3)}</div><div class="relative z-10 flex flex-col gap-1"><span class="text-sm font-black text-white drop-shadow">${lgName}</span><span class="font-mono-code text-[9.5px] font-bold text-white/75 uppercase tracking-wider">${en ? "Profile Banner" : "Sfondo Profilo"}</span></div></div>`;
+          } else if (kind === "lobbyBg") {
+            previewEl.innerHTML = buildMiniLobbyPreviewHtml(lg, "unlock");
+          } else if (kind === "favStyle") {
+            previewEl.innerHTML = buildMiniFavPreviewHtml(lg, "unlock");
           } else {
             previewEl.innerHTML = `<div class="transform scale-[1.65] flex items-center justify-center py-4">${getLeagueBadgeHtml(lg, false)}</div>`;
           }
         }
 
-        // Riavvia animazione card & particelle
+        // Riavvia animazione card, shockwave e particelle
         if (cardEl) {
           cardEl.classList.toggle("is-immortale-card", isImm);
           cardEl.classList.remove("is-pop");
@@ -31802,18 +32733,24 @@
           void previewEl.offsetWidth;
           previewEl.classList.add("rk-unlock-item-float");
         }
+        if (shockwaveEl) {
+          shockwaveEl.classList.remove("is-burst");
+          void shockwaveEl.offsetWidth;
+          shockwaveEl.classList.add("is-burst");
+        }
         if (sparksEl) {
           const sparkColors = isImm
             ? ["#ff2a6d", "#ffde2a", "#5aff2a", "#2affc6", "#2ab8ff", "#d12aff"]
             : [lg.c1 || "#fff", lg.c3 || "#fff", lg.c1 || "#fff"];
-          sparksEl.innerHTML = Array.from({ length: 14 }, (_, i) => {
-            const ang = (i / 14) * Math.PI * 2 + (i % 2) * 0.14;
-            const dist = 78 + (i % 3) * 26;
+          sparksEl.innerHTML = Array.from({ length: 20 }, (_, i) => {
+            const ang = (i / 20) * Math.PI * 2 + (i % 2) * 0.16;
+            const dist = 76 + (i % 4) * 24;
             const sx = Math.round(Math.cos(ang) * dist);
             const sy = Math.round(Math.sin(ang) * dist);
             const col = sparkColors[i % sparkColors.length];
-            const delay = (i * 0.025).toFixed(3);
-            return `<span class="rk-unlock-spark" style="--sx:${sx}px;--sy:${sy}px;background:${col};box-shadow:0 0 10px ${col};animation-delay:${delay}s;"></span>`;
+            const sz = i % 3 === 0 ? 9 : 6;
+            const delay = (i * 0.02).toFixed(3);
+            return `<span class="rk-unlock-spark" style="width:${sz}px;height:${sz}px;--sx:${sx}px;--sy:${sy}px;background:${col};box-shadow:0 0 12px ${col};animation-delay:${delay}s;"></span>`;
           }).join("");
         }
 
@@ -31874,6 +32811,8 @@
               rankedState[field] = cur.lg.id;
               rankedState.updatedAtMs = Date.now();
               if (typeof _gameBridge.playSfx === "function") _gameBridge.playSfx("click");
+              applyLobbyBgCosmetic();
+              applyFavoriteCardCosmetic();
               if (typeof applyFavoriteColorTheme === "function") applyFavoriteColorTheme();
               else applyAccountCosmeticsToProfileHero();
               renderRankedCosmeticsPicker();
@@ -32958,6 +33897,8 @@
       _gameBridge.renderRankedAccountBadge = renderRankedAccountBadge;
       _gameBridge.renderRankedCosmeticsPicker = renderRankedCosmeticsPicker;
       _gameBridge.applyAccountCosmeticsToProfileHero = applyAccountCosmeticsToProfileHero;
+      _gameBridge.applyLobbyBgCosmetic = applyLobbyBgCosmetic;
+      _gameBridge.applyFavoriteCardCosmetic = applyFavoriteCardCosmetic;
       _gameBridge.applyPublicCosmeticsToHero = applyPublicCosmeticsToHero;
       _gameBridge.getCosmeticMetaForRankedObj = getCosmeticMetaForRankedObj;
       _gameBridge.getLeagueBadgeHtml = getLeagueBadgeHtml;
@@ -32974,6 +33915,8 @@
       _gameBridge.resetRankedState = () => {
         rankedState = createDefaultRankedState();
         refreshRankedUI();
+        applyLobbyBgCosmetic();
+        applyFavoriteCardCosmetic();
         if (typeof applyFavoriteColorTheme === "function") applyFavoriteColorTheme();
       };
       // Modalità 100% SERVER-AUTHORITATIVE: sostituisce rankedState integralmente col valore di Firestore
@@ -32983,6 +33926,8 @@
         rankedState = c;
         if (changed) {
           refreshRankedUI();
+          applyLobbyBgCosmetic();
+          applyFavoriteCardCosmetic();
           if (typeof applyFavoriteColorTheme === "function") applyFavoriteColorTheme();
         }
         return { changed, hasLocalNewer: false };
