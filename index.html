@@ -2479,6 +2479,14 @@
       background: none;
       box-shadow: inset 0 0 0 1.5px var(--rk-fav-inner-rim, rgba(255,255,255,0.28));
     }
+    [data-rk-fav-style="pro"] .fav-card-face {
+      background: linear-gradient(135deg, #ff1744 0%, #09090d 48%, #ff1744 100%);
+      background-size: 200% 200%;
+      box-shadow:
+        0 20px 40px -12px rgba(0, 0, 0, 0.94),
+        0 0 26px -2px rgba(255, 23, 68, 0.56),
+        inset 0 1px 0 rgba(255, 77, 109, 0.85);
+    }
     [data-rk-fav-style="immortale"] .fav-card-face {
       background: linear-gradient(125deg, #ff2a6d, #ffde2a, #5aff2a, #2affc6, #2ab8ff, #6c5aff, #d12aff, #ff2a6d);
       background-size: 260% 260%;
@@ -2842,12 +2850,28 @@
       border-right-color: rgba(154, 52, 18, 0.14);
     }
     .home-play-streak-flame {
-      font-size: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 21px;
+      height: 23px;
       line-height: 1;
-      transition: filter 0.3s ease, opacity 0.3s ease, transform 0.3s var(--ease-spring);
+      transition: opacity 0.3s ease, transform 0.3s var(--ease-spring);
     }
     .home-play-streak-flame.is-hot {
       animation: streakFlamePulse 1.9s ease-in-out infinite;
+    }
+    .themed-streak-flame-svg {
+      display: block;
+      flex-shrink: 0;
+      overflow: visible;
+    }
+    #gameHudStreakFlame,
+    #headerStreakFlame {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
     }
     .home-play-streak-val {
       font-family: "JetBrains Mono", ui-monospace, monospace;
@@ -9582,18 +9606,28 @@
       .home-mode-pill.gamut-selector-track {
         background: rgba(18, 18, 26, 0.92);
       }
-      .home-fav-halo {
-        filter: none !important;
-        inset: -14px;
-        background: radial-gradient(circle at 50% 50%, var(--rk-fav-glow, rgba(168, 85, 247, 0.34)) 0%, transparent 68%);
-        animation: none !important;
+      .home-fav-halo,
+      .home-play-rgb-aura,
+      body.has-rk-theme .home-play-rgb-aura,
+      body.has-rk-theme .home-play-rgb-aura:not(.is-daily-mode):not(.is-online-mode):not(.is-ranked-mode) {
+        display: none !important;
       }
-      .home-play-rgb-aura {
-        filter: none !important;
-        inset: -6px -4px;
-        opacity: 0.42;
-        background: radial-gradient(ellipse 85% 90% at 50% 50%, var(--rkt-glow, rgba(168, 85, 247, 0.45)) 0%, transparent 72%);
-        animation: none !important;
+      [data-rk-fav-style] .fav-card-face {
+        box-shadow:
+          0 18px 34px -10px rgba(0, 0, 0, 0.9),
+          0 0 28px -3px var(--rk-fav-glow, rgba(255, 255, 255, 0.24)),
+          inset 0 1px 0 rgba(255, 255, 255, 0.78);
+      }
+      [data-rk-fav-style="pro"] .fav-card-face {
+        box-shadow:
+          0 18px 34px -10px rgba(0, 0, 0, 0.94),
+          0 0 28px -2px rgba(255, 23, 68, 0.56),
+          inset 0 1px 0 rgba(255, 77, 109, 0.85);
+      }
+      .home-fav-stage:not([data-rk-fav-style]) .fav-card-face {
+        box-shadow:
+          0 18px 34px -10px rgba(0, 0, 0, 0.88),
+          0 0 24px -4px var(--rk-fav-color-glow, rgba(255, 255, 255, 0.18));
       }
       .home-cube-shadow {
         filter: none !important;
@@ -9730,12 +9764,11 @@
       color: var(--rkt-c3);
     }
 
-    /* Fuoco della Streak personalizzato nel colore della lega */
+    /* Fiamma della Streak personalizzata in SVG puro nel colore della lega (nessun hue-rotate) */
     body.has-rk-theme .home-play-streak-flame.is-hot,
-    body.has-rk-theme #gameHudStreakFlame:not(.grayscale),
-    body.has-rk-theme #headerStreakFlame:not(.grayscale) {
-      filter: var(--rkt-flame-filter, none) !important;
-      text-shadow: 0 0 10px var(--rkt-flame-glow, var(--rkt-glow));
+    body.has-rk-theme #gameHudStreakFlame:not(.opacity-55),
+    body.has-rk-theme #headerStreakFlame:not(.opacity-50) {
+      filter: drop-shadow(0 0 5px var(--rkt-flame-glow, var(--rkt-glow)));
     }
     body.has-rk-theme #headerStreakPill.text-amber-300,
     body.has-rk-theme #headerStreakPill:not(.text-zinc-500) {
@@ -9886,10 +9919,37 @@
     body.has-rk-theme.is-rk-theme-immortale .home-play-ribbon:not(.is-daily-mode):not(.is-online-mode):not(.is-ranked-mode) {
       box-shadow: 0 16px 34px -8px rgba(0, 0, 0, 0.88), 0 6px 0 rgba(8, 8, 12, 0.92), 0 0 26px -4px rgba(42, 184, 255, 0.55), 0 0 18px -6px rgba(255, 42, 109, 0.45);
     }
+    body.has-rk-theme.is-rk-theme-pro .home-play-ribbon:not(.is-daily-mode):not(.is-online-mode):not(.is-ranked-mode) {
+      background:
+        linear-gradient(180deg, #ffffff 0%, #f1f1f6 100%) padding-box,
+        linear-gradient(120deg, #ff1744 0%, #0b0b12 48%, #ff1744 100%) border-box;
+      box-shadow:
+        0 16px 34px -8px rgba(0, 0, 0, 0.9),
+        0 6px 0 rgba(8, 8, 12, 0.94),
+        0 0 26px -6px rgba(255, 23, 68, 0.58),
+        inset 0 2px 0 #ffffff;
+    }
+    body.has-rk-theme.is-rk-theme-pro .home-play-ribbon.has-active-streak:not(.is-daily-mode):not(.is-online-mode):not(.is-ranked-mode) {
+      background:
+        linear-gradient(90deg, #09090d 0%, #2f040e 17%, #c41236 33%, #f8f8fc 56%, #f1f1f6 100%) padding-box,
+        linear-gradient(120deg, #ff1744 0%, #0b0b12 48%, #ff1744 100%) border-box;
+      box-shadow:
+        0 16px 34px -8px rgba(0, 0, 0, 0.92),
+        0 6px 0 rgba(8, 8, 12, 0.94),
+        -10px 0 28px -6px rgba(255, 23, 68, 0.62),
+        inset 0 2px 0 rgba(255, 255, 255, 0.9);
+    }
+    body.has-rk-theme.is-rk-theme-pro .home-play-ribbon.has-active-streak .home-play-streak-slot {
+      border-right-color: rgba(255, 23, 68, 0.44);
+    }
+    body.has-rk-theme.is-rk-theme-pro .home-play-ribbon.has-active-streak .home-play-streak-val {
+      color: #ffffff;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.95);
+    }
     body.has-rk-theme.is-rk-theme-pro .home-play-streak-flame.is-hot,
-    body.has-rk-theme.is-rk-theme-pro #gameHudStreakFlame:not(.grayscale),
-    body.has-rk-theme.is-rk-theme-pro #headerStreakFlame:not(.grayscale) {
-      filter: hue-rotate(-24deg) saturate(2.1) contrast(1.15) !important;
+    body.has-rk-theme.is-rk-theme-pro #gameHudStreakFlame:not(.opacity-55),
+    body.has-rk-theme.is-rk-theme-pro #headerStreakFlame:not(.opacity-50) {
+      filter: drop-shadow(0 0 6px rgba(255, 23, 68, 0.85));
     }
   </style>
 </head>
@@ -9994,7 +10054,7 @@
         <span class="home-hud-divider" aria-hidden="true"></span>
 
         <div class="home-hud-seg home-hud-seg--static">
-          <span id="gameHudStreakFlame" class="text-xs grayscale opacity-55 transition-all">🔥</span>
+          <span id="gameHudStreakFlame" class="opacity-55 transition-all" aria-hidden="true"></span>
           <strong id="gameHudStreakVal" class="font-mono-code text-xs font-black text-zinc-100 truncate tabular-nums">0</strong>
         </div>
       </div>
@@ -10222,7 +10282,7 @@
             <span class="w-px h-3 bg-white/15"></span>
             <span id="headerStreakPill" class="inline-flex items-center gap-0.5 text-zinc-500 transition-colors">
               <strong id="headerStreakVal" class="font-bold">0</strong>
-              <span id="headerStreakFlame" class="grayscale opacity-50 transition-all">🔥</span>
+              <span id="headerStreakFlame" class="opacity-50 transition-all" aria-hidden="true"></span>
             </span>
           </button>
 
@@ -10242,7 +10302,7 @@
               </div>
               <div class="flex items-center justify-between">
                 <span class="text-zinc-400">Streak attuale (≥85%)</span>
-                <strong id="statCurrentStreak" class="text-emerald-300 font-bold">0 🔥</strong>
+                <strong id="statCurrentStreak" class="text-emerald-300 font-bold">0</strong>
               </div>
               <div class="flex items-center justify-between">
                 <span class="text-zinc-400">Record streak</span>
@@ -10555,7 +10615,7 @@
               <div id="homePlayAura" class="home-play-rgb-aura" aria-hidden="true"></div>
               <div id="startBtn" role="button" tabindex="0" class="home-play-ribbon group">
                 <button type="button" id="homeStreakBubbleBtn" title="Streak attiva (≥85%)" class="home-play-streak-slot" aria-label="Streak attiva">
-                  <span id="homeStreakFlame" class="home-play-streak-flame grayscale opacity-55">🔥</span>
+                  <span id="homeStreakFlame" class="home-play-streak-flame opacity-55" aria-hidden="true"></span>
                   <strong id="homeStreakVal" class="home-play-streak-val">0</strong>
                 </button>
                 <span id="homePlayDailySlot" class="home-play-daily-slot hidden" aria-hidden="true">
@@ -15587,6 +15647,7 @@
     }
     _gameBridge.updateCollectionCounters = updateCollectionCounters;
     _gameBridge.getActiveGamut = () => activeGamut;
+    _gameBridge.getCurrentStreak = () => currentStreak;
 
     function updatePlayerStatsUI() {
       const avgText = rounds > 0 ? `${(totalScore / rounds).toFixed(1)}%` : "-";
@@ -15616,7 +15677,13 @@
       if (avgDetailEl) avgDetailEl.textContent = avgText;
       if (bestEl) bestEl.textContent = bestText;
       if (homeBestScoreValEl) homeBestScoreValEl.textContent = bestScore !== null ? `${Math.round(bestScore)}%` : "-";
-      if (curStreakEl) curStreakEl.textContent = `${currentStreak} 🔥`;
+      if (curStreakEl) {
+        if (typeof _gameBridge.getThemedFlameSvgHtml === "function") {
+          curStreakEl.innerHTML = `<span class="inline-flex items-center gap-1">${currentStreak} ${_gameBridge.getThemedFlameSvgHtml(currentStreak > 0, 13)}</span>`;
+        } else {
+          curStreakEl.textContent = `${currentStreak}`;
+        }
+      }
       if (bestStreakEl) bestStreakEl.textContent = `${bestStreak}`;
       if (headerStreakVal) headerStreakVal.textContent = `${currentStreak}`;
       if (homeStreakValEl) homeStreakValEl.textContent = `${currentStreak}`;
@@ -15624,7 +15691,7 @@
       if (homeStreakFlameEl) {
         homeStreakFlameEl.className = currentStreak > 0
           ? "home-play-streak-flame is-hot"
-          : "home-play-streak-flame grayscale opacity-55";
+          : "home-play-streak-flame opacity-55";
       }
       const startBtnStreakEl = document.getElementById("startBtn");
       const playAuraStreakEl = document.getElementById("homePlayAura");
@@ -15633,18 +15700,19 @@
       if (playAuraStreakEl) playAuraStreakEl.classList.toggle("is-streak-hot", isClassicModeNow && currentStreak > 0);
       if (gameHudStreakFlameEl) {
         gameHudStreakFlameEl.className = currentStreak > 0
-          ? "text-xs transition-all drop-shadow-[0_0_8px_rgba(251,191,36,0.85)]"
-          : "text-xs grayscale opacity-55 transition-all";
+          ? "transition-all"
+          : "opacity-55 transition-all";
       }
       if (headerStreakPill && headerStreakFlame) {
         if (currentStreak > 0) {
           headerStreakPill.className = "inline-flex items-center gap-0.5 text-amber-300 transition-colors";
-          headerStreakFlame.className = "transition-all drop-shadow-[0_0_6px_rgba(251,191,36,0.75)]";
+          headerStreakFlame.className = "transition-all";
         } else {
           headerStreakPill.className = "inline-flex items-center gap-0.5 text-zinc-500 transition-colors";
-          headerStreakFlame.className = "grayscale opacity-50 transition-all";
+          headerStreakFlame.className = "opacity-50 transition-all";
         }
       }
+      if (typeof _gameBridge.refreshThemedStreakFlames === "function") _gameBridge.refreshThemedStreakFlames(currentStreak);
       if (typeof _gameBridge.refreshProfileAccountUI === "function") _gameBridge.refreshProfileAccountUI();
     }
 
@@ -20782,6 +20850,7 @@
           homeHalo.style.background = `radial-gradient(circle, rgba(${r}, ${g}, ${b}, 0.9) 0%, rgba(${r}, ${g}, ${b}, 0.4) 55%, transparent 100%)`;
           homeHalo.style.opacity = "0.72";
         }
+        rootStyle.setProperty("--rk-fav-color-glow", `rgba(${r}, ${g}, ${b}, 0.54)`);
         if (homePrism) homePrism.classList.add("hidden");
         if (homeRarity) {
           homeRarity.textContent = rarityInfo ? rarityInfo.shortLabel : (isEnUi ? "FAVORITE" : "PREFERITO");
@@ -20810,6 +20879,7 @@
           homeHalo.style.background = "";
           homeHalo.style.opacity = "0.52";
         }
+        rootStyle.removeProperty("--rk-fav-color-glow");
         if (homePrism) homePrism.classList.remove("hidden");
         if (homeRarity) {
           homeRarity.textContent = "RGB";
@@ -32479,6 +32549,103 @@
         "--rkt-flame-filter", "--rkt-flame-glow"
       ];
 
+      let rkFlameSvgSeq = 0;
+
+      function buildThemedFlameSvg(lg, active, size = 20) {
+        const w = Math.round(size);
+        const h = Math.round(size * 1.12);
+        const uid = `rkfl${++rkFlameSvgSeq}`;
+        const outerD = "M12.6 1.6C12.2 6.1 8.4 8.2 7.5 12.2C6.8 11.4 6.5 10.2 6.5 9.2C3.9 11.5 2.5 14.8 2.5 17.9C2.5 23.1 6.7 26.8 12 26.8C17.3 26.8 21.5 23.1 21.5 17.9C21.5 12.5 17.7 8.4 16.5 5.4C15.9 7.2 14.7 8.1 13.7 8.4C14.7 5.9 14.4 3.4 12.6 1.6Z";
+        const midD = "M12.2 9.4C11.9 12.3 8.9 13.8 8.2 16.8C7.6 19.6 8.8 23.2 12 24.4C15.3 23.2 16.5 19.6 15.8 16.6C15.1 13.7 13.1 12.2 12.2 9.4Z";
+        const innerD = "M12.2 13.4C11.9 15.4 10.3 16.6 9.8 18.6C9.3 20.5 10.1 22.8 12 23.6C14 22.8 14.7 20.6 14.2 18.5C13.7 16.6 12.8 15.4 12.2 13.4Z";
+
+        if (!active) {
+          return `<svg class="themed-streak-flame-svg" width="${w}" height="${h}" viewBox="0 0 24 28" fill="none" aria-hidden="true">`
+            + `<defs><linearGradient id="${uid}o" x1="12" y1="2" x2="12" y2="27" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#71717a"/><stop offset="100%" stop-color="#3f3f46"/></linearGradient></defs>`
+            + `<path d="${outerD}" fill="url(#${uid}o)" stroke="#27272a" stroke-width="0.9"/>`
+            + `<path d="${innerD}" fill="#52525b" opacity="0.72"/>`
+            + `</svg>`;
+        }
+
+        if (lg && lg.isPro) {
+          return `<svg class="themed-streak-flame-svg" width="${w}" height="${h}" viewBox="0 0 24 28" fill="none" aria-hidden="true">`
+            + `<defs>`
+            + `<linearGradient id="${uid}o" x1="12" y1="2" x2="12" y2="27" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#1a0208"/><stop offset="55%" stop-color="#0a0a10"/><stop offset="100%" stop-color="#050508"/></linearGradient>`
+            + `<linearGradient id="${uid}m" x1="12" y1="9" x2="12" y2="25" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#ff6b85"/><stop offset="48%" stop-color="#ff1744"/><stop offset="100%" stop-color="#8c041d"/></linearGradient>`
+            + `</defs>`
+            + `<path d="${outerD}" fill="url(#${uid}o)" stroke="#ff1744" stroke-width="1.65" stroke-linejoin="round"/>`
+            + `<path d="${midD}" fill="url(#${uid}m)"/>`
+            + `<path d="${innerD}" fill="#050508" stroke="#ff4569" stroke-width="0.75"/>`
+            + `</svg>`;
+        }
+
+        if (lg && lg.immortal) {
+          return `<svg class="themed-streak-flame-svg" width="${w}" height="${h}" viewBox="0 0 24 28" fill="none" aria-hidden="true">`
+            + `<defs>`
+            + `<linearGradient id="${uid}o" x1="2" y1="26" x2="22" y2="2" gradientUnits="userSpaceOnUse">`
+            + `<stop offset="0%" stop-color="#ff2a6d"/>`
+            + `<stop offset="20%" stop-color="#ff8c1a"/>`
+            + `<stop offset="38%" stop-color="#ffde2a"/>`
+            + `<stop offset="56%" stop-color="#38ff7a"/>`
+            + `<stop offset="76%" stop-color="#2ab8ff"/>`
+            + `<stop offset="100%" stop-color="#b829ff"/>`
+            + `</linearGradient>`
+            + `<linearGradient id="${uid}i" x1="12" y1="13" x2="12" y2="24" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#e0f7ff" stop-opacity="0.78"/></linearGradient>`
+            + `</defs>`
+            + `<path d="${outerD}" fill="url(#${uid}o)" stroke="rgba(255,255,255,0.78)" stroke-width="0.9" stroke-linejoin="round"/>`
+            + `<path d="${innerD}" fill="url(#${uid}i)"/>`
+            + `</svg>`;
+        }
+
+        if (lg) {
+          const topCol = lg.id === "eterno" ? "#ff4d4d" : (lg.c3 || lg.c1);
+          const midCol = lg.id === "eterno" ? "#dc2626" : lg.c1;
+          const botCol = lg.id === "eterno" ? "#2a0408" : lg.c2;
+          const coreTop = lg.id === "eterno" ? "#fee2e2" : "#ffffff";
+          const coreBot = lg.id === "eterno" ? "#991b1b" : (lg.c3 || lg.c1);
+          const rimCol = lg.id === "eterno" ? "#fca5a5" : (lg.c3 || "#ffffff");
+          return `<svg class="themed-streak-flame-svg" width="${w}" height="${h}" viewBox="0 0 24 28" fill="none" aria-hidden="true">`
+            + `<defs>`
+            + `<linearGradient id="${uid}o" x1="12" y1="27" x2="12" y2="2" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="${botCol}"/><stop offset="56%" stop-color="${midCol}"/><stop offset="100%" stop-color="${topCol}"/></linearGradient>`
+            + `<linearGradient id="${uid}i" x1="12" y1="13" x2="12" y2="24" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="${coreTop}"/><stop offset="100%" stop-color="${coreBot}" stop-opacity="0.9"/></linearGradient>`
+            + `</defs>`
+            + `<path d="${outerD}" fill="url(#${uid}o)" stroke="${rimCol}" stroke-opacity="0.58" stroke-width="0.85" stroke-linejoin="round"/>`
+            + `<path d="${innerD}" fill="url(#${uid}i)"/>`
+            + `</svg>`;
+        }
+
+        return `<svg class="themed-streak-flame-svg" width="${w}" height="${h}" viewBox="0 0 24 28" fill="none" aria-hidden="true">`
+          + `<defs>`
+          + `<linearGradient id="${uid}o" x1="12" y1="27" x2="12" y2="2" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#ff3d00"/><stop offset="52%" stop-color="#ff9800"/><stop offset="100%" stop-color="#ffe57f"/></linearGradient>`
+          + `<linearGradient id="${uid}i" x1="12" y1="13" x2="12" y2="24" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#fff1a6"/></linearGradient>`
+          + `</defs>`
+          + `<path d="${outerD}" fill="url(#${uid}o)" stroke="#ffea8a" stroke-opacity="0.55" stroke-width="0.7" stroke-linejoin="round"/>`
+          + `<path d="${innerD}" fill="url(#${uid}i)"/>`
+          + `</svg>`;
+      }
+
+      function resolveLiveStreakCount(streakOverride) {
+        if (typeof streakOverride === "number" && Number.isFinite(streakOverride)) return Math.max(0, Math.floor(streakOverride));
+        if (typeof _gameBridge.getCurrentStreak === "function") return Math.max(0, Number(_gameBridge.getCurrentStreak()) || 0);
+        const homeVal = document.getElementById("homeStreakVal");
+        return Math.max(0, parseInt((homeVal && homeVal.textContent) || "0", 10) || 0);
+      }
+
+      function refreshThemedStreakFlames(streakOverride) {
+        const streak = resolveLiveStreakCount(streakOverride);
+        const isHot = streak > 0;
+        const entry = getUnlockedLeagueForCosmetic(rankedState, "favStyle", true);
+        const lg = entry ? entry.league : null;
+        const homeFl = document.getElementById("homeStreakFlame");
+        const gameFl = document.getElementById("gameHudStreakFlame");
+        const hdrFl = document.getElementById("headerStreakFlame");
+        const curStat = document.getElementById("statCurrentStreak");
+        if (homeFl) homeFl.innerHTML = buildThemedFlameSvg(lg, isHot, 19);
+        if (gameFl) gameFl.innerHTML = buildThemedFlameSvg(lg, isHot, 14);
+        if (hdrFl) hdrFl.innerHTML = buildThemedFlameSvg(lg, isHot, 14);
+        if (curStat) curStat.innerHTML = `<span class="inline-flex items-center gap-1">${streak} ${buildThemedFlameSvg(lg, isHot, 13)}</span>`;
+      }
+
       function applyFavoriteCardCosmetic() {
         const stage = document.getElementById("homeFavCardStage");
         const mini = document.getElementById("favMiniCardBtn");
@@ -32507,21 +32674,22 @@
           document.body.removeAttribute("data-rk-theme");
           document.body.classList.remove("has-rk-theme", "is-rk-theme-immortale", "is-rk-theme-pro");
           RKT_PROPS.forEach((p) => rootStyle.removeProperty(p));
+          refreshThemedStreakFlames();
           return;
         }
         const lg = entry.league;
         const faceBg = lg.immortal
           ? "linear-gradient(125deg,#ff2a6d,#ffde2a,#5aff2a,#2affc6,#2ab8ff,#6c5aff,#d12aff,#ff2a6d)"
           : (lg.isPro
-            ? "linear-gradient(135deg,#0d0d14 0%,#ff1744 50%,#0d0d14 100%)"
+            ? "linear-gradient(135deg,#ff1744 0%,#09090d 48%,#ff1744 100%)"
             : `linear-gradient(135deg,${lg.c3 || lg.c1} 0%,${lg.c1} 50%,${lg.c2} 100%)`);
         const accentGrad = lg.immortal
           ? "linear-gradient(115deg,#ff2a6d 0%,#ffde2a 22%,#5aff2a 42%,#2affc6 58%,#2ab8ff 76%,#d12aff 100%)"
           : (lg.isPro
-            ? "linear-gradient(120deg,#12070a 0%,#ff1744 50%,#ff4569 100%)"
+            ? "linear-gradient(120deg,#ff1744 0%,#0b0b12 46%,#ff1744 100%)"
             : `linear-gradient(120deg,${lg.c2} 0%,${lg.c1} 52%,${lg.c3 || lg.c1} 100%)`);
         const tm = RK_THEME_META[lg.id] || { hue: "0deg", onAccent: "#09090d", surface: "rgba(255,255,255,0.09)" };
-        const flameFilter = `hue-rotate(${tm.hue}) saturate(${tm.sat || "1.35"}) brightness(${tm.bri || "1.08"})`;
+        const flameFilter = "none";
 
         targets.forEach((el) => {
           el.setAttribute("data-rk-fav-style", lg.id);
@@ -32565,6 +32733,7 @@
         rootStyle.setProperty("--rkt-on-accent", tm.onAccent);
         rootStyle.setProperty("--rkt-flame-filter", flameFilter);
         rootStyle.setProperty("--rkt-flame-glow", lg.glow);
+        refreshThemedStreakFlames();
       }
 
       function getCosmeticMetaForRankedObj(rkObj, requireClaim = false) {
@@ -34254,6 +34423,11 @@
       _gameBridge.applyAccountCosmeticsToProfileHero = applyAccountCosmeticsToProfileHero;
       _gameBridge.applyLobbyBgCosmetic = applyLobbyBgCosmetic;
       _gameBridge.applyFavoriteCardCosmetic = applyFavoriteCardCosmetic;
+      _gameBridge.refreshThemedStreakFlames = refreshThemedStreakFlames;
+      _gameBridge.getThemedFlameSvgHtml = (active, size = 14) => {
+        const entry = getUnlockedLeagueForCosmetic(rankedState, "favStyle", true);
+        return buildThemedFlameSvg(entry ? entry.league : null, Boolean(active), size);
+      };
       _gameBridge.applyPublicCosmeticsToHero = applyPublicCosmeticsToHero;
       _gameBridge.getCosmeticMetaForRankedObj = getCosmeticMetaForRankedObj;
       _gameBridge.getLeagueBadgeHtml = getLeagueBadgeHtml;
@@ -34297,6 +34471,7 @@
 
       // Init
       refreshRankedUI();
+      refreshThemedStreakFlames();
     })();
     })();
   </script>
