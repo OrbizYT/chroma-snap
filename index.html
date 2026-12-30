@@ -7,9 +7,9 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Colore RGB" />
+  <meta name="apple-mobile-web-app-title" content="Chroma Snap" />
   <link rel="manifest" href="./manifest.webmanifest" />
-  <title>Indovina il Colore RGB</title>
+  <title>Chroma Snap</title>
   <!-- Caricamento Tailwind CSS e Font Inter / JetBrains Mono -->
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=JetBrains+Mono:wght@600;700;800&display=swap" rel="stylesheet">
@@ -1615,10 +1615,42 @@
     }
 
     .home-brand-block {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: 1 1 auto;
+      min-width: 0;
       text-align: center;
       margin-top: 0;
-      flex-shrink: 0;
       z-index: 10;
+    }
+    .home-brand-logo-frame {
+      position: relative;
+      height: clamp(50px, 14.5vw, 66px);
+      aspect-ratio: 917 / 346;
+      max-width: min(100%, 220px);
+      overflow: hidden;
+      flex-shrink: 0;
+      margin: 0 auto;
+      pointer-events: none;
+      user-select: none;
+    }
+    .home-brand-logo-frame--sm {
+      height: 26px;
+      max-width: 88px;
+      margin: 0;
+    }
+    .home-brand-logo-img {
+      position: absolute;
+      width: 111.67%;
+      height: 295.95%;
+      max-width: none;
+      left: -2.51%;
+      top: -98.84%;
+      object-fit: fill;
+      pointer-events: none;
+      user-select: none;
+      filter: drop-shadow(0 2px 14px rgba(0, 0, 0, 0.72));
     }
     .home-top-header {
       display: flex;
@@ -1626,7 +1658,7 @@
       justify-content: space-between;
       gap: 10px;
       width: 100%;
-      height: 46px;
+      min-height: 54px;
       padding: 0 2px;
       flex-shrink: 0;
       z-index: 20;
@@ -1649,6 +1681,40 @@
       overflow: hidden;
       flex-shrink: 0;
       transition: transform 0.22s var(--ease-spring), border-color 0.2s ease;
+    }
+    .home-header-icon-btn--account {
+      overflow: visible;
+    }
+    .home-header-avatar-clip {
+      width: 100%;
+      height: 100%;
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .home-header-social-badge {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      min-width: 19px;
+      height: 19px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: #fb7185;
+      color: #09090d;
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 9.5px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #09090e;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.65);
+      line-height: 1;
+      z-index: 5;
+      pointer-events: none;
     }
     .home-header-icon-btn:active {
       transform: scale(0.92);
@@ -2406,38 +2472,126 @@
       border-radius: 10px;
       font-size: 13px;
     }
-    /* Tinta modalità nel pulsante Modalità del dock inferiore */
-    #sharedSectorDock .sector-dock-btn--mode .sector-bubble-icon {
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: rgba(255, 255, 255, 0.06);
-      color: #e4e4e7;
+    /* Pulsante Modalità accanto a GIOCA */
+    .home-play-mode-btn {
+      position: relative;
+      width: 82px;
+      min-height: 68px;
+      padding: 8px 6px;
+      border-radius: 22px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.1) 0%, rgba(14, 14, 22, 0.86) 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.22);
+      box-shadow:
+        0 14px 28px -10px rgba(0, 0, 0, 0.85),
+        0 5px 0 rgba(8, 8, 12, 0.88),
+        inset 0 1px 0 rgba(255, 255, 255, 0.24);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      color: #f4f4f5;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.22s var(--ease-spring), border-color 0.24s ease, background 0.28s ease, box-shadow 0.28s ease;
     }
-    #sharedSectorDock .sector-dock-btn--mode.is-daily {
+    .home-play-mode-btn:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255, 255, 255, 0.36);
+    }
+    .home-play-mode-btn:active {
+      transform: translateY(1px) scale(0.95);
+    }
+    .home-play-mode-icon {
+      position: relative;
+      width: 26px;
+      height: 26px;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #f4f4f5;
+      flex-shrink: 0;
+    }
+    .home-play-mode-label {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 9px;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      line-height: 1;
+      white-space: nowrap;
+      color: inherit;
+    }
+    .home-play-mode-btn .home-daily-ready-dot {
+      position: absolute;
+      top: -3px;
+      right: -3px;
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: #facc15;
+      border: 1.5px solid #09090e;
+      box-shadow: 0 0 8px rgba(250, 204, 21, 0.85);
+    }
+    .home-play-mode-btn.is-daily {
       color: #fef08a;
+      background: linear-gradient(180deg, rgba(250, 204, 21, 0.24) 0%, rgba(42, 28, 6, 0.88) 100%);
+      border-color: rgba(250, 204, 21, 0.56);
+      box-shadow:
+        0 14px 28px -10px rgba(0, 0, 0, 0.85),
+        0 5px 0 rgba(40, 26, 4, 0.9),
+        0 0 20px -6px rgba(250, 204, 21, 0.45),
+        inset 0 1px 0 rgba(254, 249, 195, 0.35);
     }
-    #sharedSectorDock .sector-dock-btn--mode.is-daily .sector-bubble-icon {
-      background: linear-gradient(180deg, rgba(250, 204, 21, 0.24) 0%, rgba(161, 98, 7, 0.18) 100%);
-      border-color: rgba(250, 204, 21, 0.55);
-      box-shadow: 0 0 14px -4px rgba(250, 204, 21, 0.5), inset 0 1px 0 rgba(254, 249, 195, 0.35);
+    .home-play-mode-btn.is-daily .home-play-mode-icon {
+      background: rgba(250, 204, 21, 0.2);
+      border-color: rgba(250, 204, 21, 0.52);
       color: #fde047;
     }
-    #sharedSectorDock .sector-dock-btn--mode.is-online {
+    .home-play-mode-btn.is-online {
       color: #f3e8ff;
-    }
-    #sharedSectorDock .sector-dock-btn--mode.is-online .sector-bubble-icon {
-      background: linear-gradient(180deg, rgba(168, 85, 247, 0.32) 0%, rgba(88, 28, 135, 0.28) 100%);
+      background: linear-gradient(180deg, rgba(168, 85, 247, 0.32) 0%, rgba(36, 12, 58, 0.88) 100%);
       border-color: rgba(192, 132, 252, 0.62);
-      box-shadow: 0 0 16px -4px rgba(168, 85, 247, 0.58), inset 0 1px 0 rgba(243, 232, 255, 0.38);
+      box-shadow:
+        0 14px 28px -10px rgba(0, 0, 0, 0.85),
+        0 5px 0 rgba(34, 12, 54, 0.9),
+        0 0 20px -6px rgba(168, 85, 247, 0.5),
+        inset 0 1px 0 rgba(243, 232, 255, 0.35);
+    }
+    .home-play-mode-btn.is-online .home-play-mode-icon {
+      background: rgba(168, 85, 247, 0.28);
+      border-color: rgba(192, 132, 252, 0.58);
       color: #e9d5ff;
     }
-    #sharedSectorDock .sector-dock-btn--mode.is-ranked {
+    .home-play-mode-btn.is-ranked {
       color: #fef3c7;
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.28) 0%, rgba(44, 22, 6, 0.88) 100%);
+      border-color: rgba(251, 191, 36, 0.64);
+      box-shadow:
+        0 14px 28px -10px rgba(0, 0, 0, 0.85),
+        0 5px 0 rgba(42, 20, 4, 0.9),
+        0 0 20px -6px rgba(245, 158, 11, 0.5),
+        inset 0 1px 0 rgba(254, 243, 199, 0.38);
     }
-    #sharedSectorDock .sector-dock-btn--mode.is-ranked .sector-bubble-icon {
-      background: linear-gradient(180deg, rgba(245, 158, 11, 0.28) 0%, rgba(120, 53, 15, 0.3) 100%);
-      border-color: rgba(251, 191, 36, 0.65);
-      box-shadow: 0 0 16px -4px rgba(245, 158, 11, 0.56), inset 0 1px 0 rgba(254, 243, 199, 0.4);
+    .home-play-mode-btn.is-ranked .home-play-mode-icon {
+      background: rgba(245, 158, 11, 0.24);
+      border-color: rgba(251, 191, 36, 0.62);
       color: #fcd34d;
+    }
+    @media (max-width: 385px) {
+      .home-play-mode-btn {
+        width: 72px;
+        padding: 7px 4px;
+      }
+      .home-play-mode-label {
+        font-size: 8.2px;
+      }
     }
     .home-play-rgb-aura.is-online-mode {
       background: linear-gradient(90deg, #9333ea 0%, #c084fc 48%, #38bdf8 100%);
@@ -4322,6 +4476,201 @@
     }
     #sharedSectorDock .sector-dock-btn--rarity.is-active .sector-bubble-icon {
       color: #09090d !important;
+    }
+    #sharedSectorDock .sector-dock-btn--shop:not(.is-active) .sector-bubble-icon {
+      color: #6ee7b7;
+    }
+    #sharedSectorDock .sector-dock-btn--missions:not(.is-active) .sector-bubble-icon {
+      color: #5eead4;
+    }
+    .sector-dock-dot {
+      position: absolute;
+      top: 5px;
+      right: 6px;
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #34d399;
+      border: 1.5px solid #09090e;
+      box-shadow: 0 0 8px rgba(52, 211, 153, 0.8);
+    }
+    .sector-dock-badge-alert {
+      position: absolute;
+      top: -2px;
+      right: -2px;
+      min-width: 17px;
+      height: 17px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: #fb7185;
+      color: #09090d;
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 9px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px solid #09090e;
+      line-height: 1;
+    }
+
+    /* ===== PANNELLO ACCOUNT & SOCIAL (stile Fortnite) ===== */
+    .fn-drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(5, 5, 10, 0.62);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+    .fn-drawer-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .fn-drawer-panel {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: min(88vw, 344px);
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(180deg, rgba(16, 17, 26, 0.97) 0%, rgba(8, 9, 14, 0.98) 100%);
+      border-right: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 24px 0 60px -12px rgba(0, 0, 0, 0.9);
+      padding-top: max(14px, env(safe-area-inset-top));
+      padding-bottom: max(16px, env(safe-area-inset-bottom));
+      padding-left: max(14px, env(safe-area-inset-left));
+      padding-right: 14px;
+      transform: translate3d(-104%, 0, 0);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+      overflow: hidden;
+    }
+    .fn-drawer-backdrop.is-open .fn-drawer-panel {
+      transform: translate3d(0, 0, 0);
+    }
+    .fn-drawer-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      flex-shrink: 0;
+    }
+    .fn-drawer-top-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #f4f4f5;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: transform 0.16s ease, background 0.18s ease, border-color 0.18s ease;
+    }
+    .fn-drawer-top-btn:hover {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+    .fn-drawer-top-btn:active {
+      transform: scale(0.95);
+    }
+    .fn-drawer-top-btn--profile {
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.28) 0%, rgba(56, 189, 248, 0.18) 100%);
+      border-color: rgba(192, 132, 252, 0.42);
+      color: #f5f3ff;
+    }
+    .fn-drawer-scroll {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 12px 0;
+      scrollbar-width: none;
+    }
+    .fn-drawer-scroll::-webkit-scrollbar { display: none; }
+    .fn-identity-card {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 12px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.03) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .fn-social-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .fn-social-tile {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 11px 10px;
+      border-radius: 15px;
+      background: rgba(255, 255, 255, 0.055);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      color: #f4f4f5;
+      text-align: left;
+      cursor: pointer;
+      transition: transform 0.16s ease, background 0.18s ease, border-color 0.18s ease;
+    }
+    .fn-social-tile:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.24);
+    }
+    .fn-social-tile:active {
+      transform: scale(0.96);
+    }
+    .fn-social-tile-badge {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      min-width: 17px;
+      height: 17px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: #fb7185;
+      color: #09090d;
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 9px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+    .fn-friend-mini-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+    .fn-friend-mini-row:hover {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: rgba(255, 255, 255, 0.18);
     }
     .col-total-pill {
       background: rgba(255, 255, 255, 0.065);
@@ -8661,7 +9010,7 @@
     </div>
     <div class="space-y-1">
       <div id="portraitGuardTitle" class="text-base font-extrabold text-white">Ruota il telefono in verticale</div>
-      <div id="portraitGuardDesc" class="font-mono-code text-xs text-zinc-400">Colore RGB è pensato per l'uso verticale</div>
+      <div id="portraitGuardDesc" class="font-mono-code text-xs text-zinc-400">Chroma Snap è pensato per l'uso verticale</div>
     </div>
   </div>
 
@@ -8931,9 +9280,11 @@
     <!-- 1. INTESTAZIONE PULITA (visibile in partita) -->
     <header id="mainAppHeader" class="hidden flex items-center justify-between gap-2 pb-2.5 sm:pb-3.5 border-b border-white/[0.08] shrink-0">
       <div class="flex items-center gap-2 sm:gap-2.5 min-w-0">
-        <h1 class="text-sm sm:text-lg font-extrabold tracking-tight flex items-center gap-1.5 sm:gap-2 truncate">
-          <span class="w-2 h-2 rounded-full rainbow-dot shrink-0"></span>
-          <span class="rainbow-rgb-text">Colore RGB</span>
+        <h1 class="flex items-center shrink-0">
+          <span class="home-brand-logo-frame home-brand-logo-frame--sm">
+            <img src="/assets/aistudio/8063499c-ad32-4c04-9773-5173531a4d28__1__9702ea1e.png" alt="Chroma Snap" class="home-brand-logo-img" decoding="async" />
+          </span>
+          <span class="sr-only">Chroma Snap</span>
         </h1>
 
         <button id="headerMenuBtn" class="hidden glass-pill px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full text-[10px] sm:text-xs font-semibold text-zinc-300 hover:text-white active:scale-95 transition cursor-pointer items-center gap-1 shrink-0">
@@ -9015,18 +9366,25 @@
       <div class="home-stage">
         <!-- HEADER MOBILE NATIVO: Account · Titolo · Opzioni -->
         <header class="home-top-header home-stagger-1">
-          <button type="button" id="homeAccountBtn" title="Account e Profilo" aria-label="Account e Profilo" class="home-header-icon-btn">
-            <img id="homeAccountAvatarImg" src="" alt="" class="hidden w-full h-full object-cover" />
-            <svg id="homeAccountFallbackIcon" class="w-5 h-5 text-zinc-100" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <circle cx="12" cy="8" r="3.5" />
-              <path stroke-linecap="round" d="M5 19.5c1.6-3.2 4.1-4.8 7-4.8s5.4 1.6 7 4.8" />
-            </svg>
+          <button type="button" id="homeAccountBtn" title="Account e Social" aria-label="Account e Social" aria-haspopup="dialog" aria-expanded="false" class="home-header-icon-btn home-header-icon-btn--account">
+            <span class="home-header-avatar-clip">
+              <img id="homeAccountAvatarImg" src="" alt="" class="hidden w-full h-full object-cover" />
+              <svg id="homeAccountFallbackIcon" class="w-5 h-5 text-zinc-100" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <circle cx="12" cy="8" r="3.5" />
+                <path stroke-linecap="round" d="M5 19.5c1.6-3.2 4.1-4.8 7-4.8s5.4 1.6 7 4.8" />
+              </svg>
+            </span>
+            <span id="homeAccountSocialBadge" class="home-header-social-badge hidden">0</span>
             <span id="homeAccountLabel" class="sr-only">Account</span>
           </button>
 
           <div class="home-brand-block min-w-0">
-            <h1 id="homeBrandTitle" class="home-brand-title truncate">Colore RGB</h1>
-            <div class="home-brand-rgb-bar" aria-hidden="true"></div>
+            <h1 class="flex items-center justify-center min-w-0">
+              <span class="home-brand-logo-frame">
+                <img src="/assets/aistudio/8063499c-ad32-4c04-9773-5173531a4d28__1__9702ea1e.png" alt="Chroma Snap" class="home-brand-logo-img" decoding="async" />
+              </span>
+              <span id="homeBrandTitle" class="sr-only">Chroma Snap</span>
+            </h1>
           </div>
 
           <button type="button" id="homeSettingsBtn" title="Opzioni" aria-label="Opzioni" class="home-header-icon-btn">
@@ -9188,37 +9546,14 @@
             </div>
           </div>
 
-          <!-- Destra: scorciatoie rapide (Premi · Classifica · Social) -->
+          <!-- Destra: scorciatoia Classifica -->
           <div class="home-side-rail home-side-rail--actions" aria-label="Scorciatoie rapide">
-            <button type="button" id="homeSideMissionsBtn" title="Missioni e Shop" class="home-side-chip home-side-chip--action-rewards">
-              <span id="homeSideMissionsBadge" class="home-side-chip-badge hidden">0</span>
-              <span class="inline-flex items-center justify-center gap-0.5 shrink-0" aria-hidden="true">
-                <svg class="w-[15px] h-[15px] shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
-                  <path d="M9 11l3 3L22 4" />
-                  <path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11" />
-                </svg>
-                <svg class="w-[14px] h-[14px] shrink-0 text-emerald-300" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
-                  <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" />
-                  <line x1="3" y1="6" x2="21" y2="6" />
-                  <path d="M16 10a4 4 0 01-8 0" />
-                </svg>
-              </span>
-              <span id="homeSideMissionsLabel" class="home-side-chip-lbl">Missioni<br>&amp; Shop</span>
-            </button>
             <button type="button" id="dockLeaderboardBtn" title="Classifica Globale e Posizione" class="home-side-chip home-side-chip--action-lb">
               <svg class="w-[16px] h-[16px] rgb-trophy-icon shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M18 3h-2V2a1 1 0 00-1-1H9a1 1 0 00-1 1v1H6a2 2 0 00-2 2v2a4 4 0 003.44 3.96A5.01 5.01 0 0011 14.9V18H8a1 1 0 00-1 1v2h10v-2a1 1 0 00-1-1h-3v-3.1a5.01 5.01 0 003.56-3.94A4 4 0 0020 7V5a2 2 0 00-2-2zM6 7V5h2v4a2 2 0 01-2-2zm12 0a2 2 0 01-2 2V5h2v2z" />
               </svg>
               <strong id="homeGlobalRankVal" class="home-side-chip-val">#—</strong>
               <span id="dockLeaderboardLabel" class="home-side-chip-lbl">Classifica</span>
-            </button>
-            <button type="button" id="dockOnlineBtn" title="Social: Amici, Scambi e Invita" class="home-side-chip home-side-chip--action-social">
-              <span id="dockOnlineBadge" class="home-side-chip-badge hidden">0</span>
-              <svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M16 11a4 4 0 10-8 0 4 4 0 008 0z" />
-                <path d="M3 20c1.4-3.2 4.6-5 9-5s7.6 1.8 9 5" />
-              </svg>
-              <span id="dockOnlineLabel" class="home-side-chip-lbl">Social</span>
             </button>
           </div>
         </div>
@@ -9235,8 +9570,8 @@
             <span id="referralHomeWelcomeCta" class="px-2.5 py-1 rounded-full bg-gradient-to-b from-amber-300 to-amber-500 text-zinc-950 font-mono-code text-[9.5px] font-black shrink-0 shadow-[0_4px_12px_-4px_rgba(250,204,21,0.7)]">Accedi</span>
           </button>
 
-          <!-- Selettore modalità RGB / RYB (visibile in modalità Classica) -->
-          <div id="homeGamutSelectorWrap" class="flex flex-col items-center gap-1">
+          <!-- Selettore modalità RGB / RYB (visibile in modalità Standard) -->
+          <div id="homeGamutSelectorWrap" class="flex flex-col items-center">
             <div class="gamut-selector-track home-mode-pill">
               <div id="gamutSlidingPill" class="gamut-sliding-pill" style="transform: translateX(0px);"></div>
 
@@ -9259,7 +9594,6 @@
                 </span>
               </button>
             </div>
-            <div id="homeModeHintText" class="text-center font-mono-code text-[9.5px] leading-tight text-zinc-400/90 px-2">3 slider luce (Rosso · Verde · Blu)</div>
           </div>
 
           <!-- Striscia info compatta (visibile solo quando si passa alla modalità Giornaliera) -->
@@ -9301,7 +9635,7 @@
             <button type="button" id="homeRankedQuickOpenBtn" class="px-2.5 py-1.5 rounded-xl bg-amber-500/25 border border-amber-300/45 font-mono-code text-[10px] font-black text-amber-100 active:scale-95 transition cursor-pointer shrink-0 whitespace-nowrap">Leghe ›</button>
           </div>
 
-          <!-- Pulsante GIOCA (full-width pulito con Serie integrata a sinistra) -->
+          <!-- Riga azioni principali: Pulsante GIOCA (con Serie a sinistra) + Selettore Modalità a destra -->
           <div class="home-play-action-row">
             <div class="home-play-band-wrap">
               <div id="homePlayAura" class="home-play-rgb-aura" aria-hidden="true"></div>
@@ -9330,6 +9664,29 @@
                 <div id="homeStartBtnLabel" class="text-[28px] sm:text-3xl font-black tracking-tight text-black leading-none truncate">Gioca</div>
               </div>
             </div>
+
+            <button type="button" id="homeModeSwitchBtn" class="home-play-mode-btn" aria-haspopup="dialog" aria-expanded="false" aria-label="Scegli modalità: Standard, Oggi, Ranked o Online" title="Scegli modalità">
+              <span id="homeDailyReadyDot" class="home-daily-ready-dot hidden" aria-hidden="true"></span>
+              <span class="home-play-mode-icon">
+                <span id="homeModeSwitchIconWrap" class="flex items-center justify-center w-[17px] h-[17px]" aria-hidden="true">
+                  <svg id="homeModeIconClassic" class="w-[17px] h-[17px]" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                    <path d="M7 16V4m0 0L3 8m4-4l4 4M17 8v12m0 0l4-4m-4 4l-4-4" />
+                  </svg>
+                  <svg id="homeModeIconDaily" class="w-[17px] h-[17px] hidden" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                    <rect x="3" y="4" width="18" height="18" rx="3" />
+                    <path d="M16 2v4M8 2v4M3 10h18M12 14l1.2 2.4 2.6.4-1.9 1.8.5 2.6L12 19.9 9.6 21.2l.5-2.6-1.9-1.8 2.6-.4L12 14z" />
+                  </svg>
+                  <svg id="homeModeIconOnline" class="w-[17px] h-[17px] hidden" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                    <path d="M14.5 14.5L4 4M12.5 16.5l4-4M15 15l4.5 4.5M9.5 14.5L20 4M11.5 16.5l-4-4M9 15l-4.5 4.5" />
+                  </svg>
+                  <svg id="homeModeIconRanked" class="w-[17px] h-[17px] hidden" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                    <path d="M12 3l7 3v5c0 4.5-3 8.4-7 10-4-1.6-7-5.5-7-10V6l7-3z" />
+                    <path d="M9.5 12l1.8 1.8L15 10" />
+                  </svg>
+                </span>
+              </span>
+              <span id="homeModeSwitchLabel" class="home-play-mode-label">Standard</span>
+            </button>
           </div>
 
           <!-- Elemento segnaposto nascosto per compatibilità contatore totale -->
@@ -12073,7 +12430,7 @@
         </h2>
 
         <p id="referralInviteEntryDesc" class="text-[14px] leading-relaxed text-zinc-300 mt-3 max-w-[32ch]">
-          Un tuo amico ti ha invitato su Colore RGB. Crea un nuovo account gratuito con Google per ricevere subito 2 Box Leggendarie e sbloccare colori rarissimi.
+          Un tuo amico ti ha invitato su Chroma Snap. Crea un nuovo account gratuito con Google per ricevere subito 2 Box Leggendarie e sbloccare colori rarissimi.
         </p>
 
         <p id="referralInviteEntryNote" class="font-mono-code text-[11px] text-amber-200/80 mt-3">
@@ -12243,7 +12600,7 @@
       </div>
     </div>
 
-    <!-- MODAL RAPIDO SCELTA MODALITÀ DI GIOCO (Classica · Oggi · Online 1vs1) -->
+    <!-- MODAL RAPIDO SCELTA MODALITÀ DI GIOCO (Standard · Oggi · Ranked · Online 1vs1) -->
     <div id="homeModePickerBackdrop" class="home-mode-picker-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="homeModePickerTitle">
       <div class="home-mode-picker-sheet">
         <div class="flex items-center justify-between px-1 pb-1">
@@ -12258,7 +12615,7 @@
             <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.14v13.72c0 .9 1 1.44 1.77.96l10.6-6.86a1.13 1.13 0 000-1.92L9.77 4.18A1.14 1.14 0 008 5.14z" /></svg>
           </span>
           <div class="min-w-0 flex-1">
-            <div id="modePickClassicTitle" class="text-[13px] font-black text-white leading-tight">Classica</div>
+            <div id="modePickClassicTitle" class="text-[13px] font-black text-white leading-tight">Standard</div>
             <div id="modePickClassicSub" class="font-mono-code text-[10px] text-zinc-400 mt-0.5 truncate">RGB / RYB · Sblocca colori e mantieni la Serie</div>
           </div>
           <span class="home-mode-check font-mono-code text-xs font-black text-white shrink-0">✓</span>
@@ -12319,31 +12676,20 @@
     <!-- LAYER PORTAL EXPAND (apertura fluida della pagina dal pulsante toccato) -->
     <div id="portalExpandLayer" aria-hidden="true"></div>
 
-    <!-- DOCK CONDIVISO IN BASSO (3 pulsanti: Modalità · Home · Collezione) -->
+    <!-- DOCK CONDIVISO IN BASSO (4 pulsanti: Shop · Home · Collezione · Missioni) -->
     <nav id="sharedSectorDock" class="home-bottom-dock shrink-0" aria-label="Settori principali">
       <div id="dockActiveIndicator" class="dock-active-indicator" aria-hidden="true"></div>
 
-      <button type="button" id="homeModeSwitchBtn" class="sector-dock-btn sector-dock-btn--mode" aria-haspopup="dialog" aria-expanded="false" aria-label="Scegli modalità: Classica, Oggi, Ranked o Online" title="Scegli modalità">
+      <button type="button" id="dockShopBtn" class="sector-dock-btn sector-dock-btn--shop" aria-label="Shop">
         <span class="sector-bubble-icon">
-          <span id="homeDailyReadyDot" class="home-daily-ready-dot hidden" aria-hidden="true"></span>
-          <span id="homeModeSwitchIconWrap" class="flex items-center justify-center w-[18px] h-[18px]" aria-hidden="true">
-            <svg id="homeModeIconClassic" class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
-              <path d="M7 16V4m0 0L3 8m4-4l4 4M17 8v12m0 0l4-4m-4 4l-4-4" />
-            </svg>
-            <svg id="homeModeIconDaily" class="w-[18px] h-[18px] hidden" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
-              <rect x="3" y="4" width="18" height="18" rx="3" />
-              <path d="M16 2v4M8 2v4M3 10h18M12 14l1.2 2.4 2.6.4-1.9 1.8.5 2.6L12 19.9 9.6 21.2l.5-2.6-1.9-1.8 2.6-.4L12 14z" />
-            </svg>
-            <svg id="homeModeIconOnline" class="w-[18px] h-[18px] hidden" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
-              <path d="M14.5 14.5L4 4M12.5 16.5l4-4M15 15l4.5 4.5M9.5 14.5L20 4M11.5 16.5l-4-4M9 15l-4.5 4.5" />
-            </svg>
-            <svg id="homeModeIconRanked" class="w-[18px] h-[18px] hidden" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
-              <path d="M12 3l7 3v5c0 4.5-3 8.4-7 10-4-1.6-7-5.5-7-10V6l7-3z" />
-              <path d="M9.5 12l1.8 1.8L15 10" />
-            </svg>
-          </span>
+          <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+            <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" />
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <path d="M16 10a4 4 0 01-8 0" />
+          </svg>
+          <span id="dockShopDot" class="sector-dock-dot hidden" aria-hidden="true"></span>
         </span>
-        <span id="homeModeSwitchLabel" class="sector-dock-label">Classica</span>
+        <span id="dockShopLabel" class="sector-dock-label">Shop</span>
       </button>
 
       <button type="button" id="dockHomeBtn" class="sector-dock-btn is-active" aria-current="page">
@@ -12362,7 +12708,127 @@
         </span>
         <span class="sector-dock-label">Collezione</span>
       </button>
+
+      <button type="button" id="dockMissionsBtn" class="sector-dock-btn sector-dock-btn--missions" aria-label="Missioni">
+        <span class="sector-bubble-icon">
+          <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+            <path d="M9 11l3 3L22 4" />
+            <path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11" />
+          </svg>
+          <span id="dockMissionsBadge" class="sector-dock-badge-alert hidden">0</span>
+        </span>
+        <span id="dockMissionsLabel" class="sector-dock-label">Missioni</span>
+      </button>
     </nav>
+  </div>
+
+  <!-- PANNELLO LATERALE ACCOUNT & SOCIAL (stile Fortnite: Impostazioni a sinistra, Profilo a destra) -->
+  <div id="fortniteAccountDrawer" class="fn-drawer-backdrop" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Account e Social">
+    <aside class="fn-drawer-panel">
+      <div class="fn-drawer-topbar">
+        <button type="button" id="drawerSettingsBtn" class="fn-drawer-top-btn">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+            <circle cx="12" cy="12" r="3" />
+          </svg>
+          <span id="drawerSettingsLabel">Impostazioni</span>
+        </button>
+
+        <button type="button" id="drawerProfileBtn" class="fn-drawer-top-btn fn-drawer-top-btn--profile">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <circle cx="12" cy="8" r="3.5" />
+            <path stroke-linecap="round" d="M5 19.5c1.6-3.2 4.1-4.8 7-4.8s5.4 1.6 7 4.8" />
+          </svg>
+          <span id="drawerProfileLabel">Profilo</span>
+        </button>
+      </div>
+
+      <div class="fn-drawer-scroll">
+        <div class="fn-identity-card">
+          <div class="w-12 h-12 rounded-2xl overflow-hidden bg-white/[0.08] border border-white/15 flex items-center justify-center shrink-0">
+            <img id="drawerAvatarImg" src="" alt="" class="hidden w-full h-full object-cover" />
+            <span id="drawerAvatarFallback" class="font-mono-code text-sm font-black text-white">RG</span>
+          </div>
+          <div class="min-w-0 flex-1">
+            <div id="drawerPlayerName" class="text-[14px] font-black text-white truncate leading-tight">Giocatore Ospite</div>
+            <div id="drawerPlayerMeta" class="font-mono-code text-[10px] text-zinc-400 truncate mt-0.5">Accedi per sincronizzare e giocare online</div>
+          </div>
+        </div>
+
+        <button type="button" id="drawerSignInBtn" class="hidden w-full py-2.5 px-3 rounded-xl bg-white text-zinc-950 font-extrabold text-[12.5px] active:scale-[0.98] transition cursor-pointer">
+          Accedi con Google
+        </button>
+
+        <div class="flex items-center justify-between pt-1">
+          <span id="drawerSocialSectionTitle" class="font-mono-code text-[10px] font-black uppercase tracking-wider text-zinc-400">Social</span>
+          <span id="drawerOnlineCountPill" class="font-mono-code text-[9.5px] font-bold text-emerald-300 tabular-nums">0 online</span>
+        </div>
+
+        <div class="fn-social-grid">
+          <button type="button" id="drawerGoFriendsBtn" class="fn-social-tile">
+            <span id="drawerFriendsBadge" class="fn-social-tile-badge hidden">0</span>
+            <svg class="w-[18px] h-[18px] text-purple-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+              <path d="M16 11a4 4 0 10-8 0 4 4 0 008 0z" />
+              <path d="M3 20c1.4-3.2 4.6-5 9-5s7.6 1.8 9 5" />
+            </svg>
+            <div class="min-w-0">
+              <div id="drawerFriendsLabel" class="text-[12px] font-black leading-tight truncate">Amici</div>
+              <div id="drawerFriendsSub" class="font-mono-code text-[9.5px] text-zinc-400 tabular-nums">0</div>
+            </div>
+          </button>
+
+          <button type="button" id="drawerGoDuelsBtn" class="fn-social-tile">
+            <span id="drawerDuelsBadge" class="fn-social-tile-badge hidden">0</span>
+            <svg class="w-[18px] h-[18px] text-fuchsia-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+              <path d="M14.5 14.5L4 4M12.5 16.5l4-4M15 15l4.5 4.5M9.5 14.5L20 4M11.5 16.5l-4-4M9 15l-4.5 4.5" />
+            </svg>
+            <div class="min-w-0">
+              <div id="drawerDuelsLabel" class="text-[12px] font-black leading-tight truncate">Duelli</div>
+              <div id="drawerDuelsSub" class="font-mono-code text-[9.5px] text-zinc-400">1vs1</div>
+            </div>
+          </button>
+
+          <button type="button" id="drawerGoTradesBtn" class="fn-social-tile">
+            <span id="drawerTradesBadge" class="fn-social-tile-badge hidden">0</span>
+            <svg class="w-[18px] h-[18px] text-sky-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+              <path d="M7 16V4m0 0L3 8m4-4l4 4M17 8v12m0 0l4-4m-4 4l-4-4" />
+            </svg>
+            <div class="min-w-0">
+              <div id="drawerTradesLabel" class="text-[12px] font-black leading-tight truncate">Scambi</div>
+              <div id="drawerTradesSub" class="font-mono-code text-[9.5px] text-zinc-400 tabular-nums">0</div>
+            </div>
+          </button>
+
+          <button type="button" id="drawerGoInviteBtn" class="fn-social-tile">
+            <svg class="w-[18px] h-[18px] text-amber-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+              <path d="M20 12v8a2 2 0 01-2 2H6a2 2 0 01-2-2v-8" />
+              <path d="M2 7h20v5H2z" />
+              <path d="M12 22V7M12 7H7.5a2.5 2.5 0 010-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 000-5C13 2 12 7 12 7z" />
+            </svg>
+            <div class="min-w-0">
+              <div id="drawerInviteLabel" class="text-[12px] font-black leading-tight truncate">Invita</div>
+              <div id="drawerInviteSub" class="font-mono-code text-[9.5px] text-amber-200/80">Box gratis</div>
+            </div>
+          </button>
+        </div>
+
+        <div class="flex items-center justify-between pt-1">
+          <span id="drawerFriendsPreviewTitle" class="font-mono-code text-[10px] font-black uppercase tracking-wider text-zinc-400">Lista amici</span>
+        </div>
+        <div id="drawerFriendsPreviewList" class="space-y-1.5">
+          <div class="font-mono-code text-[10.5px] text-zinc-500 px-2 py-2">Accedi per vedere i tuoi amici online.</div>
+        </div>
+      </div>
+
+      <div class="pt-2.5 border-t border-white/10 flex items-center gap-2 shrink-0">
+        <button type="button" id="drawerOpenFullSocialBtn" class="flex-1 py-2.5 px-3 rounded-xl bg-gradient-to-r from-purple-500/30 to-sky-500/25 border border-purple-300/40 text-purple-100 text-[12px] font-black active:scale-[0.98] transition cursor-pointer">
+          Apri Social
+        </button>
+        <button type="button" id="drawerCloseBtn" class="py-2.5 px-3.5 rounded-xl bg-white/[0.08] border border-white/14 text-zinc-200 text-[12px] font-bold active:scale-[0.98] transition cursor-pointer">
+          Chiudi
+        </button>
+      </div>
+    </aside>
   </div>
 
   <!-- OVERLAY TUTORIAL INTERATTIVO MOBILE -->
@@ -12777,9 +13243,10 @@
     _gameBridge.tr = tr;
 
     const I18N_EXACT_EN = {
-      "Indovina il Colore RGB": "Guess the RGB Color",
+      "Indovina il Colore RGB": "Chroma Snap",
       "Ruota il telefono in verticale": "Rotate your phone vertically",
-      "Colore RGB è pensato per l'uso verticale": "RGB Color is designed for portrait play",
+      "Chroma Snap è pensato per l'uso verticale": "Chroma Snap is designed for portrait play",
+      "Colore RGB è pensato per l'uso verticale": "Chroma Snap is designed for portrait play",
       "Barra di stato superiore": "Top status bar",
       "Media precisione": "Average accuracy",
       "Streak attiva (≥85%)": "Active streak (≥85%)",
@@ -12793,7 +13260,8 @@
       "Torna alla Home": "Back to Home",
       "Missioni": "Missions",
       "Percentuale drop delle Color Box": "Color Box drop rates",
-      "Colore RGB": "RGB Color",
+      "Colore RGB": "Chroma Snap",
+      "Chroma Snap": "Chroma Snap",
       "Menù": "Menu",
       "Classifiche Globali Community": "Global Community Leaderboards",
       "Classifiche": "Leaderboards",
@@ -15130,13 +15598,6 @@
       const slidingPill = document.getElementById("gamutSlidingPill");
       if (slidingPill) slidingPill.style.transform = `translateX(calc(${idx * 100}% + ${idx * 4}px))`;
       document.querySelectorAll(".gamut-option").forEach((btn) => btn.classList.toggle("is-selected", btn.dataset.gamut === gamutId));
-      const modeHintEl = document.getElementById("homeModeHintText");
-      if (modeHintEl) {
-        const isEnHint = ((typeof _gameBridge.getUiLang === "function" ? _gameBridge.getUiLang() : document.documentElement.lang) === "en");
-        modeHintEl.textContent = isRyb
-          ? (isEnHint ? "Painter style (Red · Yellow · Blue + light/dark)" : "Stile pittore (Rosso · Giallo · Blu + chiaro/scuro)")
-          : (isEnHint ? "3 light sliders (Red · Green · Blue)" : "3 slider luce (Rosso · Verde · Blu)");
-      }
       // Exposes rarity helper cleanly for the Home 3D card and refreshes RGB/RYB badge
       _gameBridge.getGameColorRarity = getColorRarity;
       if (typeof _gameBridge.refreshModeUiText === "function") _gameBridge.refreshModeUiText();
@@ -15581,15 +16042,22 @@
 
     function syncSharedSectorDock(phaseId, isInsideFamily = false, immediateIndicator = false) {
       const dock = document.getElementById("sharedSectorDock");
+      const shopBtn = document.getElementById("dockShopBtn");
       const lbBtn = document.getElementById("dockLeaderboardBtn");
-      const onlineBtn = document.getElementById("dockOnlineBtn");
       const missionsBtn = document.getElementById("dockMissionsBtn");
       const homeBtn = document.getElementById("dockHomeBtn");
       const colBtn = document.getElementById("openCollectionBtn");
+      const isShopOpenNow = Boolean(document.getElementById("phaseMissions")?.classList.contains("is-shop-open"));
       const showDock = (phaseId === "phaseStart") || (phaseId === "phaseCollection" && !isInsideFamily) || (phaseId === "phaseLeaderboard") || (phaseId === "phaseOnline") || (phaseId === "phaseMissions");
       if (dock) {
         dock.classList.toggle("dock-is-hidden", !showDock);
         dock.setAttribute("aria-hidden", String(!showDock));
+      }
+      if (shopBtn) {
+        const isShop = phaseId === "phaseMissions" && isShopOpenNow;
+        shopBtn.classList.toggle("is-active", isShop);
+        if (isShop) shopBtn.setAttribute("aria-current", "page");
+        else shopBtn.removeAttribute("aria-current");
       }
       if (lbBtn) {
         const isLb = phaseId === "phaseLeaderboard";
@@ -15597,14 +16065,8 @@
         if (isLb) lbBtn.setAttribute("aria-current", "page");
         else lbBtn.removeAttribute("aria-current");
       }
-      if (onlineBtn) {
-        const isOn = phaseId === "phaseOnline";
-        onlineBtn.classList.toggle("is-active", isOn);
-        if (isOn) onlineBtn.setAttribute("aria-current", "page");
-        else onlineBtn.removeAttribute("aria-current");
-      }
       if (missionsBtn) {
-        const isMis = phaseId === "phaseMissions";
+        const isMis = phaseId === "phaseMissions" && !isShopOpenNow;
         missionsBtn.classList.toggle("is-active", isMis);
         if (isMis) missionsBtn.setAttribute("aria-current", "page");
         else missionsBtn.removeAttribute("aria-current");
@@ -15922,10 +16384,11 @@
         playPortalExpandOpen(portalOpenRect, targetEl, portalOpenTheme);
         portalExpandState.originRect = null;
       } else if (portalClosePhase) {
+        const isShopNow = Boolean(document.getElementById("phaseMissions")?.classList.contains("is-shop-open"));
         const homeBtnMap = {
-          phaseMissions: "homeSideMissionsBtn",
+          phaseMissions: isShopNow ? "dockShopBtn" : "dockMissionsBtn",
           phaseLeaderboard: "dockLeaderboardBtn",
-          phaseOnline: "dockOnlineBtn",
+          phaseOnline: "homeAccountBtn",
           phaseOnlineDuels: "homeOnlineHeroCard",
           phaseRanked: "homeRankedHeroCard"
         };
@@ -16967,20 +17430,16 @@
         dockBadge.textContent = String(totalReady);
         dockBadge.classList.toggle("hidden", totalReady <= 0);
       }
-      const sideMissionsBadge = document.getElementById("homeSideMissionsBadge");
-      if (sideMissionsBadge) {
-        sideMissionsBadge.textContent = String(totalReady);
-        sideMissionsBadge.classList.toggle("hidden", totalReady <= 0);
-      }
       const premiMisBadge = document.getElementById("premiTabMissionsBadge");
       if (premiMisBadge) {
         premiMisBadge.textContent = String(totalReady);
         premiMisBadge.classList.toggle("hidden", totalReady <= 0);
       }
+      const shopPendingNow = typeof _gameBridge.getShopPendingCount === "function" ? _gameBridge.getShopPendingCount() : 0;
       const premiShopDot = document.getElementById("premiShopTabDot");
-      if (premiShopDot && typeof _gameBridge.getShopPendingCount === "function") {
-        premiShopDot.classList.toggle("hidden", _gameBridge.getShopPendingCount() <= 0);
-      }
+      if (premiShopDot) premiShopDot.classList.toggle("hidden", shopPendingNow <= 0);
+      const dockShopDot = document.getElementById("dockShopDot");
+      if (dockShopDot) dockShopDot.classList.toggle("hidden", shopPendingNow <= 0);
 
       const syncSlot = (suffix, cs) => {
         const progEl = document.getElementById(`hubProg${suffix}`);
@@ -17088,6 +17547,7 @@
       }
       if (document.querySelector(".phase.active")?.id === "phaseMissions") {
         syncUnifiedTopHud("phaseMissions");
+        syncSharedSectorDock("phaseMissions", false, false);
       }
     }
     _gameBridge.setPremiTab = setPremiTab;
@@ -18615,14 +19075,26 @@
     document.getElementById("headerMenuBtn").addEventListener("click", returnToMainMenu);
     const gameHudHomeBtnEl = document.getElementById("gameHudHomeBtn");
     if (gameHudHomeBtnEl) gameHudHomeBtnEl.addEventListener("click", returnToMainMenu);
-    const homeSideMissionsBtnEl = document.getElementById("homeSideMissionsBtn");
-    if (homeSideMissionsBtnEl) {
-      homeSideMissionsBtnEl.addEventListener("click", () => {
-        primePortalOrigin(homeSideMissionsBtnEl, "phaseMissions");
+    const dockShopBtnEl = document.getElementById("dockShopBtn");
+    if (dockShopBtnEl) {
+      dockShopBtnEl.addEventListener("click", () => {
+        primePortalOrigin(dockShopBtnEl, "phaseMissions");
+        closeRarityLegendModalIfOpen();
+        activeMissionCategory = null;
+        setPremiTab("shop");
+        showPhase("phaseMissions");
+        syncSharedSectorDock("phaseMissions", false, false);
+      });
+    }
+    const dockMissionsBtnEl = document.getElementById("dockMissionsBtn");
+    if (dockMissionsBtnEl) {
+      dockMissionsBtnEl.addEventListener("click", () => {
+        primePortalOrigin(dockMissionsBtnEl, "phaseMissions");
         closeRarityLegendModalIfOpen();
         activeMissionCategory = null;
         setPremiTab("missions");
         showPhase("phaseMissions");
+        syncSharedSectorDock("phaseMissions", false, false);
       });
     }
     document.querySelectorAll(".premi-hub-tab[data-premi-tab]").forEach((tabBtn) => {
@@ -18810,12 +19282,78 @@
         document.getElementById("openCollectionBtn")?.click();
       });
     }
+    const fnDrawerEl = document.getElementById("fortniteAccountDrawer");
     const homeAccountBtn = document.getElementById("homeAccountBtn");
+    const openFortniteAccountDrawer = () => {
+      if (!fnDrawerEl) return;
+      if (typeof _gameBridge.syncFortniteAccountDrawer === "function") _gameBridge.syncFortniteAccountDrawer();
+      fnDrawerEl.classList.add("is-open");
+      fnDrawerEl.setAttribute("aria-hidden", "false");
+      if (homeAccountBtn) homeAccountBtn.setAttribute("aria-expanded", "true");
+    };
+    const closeFortniteAccountDrawer = () => {
+      if (!fnDrawerEl) return;
+      fnDrawerEl.classList.remove("is-open");
+      fnDrawerEl.setAttribute("aria-hidden", "true");
+      if (homeAccountBtn) homeAccountBtn.setAttribute("aria-expanded", "false");
+    };
+    _gameBridge.openFortniteAccountDrawer = openFortniteAccountDrawer;
+    _gameBridge.closeFortniteAccountDrawer = closeFortniteAccountDrawer;
     if (homeAccountBtn) {
       homeAccountBtn.addEventListener("click", () => {
+        openFortniteAccountDrawer();
+      });
+    }
+    if (fnDrawerEl) {
+      fnDrawerEl.addEventListener("click", (e) => {
+        if (e.target === fnDrawerEl) closeFortniteAccountDrawer();
+      });
+    }
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && fnDrawerEl?.classList.contains("is-open")) closeFortniteAccountDrawer();
+    });
+    const drawerCloseBtnEl = document.getElementById("drawerCloseBtn");
+    if (drawerCloseBtnEl) drawerCloseBtnEl.addEventListener("click", closeFortniteAccountDrawer);
+    const drawerSettingsBtnEl = document.getElementById("drawerSettingsBtn");
+    if (drawerSettingsBtnEl) {
+      drawerSettingsBtnEl.addEventListener("click", () => {
+        closeFortniteAccountDrawer();
+        const sm = document.getElementById("settingsModal");
+        if (sm) {
+          if (typeof _gameBridge.openFluidModal === "function") _gameBridge.openFluidModal(sm);
+          else sm.style.display = "flex";
+        }
+      });
+    }
+    const drawerProfileBtnEl = document.getElementById("drawerProfileBtn");
+    if (drawerProfileBtnEl) {
+      drawerProfileBtnEl.addEventListener("click", () => {
+        closeFortniteAccountDrawer();
         document.getElementById("openAccountModalBtn")?.click();
       });
     }
+    const drawerSignInBtnEl = document.getElementById("drawerSignInBtn");
+    if (drawerSignInBtnEl) {
+      drawerSignInBtnEl.addEventListener("click", () => {
+        closeFortniteAccountDrawer();
+        document.getElementById("openAccountModalBtn")?.click();
+      });
+    }
+    const bindDrawerSocialNav = (btnId, targetTab) => {
+      const el = document.getElementById(btnId);
+      if (!el) return;
+      el.addEventListener("click", () => {
+        closeFortniteAccountDrawer();
+        if (typeof _gameBridge.openOnlinePage === "function") {
+          _gameBridge.openOnlinePage(targetTab);
+        }
+      });
+    };
+    bindDrawerSocialNav("drawerGoFriendsBtn", "friends");
+    bindDrawerSocialNav("drawerGoDuelsBtn", "duels");
+    bindDrawerSocialNav("drawerGoTradesBtn", "trades");
+    bindDrawerSocialNav("drawerGoInviteBtn", "invite");
+    bindDrawerSocialNav("drawerOpenFullSocialBtn", "friends");
     const settingsModalEl = document.getElementById("settingsModal");
     const homeSettingsBtn = document.getElementById("homeSettingsBtn");
     const closeSettingsModalBtn = document.getElementById("closeSettingsModalBtn");
@@ -19480,6 +20018,9 @@
         if (emailEl) emailEl.textContent = currentCloudUser.email || "Account Google collegato";
         if (signInBtn) signInBtn.classList.add("hidden");
         if (signOutBtn) signOutBtn.classList.remove("hidden");
+      }
+      if (typeof _gameBridge.syncFortniteAccountDrawer === "function") _gameBridge.syncFortniteAccountDrawer();
+      if (currentCloudUser) {
         const delCardOn = document.getElementById("settingsDeleteAccountCard");
         if (delCardOn) {
           delCardOn.classList.remove("hidden");
@@ -20614,10 +21155,10 @@
       const rawName = (customDisplayName || (currentCloudUser && currentCloudUser.displayName) || "").trim().slice(0, 32);
       if (isEn) {
         const who = rawName ? rawName : "me";
-        return `Click the link below to add ${who} as a friend on RGB Color! 👇`;
+        return `Click the link below to add ${who} as a friend on Chroma Snap! 👇`;
       }
       const who = rawName ? rawName : "me";
-      return `Clicca il link qui sotto per aggiungere ${who} agli amici su Colore RGB! 👇`;
+      return `Clicca il link qui sotto per aggiungere ${who} agli amici su Chroma Snap! 👇`;
     }
 
     function extractFriendTargetQuery(rawVal) {
@@ -20775,11 +21316,11 @@
       setT("referralInviteEntryTitle", isEn ? "You got 2 Legendary Boxes!" : "Hai 2 Box Leggendarie in regalo!");
       setT("referralInviteEntryDesc", refName
         ? (isEn
-          ? `${refName} invited you to RGB Color. Create a free account with Google to get 2 Legendary Boxes right away and automatically become friends to duel and trade colors.`
-          : `${refName} ti ha invitato su Colore RGB. Crea un nuovo account gratuito con Google per ricevere subito 2 Box Leggendarie e diventare subito amici per sfidarvi e scambiare colori.`)
+          ? `${refName} invited you to Chroma Snap. Create a free account with Google to get 2 Legendary Boxes right away and automatically become friends to duel and trade colors.`
+          : `${refName} ti ha invitato su Chroma Snap. Crea un nuovo account gratuito con Google per ricevere subito 2 Box Leggendarie e diventare subito amici per sfidarvi e scambiare colori.`)
         : (isEn
-          ? "A friend invited you to RGB Color. Create a free account with Google to instantly receive 2 Legendary Boxes and automatically become friends."
-          : "Un tuo amico ti ha invitato su Colore RGB. Crea un nuovo account gratuito con Google per ricevere subito 2 Box Leggendarie e aggiungerti automaticamente ai suoi amici."));
+          ? "A friend invited you to Chroma Snap. Create a free account with Google to instantly receive 2 Legendary Boxes and automatically become friends."
+          : "Un tuo amico ti ha invitato su Chroma Snap. Crea un nuovo account gratuito con Google per ricevere subito 2 Box Leggendarie e aggiungerti automaticamente ai suoi amici."));
       setT("referralInviteEntryNote", isEn ? "Valid once for new accounts only" : "Valido una sola volta per nuovi account");
       setT("referralInviteAcceptLabel", isEn ? "Sign in with Google & claim" : "Accedi con Google e riscatta");
       setT("referralInviteSkipBtn", isEn ? "No thanks, go to Home without an account" : "No grazie, vai alla Home senza account");
@@ -20844,10 +21385,10 @@
       const rawName = (customDisplayName || (currentCloudUser && currentCloudUser.displayName) || "").trim().slice(0, 32);
       if (isEn) {
         const who = rawName ? rawName : "me";
-        return `Click the link below to join ${who} on RGB Color and get 2 free Legendary Boxes! 👇`;
+        return `Click the link below to join ${who} on Chroma Snap and get 2 free Legendary Boxes! 👇`;
       }
       const who = rawName ? rawName : "me";
-      return `Clicca il link qui sotto per unirti a ${who} su Colore RGB e ricevere subito 2 Box Leggendarie gratis! 👇`;
+      return `Clicca il link qui sotto per unirti a ${who} su Chroma Snap e ricevere subito 2 Box Leggendarie gratis! 👇`;
     }
 
     function buildPersonalInviteFullText(uid, isEn) {
@@ -21122,7 +21663,7 @@
       }
       if (subEl) {
         if (isInvitedWelcome) subEl.textContent = isEn ? "Welcome! You joined via a friend's invite link." : "Benvenuto! Ti sei iscritto tramite il link di un amico.";
-        else if (hasUltra) subEl.textContent = isEn ? "Thank you for inviting 10 friends to RGB Color." : "Grazie per aver portato 10 amici nel gioco!";
+        else if (hasUltra) subEl.textContent = isEn ? "Thank you for inviting 10 friends to Chroma Snap." : "Grazie per aver portato 10 amici nel gioco!";
         else if (hasFirstFriend) subEl.textContent = isEn ? "Your special 1st-friend bonus replaced the Rare Box!" : "Il bonus del 1° amico sostituisce la Box Rara!";
         else subEl.textContent = isEn ? "Your Rare Box rewards are ready to open." : "Le tue Box Rare sono pronte da aprire.";
       }
@@ -22116,7 +22657,7 @@
       if (switchLabelEl) {
         switchLabelEl.textContent = isOnline
           ? "Online"
-          : (isRanked ? "Ranked" : (isDaily ? (isEn ? "Daily" : "Oggi") : (isEn ? "Classic" : "Classica")));
+          : (isRanked ? "Ranked" : (isDaily ? (isEn ? "Daily" : "Oggi") : "Standard"));
       }
       if (iconClassic) iconClassic.classList.toggle("hidden", !isClassic);
       if (iconDaily) iconDaily.classList.toggle("hidden", !isDaily);
@@ -22134,7 +22675,7 @@
       });
       const setT = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
       setT("homeModePickerTitle", isEn ? "Choose mode" : "Scegli modalità");
-      setT("modePickClassicTitle", isEn ? "Classic" : "Classica");
+      setT("modePickClassicTitle", "Standard");
       setT("modePickClassicSub", isEn ? "RGB / RYB · Unlock colors & keep Streak" : "RGB / RYB · Sblocca colori e mantieni la Serie");
       setT("modePickDailyTitle", isEn ? "Daily Color" : "Colore del Giorno");
       setT("modePickDailySub", isEn ? "1 attempt a day · Top 5 win Boxes" : "1 tentativo al giorno · Top 5 vince Box");
@@ -24098,7 +24639,7 @@
 
       const UI_TRANSLATIONS = {
         it: {
-          brandTitle: "Colore RGB",
+          brandTitle: "Chroma Snap",
           playTitle: "Gioca",
           playSubtitle: "Memorizza e ricrea il colore",
           collectionTitle: "Collezione",
@@ -24128,7 +24669,7 @@
           langLabel: "Lingua / Language",
           langDesc: "Passa tra Italiano e Inglese",
           portraitTitle: "Ruota il telefono in verticale",
-          portraitDesc: "Colore RGB è pensato per l'uso verticale",
+          portraitDesc: "Chroma Snap è pensato per l'uso verticale",
           tipAvg: "Media precisione",
           tipStreak: "Streak attiva (≥85%)",
           tipUnlocked: "Colori sbloccati",
@@ -24141,7 +24682,7 @@
           closeSettingsAria: "Chiudi opzioni"
         },
         en: {
-          brandTitle: "RGB Color",
+          brandTitle: "Chroma Snap",
           playTitle: "Play",
           playSubtitle: "Memorize and recreate the color",
           collectionTitle: "Collection",
@@ -24171,7 +24712,7 @@
           langLabel: "Language / Lingua",
           langDesc: "Switch between Italian and English",
           portraitTitle: "Rotate your phone vertically",
-          portraitDesc: "RGB Color is designed for portrait play",
+          portraitDesc: "Chroma Snap is designed for portrait play",
           tipAvg: "Average accuracy",
           tipStreak: "Active streak (≥85%)",
           tipUnlocked: "Unlocked colors",
@@ -24213,15 +24754,21 @@
           const nb = document.getElementById("nextRoundBtn");
           if (nb) nb.textContent = currentUiLang === "en" ? "Today's Leaderboard →" : "Classifica di Oggi →";
         }
-        setText("dockMissionsLabel", currentUiLang === "en" ? "Rewards" : "Premi");
-        const sideMissionsLbl = document.getElementById("homeSideMissionsLabel");
-        if (sideMissionsLbl) {
-          sideMissionsLbl.innerHTML = currentUiLang === "en" ? "Missions<br>&amp; Shop" : "Missioni<br>&amp; Shop";
-        }
-        const sideMissionsBtn = document.getElementById("homeSideMissionsBtn");
-        if (sideMissionsBtn) {
-          sideMissionsBtn.title = currentUiLang === "en" ? "Missions & Shop" : "Missioni e Shop";
-        }
+        setText("dockShopLabel", "Shop");
+        setText("dockMissionsLabel", currentUiLang === "en" ? "Missions" : "Missioni");
+        setText("drawerSettingsLabel", currentUiLang === "en" ? "Settings" : "Impostazioni");
+        setText("drawerProfileLabel", currentUiLang === "en" ? "Profile" : "Profilo");
+        setText("drawerSocialSectionTitle", "Social");
+        setText("drawerFriendsLabel", currentUiLang === "en" ? "Friends" : "Amici");
+        setText("drawerDuelsLabel", currentUiLang === "en" ? "Duels" : "Duelli");
+        setText("drawerTradesLabel", currentUiLang === "en" ? "Trades" : "Scambi");
+        setText("drawerInviteLabel", currentUiLang === "en" ? "Invite" : "Invita");
+        setText("drawerInviteSub", currentUiLang === "en" ? "Free Boxes" : "Box gratis");
+        setText("drawerFriendsPreviewTitle", currentUiLang === "en" ? "Friends list" : "Lista amici");
+        setText("drawerOpenFullSocialBtn", currentUiLang === "en" ? "Open Social" : "Apri Social");
+        setText("drawerCloseBtn", currentUiLang === "en" ? "Close" : "Chiudi");
+        setText("drawerSignInBtn", currentUiLang === "en" ? "Sign in with Google" : "Accedi con Google");
+        if (typeof _gameBridge.syncFortniteAccountDrawer === "function") _gameBridge.syncFortniteAccountDrawer();
         setText("hudMissionsTitleText", currentUiLang === "en" ? "Rewards" : "Premi");
         setText("premiTabMissionsLabel", currentUiLang === "en" ? "Missions" : "Missioni");
         setText("premiTabShopLabel", currentUiLang === "en" ? "Shop" : "Negozio");
@@ -24237,16 +24784,6 @@
         setText("hudOnlineStreakLabel", currentUiLang === "en" ? "Streak" : "Serie");
         setText("hudShopDropLabel", "% Drop");
         setText("hudShopPointsRulesLabel", currentUiLang === "en" ? "Pts info" : "Info pt");
-        const homeModeHintEl = document.getElementById("homeModeHintText");
-        if (homeModeHintEl) {
-          const curGamut = typeof _gameBridge.getActiveGamut === "function"
-            ? _gameBridge.getActiveGamut()
-            : (document.querySelector(".gamut-option.is-selected")?.dataset.gamut || "srgb");
-          const isRybMode = curGamut === "ryb";
-          homeModeHintEl.textContent = isRybMode
-            ? (currentUiLang === "en" ? "Painter style (Red · Yellow · Blue + light/dark)" : "Stile pittore (Rosso · Giallo · Blu + chiaro/scuro)")
-            : (currentUiLang === "en" ? "3 light sliders (Red · Green · Blue)" : "3 slider luce (Rosso · Verde · Blu)");
-        }
         if (typeof _gameBridge.updateCollectionCounters === "function") _gameBridge.updateCollectionCounters();
         setText("hudColTitleText", t.collectionTitle);
         setText("hudRarityBtnLabel", currentUiLang === "en" ? "Rarity" : "Rarità");
@@ -25520,6 +26057,7 @@
         if (fCountEl) fCountEl.textContent = String(myFriendsUids.size);
         if (rCountEl) rCountEl.textContent = String(incomingFriendReqs.length);
         if (incTradesCountEl) incTradesCountEl.textContent = String(pendingTradesToMe.length);
+        if (typeof _gameBridge.syncFortniteAccountDrawer === "function") _gameBridge.syncFortniteAccountDrawer();
         if (sentBadgeEl) sentBadgeEl.textContent = String(sentTradesByMe.length);
 
         const listContainer = document.getElementById("friendsListContainer");
@@ -26284,7 +26822,7 @@
         if (navigator.share) {
           try {
             await navigator.share({
-              title: isEn ? "RGB Color" : "Colore RGB",
+              title: "Chroma Snap",
               text: shareText,
               url
             });
@@ -26571,16 +27109,8 @@
         if (!toast) return;
         const isInDuel = Boolean(activeDuelId && document.getElementById("phaseDuel")?.classList.contains("active"));
         const pendingIn = getAllDuelsSorted().filter((d) => d.status === "pending" && d.toUid === currentCloudUser?.uid);
-        const badge = document.getElementById("dockOnlineBadge");
         const pickerBadge = document.getElementById("modePickOnlineBadge");
-        if (badge) {
-          if (pendingIn.length > 0) {
-            badge.textContent = String(pendingIn.length);
-            badge.classList.remove("hidden");
-          } else {
-            badge.classList.add("hidden");
-          }
-        }
+        if (typeof _gameBridge.syncFortniteAccountDrawer === "function") _gameBridge.syncFortniteAccountDrawer();
         if (pickerBadge) {
           if (pendingIn.length > 0) {
             pickerBadge.textContent = String(pendingIn.length);
@@ -26685,10 +27215,11 @@
         if (hudDuelsPtsEl) hudDuelsPtsEl.textContent = ptsFormatted;
         if (hudShopPtsEl) hudShopPtsEl.textContent = ptsFormatted;
 
+        const shopPendingCnt = typeof _gameBridge.getShopPendingCount === "function" ? _gameBridge.getShopPendingCount() : 0;
         const premiShopDot = document.getElementById("premiShopTabDot");
-        if (premiShopDot && typeof _gameBridge.getShopPendingCount === "function") {
-          premiShopDot.classList.toggle("hidden", _gameBridge.getShopPendingCount() <= 0);
-        }
+        if (premiShopDot) premiShopDot.classList.toggle("hidden", shopPendingCnt <= 0);
+        const dockShopDotEl = document.getElementById("dockShopDot");
+        if (dockShopDotEl) dockShopDotEl.classList.toggle("hidden", shopPendingCnt <= 0);
         const oStats = typeof _gameBridge.getOnlineStatsValue === "function" ? _gameBridge.getOnlineStatsValue() : { currentWinStreak: 0 };
         const curStreak = Math.max(0, Number(oStats.currentWinStreak || 0));
         if (hudStreakEl) hudStreakEl.textContent = String(curStreak);
@@ -27888,13 +28419,117 @@
       _gameBridge.getDuelsListenersStartedAt = () => duelsListenersStartedAt;
       if (currentCloudUser) startDuelsListeners(currentCloudUser);
 
-      const dockOnlineBtnEl = document.getElementById("dockOnlineBtn");
-      if (dockOnlineBtnEl) {
-        dockOnlineBtnEl.addEventListener("click", () => {
-          if (typeof _gameBridge.primePortalOrigin === "function") _gameBridge.primePortalOrigin(dockOnlineBtnEl, "phaseOnline");
-          openOnlinePage("friends");
+      function syncFortniteAccountDrawer() {
+        const isEn = isEnUi();
+        const myUid = currentCloudUser?.uid || null;
+        const pendingDuels = myUid ? getAllDuelsSorted().filter((d) => d.status === "pending" && d.toUid === myUid) : [];
+        const pendingTrades = myUid ? allTradesList.filter((t) => t.status === "pending" && t.toUid === myUid) : [];
+        const reqCount = myUid ? incomingFriendReqs.length : 0;
+        const friendsCount = myUid ? myFriendsUids.size : 0;
+        const totalAlerts = reqCount + pendingTrades.length + pendingDuels.length;
+
+        const homeBadge = document.getElementById("homeAccountSocialBadge");
+        if (homeBadge) {
+          homeBadge.textContent = String(totalAlerts);
+          homeBadge.classList.toggle("hidden", totalAlerts <= 0);
+        }
+
+        const setB = (id, count) => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          el.textContent = String(count);
+          el.classList.toggle("hidden", count <= 0);
+        };
+        setB("drawerFriendsBadge", reqCount);
+        setB("drawerDuelsBadge", pendingDuels.length);
+        setB("drawerTradesBadge", pendingTrades.length);
+
+        const avatarImg = document.getElementById("drawerAvatarImg");
+        const avatarFallback = document.getElementById("drawerAvatarFallback");
+        const nameEl = document.getElementById("drawerPlayerName");
+        const metaEl = document.getElementById("drawerPlayerMeta");
+        const signInBtn = document.getElementById("drawerSignInBtn");
+
+        const homeImg = document.getElementById("homeAccountAvatarImg");
+        const resolvedPhoto = (homeImg && !homeImg.classList.contains("hidden") && homeImg.getAttribute("src")) ? homeImg.getAttribute("src") : "";
+        const headerLbl = document.getElementById("accountNameInput")?.value?.trim()
+          || document.getElementById("accountProfileName")?.textContent?.trim()
+          || currentCloudUser?.displayName
+          || (isEn ? "Guest Player" : "Giocatore Ospite");
+
+        if (resolvedPhoto) {
+          if (avatarImg) { avatarImg.src = resolvedPhoto; avatarImg.classList.remove("hidden"); }
+          if (avatarFallback) avatarFallback.classList.add("hidden");
+        } else {
+          if (avatarImg) avatarImg.classList.add("hidden");
+          if (avatarFallback) {
+            avatarFallback.textContent = headerLbl.slice(0, 2).toUpperCase();
+            avatarFallback.classList.remove("hidden");
+          }
+        }
+        if (nameEl) nameEl.textContent = myUid ? headerLbl : (isEn ? "Guest Player" : "Giocatore Ospite");
+        if (metaEl) {
+          if (myUid) {
+            const pts = typeof _gameBridge.getOnlinePointsValue === "function" ? Number(_gameBridge.getOnlinePointsValue() || 0) : 0;
+            metaEl.textContent = `${pts.toLocaleString(isEn ? "en-US" : "it-IT")} Pt · ${currentCloudUser?.email || ""}`;
+          } else {
+            metaEl.textContent = isEn ? "Sign in to sync & play online" : "Accedi per sincronizzare e giocare online";
+          }
+        }
+        if (signInBtn) signInBtn.classList.toggle("hidden", Boolean(myUid));
+
+        const friendEntries = myUid
+          ? Array.from(myFriendsUids).map((uid) => allUsersMap.get(uid) || { uid, name: "Giocatore RGB", photoURL: null, unlockedCount: 0 })
+          : [];
+        const onlineCount = friendEntries.filter((fr) => typeof _gameBridge.isUserOnlineNow === "function" && _gameBridge.isUserOnlineNow(fr)).length;
+
+        const onlinePill = document.getElementById("drawerOnlineCountPill");
+        if (onlinePill) onlinePill.textContent = `${onlineCount} online`;
+        const friendsSub = document.getElementById("drawerFriendsSub");
+        if (friendsSub) friendsSub.textContent = `${friendsCount}`;
+        const tradesSub = document.getElementById("drawerTradesSub");
+        if (tradesSub) tradesSub.textContent = `${pendingTrades.length}`;
+
+        const listEl = document.getElementById("drawerFriendsPreviewList");
+        if (!listEl) return;
+        if (!myUid) {
+          listEl.innerHTML = `<div class="font-mono-code text-[10.5px] text-zinc-500 px-2 py-2">${isEn ? "Sign in to see your online friends." : "Accedi per vedere i tuoi amici online."}</div>`;
+          return;
+        }
+        if (friendEntries.length === 0) {
+          listEl.innerHTML = `<div class="font-mono-code text-[10.5px] text-zinc-500 px-2 py-2">${isEn ? "No friends yet. Tap Friends to add players!" : "Nessun amico ancora. Tocca Amici per aggiungerne!"}</div>`;
+          return;
+        }
+        const sorted = friendEntries.slice().sort((a, b) => {
+          const ao = typeof _gameBridge.isUserOnlineNow === "function" && _gameBridge.isUserOnlineNow(a) ? 1 : 0;
+          const bo = typeof _gameBridge.isUserOnlineNow === "function" && _gameBridge.isUserOnlineNow(b) ? 1 : 0;
+          return bo - ao;
+        }).slice(0, 6);
+        listEl.innerHTML = sorted.map((fr) => {
+          const isOn = typeof _gameBridge.isUserOnlineNow === "function" && _gameBridge.isUserOnlineNow(fr);
+          const safeName = escapeHtml(fr.name || "Giocatore RGB");
+          const initials = escapeHtml((fr.name || "RG").slice(0, 2).toUpperCase());
+          const avatarHtml = fr.photoURL
+            ? `<img src="${escapeHtml(fr.photoURL)}" alt="" class="w-8 h-8 rounded-xl object-cover block" />`
+            : `<div class="w-8 h-8 rounded-xl bg-white/[0.08] flex items-center justify-center font-mono-code text-[10px] font-black text-white">${initials}</div>`;
+          return `<button type="button" class="fn-friend-mini-row" data-drawer-open-friends="1">
+            <span class="relative shrink-0">${avatarHtml}${isOn ? `<span class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-[#0c0d14]"></span>` : ""}</span>
+            <span class="min-w-0 flex-1">
+              <span class="block text-[12px] font-extrabold text-white truncate leading-tight">${safeName}</span>
+              <span class="block font-mono-code text-[9.5px] ${isOn ? "text-emerald-300" : "text-zinc-500"} leading-tight mt-0.5">${isOn ? "Online" : `${Number(fr.unlockedCount || 0)} ${isEn ? "colors" : "colori"}`}</span>
+            </span>
+            <span class="font-mono-code text-[11px] text-zinc-500 shrink-0">›</span>
+          </button>`;
+        }).join("");
+        listEl.querySelectorAll("[data-drawer-open-friends]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            if (typeof _gameBridge.closeFortniteAccountDrawer === "function") _gameBridge.closeFortniteAccountDrawer();
+            openOnlinePage("friends");
+          });
         });
       }
+      _gameBridge.syncFortniteAccountDrawer = syncFortniteAccountDrawer;
+      syncFortniteAccountDrawer();
       const onlineOpenShopBtnEl = document.getElementById("onlineOpenShopBtn");
       if (onlineOpenShopBtnEl) onlineOpenShopBtnEl.addEventListener("click", openOnlineShopView);
       const hudOnlinePointsBtnEl = document.getElementById("hudOnlinePointsBtn");
@@ -28039,7 +28674,7 @@
         const isEn = isEnUi();
         const inviteText = buildPersonalInviteMessage(isEn);
         const shareData = {
-          title: isEn ? "RGB Color" : "Colore RGB",
+          title: "Chroma Snap",
           text: inviteText,
           url
         };
@@ -28972,11 +29607,11 @@
               ...baseTour,
               pill: stepBadge(en ? "Bottom Dock" : "Barra in Basso"),
               icon: "spark", anim: "anim-float",
-              title: en ? "Your 3-Button Dock" : "La nuova barra in basso",
+              title: en ? "Your 4-Button Dock" : "La nuova barra in basso",
               desc: en
-                ? "Move fast between Modes (Classic, Daily, Ranked, 1vs1), Home and Collection! Missions & Shop, Leaderboard and Social live on the right side of Home."
-                : "Dalla barra in basso accedi a Modalità (Classica, Oggi, Ranked, 1vs1), Home e Collezione! A destra in Home trovi subito Missioni & Shop, Classifica e Social.",
-              chips: en ? ["Modes", "Home", "Collection"] : ["Modalità", "Home", "Collezione"],
+                ? "Jump fast between Shop, Home, Collection and Missions! Leaderboard lives on the right side of Home."
+                : "Dalla barra in basso accedi a Shop (a sinistra), Home, Collezione e Missioni (a destra)! In Home a destra trovi la Classifica.",
+              chips: en ? ["Shop", "Home", "Collection", "Missions"] : ["Shop", "Home", "Collezione", "Missioni"],
               preferSide: "above",
               anchorBottom: false,
               compact: true,
@@ -29139,14 +29774,14 @@
               icon: "sliders", anim: "anim-zap",
               title: en ? "Switch Game Mode" : "Cambia Modalità di Gioco",
               desc: en
-                ? "Tap this left button in the bottom dock to pick between Classic, Color of the Day, Ranked and 1vs1 Online!"
-                : "Tocca questo pulsante a sinistra nella barra in basso per scegliere tra Classica, Colore del Giorno, Ranked e Online 1vs1!",
+                ? "Tap this button to the right of Play to pick between Standard, Color of the Day, Ranked and 1vs1 Online!"
+                : "Tocca questo pulsante a destra di Gioca per scegliere tra Standard, Colore del Giorno, Ranked e Online 1vs1!",
               preferSide: "above",
               anchorBottom: false,
               compact: true,
               allowTargetTap: true,
               mustTapTarget: true,
-              tapHintLabel: en ? "Tap «Classic» on the left" : "Tocca «Classica» a sinistra",
+              tapHintLabel: en ? "Tap «Standard» next to Play" : "Tocca «Standard» accanto a Gioca",
               target: "#homeModeSwitchBtn",
               pad: 6, radius: 22,
               secondaryText: null,
@@ -29159,9 +29794,9 @@
               icon: "shield", anim: "anim-trophy",
               title: en ? "All 4 Ways to Play" : "4 Modi di Giocare",
               desc: en
-                ? "Classic (RGB/RYB), Color of the Day (1 try daily for Box rewards), Ranked (12 leagues up to Immortal) and Online 1vs1 duels with friends!"
-                : "Classica (RGB/RYB), Colore del Giorno (1 tentativo al giorno, Top 5 vince Box), Ranked (12 leghe fino a Immortale) e Duelli 1vs1 con amici!",
-              chips: en ? ["Classic", "Daily", "Ranked", "1vs1"] : ["Classica", "Oggi", "Ranked", "1vs1"],
+                ? "Standard (RGB/RYB), Color of the Day (1 try daily for Box rewards), Ranked (12 leagues up to Immortal) and Online 1vs1 duels with friends!"
+                : "Standard (RGB/RYB), Colore del Giorno (1 tentativo al giorno, Top 5 vince Box), Ranked (12 leghe fino a Immortale) e Duelli 1vs1 con amici!",
+              chips: en ? ["Standard", "Daily", "Ranked", "1vs1"] : ["Standard", "Oggi", "Ranked", "1vs1"],
               preferSide: "above",
               anchorBottom: false,
               compact: true,
@@ -29198,19 +29833,19 @@
           case "home_go_missions":
             return {
               ...baseTour,
-              pill: stepBadge(en ? "Missions & Shop" : "Missioni & Shop"),
+              pill: stepBadge(en ? "Missions" : "Missioni"),
               icon: "box", anim: "anim-zap",
-              title: en ? "Open Missions & Shop!" : "Apri Missioni & Shop!",
+              title: en ? "Open Missions!" : "Apri le Missioni!",
               desc: en
-                ? "On the right rail of Home, tap the emerald «Missions & Shop» button to complete challenges and spend Lightning Points!"
-                : "Sulla colonna destra della Home, tocca il pulsante verde «Missioni & Shop» per completare le sfide e aprire il Negozio!",
-              preferSide: "auto",
-              anchorBottom: true,
+                ? "On the bottom right of the dock, tap «Missions» to complete challenges and earn free Color Boxes!"
+                : "In basso a destra nella barra, tocca «Missioni» per completare le sfide e vincere Casse Colore!",
+              preferSide: "above",
+              anchorBottom: false,
               compact: true,
               allowTargetTap: true,
               mustTapTarget: true,
-              tapHintLabel: en ? "Tap «Missions & Shop»" : "Tocca «Missioni & Shop»",
-              target: "#homeSideMissionsBtn",
+              tapHintLabel: en ? "Tap «Missions» bottom-right" : "Tocca «Missioni» in basso a destra",
+              target: "#dockMissionsBtn",
               pad: 6, radius: 20,
               secondaryText: null,
               primaryText: null
@@ -29303,18 +29938,18 @@
               ...baseTour,
               pill: stepBadge("Social"),
               icon: "users", anim: "anim-zap",
-              title: en ? "Open Social!" : "Apri la scheda Social!",
+              title: en ? "Open Account & Social!" : "Apri Account e Social!",
               desc: en
-                ? "On the right rail of Home, tap «Social» to manage friends, trade shades, invite players for free boxes and challenge rivals in 1vs1!"
-                : "A destra in Home tocca «Social» per gestire amici, scambiare colori, invitare persone per casse gratis e lanciare sfide 1vs1!",
-              preferSide: "auto",
+                ? "Tap your account icon in the top-left to open the side panel with Settings (left), Profile (right) and Social friends!"
+                : "Tocca l'icona Account in alto a sinistra per aprire il pannello con Impostazioni (sinistra), Profilo (destra) e tutta la sezione Social!",
+              preferSide: "below",
               anchorBottom: true,
               compact: true,
               allowTargetTap: true,
               mustTapTarget: true,
-              tapHintLabel: en ? "Tap «Social» on the right" : "Tocca «Social» a destra",
-              target: "#dockOnlineBtn",
-              pad: 6, radius: 20,
+              tapHintLabel: en ? "Tap your account top-left" : "Tocca l'account in alto a sinistra",
+              target: "#homeAccountBtn",
+              pad: 8, radius: 24,
               secondaryText: null,
               primaryText: null
             };
@@ -29466,13 +30101,13 @@
           case "home_account":
             return {
               ...baseTour,
-              pill: stepBadge(en ? "Profile" : "Profilo & Ranked"),
+              pill: stepBadge(en ? "Account & Social" : "Account & Social"),
               icon: "cloud", anim: "anim-float",
-              title: en ? "Profile & Cosmetics" : "Profilo & Cosmetici Ranked",
+              title: en ? "Account, Settings & Social" : "Account, Impostazioni & Social",
               desc: en
-                ? "Tap here anytime to view your player card, equip unlocked Ranked Frames, Banners & Badges, manage your cloud account and sync across devices."
-                : "Tocca qui per aprire il tuo profilo, equipaggiare Cornici, Sfondi e Badge sbloccati in Ranked e controllare il salvataggio cloud sincronizzato!",
-              chips: en ? ["Frames · Banners · Badges", "Cloud Sync"] : ["Cornici · Sfondi · Badge", "Sync Cloud"],
+                ? "Tap here anytime to open your side panel with Settings on the left, Profile & Cosmetics on the right, and all your friends, duels and trades!"
+                : "Tocca qui per aprire il pannello laterale con Impostazioni a sinistra, Profilo e Cosmetici a destra, e tutti i tuoi amici, duelli e scambi!",
+              chips: en ? ["Settings", "Profile", "Social"] : ["Impostazioni", "Profilo", "Social"],
               preferSide: "below",
               anchorBottom: true,
               compact: true,
@@ -29856,9 +30491,9 @@
       bindTutRealTap("collectionCenterMenuBtn", "col_back_to_families", "col_back_home");
       bindTutRealTap("dockHomeBtn", "col_back_home", "home_mode_switch");
       bindTutRealTap("homeModeSwitchBtn", "home_mode_switch", "mode_picker_sheet");
-      bindTutRealTap("homeSideMissionsBtn", "home_go_missions", "missions_hub");
+      bindTutRealTap("dockMissionsBtn", "home_go_missions", "missions_hub");
       bindTutRealTap("premiTabShopBtn", "missions_open_shop", "shop_bundle");
-      bindTutRealTap("dockOnlineBtn", "home_go_social", "social_tabs");
+      bindTutRealTap("homeAccountBtn", "home_go_social", "social_tabs");
       bindTutRealTap("dockLeaderboardBtn", "home_go_leaderboard", "lb_tabs", () => {
         const shopV = document.getElementById("onlineShopView");
         if (shopV && !shopV.classList.contains("hidden")) closeOnlineShopView();
