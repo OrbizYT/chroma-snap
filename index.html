@@ -13600,6 +13600,10 @@
     let onlineStats = { totalWins: 0, totalMatches: 0, currentWinStreak: 0, bestWinStreak: 0 };
     let processedDuelIds = [];
     let pendingEarnedOnlinePoints = 0;
+    _gameBridge.getPendingEarnedOnlinePoints = () => pendingEarnedOnlinePoints;
+    _gameBridge.setPendingEarnedOnlinePoints = (val) => {
+      pendingEarnedOnlinePoints = Math.max(0, Math.floor(Number(val) || 0));
+    };
     let onlineShopState = {
       dateKey: "",
       counts: createEmptyShopCounts(),
@@ -13841,6 +13845,26 @@
       if (typeof updateMissionsBadgesUI === "function") updateMissionsBadgesUI();
       if (typeof _gameBridge.renderOnlineUi === "function") _gameBridge.renderOnlineUi();
       refreshOpenCollectionViews();
+    };
+
+    _gameBridge.applyConfirmedServerStats = (st) => {
+      if (!st || typeof st !== "object") return;
+      const nextRounds = Math.max(0, Math.floor(Number(st.rounds) || 0));
+      const nextTotalScore = Math.max(0, Number(st.totalScore) || 0);
+      const nextBestScore = (st.bestScore === null || st.bestScore === undefined || !Number.isFinite(Number(st.bestScore)))
+        ? null
+        : Math.min(100, Math.max(0, Number(st.bestScore)));
+      const nextCurrentStreak = Math.max(0, Math.floor(Number(st.currentStreak) || 0));
+      const nextBestStreak = Math.max(0, Math.floor(Number(st.bestStreak) || 0));
+      const nextPerfectCount = Math.max(0, Math.floor(Number(st.perfectCount) || 0));
+      rounds = nextRounds;
+      totalScore = nextTotalScore;
+      bestScore = nextBestScore;
+      currentStreak = nextCurrentStreak;
+      bestStreak = nextBestStreak;
+      perfectCount = nextPerfectCount;
+      updatePlayerStatsUI();
+      if (typeof _gameBridge.renderOnlineUi === "function") _gameBridge.renderOnlineUi();
     };
 
     // Modalità 100% SERVER-AUTHORITATIVE: sostituisce integralmente lo stato in memoria
@@ -16275,6 +16299,14 @@
       recordDailyMissionRound(accuracy);
       persistLocalStatsNow();
       updatePlayerStatsUI();
+      // Aggiorna subito le statistiche su Firebase con una transazione atomica (round = server.rounds + 1)
+      if (typeof _gameBridge.recordRoundStatsToCloud === "function") {
+        _gameBridge.recordRoundStatsToCloud({
+          accuracy,
+          isWin: accuracy >= 85,
+          isPerfect: accuracy === 100
+        });
+      }
 
       const unlockedToast = document.getElementById("unlockedToastBadge");
       const unlockedToastText = document.getElementById("unlockedToastText");
@@ -19628,9 +19660,112 @@
     let cloudSyncStatsBlocked = false;
     let cloudSyncPartialBlocked = false;
     let legacyRulesNoCurrentStreak = false;
+    let roundTxInFlightCount = 0;
+    let pendingRoundTxChain = Promise.resolve();
+    let lastConfirmedServerStats = null;
+
+    _gameBridge.recordRoundStatsToCloud = function (roundResult) {
+      if (!firebaseDb || !currentCloudUser || cloudStateLoadedForUid !== currentCloudUser.uid || !runTransaction) {
+        return Promise.resolve({ ok: false, skipped: true });
+      }
+      const rawAcc = Number(roundResult && roundResult.accuracy);
+      const accuracy = Number.isFinite(rawAcc) ? Math.min(100, Math.max(0, Math.round(rawAcc * 10) / 10)) : 0;
+      const isWin = Boolean(roundResult && roundResult.isWin);
+      const isPerfect = Boolean(roundResult && roundResult.isPerfect);
+      const uid = currentCloudUser.uid;
+      const userRef = doc(firebaseDb, "users", uid);
+      roundTxInFlightCount++;
+      const execTx = async () => {
+        try {
+          if (!currentCloudUser || currentCloudUser.uid !== uid) return { ok: false, skipped: true };
+          let docMissing = false;
+          const nextStats = await runTransaction(firebaseDb, async (tx) => {
+            const snap = await tx.get(userRef);
+            if (!snap.exists()) {
+              docMissing = true;
+              return null;
+            }
+            const data = snap.data() || {};
+            const ps = (data.stats && typeof data.stats === "object") ? data.stats : {};
+            const prevRounds = Math.max(0, Math.floor(Number(ps.rounds) || 0));
+            const prevTotal = Math.max(0, Number(ps.totalScore) || 0);
+            const prevPerfect = Math.max(0, Math.floor(Number(ps.perfectCount) || 0));
+            const prevBestStreak = Math.max(0, Math.floor(Number(ps.bestStreak) || 0));
+            const prevCurStreak = Math.max(0, Math.floor(Number(ps.currentStreak) || 0));
+            const prevBestScore = (ps.bestScore === null || ps.bestScore === undefined || !Number.isFinite(Number(ps.bestScore)))
+              ? null
+              : Math.min(100, Math.max(0, Number(ps.bestScore)));
+
+            const nextRounds = prevRounds + 1;
+            const nextTotalScore = Math.max(0, Math.round((prevTotal + accuracy) * 100) / 100);
+            const nextAvgAccuracy = Math.min(100, Math.max(0, Number((nextTotalScore / nextRounds).toFixed(2))));
+            const nextBestScore = (prevBestScore === null || accuracy > prevBestScore)
+              ? accuracy
+              : prevBestScore;
+            const nextCurrentStreak = isWin ? (prevCurStreak + 1) : 0;
+            const nextBestStreak = Math.max(prevBestStreak, nextCurrentStreak);
+            const nextPerfectCount = prevPerfect + (isPerfect ? 1 : 0);
+
+            const computed = {
+              rounds: nextRounds,
+              totalScore: nextTotalScore,
+              avgAccuracy: nextAvgAccuracy,
+              bestScore: nextBestScore,
+              currentStreak: nextCurrentStreak,
+              bestStreak: nextBestStreak,
+              perfectCount: nextPerfectCount
+            };
+            tx.update(userRef, {
+              stats: computed,
+              updatedAt: serverTimestamp()
+            });
+            return computed;
+          });
+          if (docMissing) {
+            await flushCloudProgressNow(true);
+            return { ok: true, created: true };
+          }
+          if (nextStats) {
+            lastConfirmedServerStats = nextStats;
+            cloudSyncStatsBlocked = false;
+            legacyRulesNoCurrentStreak = false;
+            if (typeof _gameBridge.applyConfirmedServerStats === "function") {
+              _gameBridge.applyConfirmedServerStats(nextStats);
+            }
+            if (lastCloudSyncError && (lastCloudSyncError.code === "stats-sync" || lastCloudSyncError.code === "rules-update" || String(lastCloudSyncError.reason || "").includes("firestore.rules"))) {
+              lastCloudSyncError = null;
+            }
+            updateLeaderboardSyncAlertUI();
+            upsertMyEntryInLeaderboardCache({ uid, stats: nextStats, unlockedColors: null });
+            return { ok: true, stats: nextStats };
+          }
+          return { ok: false };
+        } catch (txErr) {
+          const code = txErr?.code || "";
+          console.error("[Firebase Round+1] Transazione stats fallita:", code || txErr?.message || txErr);
+          if (code === "permission-denied") {
+            cloudSyncStatsBlocked = true;
+            lastCloudSyncError = {
+              code: "permission-denied",
+              reason: "pubblica firestore.rules in Firebase Console",
+              message: txErr?.message || "",
+              serverCount: null,
+              localCount: null,
+              at: Date.now()
+            };
+            updateLeaderboardSyncAlertUI();
+          }
+          return { ok: false, error: txErr };
+        } finally {
+          roundTxInFlightCount = Math.max(0, roundTxInFlightCount - 1);
+        }
+      };
+      pendingRoundTxChain = pendingRoundTxChain.then(execTx, execTx);
+      return pendingRoundTxChain;
+    };
 
     _gameBridge.isCloudSyncDirty = () => {
-      return cloudSyncDirty || cloudSyncInFlight;
+      return cloudSyncDirty || cloudSyncInFlight || roundTxInFlightCount > 0;
     };
     _gameBridge.isCloudStateLoaded = () => {
       return Boolean(currentCloudUser && cloudStateLoadedForUid === currentCloudUser.uid);
@@ -19759,14 +19894,16 @@
       const avgVal = Number.isFinite(st.avgAccuracy)
         ? st.avgAccuracy
         : (roundsVal > 0 ? (Number(st.totalScore || 0) / roundsVal) : 0);
-      const rankedSnap = (payload.ranked && typeof payload.ranked === "object")
+      const isRealRankedObj = (obj) => Boolean(obj && typeof obj === "object" && !Array.isArray(obj) && typeof obj.totalPr === "number");
+      const rankedSnap = isRealRankedObj(payload.ranked)
         ? payload.ranked
-        : ((payload.missions && payload.missions.ranked && typeof payload.missions.ranked === "object")
+        : (payload.missions && isRealRankedObj(payload.missions.ranked)
           ? payload.missions.ranked
           : (typeof _gameBridge.getRankedSnapshot === "function" ? _gameBridge.getRankedSnapshot() : null));
+      const hasCustomName = (typeof payload.customDisplayName === "string" && payload.customDisplayName.trim().length > 0);
       const nextEntry = {
         uid,
-        customDisplayName: (typeof payload.customDisplayName === "string" && payload.customDisplayName.trim())
+        customDisplayName: hasCustomName
           ? payload.customDisplayName.trim()
           : "Giocatore RGB",
         photoURL: payload.photoURL || null,
@@ -19785,9 +19922,9 @@
         const prev = cachedLeaderboardDocs[existingIdx];
         cachedLeaderboardDocs[existingIdx] = {
           ...prev,
-          customDisplayName: nextEntry.customDisplayName,
-          photoURL: nextEntry.photoURL,
-          favoriteColor: nextEntry.favoriteColor,
+          customDisplayName: hasCustomName ? nextEntry.customDisplayName : prev.customDisplayName,
+          photoURL: Object.prototype.hasOwnProperty.call(payload, "photoURL") ? nextEntry.photoURL : prev.photoURL,
+          favoriteColor: Object.prototype.hasOwnProperty.call(payload, "favoriteColor") ? nextEntry.favoriteColor : prev.favoriteColor,
           unlockedColors: payload.unlockedColors ? nextEntry.unlockedColors : prev.unlockedColors,
           unlockedCount: payload.unlockedColors ? nextEntry.unlockedCount : prev.unlockedCount,
           avgAccuracy: payload.stats ? nextEntry.avgAccuracy : prev.avgAccuracy,
@@ -19872,14 +20009,6 @@
           let ptsWasCapped = false;
           let svPtsPre = 0;
           if (serverDataBefore) {
-            if (serverDataBefore.updatedAt && typeof serverDataBefore.updatedAt.toMillis === "function") {
-              const serverElapsed = Date.now() - serverDataBefore.updatedAt.toMillis();
-              if (serverElapsed >= 0 && serverElapsed < 1250) {
-                cloudSyncDirty = true;
-                scheduleCloudSyncFlush(1350 - serverElapsed);
-                return;
-              }
-            }
             const svColorsPre = sanitizeColorIntsList(serverDataBefore.unlockedColors);
             const svColorsPreSet = new Set(svColorsPre);
             const addedColors = colorsToWrite.filter((c) => !svColorsPreSet.has(c));
@@ -19889,7 +20018,10 @@
             }
             svPtsPre = Math.max(0, Math.floor(Number(serverDataBefore.onlinePoints) || 0));
             if (ptsToWrite > svPtsPre + 250) {
-              if (pendingEarnedOnlinePoints > 0) {
+              const curPendingPts = typeof _gameBridge.getPendingEarnedOnlinePoints === "function"
+                ? _gameBridge.getPendingEarnedOnlinePoints()
+                : 0;
+              if (curPendingPts > 0) {
                 ptsToWrite = svPtsPre + 250;
                 ptsWasCapped = true;
                 preWriteHasMoreChunks = true;
@@ -19909,6 +20041,8 @@
             : [];
           const publicName = String(customDisplayName || currentCloudUser.displayName || "Giocatore RGB").trim().slice(0, 60) || "Giocatore RGB";
           const publicPhoto = customPhotoDataUrl || currentCloudUser.photoURL || null;
+          const shouldIncludeStatsInBase = (!serverDataBefore)
+            || (roundTxInFlightCount === 0 && !lastConfirmedServerStats && !cloudSyncStatsBlocked);
           basePayload = {
             uid: currentCloudUser.uid,
             customDisplayName: publicName,
@@ -19922,9 +20056,11 @@
             onlineStats: cleanOnlineStats,
             processedDuelIds: cleanProcessedDuels,
             lastSeenAtMs: Date.now(),
-            stats: cleanStats,
             updatedAt: serverTimestamp()
           };
+          if (shouldIncludeStatsInBase) {
+            basePayload.stats = cleanStats;
+          }
           if (snap.missions && typeof snap.missions === "object" && !Array.isArray(snap.missions)) {
             const cleanMissions = sanitizeFirestoreValue(snap.missions);
             if (serverDataBefore && serverDataBefore.missions && typeof serverDataBefore.missions === "object" && typeof deleteField === "function") {
@@ -19942,11 +20078,14 @@
           await setDoc(userRef, basePayload, { merge: true });
           cloudSyncLastWriteMs = Date.now();
           cloudSyncRetryCount = 0;
-          cloudSyncStatsBlocked = false;
+          if (basePayload.stats) {
+            cloudSyncStatsBlocked = false;
+            lastConfirmedServerStats = basePayload.stats;
+          }
           cloudSyncPartialBlocked = false;
-          if (!legacyRulesNoCurrentStreak) {
+          if (!legacyRulesNoCurrentStreak && !cloudSyncStatsBlocked) {
             lastCloudSyncError = null;
-          } else {
+          } else if (legacyRulesNoCurrentStreak) {
             lastCloudSyncError = {
               code: "rules-update",
               reason: "pubblica firestore.rules per currentStreak",
@@ -19956,21 +20095,30 @@
               at: Date.now()
             };
           }
-          if (ptsWasCapped && serverDataBefore) {
-            pendingEarnedOnlinePoints = Math.max(0, pendingEarnedOnlinePoints - Math.max(0, ptsToWrite - svPtsPre));
-          } else {
-            pendingEarnedOnlinePoints = 0;
+          if (typeof _gameBridge.setPendingEarnedOnlinePoints === "function") {
+            if (ptsWasCapped && serverDataBefore) {
+              const curPendingPts = typeof _gameBridge.getPendingEarnedOnlinePoints === "function"
+                ? _gameBridge.getPendingEarnedOnlinePoints()
+                : 0;
+              _gameBridge.setPendingEarnedOnlinePoints(Math.max(0, curPendingPts - Math.max(0, ptsToWrite - svPtsPre)));
+            } else {
+              _gameBridge.setPendingEarnedOnlinePoints(0);
+            }
           }
-          updateLeaderboardSyncAlertUI();
-          if (typeof _gameBridge.clearSyncedPendingColors === "function") {
-            const writtenSet = new Set(colorsToWrite);
-            _gameBridge.clearSyncedPendingColors(sentPendingColors.filter((c) => writtenSet.has(c)));
+          try {
+            updateLeaderboardSyncAlertUI();
+            if (typeof _gameBridge.clearSyncedPendingColors === "function") {
+              const writtenSet = new Set(colorsToWrite);
+              _gameBridge.clearSyncedPendingColors(sentPendingColors.filter((c) => writtenSet.has(c)));
+            }
+            if (typeof _gameBridge.clearSyncedRemovedColors === "function") {
+              const writtenSet = new Set(colorsToWrite);
+              _gameBridge.clearSyncedRemovedColors(sentRemovedColors.filter((c) => !writtenSet.has(c)));
+            }
+            upsertMyEntryInLeaderboardCache(basePayload);
+          } catch (postUiErr) {
+            console.warn("[Firebase Sync] Aggiornamento UI post-salvataggio:", postUiErr?.message || postUiErr);
           }
-          if (typeof _gameBridge.clearSyncedRemovedColors === "function") {
-            const writtenSet = new Set(colorsToWrite);
-            _gameBridge.clearSyncedRemovedColors(sentRemovedColors.filter((c) => !writtenSet.has(c)));
-          }
-          upsertMyEntryInLeaderboardCache(basePayload);
           if (preWriteHasMoreChunks) {
             cloudSyncDirty = true;
             scheduleCloudSyncFlush(CLOUD_SYNC_MIN_GAP_MS + 150);
@@ -20051,36 +20199,38 @@
                   || (Number(svOnlineRaw.bestWinStreak) || 0) > (Number(svOnlineRaw.totalWins) || 0)
                   || (Number(svOnlineRaw.currentWinStreak) || 0) > (Number(svOnlineRaw.totalWins) || 0);
 
-                const dRounds = basePayload.stats.rounds - svRounds;
-                const statsOk = dRounds >= 0 && dRounds <= 10
-                  && basePayload.stats.totalScore >= svTotal - 0.01
-                  && basePayload.stats.totalScore <= svTotal + dRounds * 100 + 0.1
-                  && basePayload.stats.perfectCount >= svPerfect
-                  && basePayload.stats.perfectCount <= svPerfect + dRounds
-                  && basePayload.stats.bestStreak >= svBestStreak
-                  && basePayload.stats.bestStreak <= svBestStreak + dRounds
-                  && (svBestScore === null || (basePayload.stats.bestScore !== null
-                      && basePayload.stats.bestScore >= svBestScore - 0.01
-                      && (Math.abs(basePayload.stats.bestScore - svBestScore) < 0.0001 || dRounds >= 1)));
                 let statsSkippedAhead = false;
-                if (statsOk || (svStatsCorrupted && dRounds >= 0 && dRounds <= 10)) {
-                  chunkPayload.stats = basePayload.stats;
-                } else {
-                  if (dRounds > 0) statsSkippedAhead = true;
-                  console.warn("[Firebase Sync] Stats delta fuori limite rules:", { svRounds, nextRounds: basePayload.stats.rounds, svTotal, nextTotal: basePayload.stats.totalScore, svBestScore, nextBestScore: basePayload.stats.bestScore, svBestStreak, nextBestStreak: basePayload.stats.bestStreak, svStatsCorruptReasons });
+                let localStatsChangedFromServer = false;
+                if (basePayload.stats) {
+                  const dRounds = basePayload.stats.rounds - svRounds;
+                  const statsOk = dRounds >= 0 && dRounds <= 10
+                    && basePayload.stats.totalScore >= svTotal - 0.01
+                    && basePayload.stats.totalScore <= svTotal + dRounds * 100 + 0.1
+                    && basePayload.stats.perfectCount >= svPerfect
+                    && basePayload.stats.perfectCount <= svPerfect + dRounds
+                    && basePayload.stats.bestStreak >= svBestStreak
+                    && basePayload.stats.bestStreak <= svBestStreak + dRounds
+                    && (svBestScore === null || (basePayload.stats.bestScore !== null
+                        && basePayload.stats.bestScore >= svBestScore - 0.01
+                        && (Math.abs(basePayload.stats.bestScore - svBestScore) < 0.0001 || dRounds >= 1)));
+                  if (statsOk || (svStatsCorrupted && dRounds >= 0 && dRounds <= 10)) {
+                    chunkPayload.stats = basePayload.stats;
+                  } else {
+                    if (dRounds > 0) statsSkippedAhead = true;
+                    console.warn("[Firebase Sync] Stats delta fuori limite rules:", { svRounds, nextRounds: basePayload.stats.rounds, svTotal, nextTotal: basePayload.stats.totalScore, svBestScore, nextBestScore: basePayload.stats.bestScore, svBestStreak, nextBestStreak: basePayload.stats.bestStreak, svStatsCorruptReasons });
+                  }
+                  localStatsChangedFromServer = basePayload.stats.rounds !== svRounds
+                    || Math.abs(basePayload.stats.totalScore - svTotal) > 0.01
+                    || basePayload.stats.perfectCount !== svPerfect
+                    || basePayload.stats.bestStreak !== svBestStreak
+                    || basePayload.stats.currentStreak !== svCurStreak
+                    || (basePayload.stats.bestScore ?? null) !== (svBestScore ?? null);
                 }
-
-                const localStatsChangedFromServer = basePayload.stats.rounds !== svRounds
-                  || Math.abs(basePayload.stats.totalScore - svTotal) > 0.01
-                  || basePayload.stats.perfectCount !== svPerfect
-                  || basePayload.stats.bestStreak !== svBestStreak
-                  || basePayload.stats.currentStreak !== svCurStreak
-                  || (basePayload.stats.bestScore ?? null) !== (svBestScore ?? null);
 
                 let chunkPtsCapped = false;
                 if (basePayload.onlinePoints >= 0 && basePayload.onlinePoints <= svPts + 250) {
                   chunkPayload.onlinePoints = basePayload.onlinePoints;
-                } else if (pendingEarnedOnlinePoints > 0) {
+                } else if ((typeof _gameBridge.getPendingEarnedOnlinePoints === "function" ? _gameBridge.getPendingEarnedOnlinePoints() : 0) > 0) {
                   chunkPayload.onlinePoints = Math.min(basePayload.onlinePoints, svPts + 250);
                   chunkPtsCapped = true;
                   hasMoreChunks = true;
@@ -20110,10 +20260,15 @@
                   } else {
                     cloudSyncPartialBlocked = false;
                   }
-                  if (chunkPtsCapped && Number.isFinite(payloadToSend.onlinePoints)) {
-                    pendingEarnedOnlinePoints = Math.max(0, pendingEarnedOnlinePoints - Math.max(0, payloadToSend.onlinePoints - svPts));
-                  } else if (payloadToSend.onlinePoints !== undefined) {
-                    pendingEarnedOnlinePoints = 0;
+                  if (typeof _gameBridge.setPendingEarnedOnlinePoints === "function") {
+                    if (chunkPtsCapped && Number.isFinite(payloadToSend.onlinePoints)) {
+                      const curPendingPts = typeof _gameBridge.getPendingEarnedOnlinePoints === "function"
+                        ? _gameBridge.getPendingEarnedOnlinePoints()
+                        : 0;
+                      _gameBridge.setPendingEarnedOnlinePoints(Math.max(0, curPendingPts - Math.max(0, payloadToSend.onlinePoints - svPts)));
+                    } else if (payloadToSend.onlinePoints !== undefined) {
+                      _gameBridge.setPendingEarnedOnlinePoints(0);
+                    }
                   }
                   if (overrideReason) {
                     lastCloudSyncError = {
@@ -20205,10 +20360,15 @@
                             cloudSyncRetryCount = 0;
                             cloudSyncStatsBlocked = false;
                             cloudSyncPartialBlocked = false;
-                            if (chunkPtsCapped && Number.isFinite(legacyFullPayload.onlinePoints)) {
-                              pendingEarnedOnlinePoints = Math.max(0, pendingEarnedOnlinePoints - Math.max(0, legacyFullPayload.onlinePoints - svPts));
-                            } else if (legacyFullPayload.onlinePoints !== undefined) {
-                              pendingEarnedOnlinePoints = 0;
+                            if (typeof _gameBridge.setPendingEarnedOnlinePoints === "function") {
+                              if (chunkPtsCapped && Number.isFinite(legacyFullPayload.onlinePoints)) {
+                                const curPendingPts = typeof _gameBridge.getPendingEarnedOnlinePoints === "function"
+                                  ? _gameBridge.getPendingEarnedOnlinePoints()
+                                  : 0;
+                                _gameBridge.setPendingEarnedOnlinePoints(Math.max(0, curPendingPts - Math.max(0, legacyFullPayload.onlinePoints - svPts)));
+                              } else if (legacyFullPayload.onlinePoints !== undefined) {
+                                _gameBridge.setPendingEarnedOnlinePoints(0);
+                              }
                             }
                             lastCloudSyncError = {
                               code: "rules-update",
@@ -20267,15 +20427,8 @@
                         console.error("[Firebase Sync] Salvataggio isolato solo stats fallito:", statsOnlyErr?.code || statsOnlyErr?.message || statsOnlyErr, { svStats, nextStats: basePayload.stats });
                       }
                     }
-                    // NON salvare missions/unlockedColors senza stats: evita di disallineare missions.daily.rounds da stats.rounds!
-                    if (statsIsolateReason) {
-                      cloudSyncStatsBlocked = true;
-                      cloudSyncPartialBlocked = true;
-                      const errObj = new Error(statsIsolateReason);
-                      errObj.code = "permission-denied";
-                      errObj._diagReason = statsIsolateReason;
-                      throw errObj;
-                    }
+                    // Salva comunque i nuovi colori sbloccati anche se stats è rifiutato dalle regole attive sul server
+                    // (senza scrivere missions, così missions.daily.rounds non supera mai stats.rounds).
                     if (wroteChunkColors) {
                       try {
                         const minimalColorsPayload = {
@@ -20285,9 +20438,15 @@
                         };
                         await attemptFallbackWrite(
                           minimalColorsPayload,
-                          localStatsChangedFromServer ? "colorsOnlyStatsBlocked" : "",
+                          statsIsolateReason || (localStatsChangedFromServer ? "colorsOnlyStatsBlocked" : ""),
                           true
                         );
+                        if (statsIsolateReason) {
+                          cloudSyncStatsBlocked = true;
+                          cloudSyncPartialBlocked = true;
+                          cloudSyncDirty = true;
+                          scheduleCloudSyncFlush(Math.min(15000, CLOUD_SYNC_MIN_GAP_MS * 3));
+                        }
                         return;
                       } catch (minErr) {
                         const badReasons = [];
@@ -20339,6 +20498,11 @@
                         throw minErr;
                       }
                     }
+                    if (statsIsolateReason) {
+                      cloudSyncStatsBlocked = true;
+                      cloudSyncPartialBlocked = true;
+                      chunkWriteErr._diagReason = statsIsolateReason;
+                    }
                     throw chunkWriteErr;
                   }
                 }
@@ -20358,6 +20522,7 @@
           } else {
             lastCloudSyncError = {
               code: errCode || "sync-error",
+              reason: errCode ? "" : String(err?.message || "").slice(0, 60),
               message: err?.message || "",
               serverCount: trackedServerCount,
               localCount: basePayload ? basePayload.unlockedCount : null,
@@ -21478,7 +21643,7 @@
             const isSameUserRefresh = (cloudStateLoadedForUid === user.uid);
             _gameBridge.mergeCloudDataIntoGame(data, {
               allowShrink: true,
-              preserveLocalStats: isSameUserRefresh && cloudSyncStatsBlocked,
+              preserveLocalStats: isSameUserRefresh && (cloudSyncStatsBlocked || roundTxInFlightCount > 0),
               preserveLocalPartial: isSameUserRefresh && cloudSyncPartialBlocked,
               preserveMissingCurrentStreak: legacyRulesNoCurrentStreak
             });
@@ -23725,7 +23890,7 @@
             unsubUserProfile = onSnapshot(doc(firebaseDb, "users", user.uid), (snap) => {
               if (!snap.exists() || snap.metadata?.hasPendingWrites) return;
               // Non sovrascrivere una modifica locale in attesa di invio al server
-              if (cloudSyncDirty || cloudSyncInFlight) return;
+              if (cloudSyncDirty || cloudSyncInFlight || roundTxInFlightCount > 0) return;
               const data = snap.data() || {};
               let profileChanged = false;
               const nextFav = (Number.isInteger(data.favoriteColor) && data.favoriteColor >= 0 && data.favoriteColor < 16777216)
@@ -23862,6 +24027,8 @@
             cloudSyncStatsBlocked = false;
             cloudSyncPartialBlocked = false;
             legacyRulesNoCurrentStreak = false;
+            roundTxInFlightCount = 0;
+            lastConfirmedServerStats = null;
             lastCloudSyncError = null;
             updateLeaderboardSyncAlertUI();
             if (cloudSyncTimer) { clearTimeout(cloudSyncTimer); cloudSyncTimer = null; }
