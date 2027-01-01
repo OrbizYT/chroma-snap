@@ -19,9 +19,9 @@
   <link rel="apple-touch-icon" href="./icon.svg" />
   <link rel="manifest" href="./manifest.webmanifest" />
   <title>Chroma Snap</title>
-  <!-- Caricamento Tailwind CSS e Font Inter / JetBrains Mono -->
+  <!-- Caricamento Tailwind CSS e Font Exo 2 / Orbitron / Inter / JetBrains Mono -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=JetBrains+Mono:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,500;0,600;0,700;0,800;0,900;1,700;1,800;1,900&family=Orbitron:wght@700;800;900&family=Inter:wght@400;600;700;800;900&family=JetBrains+Mono:wght@600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg-void: #030305;
@@ -32,6 +32,8 @@
       --glass-specular: rgba(255, 255, 255, 0.28);
       --text: #f5f5f7;
       --muted: #86868b;
+      --font-display: 'Exo 2', 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      --font-brand: 'Orbitron', 'Exo 2', system-ui, sans-serif;
       --radius: 22px;
       --ease-fluid: cubic-bezier(0.22, 1, 0.36, 1);
       --ease-spring: cubic-bezier(0.34, 1.45, 0.64, 1);
@@ -84,12 +86,50 @@
 
     * {
       box-sizing: border-box;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      font-family: var(--font-display);
       -webkit-tap-highlight-color: transparent;
+    }
+
+    h1, h2, h3, h4,
+    #shopTitle,
+    #rankedTitle,
+    #cosBundlePreviewTitle,
+    #customizeInvTitle,
+    #shareStoryModalTitle,
+    #accountProfileTitle,
+    #duelTitle,
+    #settingsTitle,
+    #shopBoxesHeading,
+    #shopCosmeticsHeading,
+    #shopRankedHeading,
+    #rkCosmeticsTitle,
+    .home-hero-title,
+    .home-mode-title,
+    .ranked-league-name,
+    .home-brand-title {
+      font-family: var(--font-display);
+      font-style: italic;
+      letter-spacing: 0.02em;
+    }
+
+    .font-black,
+    .font-extrabold,
+    .shop-buy-btn,
+    .shop-section-pill,
+    .online-shop-cta-btn,
+    .shop-cos-preview-btn,
+    .home-play-btn {
+      font-family: var(--font-display);
+      letter-spacing: 0.015em;
+    }
+
+    input, textarea, select {
+      font-style: normal;
     }
 
     .font-mono-code {
       font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-style: normal;
     }
 
     html, body {
@@ -1637,6 +1677,72 @@
       opacity: 0.48;
       background-image:
         conic-gradient(from 0deg at 50% 46%, rgba(255,255,255,0.14) 0deg 10deg, transparent 10deg 45deg, rgba(255,255,255,0.1) 45deg 52deg, transparent 52deg 90deg, rgba(255,255,255,0.14) 90deg 100deg, transparent 100deg 135deg, rgba(255,255,255,0.1) 135deg 142deg, transparent 142deg 180deg, rgba(255,255,255,0.14) 180deg 190deg, transparent 190deg 225deg, rgba(255,255,255,0.1) 225deg 232deg, transparent 232deg 270deg, rgba(255,255,255,0.14) 270deg 280deg, transparent 280deg 315deg, rgba(255,255,255,0.1) 315deg 322deg, transparent 322deg 360deg);
+    }
+    /* Shop Cosmetic Bundle Lobby Backgrounds */
+    .home-lobby-bg-layer[data-rk-lobby-bg="bundle_cyber_neon"] .home-lobby-bg-art {
+      background:
+        radial-gradient(ellipse 90% 52% at 50% 98%, rgba(255,0,170,0.34) 0%, transparent 62%),
+        radial-gradient(ellipse 80% 46% at 50% 8%, rgba(0,245,255,0.28) 0%, transparent 60%),
+        linear-gradient(180deg, #04030e 0%, #0b0620 52%, #06020f 100%);
+    }
+    .home-lobby-bg-layer[data-rk-lobby-bg="bundle_cyber_neon"] .home-lobby-bg-pattern {
+      opacity: 0.72;
+      background-image:
+        linear-gradient(rgba(0,245,255,0.22) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,0,170,0.18) 1px, transparent 1px),
+        linear-gradient(180deg, transparent 0%, rgba(0,245,255,0.08) 50%, transparent 100%);
+      background-size: 38px 38px, 38px 38px, 100% 100%;
+    }
+    .home-lobby-bg-layer[data-rk-lobby-bg="bundle_aurora"] .home-lobby-bg-art {
+      background:
+        radial-gradient(ellipse 100% 58% at 22% 18%, rgba(52,211,153,0.36) 0%, transparent 58%),
+        radial-gradient(ellipse 95% 55% at 80% 24%, rgba(129,140,248,0.38) 0%, transparent 58%),
+        radial-gradient(ellipse 80% 48% at 50% 88%, rgba(34,211,238,0.24) 0%, transparent 64%),
+        linear-gradient(180deg, #031018 0%, #071928 52%, #040b14 100%);
+    }
+    .home-lobby-bg-layer[data-rk-lobby-bg="bundle_aurora"] .home-lobby-bg-pattern {
+      opacity: 0.56;
+      background-image:
+        linear-gradient(112deg, transparent 18%, rgba(52,211,153,0.26) 36%, rgba(129,140,248,0.22) 52%, transparent 68%),
+        radial-gradient(circle at 20% 28%, rgba(255,255,255,0.28) 1px, transparent 2px),
+        radial-gradient(circle at 74% 16%, rgba(207,250,254,0.26) 1px, transparent 2px);
+      background-size: 100% 100%, 72px 72px, 96px 96px;
+    }
+    .home-lobby-bg-layer[data-rk-lobby-bg="bundle_sakura"] .home-lobby-bg-art {
+      background:
+        radial-gradient(ellipse 95% 56% at 82% 14%, rgba(249,168,212,0.34) 0%, transparent 58%),
+        radial-gradient(ellipse 88% 52% at 16% 84%, rgba(245,197,66,0.26) 0%, transparent 58%),
+        linear-gradient(160deg, #1b0c18 0%, #2a1222 50%, #140812 100%);
+    }
+    .home-lobby-bg-layer[data-rk-lobby-bg="bundle_sakura"] .home-lobby-bg-pattern {
+      opacity: 0.55;
+      background-image:
+        radial-gradient(ellipse 8px 4px at 20% 20%, rgba(251,207,232,0.36) 0%, transparent 100%),
+        radial-gradient(ellipse 7px 3.5px at 72% 48%, rgba(253,224,71,0.26) 0%, transparent 100%),
+        radial-gradient(ellipse 9px 4.5px at 42% 76%, rgba(249,168,212,0.3) 0%, transparent 100%),
+        linear-gradient(135deg, transparent 44%, rgba(245,197,66,0.14) 50%, transparent 56%);
+      background-size: 110px 110px, 130px 130px, 96px 96px, 100% 100%;
+    }
+    .home-lobby-bg-layer[data-rk-lobby-bg="bundle_eclipse"] .home-lobby-bg-art {
+      background:
+        radial-gradient(circle at 50% 42%, rgba(251,191,36,0.42) 0%, rgba(180,83,9,0.2) 22%, rgba(3,3,6,0.96) 52%, #020204 100%);
+    }
+    .home-lobby-bg-layer[data-rk-lobby-bg="bundle_eclipse"] .home-lobby-bg-pattern {
+      opacity: 0.65;
+      background-image:
+        radial-gradient(circle at 50% 42%, transparent 21%, rgba(254,243,199,0.34) 22.5%, rgba(251,191,36,0.22) 24.5%, transparent 29%),
+        repeating-conic-gradient(from 0deg at 50% 42%, rgba(251,191,36,0.09) 0deg 6deg, transparent 6deg 18deg);
+    }
+    .home-lobby-bg-layer[data-rk-lobby-bg="bundle_chrome"] .home-lobby-bg-art {
+      background:
+        linear-gradient(135deg, #090b10 0%, #1c2434 32%, #0b0e15 52%, #263147 72%, #07090e 100%);
+    }
+    .home-lobby-bg-layer[data-rk-lobby-bg="bundle_chrome"] .home-lobby-bg-pattern {
+      opacity: 0.62;
+      background-image:
+        linear-gradient(125deg, transparent 22%, rgba(255,255,255,0.2) 38%, rgba(147,197,253,0.18) 44%, transparent 56%),
+        linear-gradient(125deg, transparent 58%, rgba(226,232,240,0.16) 66%, transparent 74%),
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.028) 0 1px, transparent 1px 28px);
     }
     /* Anelli araldici & grande emblema lega chiaro in sfondo (senza filter costosi) */
     .home-lobby-bg-rings {
@@ -3368,7 +3474,16 @@
       position: absolute;
       inset: 3px;
       border-radius: 23px;
-      background: linear-gradient(165deg, rgba(20, 12, 36, 0.72) 0%, rgba(8, 6, 16, 0.80) 100%);
+      background:
+        linear-gradient(135deg,
+          rgba(255, 42, 109, 0.36) 0%,
+          rgba(255, 127, 42, 0.24) 18%,
+          rgba(255, 222, 42, 0.20) 34%,
+          rgba(42, 255, 198, 0.24) 52%,
+          rgba(42, 184, 255, 0.32) 70%,
+          rgba(108, 90, 255, 0.34) 85%,
+          rgba(209, 42, 255, 0.36) 100%),
+        linear-gradient(165deg, rgba(16, 10, 28, 0.56) 0%, rgba(6, 5, 14, 0.68) 100%);
       z-index: 1;
       pointer-events: none;
     }
@@ -3708,7 +3823,14 @@
       pointer-events: none;
     }
     .ranked-road-col.is-locked .ranked-road-card.is-immortale-card::after {
-      background: linear-gradient(165deg, rgba(16, 12, 28, 0.72) 0%, rgba(7, 5, 14, 0.80) 100%);
+      background:
+        linear-gradient(135deg,
+          rgba(255, 42, 109, 0.26) 0%,
+          rgba(255, 222, 42, 0.16) 28%,
+          rgba(42, 255, 198, 0.18) 54%,
+          rgba(42, 184, 255, 0.24) 76%,
+          rgba(209, 42, 255, 0.28) 100%),
+        linear-gradient(165deg, rgba(14, 10, 26, 0.64) 0%, rgba(6, 4, 14, 0.74) 100%);
     }
     .ranked-road-crest-slot {
       width: 120px;
@@ -6186,6 +6308,20 @@
       -webkit-backdrop-filter: blur(18px) saturate(1.25);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 6px 18px -8px rgba(0, 0, 0, 0.6);
       min-width: 0;
+    }
+    .pc-ranked-panel.is-immortale-panel {
+      position: relative;
+      overflow: hidden;
+      border-color: rgba(255, 255, 255, 0.62);
+      background:
+        linear-gradient(125deg,
+          rgba(255, 42, 109, 0.34) 0%,
+          rgba(255, 190, 11, 0.22) 26%,
+          rgba(42, 255, 198, 0.24) 50%,
+          rgba(42, 184, 255, 0.32) 76%,
+          rgba(209, 42, 255, 0.34) 100%),
+        rgba(10, 8, 22, 0.72);
+      box-shadow: 0 0 22px -6px rgba(42, 184, 255, 0.45), 0 0 18px -6px rgba(255, 42, 109, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.36);
     }
     .pc-pr-track {
       width: 100%;
@@ -9679,6 +9815,558 @@
       animation: favCardHoloShimmer 4.8s ease-in-out infinite;
       pointer-events: none;
     }
+    /* Shop Sections & Horizontal Scroll Rails */
+    .shop-section-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      padding: 2px 2px 4px;
+    }
+    .shop-section-nav::-webkit-scrollbar { display: none; }
+    .shop-section-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: rgba(228, 228, 231, 0.78);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.16s var(--ease-spring);
+    }
+    .shop-section-pill:hover {
+      background: rgba(255, 255, 255, 0.11);
+      color: #ffffff;
+    }
+    .shop-section-pill:active { transform: scale(0.95); }
+    .shop-section-pill.is-active {
+      color: #09090d;
+      background: linear-gradient(120deg, #fde047 0%, #f59e0b 100%);
+      border-color: rgba(254, 249, 195, 0.85);
+      box-shadow: 0 6px 18px -6px rgba(245, 158, 11, 0.72);
+    }
+    .shop-section-pill--soon-dot {
+      padding: 2px 6px;
+      border-radius: 999px;
+      font-size: 8.5px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: rgba(168, 85, 247, 0.28);
+      color: #e9d5ff;
+      border: 1px solid rgba(216, 180, 254, 0.35);
+    }
+    .shop-section-pill.is-active .shop-section-pill--soon-dot {
+      background: rgba(9, 9, 13, 0.22);
+      color: #09090d;
+      border-color: rgba(9, 9, 13, 0.25);
+    }
+    .shop-section-block {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .shop-rail-arrow {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #f4f4f5;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      cursor: pointer;
+      transition: background 0.16s ease, transform 0.14s ease, opacity 0.16s ease;
+    }
+    .shop-rail-arrow:hover { background: rgba(255, 255, 255, 0.16); }
+    .shop-rail-arrow:active { transform: scale(0.92); }
+    .shop-hscroll-rail {
+      display: flex;
+      flex-direction: row;
+      gap: 12px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      padding: 4px 12px 8px 2px;
+      margin-right: -2px;
+    }
+    .shop-hscroll-rail::-webkit-scrollbar { display: none; }
+    .shop-hscroll-card {
+      flex: 0 0 156px;
+      width: 156px;
+      scroll-snap-align: start;
+    }
+    .shop-hscroll-card--unique {
+      flex: 0 0 184px;
+      width: 184px;
+      scroll-snap-align: start;
+    }
+    .shop-cosmetic-empty-card {
+      flex: 0 0 236px;
+      width: 236px;
+      min-height: 184px;
+      scroll-snap-align: start;
+      position: relative;
+      overflow: hidden;
+      border-radius: 22px;
+      border: 1.5px dashed rgba(216, 180, 254, 0.30);
+      background:
+        radial-gradient(circle at 82% 16%, rgba(168, 85, 247, 0.14) 0%, transparent 56%),
+        radial-gradient(circle at 14% 88%, rgba(56, 189, 248, 0.10) 0%, transparent 52%),
+        linear-gradient(160deg, rgba(255, 255, 255, 0.045) 0%, rgba(8, 8, 14, 0.92) 100%);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 14px 28px -18px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.10);
+    }
+    .shop-rail-dots {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-top: -2px;
+    }
+    .shop-rail-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.22);
+      transition: width 0.2s ease, background 0.2s ease;
+    }
+    .shop-rail-dot.is-active {
+      width: 18px;
+      background: rgba(253, 224, 71, 0.9);
+    }
+    .shop-rail-dot--cosmetic.is-active {
+      background: rgba(192, 132, 252, 0.92);
+    }
+    @media (max-width: 380px) {
+      .shop-hscroll-card { flex: 0 0 148px; width: 148px; }
+      .shop-hscroll-card--unique { flex: 0 0 174px; width: 174px; }
+      .shop-cosmetic-empty-card { flex: 0 0 218px; width: 218px; }
+      .shop-cos-bundle-card { flex: 0 0 236px; width: 236px; }
+    }
+    .shop-cos-bundle-card {
+      flex: 0 0 258px;
+      width: 258px;
+      scroll-snap-align: start;
+      position: relative;
+      overflow: hidden;
+      border-radius: 22px;
+      border: 1.5px solid var(--cb-border, rgba(216,180,254,0.5));
+      background:
+        radial-gradient(circle at 84% 12%, var(--cb-glow, rgba(168,85,247,0.34)) 0%, transparent 56%),
+        radial-gradient(circle at 12% 92%, var(--cb-glow2, rgba(56,189,248,0.22)) 0%, transparent 58%),
+        linear-gradient(160deg, rgba(18,18,28,0.92) 0%, rgba(6,6,11,0.97) 100%);
+      box-shadow: 0 18px 36px -18px rgba(0,0,0,0.95), 0 0 26px -14px var(--cb-glow, rgba(168,85,247,0.4)), inset 0 1px 0 rgba(255,255,255,0.22);
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .shop-cos-bundle-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(125deg, rgba(255,255,255,0.12) 0%, transparent 36%, transparent 72%, rgba(255,255,255,0.06) 100%);
+    }
+    .shop-cos-bundle-card:active {
+      transform: scale(0.985);
+    }
+    .shop-cos-preview-btn {
+      width: 100%;
+      padding: 6px 10px;
+      border-radius: 11px;
+      border: 1px solid rgba(255,255,255,0.18);
+      background: rgba(255,255,255,0.07);
+      color: #f4f4f5;
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 9.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      transition: background 0.16s ease, border-color 0.16s ease;
+    }
+    .shop-cos-preview-btn:hover {
+      background: rgba(255,255,255,0.14);
+      border-color: rgba(255,255,255,0.34);
+    }
+    .shop-cos-piece-chip {
+      padding: 2px 6px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(0,0,0,0.32);
+      color: rgba(244,244,245,0.88);
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 8px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+    .rk-cos-section-divider {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 2px 2px;
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 9px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(233,213,255,0.86);
+    }
+    .rk-cos-section-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(192,132,252,0.45), transparent);
+    }
+    .cos-bundle-preview-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 165;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(4,4,9,0.82);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+    .cos-bundle-preview-card {
+      width: 100%;
+      max-width: 392px;
+      max-height: calc(100dvh - 24px);
+      overflow-y: auto;
+      border-radius: 22px;
+      border: 1.5px solid var(--cb-border, rgba(255,255,255,0.24));
+      background:
+        radial-gradient(circle at 80% 0%, var(--cb-glow, rgba(168,85,247,0.34)) 0%, transparent 52%),
+        radial-gradient(circle at 12% 100%, var(--cb-glow2, rgba(56,189,248,0.24)) 0%, transparent 55%),
+        rgba(9,9,15,0.96);
+      box-shadow: 0 28px 64px -18px rgba(0,0,0,0.95), 0 0 42px -18px var(--cb-glow, rgba(168,85,247,0.5));
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .shop-bundle-rows-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .shop-bundle-row {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      padding: 10px 9px 7px;
+      border-radius: 20px;
+      border: 1px solid var(--cb-border, rgba(255,255,255,0.14));
+      background:
+        radial-gradient(circle at 10% 0%, var(--cb-glow, rgba(168,85,247,0.18)) 0%, transparent 54%),
+        rgba(10, 10, 18, 0.72);
+    }
+    .shop-bundle-row.is-immortale-row {
+      border-color: rgba(255, 255, 255, 0.56);
+      background:
+        linear-gradient(128deg,
+          rgba(255, 42, 109, 0.20) 0%,
+          rgba(255, 190, 11, 0.14) 24%,
+          rgba(42, 255, 198, 0.15) 48%,
+          rgba(42, 184, 255, 0.20) 74%,
+          rgba(209, 42, 255, 0.22) 100%),
+        rgba(10, 10, 20, 0.80);
+      box-shadow: 0 14px 36px -14px rgba(42, 184, 255, 0.35), 0 0 28px -12px rgba(255, 42, 109, 0.35);
+    }
+    .shop-cos-bundle-card.is-immortale-bundle,
+    #cosBundlePreviewCard.is-immortale-card {
+      border-color: rgba(255, 255, 255, 0.65) !important;
+      background:
+        linear-gradient(145deg,
+          rgba(255, 42, 109, 0.28) 0%,
+          rgba(255, 190, 11, 0.18) 28%,
+          rgba(42, 255, 198, 0.20) 54%,
+          rgba(42, 184, 255, 0.28) 78%,
+          rgba(209, 42, 255, 0.30) 100%),
+        rgba(10, 8, 22, 0.84) !important;
+      box-shadow: 0 14px 34px -10px rgba(0, 0, 0, 0.88), 0 0 28px -6px rgba(42, 184, 255, 0.45);
+    }
+    .pub-cos-chip {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding: 8px 6px 7px;
+      border-radius: 14px;
+      border: 1px solid var(--pc-b, rgba(255,255,255,0.16));
+      background: radial-gradient(circle at 50% 0%, var(--pc-g, rgba(168,85,247,0.22)) 0%, rgba(10,10,18,0.88) 72%);
+      text-align: center;
+      min-width: 0;
+    }
+    .pub-cos-chip.is-immortale {
+      border-color: rgba(255, 255, 255, 0.6);
+      background:
+        linear-gradient(135deg, rgba(255,42,109,0.24), rgba(255,222,42,0.14), rgba(42,255,198,0.18), rgba(42,184,255,0.24), rgba(209,42,255,0.24)),
+        rgba(10, 8, 22, 0.82);
+    }
+    .shop-bundle-row-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 0 3px;
+    }
+    .shop-bundle-split {
+      display: flex;
+      align-items: stretch;
+      gap: 9px;
+      min-width: 0;
+    }
+    .shop-cos-bundle-card--big {
+      flex: 0 0 162px;
+      width: 162px;
+      border-radius: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 11px 10px;
+    }
+    @media (min-width: 480px) {
+      .shop-cos-bundle-card--big {
+        flex: 0 0 186px;
+        width: 186px;
+        padding: 13px 12px;
+      }
+    }
+    /* Mini 3D layered showcase showing all 5 items together inside the Full Bundle box */
+    .bundle-3d-showcase {
+      position: relative;
+      width: 132px;
+      height: 102px;
+      margin: 2px auto 0;
+      perspective: 420px;
+      transform-style: preserve-3d;
+    }
+    .bundle-3d-banner {
+      position: absolute;
+      left: 10px;
+      top: 4px;
+      width: 112px;
+      height: 36px;
+      border-radius: 9px;
+      border: 1px solid rgba(255,255,255,0.45);
+      overflow: hidden;
+      transform: translateZ(-12px) rotateX(10deg) rotate(-2deg);
+      box-shadow: 0 8px 18px rgba(0,0,0,0.65);
+    }
+    .bundle-3d-lobby {
+      position: absolute;
+      left: 4px;
+      top: 30px;
+      width: 42px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.35);
+      overflow: hidden;
+      transform: rotateY(14deg) rotate(-7deg);
+      box-shadow: 0 8px 16px rgba(0,0,0,0.72);
+    }
+    .bundle-3d-card {
+      position: absolute;
+      right: 4px;
+      top: 26px;
+      width: 36px;
+      height: 48px;
+      border-radius: 9px;
+      border: 1.5px solid var(--cb-border, rgba(255,255,255,0.6));
+      background: linear-gradient(155deg, rgba(16,16,28,0.96), rgba(4,4,10,0.98));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: rotateY(-16deg) rotate(9deg);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.78), 0 0 16px -4px var(--cb-glow, rgba(168,85,247,0.65));
+    }
+    .bundle-3d-frame {
+      position: absolute;
+      left: 50%;
+      top: 22px;
+      transform: translateX(-50%) scale(0.9);
+      z-index: 4;
+      filter: drop-shadow(0 8px 16px rgba(0,0,0,0.85));
+    }
+    .bundle-3d-badge {
+      position: absolute;
+      left: 50%;
+      bottom: 2px;
+      transform: translateX(-50%) scale(0.72);
+      transform-origin: bottom center;
+      z-index: 5;
+      white-space: nowrap;
+      filter: drop-shadow(0 4px 10px rgba(0,0,0,0.9));
+    }
+    .shop-singles-2x2-rail {
+      flex: 1 1 auto;
+      min-width: 0;
+      display: grid;
+      grid-template-rows: repeat(2, minmax(0, 1fr));
+      grid-auto-flow: column;
+      grid-auto-columns: 142px;
+      gap: 7px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scroll-snap-type: x proximity;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      padding: 1px 2px 3px 1px;
+    }
+    .shop-singles-2x2-rail::-webkit-scrollbar { display: none; }
+    .shop-singles-2x2-rail .shop-single-cos-card--mini {
+      width: 100%;
+      max-width: 100%;
+      flex: none;
+      min-width: 0;
+      overflow: hidden;
+      box-sizing: border-box;
+      border-radius: 14px;
+      padding: 7px 7px 6px;
+      gap: 4px;
+      scroll-snap-align: start;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+    }
+    .shop-singles-2x2-rail .shop-single-cos-card--mini.is-tall-span {
+      grid-row: span 2;
+      padding: 10px 8px 8px;
+    }
+    .shop-singles-2x2-rail .shop-single-cos-card--mini .rk-avatar-frame--round {
+      transform: scale(0.74);
+      transform-origin: center;
+    }
+    .shop-singles-2x2-rail .shop-single-cos-card--mini .shop-mini-preview-slot {
+      width: 100%;
+      flex: 1 1 auto;
+      min-height: 46px;
+      max-width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .shop-singles-2x2-rail .shop-single-cos-card--mini .shop-mini-preview-slot > * {
+      max-width: 100%;
+    }
+    .shop-singles-2x2-rail .shop-single-cos-card--mini .rk-badge-pill,
+    .shop-singles-2x2-rail .shop-single-cos-card--mini [class*="badge"] {
+      max-width: 100%;
+      transform: scale(0.78);
+      transform-origin: center;
+    }
+    .shop-singles-2x2-rail .shop-single-cos-card--mini .rk-mini-lobby {
+      transform: scale(0.86);
+      transform-origin: center;
+    }
+    .shop-singles-2x2-rail .shop-single-cos-card--mini .shop-buy-btn {
+      width: 100%;
+      min-width: 0;
+      padding-left: 6px;
+      padding-right: 6px;
+    }
+    .shop-filter-rail {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: 2px 2px 4px;
+    }
+    .shop-filter-rail::-webkit-scrollbar { display: none; }
+    .shop-filter-pill {
+      flex: 0 0 auto;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.05);
+      color: rgba(228,228,231,0.85);
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    }
+    .shop-filter-pill.is-active {
+      background: rgba(255,255,255,0.18);
+      border-color: rgba(255,255,255,0.52);
+      color: #ffffff;
+    }
+    .shop-single-cos-card {
+      flex: 0 0 168px;
+      width: 168px;
+      scroll-snap-align: start;
+      position: relative;
+      overflow: hidden;
+      border-radius: 20px;
+      border: 1.5px solid var(--cb-border, rgba(255,255,255,0.22));
+      background:
+        radial-gradient(circle at 82% 14%, var(--cb-glow, rgba(168,85,247,0.28)) 0%, transparent 56%),
+        linear-gradient(165deg, rgba(18,18,28,0.94) 0%, rgba(7,7,12,0.98) 100%);
+      box-shadow: 0 14px 28px -18px rgba(0,0,0,0.95), 0 0 20px -14px var(--cb-glow, rgba(168,85,247,0.35));
+    }
+    .shop-single-cos-card.is-locked {
+      opacity: 0.72;
+      filter: saturate(0.7);
+    }
+    .cos-preview-item-card {
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.14);
+      background:
+        radial-gradient(circle at 80% 0%, var(--cb-glow, rgba(168,85,247,0.16)) 0%, transparent 60%),
+        rgba(12,12,20,0.84);
+      padding: 8px 8px 7px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      text-align: center;
+      min-height: 112px;
+    }
+    .cos-preview-item-card--wide {
+      grid-column: 1 / -1;
+      min-height: 88px;
+      padding: 7px 10px 8px;
+      gap: 5px;
+    }
+    .shop-bundle-save-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: rgba(16,185,129,0.22);
+      border: 1px solid rgba(52,211,153,0.52);
+      color: #a7f3d0;
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 8px;
+      font-weight: 900;
+    }
     /* Enhanced Color Box Modal rarity styling */
     #colorBoxModal[data-tier="epic"] .color-box-3d {
       border-color: rgba(233, 213, 255, 0.95);
@@ -11328,7 +12016,7 @@
           <div id="homeRankedModeInfoBar" class="home-ranked-info-bar hidden">
             <div class="min-w-0 flex-1">
               <div id="homeRankedModeTitle" class="text-[12px] font-black text-amber-100 leading-tight truncate">Ranked 3 Round</div>
-              <div id="homeRankedModeMeta" class="font-mono-code text-[9.5px] font-bold text-amber-200/80 mt-0.5 truncate tabular-nums">Obiettivo ≥ 85% per round · 8 Leghe</div>
+              <div id="homeRankedModeMeta" class="font-mono-code text-[9.5px] font-bold text-amber-200/80 mt-0.5 truncate tabular-nums">Obiettivo ≥ 85% per round · 7 Leghe</div>
             </div>
             <button type="button" id="homeRankedQuickOpenBtn" class="px-2.5 py-1.5 rounded-xl bg-amber-500/25 border border-amber-300/45 font-mono-code text-[10px] font-black text-amber-100 active:scale-95 transition cursor-pointer shrink-0 whitespace-nowrap">Leghe ›</button>
           </div>
@@ -12408,7 +13096,7 @@
 
             <!-- Riga Competitiva + Colore Preferito affiancati -->
             <div class="pc-highlight-row">
-              <div class="pc-ranked-panel">
+              <div id="publicRankedPanel" class="pc-ranked-panel">
                 <div id="publicRankedCrest" class="w-9 h-9 flex items-center justify-center shrink-0"></div>
                 <div class="min-w-0 flex-1">
                   <div class="flex items-center justify-between gap-1">
@@ -12493,6 +13181,20 @@
               </button>
             </div>
             <div id="publicPlayerActionFeedback" class="hidden relative z-10 w-full mt-2 font-mono-code text-[10px] font-bold px-3 py-1.5 rounded-xl border text-center"></div>
+          </div>
+
+          <!-- COLLEZIONE PERSONALIZZAZIONI DEL GIOCATORE -->
+          <div id="publicCosmeticsSection" class="rounded-2xl sm:rounded-3xl border border-white/18 p-4 shadow-[0_22px_52px_-12px_rgba(0,0,0,0.9)] space-y-3" style="background: linear-gradient(135deg, rgba(10, 10, 18, 0.94) 0%, rgba(24, 20, 38, 0.88) 100%);">
+            <div class="flex items-center justify-between gap-2 pb-2 border-b border-white/12">
+              <div class="min-w-0">
+                <div id="publicCosmeticsTitle" class="text-xs sm:text-sm font-extrabold text-white truncate">Collezione Cosmetici</div>
+                <div id="publicCosmeticsSub" class="font-mono-code text-[9.5px] text-zinc-300/80 truncate">Bundle e set Ranked sbloccati</div>
+              </div>
+              <span id="publicCosmeticsCountPill" class="font-mono-code text-[9.5px] font-black px-2.5 py-0.5 rounded-full bg-purple-500/20 text-purple-200 border border-purple-300/40 shrink-0 tabular-nums">0</span>
+            </div>
+            <div id="publicCosmeticsEquippedRow" class="flex flex-wrap gap-1.5"></div>
+            <div id="publicCosmeticsGrid" class="grid grid-cols-3 gap-2"></div>
+            <div id="publicCosmeticsEmpty" class="hidden font-mono-code text-[10px] text-zinc-400 text-center py-2">Nessuna personalizzazione collezionata ancora</div>
           </div>
 
           <!-- SCHEDA SCAMBI SOTTO LA SCHEDA AMICO -->
@@ -12793,6 +13495,9 @@
             Colore Sbloccato nella Collezione
           </span>
         </div>
+        <div id="roundNormalPtsBadge" class="hidden mb-1">
+          <span id="roundNormalPtsText" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-mono-code text-[9.5px] font-black bg-amber-400/20 text-amber-200 border border-amber-300/50 shadow-[0_0_14px_rgba(251,191,36,0.22)]">+0 ⚡</span>
+        </div>
 
         <div class="score-ring-wrapper !w-[132px] !h-[132px] sm:!w-[164px] sm:!h-[164px] !my-1.5 sm:!my-2">
           <div class="score-ring-halo" aria-hidden="true"></div>
@@ -12975,8 +13680,8 @@
           </div>
         </div>
 
-        <!-- Sotto-vista NEGOZIO COLOR BOX (ora dentro la pagina Premi) -->
-        <div id="onlineShopView" class="hidden flex-1 min-h-0 flex-col gap-4 overflow-y-auto overscroll-contain vault-scroll pb-3 px-0.5">
+        <!-- Sotto-vista NEGOZIO COLOR BOX (sezioni con scorrimento laterale) -->
+        <div id="onlineShopView" class="hidden flex-1 min-h-0 flex-col gap-3.5 overflow-y-auto overscroll-contain vault-scroll pb-4 px-0.5">
           <div class="shop-hero-card p-4 flex items-center justify-between gap-3 shrink-0">
             <div class="relative z-10 flex items-center gap-3 min-w-0">
               <button type="button" id="onlineShopBackBtn" class="hidden w-10 h-10 rounded-xl bg-white/10 hover:bg-white/16 border border-white/18 items-center justify-center text-white cursor-pointer active:scale-95 transition shrink-0" aria-label="Torna alle Missioni">
@@ -12989,12 +13694,27 @@
                 </svg>
               </div>
               <div class="min-w-0">
-                <h2 id="shopTitle" class="text-xl font-black text-white leading-tight truncate">Negozio Color Box</h2>
+                <h2 id="shopTitle" class="text-xl font-black text-white leading-tight truncate">Negozio Online</h2>
                 <div id="shopResetCountdown" class="font-mono-code text-[10px] font-bold text-amber-200/90 tabular-nums">Reset giornaliero</div>
-                <div id="shopPointsHint" class="font-mono-code text-[9.5px] font-semibold text-purple-200/80 truncate mt-0.5">Vinci duelli 1vs1 per guadagnare Punti Fulmine</div>
+                <div id="shopPointsHint" class="font-mono-code text-[9.5px] font-semibold text-purple-200/85 truncate mt-0.5">Guadagna ⚡ in Normale (≥90%), Duelli e Ranked</div>
               </div>
             </div>
             <span id="shopPointsValue" class="hidden">0</span>
+          </div>
+
+          <!-- Navigazione sezioni Negozio -->
+          <div id="shopSectionNav" class="shop-section-nav shrink-0" role="tablist" aria-label="Sezioni del negozio">
+            <button type="button" id="shopNavBoxesBtn" data-shop-section-target="shopSectionBoxes" class="shop-section-pill is-active" role="tab" aria-selected="true">
+              <span id="shopNavBoxesLabel">Box</span>
+              <span class="font-mono-code text-[9.5px] opacity-80">7</span>
+            </button>
+            <button type="button" id="shopNavCosmeticsBtn" data-shop-section-target="shopSectionCosmetics" class="shop-section-pill" role="tab" aria-selected="false">
+              <span id="shopNavCosmeticsLabel">Bundle</span>
+              <span id="shopNavCosmeticsBadge" class="shop-section-pill--soon-dot">5</span>
+            </button>
+            <button type="button" id="shopNavRankedBtn" data-shop-section-target="shopSectionRanked" class="shop-section-pill" role="tab" aria-selected="false">
+              <span id="shopNavRankedLabel">Ranked</span>
+            </button>
           </div>
 
           <div id="shopNoticeBanner" class="hidden px-4 py-2.5 rounded-2xl border border-amber-400/40 bg-amber-500/12 font-mono-code text-[11px] font-bold text-amber-100 text-center shrink-0"></div>
@@ -13008,17 +13728,59 @@
             <button type="button" id="shopOpenPendingQueueBtn" class="online-shop-cta-btn !py-2 !px-3.5 !text-[11px] shrink-0">Apri ora</button>
           </div>
 
-          <!-- Bundle Giornaliero in evidenza -->
-          <div id="shopBundleContainer" class="shrink-0"></div>
+          <!-- SEZIONE 1: BOX -->
+          <section id="shopSectionBoxes" class="shop-section-block">
+            <div class="flex items-center justify-between gap-2 px-1">
+              <div class="min-w-0">
+                <div id="shopBoxesHeading" class="text-xs font-black text-white uppercase tracking-wider truncate">Box Giornaliere</div>
+                <div id="shopBoxesLimitHint" class="font-mono-code text-[9.5px] font-bold text-amber-200/80">Sblocca nuovi colori rari · max 5 box per tipo al giorno</div>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" data-shop-rail-scroll="shopBoxesGrid" data-shop-rail-dir="-1" class="shop-rail-arrow" aria-label="Scorri box a sinistra">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg>
+                </button>
+                <button type="button" data-shop-rail-scroll="shopBoxesGrid" data-shop-rail-dir="1" class="shop-rail-arrow" aria-label="Scorri box a destra">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+                </button>
+              </div>
+            </div>
 
-          <!-- Intestazione Box Singole -->
-          <div class="flex items-center justify-between px-1 pt-0.5 shrink-0">
-            <div id="shopBoxesHeading" class="text-xs font-black text-white uppercase tracking-wider">Box Giornaliere</div>
-            <div id="shopBoxesLimitHint" class="font-mono-code text-[9.5px] font-bold text-amber-200/75">Max 3 per rarità al giorno</div>
-          </div>
+            <!-- Rail orizzontale Box di Rarità (scorrimento laterale fluido) -->
+            <div id="shopBoxesGrid" class="shop-hscroll-rail"></div>
+            <div id="shopBoxesDots" class="shop-rail-dots" aria-hidden="true"></div>
 
-          <!-- Griglia Box di Rarità (7 box: Unique a tutta larghezza) -->
-          <div id="shopBoxesGrid" class="grid grid-cols-2 gap-3 shrink-0"></div>
+            <!-- Bundle Giornaliero in evidenza -->
+            <div id="shopBundleContainer" class="pt-1 shrink-0"></div>
+          </section>
+
+          <!-- SEZIONE 2: BUNDLE COSMETICI + OGGETTI SINGOLI AFFIANCATI (ogni riga: bundle a sinistra, suoi 5 oggetti a destra) -->
+          <section id="shopSectionCosmetics" class="shop-section-block pt-2 border-t border-white/10">
+            <div class="flex items-center justify-between gap-2 px-1">
+              <div class="min-w-0">
+                <div class="flex items-center gap-2">
+                  <span id="shopCosmeticsHeading" class="text-xs font-black text-white uppercase tracking-wider truncate">Bundle Cosmetici</span>
+                  <span id="shopCosmeticsStatusPill" class="font-mono-code text-[8.5px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-purple-500/25 text-purple-100 border border-purple-300/45">5 Set</span>
+                </div>
+                <div id="shopCosmeticsSub" class="font-mono-code text-[9.5px] font-bold text-zinc-400">Scorri a destra su ogni riga per vedere o acquistare i singoli oggetti</div>
+              </div>
+            </div>
+
+            <div id="shopCosmeticsGrid" class="shop-bundle-rows-stack"></div>
+          </section>
+
+          <!-- SEZIONE 4: BUNDLE RANKED (stesso formato compatto dei bundle normali) -->
+          <section id="shopSectionRanked" class="shop-section-block pt-2 border-t border-white/10">
+            <div class="flex items-center justify-between gap-2 px-1">
+              <div class="min-w-0">
+                <div class="flex items-center gap-2">
+                  <span id="shopRankedHeading" class="text-xs font-black text-white uppercase tracking-wider truncate">Bundle Ranked</span>
+                  <span id="shopRankedPill" class="font-mono-code text-[8.5px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-200 border border-amber-300/45">7 Leghe</span>
+                </div>
+                <div id="shopRankedSub" class="font-mono-code text-[9.5px] font-bold text-zinc-400">Raggiungi la lega per sbloccare il set completo o i singoli oggetti</div>
+              </div>
+            </div>
+            <div id="shopRankedCosGrid" class="shop-bundle-rows-stack"></div>
+          </section>
         </div>
       </div>
     </section>
@@ -13711,7 +14473,7 @@
         <div id="rankedRoadmapSection" class="shrink-0 space-y-2.5">
           <div class="flex items-center justify-between gap-2 px-1">
             <p id="rankedRoadmapSub" class="font-mono-code text-[10px] font-bold text-zinc-300/85 truncate">Scorri o usa le frecce · Box premio sotto</p>
-            <span id="rankedRoadmapCount" class="font-mono-code text-[10px] font-bold text-amber-200 shrink-0 transition-colors">8 Leghe · 22 gradi</span>
+            <span id="rankedRoadmapCount" class="font-mono-code text-[10px] font-bold text-amber-200 shrink-0 transition-colors">7 Leghe · 19 gradi</span>
           </div>
 
           <div class="ranked-road-stage">
@@ -13946,38 +14708,44 @@
               <svg class="w-4 h-4 text-purple-200" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.2 2L4.2 13.4H11.3L10.4 22L19.8 10.2H12.6L13.2 2Z" /></svg>
             </div>
             <div>
-              <h3 id="onlinePointsInfoTitle" class="text-base font-black text-white leading-none">Punti Fulmine</h3>
-              <p id="onlinePointsInfoSub" class="font-mono-code text-[9.5px] text-purple-200/80 mt-1">Ricompense per ogni partita 1vs1</p>
+              <h3 id="onlinePointsInfoTitle" class="text-base font-black text-white leading-none">Come guadagnare Punti Fulmine</h3>
+              <p id="onlinePointsInfoSub" class="font-mono-code text-[9.5px] text-purple-200/85 mt-1">Usa i ⚡ per Box, Bundle e Cosmetici Ranked</p>
             </div>
           </div>
           <button type="button" id="closeOnlinePointsInfoBtn" class="w-8 h-8 rounded-full bg-white/10 border border-white/15 text-zinc-200 hover:text-white flex items-center justify-center cursor-pointer active:scale-95 transition" aria-label="Chiudi">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
           </button>
         </div>
-        <div class="p-4 space-y-2.5">
-          <div class="flex items-center justify-between px-3.5 py-3 rounded-2xl bg-emerald-500/12 border border-emerald-400/35">
-            <span id="ptsRuleWinLabel" class="text-sm font-black text-emerald-200">Vittoria</span>
-            <span class="inline-flex items-center gap-1 font-mono-code text-sm font-black text-emerald-300 tabular-nums">
-              +10
-              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.2 2L4.2 13.4H11.3L10.4 22L19.8 10.2H12.6L13.2 2Z" /></svg>
-            </span>
+        <div class="p-4 space-y-2 max-h-[75vh] overflow-y-auto vault-scroll">
+          <div class="rounded-2xl bg-sky-500/10 border border-sky-400/30 p-3 space-y-1.5">
+            <div id="ptsSecNormalTitle" class="text-[11px] font-black text-sky-200 uppercase tracking-wider">Partite Normali (Precisione)</div>
+            <div class="grid grid-cols-2 gap-1.5 font-mono-code text-[10.5px] tabular-nums">
+              <div class="flex justify-between px-2 py-1 rounded-lg bg-black/30"><span class="text-zinc-300">90–93%</span><strong class="text-sky-300">+8 ⚡</strong></div>
+              <div class="flex justify-between px-2 py-1 rounded-lg bg-black/30"><span class="text-zinc-300">94–96%</span><strong class="text-sky-300">+15 ⚡</strong></div>
+              <div class="flex justify-between px-2 py-1 rounded-lg bg-black/30"><span class="text-zinc-300">97–99%</span><strong class="text-emerald-300">+25 ⚡</strong></div>
+              <div class="flex justify-between px-2 py-1 rounded-lg bg-black/30"><span class="text-zinc-200">100%</span><strong class="text-amber-300">+40 ⚡</strong></div>
+            </div>
           </div>
-          <div class="flex items-center justify-between px-3.5 py-3 rounded-2xl bg-amber-500/12 border border-amber-400/35">
-            <span id="ptsRuleDrawLabel" class="text-sm font-black text-amber-200">Pareggio</span>
-            <span class="inline-flex items-center gap-1 font-mono-code text-sm font-black text-amber-300 tabular-nums">
-              +5
-              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.2 2L4.2 13.4H11.3L10.4 22L19.8 10.2H12.6L13.2 2Z" /></svg>
-            </span>
+          <div class="rounded-2xl bg-amber-500/10 border border-amber-400/30 p-3 space-y-1.5">
+            <div id="ptsSecRankedTitle" class="text-[11px] font-black text-amber-200 uppercase tracking-wider">Partite Ranked (3 round)</div>
+            <div class="grid grid-cols-2 gap-1.5 font-mono-code text-[10.5px] tabular-nums">
+              <div class="flex justify-between px-2 py-1 rounded-lg bg-black/30"><span class="text-zinc-300">1/3 superato</span><strong class="text-amber-200">+10 ⚡</strong></div>
+              <div class="flex justify-between px-2 py-1 rounded-lg bg-black/30"><span class="text-zinc-300">2/3 superati</span><strong class="text-emerald-300">+25 ⚡</strong></div>
+              <div class="flex justify-between px-2 py-1 rounded-lg bg-black/30"><span class="text-zinc-300">3/3 superati</span><strong class="text-emerald-300">+45 ⚡</strong></div>
+              <div class="flex justify-between px-2 py-1 rounded-lg bg-black/30"><span class="text-zinc-200">3/3 (≥95%)</span><strong class="text-amber-300">+60 ⚡</strong></div>
+            </div>
+            <div id="ptsSecPromoNote" class="font-mono-code text-[9.5px] text-amber-100/90 pt-0.5">Nuova lega: <strong>+150 ⚡</strong> + premio lega (fino a <strong>+1.800 ⚡</strong>)!</div>
           </div>
-          <div class="flex items-center justify-between px-3.5 py-3 rounded-2xl bg-white/[0.04] border border-white/12">
-            <span id="ptsRuleLossLabel" class="text-sm font-black text-zinc-300">Sconfitta</span>
-            <span class="inline-flex items-center gap-1 font-mono-code text-sm font-black text-zinc-400 tabular-nums">
-              0
-              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.2 2L4.2 13.4H11.3L10.4 22L19.8 10.2H12.6L13.2 2Z" /></svg>
-            </span>
+          <div class="rounded-2xl bg-emerald-500/10 border border-emerald-400/30 p-3 space-y-1.5">
+            <div id="ptsSecDuelTitle" class="text-[11px] font-black text-emerald-200 uppercase tracking-wider">Duelli 1vs1 Online</div>
+            <div class="grid grid-cols-3 gap-1.5 font-mono-code text-[10px] tabular-nums">
+              <div class="flex flex-col items-center py-1.5 rounded-lg bg-black/30"><span id="ptsRuleWinLabel" class="text-zinc-300 text-[9px]">Vittoria</span><strong class="text-emerald-300">+10 ⚡</strong></div>
+              <div class="flex flex-col items-center py-1.5 rounded-lg bg-black/30"><span id="ptsRuleDrawLabel" class="text-zinc-300 text-[9px]">Pareggio</span><strong class="text-amber-300">+5 ⚡</strong></div>
+              <div class="flex flex-col items-center py-1.5 rounded-lg bg-black/30"><span id="ptsRuleLossLabel" class="text-zinc-400 text-[9px]">Sconfitta</span><strong class="text-zinc-400">0 ⚡</strong></div>
+            </div>
           </div>
-          <p id="ptsRuleFootnote" class="font-mono-code text-[10px] text-zinc-400 text-center pt-1 leading-relaxed">
-            Usa i Punti Fulmine nel Negozio per aprire Color Box e Bundle giornalieri.
+          <p id="ptsRuleFootnote" class="font-mono-code text-[10px] text-zinc-300/85 text-center pt-1 leading-relaxed">
+            Sali di grado in Ranked e completa le sfide per sbloccare più rapidamente Bundle completi e Color Box rare.
           </p>
         </div>
       </div>
@@ -14020,7 +14788,7 @@
             </div>
             <div id="rankedInfoFullPrTable" class="rounded-2xl border border-white/12 bg-black/45 overflow-hidden"></div>
             <p id="rankedInfoFullPrNote" class="font-mono-code text-[9.5px] text-zinc-400 leading-relaxed px-0.5">
-              Dopo Platino i PR guadagnati diminuiscono a ogni lega e i passi diventano più lunghi (fino a 300 PR per grado in Pro) per rendere Color Master esclusivo.
+              Dopo Platino i PR guadagnati calano a ogni lega e i passi diventano più lunghi (fino a 300 PR per grado in Campione) per rendere Color Master esclusivo.
             </p>
           </div>
 
@@ -14387,7 +15155,7 @@
               <span id="modePickRankedTitle" class="text-[13px] font-black text-amber-100 leading-tight">Ranked</span>
               <span id="modePickRankedRankLabel" class="font-mono-code text-[9.5px] font-bold text-amber-300/90 truncate">Bronzo I</span>
             </div>
-            <div id="modePickRankedSub" class="font-mono-code text-[10px] text-zinc-300/85 mt-0.5 truncate">3 round · ≥ 85% · 8 Leghe fino a Color Master</div>
+            <div id="modePickRankedSub" class="font-mono-code text-[10px] text-zinc-300/85 mt-0.5 truncate">3 round · ≥ 85% · 7 Leghe fino a Color Master</div>
           </div>
           <span class="home-mode-check hidden font-mono-code text-xs font-black text-amber-300 shrink-0">✓</span>
         </button>
@@ -14407,6 +15175,33 @@
           </div>
           <span class="home-mode-check hidden font-mono-code text-xs font-black text-purple-200 shrink-0">✓</span>
         </button>
+      </div>
+    </div>
+
+    <!-- ANTEPRIMA BUNDLE COSMETICO (standalone, scollegata dal proprio account) -->
+    <div id="cosBundlePreviewModal" class="cos-bundle-preview-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="cosBundlePreviewTitle">
+      <div id="cosBundlePreviewCard" class="cos-bundle-preview-card !max-w-[392px]">
+        <div class="flex items-start justify-between gap-2.5">
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span id="cosBundlePreviewRarity" class="font-mono-code text-[8.5px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full border">Epico</span>
+              <span class="font-mono-code text-[8.5px] font-bold text-zinc-300/90 uppercase tracking-wider" id="cosBundlePreviewCountLbl">5 oggetti inclusi</span>
+            </div>
+            <h3 id="cosBundlePreviewTitle" class="text-lg font-black text-white tracking-tight mt-0.5 leading-tight truncate">Bundle</h3>
+            <p id="cosBundlePreviewDesc" class="text-[10.5px] text-zinc-300/85 leading-snug line-clamp-1"></p>
+          </div>
+          <button type="button" id="cosBundlePreviewCloseBtn" aria-label="Chiudi" class="w-7 h-7 rounded-full bg-white/[0.08] hover:bg-white/[0.16] border border-white/15 flex items-center justify-center text-white shrink-0 cursor-pointer">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        <div id="cosBundlePreviewItemsGrid" class="grid grid-cols-2 gap-2"></div>
+
+        <div id="cosBundlePreviewDiscountNote" class="hidden rounded-xl border border-emerald-400/35 bg-emerald-500/12 px-2.5 py-1 font-mono-code text-[9.5px] font-bold text-emerald-200 text-center"></div>
+
+        <div class="flex items-center gap-2">
+          <button type="button" id="cosBundlePreviewActionBtn" class="shop-buy-btn flex-1 !py-2.5"></button>
+        </div>
       </div>
     </div>
 
@@ -15856,13 +16651,13 @@
 
     const ONLINE_META_KEY = "rgb_online_meta_v1";
     const SHOP_ITEMS = [
-      { id: "common", boxType: "common", price: 50, dailyLimit: 3 },
-      { id: "uncommon", boxType: "uncommon", price: 200, dailyLimit: 3 },
-      { id: "rare", boxType: "rare", price: 350, dailyLimit: 3 },
-      { id: "epic", boxType: "epic", price: 500, dailyLimit: 3 },
-      { id: "legendary", boxType: "legendary", price: 750, dailyLimit: 3 },
-      { id: "mythic", boxType: "mythic", price: 1000, dailyLimit: 3 },
-      { id: "unique", boxType: "unique", price: 10000, dailyLimit: 3 }
+      { id: "common", boxType: "common", price: 50, dailyLimit: 5 },
+      { id: "uncommon", boxType: "uncommon", price: 200, dailyLimit: 5 },
+      { id: "rare", boxType: "rare", price: 350, dailyLimit: 5 },
+      { id: "epic", boxType: "epic", price: 500, dailyLimit: 5 },
+      { id: "legendary", boxType: "legendary", price: 750, dailyLimit: 5 },
+      { id: "mythic", boxType: "mythic", price: 1000, dailyLimit: 5 },
+      { id: "unique", boxType: "unique", price: 10000, dailyLimit: 5 }
     ];
     const SHOP_BUNDLE = {
       id: "bundle",
@@ -15871,6 +16666,150 @@
       dailyLimit: 1,
       contents: ["epic", "epic", "epic", "legendary", "mythic"]
     };
+    const COSMETIC_KINDS = ["frame", "banner", "badge", "lobbyBg", "favStyle"];
+    const RANKED_COSMETIC_PRICES = {
+      bronzo: 600,
+      argento: 1000,
+      oro: 1600,
+      platino: 2400,
+      diamante: 3500,
+      campione: 5200,
+      immortale: 12000
+    };
+    const RANKED_COSMETIC_BUNDLE_PRICES = {
+      bronzo: 2400,
+      argento: 4000,
+      oro: 6400,
+      platino: 9600,
+      diamante: 14000,
+      campione: 20800,
+      immortale: 48000
+    };
+    const RANKED_COSMETIC_BUNDLE_IDS = new Set(Object.keys(RANKED_COSMETIC_PRICES));
+    const SHOP_COSMETIC_BUNDLES = [
+      {
+        id: "bundle_aurora",
+        isShopBundle: true,
+        name: "Aurora Boreale",
+        nameEn: "Northern Aurora",
+        rarity: "epic",
+        rarityLabelIt: "Epico",
+        rarityLabelEn: "Epic",
+        price: 14000,
+        singlePrice: 3000,
+        allowSinglePurchase: true,
+        descIt: "Luci artiche smeraldo e indaco con prisma polare.",
+        descEn: "Emerald and indigo arctic lights with a polar prism crest.",
+        c1: "#34d399",
+        c2: "#818cf8",
+        c3: "#cffafe",
+        glow: "rgba(52,211,153,0.44)",
+        glowB: "rgba(129,140,248,0.32)",
+        border: "rgba(52,211,153,0.66)",
+        tiers: 1
+      },
+      {
+        id: "bundle_sakura",
+        isShopBundle: true,
+        name: "Sakura & Oro",
+        nameEn: "Sakura & Gold",
+        rarity: "epic",
+        rarityLabelIt: "Epico",
+        rarityLabelEn: "Epic",
+        price: 19000,
+        singlePrice: 4100,
+        allowSinglePurchase: true,
+        descIt: "Petali di ciliegio, oro imperiale e bagliore caldo.",
+        descEn: "Cherry blossom petals, imperial gold, and warm luminous trim.",
+        c1: "#f9a8d4",
+        c2: "#f5c542",
+        c3: "#fff1f2",
+        glow: "rgba(249,168,212,0.44)",
+        glowB: "rgba(245,197,66,0.30)",
+        border: "rgba(245,197,66,0.72)",
+        tiers: 1
+      },
+      {
+        id: "bundle_cyber_neon",
+        isShopBundle: true,
+        name: "Cyber Neon",
+        nameEn: "Cyber Neon",
+        rarity: "legendary",
+        rarityLabelIt: "Leggendario",
+        rarityLabelEn: "Legendary",
+        price: 26000,
+        singlePrice: 5600,
+        allowSinglePurchase: true,
+        descIt: "Griglia arcade, bagliori ciano e magenta e stemma glitch.",
+        descEn: "Arcade grid, electric cyan & magenta glow, and glitch crest.",
+        c1: "#00f5ff",
+        c2: "#ff00aa",
+        c3: "#b8faff",
+        glow: "rgba(0,245,255,0.44)",
+        glowB: "rgba(255,0,170,0.28)",
+        border: "rgba(0,245,255,0.68)",
+        tiers: 1
+      },
+      {
+        id: "bundle_eclipse",
+        isShopBundle: true,
+        name: "Eclipse",
+        nameEn: "Eclipse",
+        rarity: "legendary",
+        rarityLabelIt: "Leggendario",
+        rarityLabelEn: "Legendary",
+        price: 33000,
+        singlePrice: 7000,
+        allowSinglePurchase: true,
+        descIt: "Ossidiana assoluta con corona solare ambrata.",
+        descEn: "Pure obsidian forged with a blazing amber solar corona.",
+        c1: "#fbbf24",
+        c2: "#78350f",
+        c3: "#fef3c7",
+        glow: "rgba(251,191,36,0.46)",
+        glowB: "rgba(180,83,9,0.30)",
+        border: "rgba(251,191,36,0.78)",
+        tiers: 1
+      },
+      {
+        id: "bundle_chrome",
+        isShopBundle: true,
+        name: "Cromo Liquido",
+        nameEn: "Liquid Chrome",
+        rarity: "mythic",
+        rarityLabelIt: "Mitico",
+        rarityLabelEn: "Mythic",
+        price: 48000,
+        singlePrice: null,
+        allowSinglePurchase: false,
+        descIt: "Metallo a specchio con riflessi blu ghiaccio e argento puro.",
+        descEn: "Mirror liquid metal with ice-blue and pure silver sheen.",
+        c1: "#e2e8f0",
+        c2: "#3b82f6",
+        c3: "#ffffff",
+        glow: "rgba(147,197,253,0.48)",
+        glowB: "rgba(226,232,240,0.30)",
+        border: "rgba(241,245,249,0.82)",
+        tiers: 1
+      }
+    ];
+    const SHOP_COSMETIC_BUNDLE_IDS = new Set(SHOP_COSMETIC_BUNDLES.map((b) => b.id));
+    const ALL_COSMETIC_BUNDLE_IDS = new Set([...SHOP_COSMETIC_BUNDLE_IDS, ...RANKED_COSMETIC_BUNDLE_IDS]);
+    function getShopCosmeticBundleById(id) {
+      if (!id || typeof id !== "string") return null;
+      return SHOP_COSMETIC_BUNDLES.find((b) => b.id === id) || null;
+    }
+    function getRankedCosmeticBundlePrice(leagueId) {
+      return RANKED_COSMETIC_BUNDLE_PRICES[leagueId] || ((RANKED_COSMETIC_PRICES[leagueId] || 500) * 4);
+    }
+    function getRankedBundleThemeById(id) {
+      if (!id || typeof id !== "string" || !RANKED_COSMETIC_BUNDLE_IDS.has(id)) return null;
+      if (typeof _gameBridge.getRankedBundleCatalog === "function") {
+        const found = _gameBridge.getRankedBundleCatalog().find((x) => x.league && x.league.id === id);
+        if (found) return found;
+      }
+      return null;
+    }
     const SHOP_BOX_KEYS = ["common", "uncommon", "rare", "epic", "legendary", "mythic", "unique"];
     function createEmptyShopCounts() {
       return { common: 0, uncommon: 0, rare: 0, epic: 0, legendary: 0, mythic: 0, unique: 0, bundle: 0 };
@@ -15887,14 +16826,17 @@
     let onlineShopState = {
       dateKey: "",
       counts: createEmptyShopCounts(),
-      pendingQueue: []
+      pendingQueue: [],
+      ownedBundles: [],
+      ownedItems: []
     };
     let activeShopQueueBatch = { total: 0, opened: 0 };
+    let activeShopRankedFilter = "frame";
 
     function ensureOnlineShopState() {
       const todayKey = typeof getLocalDateKey === "function" ? getLocalDateKey() : new Date().toISOString().slice(0, 10);
       if (!onlineShopState || typeof onlineShopState !== "object") {
-        onlineShopState = { dateKey: todayKey, counts: createEmptyShopCounts(), pendingQueue: [] };
+        onlineShopState = { dateKey: todayKey, counts: createEmptyShopCounts(), pendingQueue: [], ownedBundles: [], ownedItems: [] };
       }
       if (onlineShopState.dateKey !== todayKey) {
         onlineShopState.dateKey = todayKey;
@@ -15909,8 +16851,61 @@
         }
       });
       if (!Array.isArray(onlineShopState.pendingQueue)) onlineShopState.pendingQueue = [];
+      if (!Array.isArray(onlineShopState.ownedBundles)) onlineShopState.ownedBundles = [];
+      onlineShopState.ownedBundles = Array.from(new Set(
+        onlineShopState.ownedBundles.filter((id) => typeof id === "string" && ALL_COSMETIC_BUNDLE_IDS.has(id))
+      ));
+      if (!Array.isArray(onlineShopState.ownedItems)) onlineShopState.ownedItems = [];
+      onlineShopState.ownedItems = Array.from(new Set(
+        onlineShopState.ownedItems.filter((k) => typeof k === "string" && k.includes(":"))
+      ));
       return onlineShopState;
     }
+    function isCosmeticItemOwned(themeId, kind) {
+      if (!themeId || !kind) return false;
+      const st = ensureOnlineShopState();
+      if (st.ownedBundles.includes(themeId)) return true;
+      return st.ownedItems.includes(`${themeId}:${kind}`);
+    }
+    function isShopBundleOwned(bundleId) {
+      const st = ensureOnlineShopState();
+      if (st.ownedBundles.includes(bundleId)) return true;
+      const b = getShopCosmeticBundleById(bundleId);
+      if (b && b.allowSinglePurchase) {
+        return COSMETIC_KINDS.every((k) => st.ownedItems.includes(`${bundleId}:${k}`));
+      }
+      if (RANKED_COSMETIC_BUNDLE_IDS.has(bundleId)) {
+        return COSMETIC_KINDS.every((k) => st.ownedItems.includes(`${bundleId}:${k}`));
+      }
+      return false;
+    }
+    function getBundlePricingInfo(bundle) {
+      if (!bundle) return { finalPrice: 0, originalPrice: 0, ownedCount: 0, ownedCredit: 0, isComplete: false };
+      const st = ensureOnlineShopState();
+      const origPrice = Number(bundle.price) || 0;
+      if (st.ownedBundles.includes(bundle.id)) {
+        return { finalPrice: 0, originalPrice: origPrice, ownedCount: 5, ownedCredit: origPrice, isComplete: true };
+      }
+      if (!bundle.allowSinglePurchase || !bundle.singlePrice) {
+        return { finalPrice: origPrice, originalPrice: origPrice, ownedCount: 0, ownedCredit: 0, isComplete: false };
+      }
+      const ownedCount = COSMETIC_KINDS.filter((k) => st.ownedItems.includes(`${bundle.id}:${k}`)).length;
+      if (ownedCount >= COSMETIC_KINDS.length) {
+        return { finalPrice: 0, originalPrice: origPrice, ownedCount, ownedCredit: origPrice, isComplete: true };
+      }
+      const ownedCredit = ownedCount * bundle.singlePrice;
+      const finalPrice = Math.max(0, origPrice - ownedCredit);
+      return { finalPrice, originalPrice: origPrice, ownedCount, ownedCredit, isComplete: false };
+    }
+    function getRankedCosmeticPrice(leagueId) {
+      return RANKED_COSMETIC_PRICES[leagueId] || 500;
+    }
+    _gameBridge.getAllShopCosmeticBundles = () => SHOP_COSMETIC_BUNDLES;
+    _gameBridge.getShopCosmeticBundleById = getShopCosmeticBundleById;
+    _gameBridge.isShopBundleOwned = isShopBundleOwned;
+    _gameBridge.isCosmeticItemOwned = isCosmeticItemOwned;
+    _gameBridge.getRankedCosmeticPrice = getRankedCosmeticPrice;
+    _gameBridge.getBundlePricingInfo = getBundlePricingInfo;
 
     function getLightningBoltSvg(cls = "w-3.5 h-3.5") {
       return `<svg class="${cls} online-bolt-icon" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.2 2L4.2 13.4H11.3L10.4 22L19.8 10.2H12.6L13.2 2Z" /></svg>`;
@@ -16028,7 +17023,7 @@
 
     _gameBridge.getOnlinePointsValue = () => onlinePoints;
     _gameBridge.awardRankedOnlinePoints = (delta) => {
-      const add = Math.max(0, Math.min(250, Math.floor(Number(delta) || 0)));
+      const add = Math.max(0, Math.min(5000, Math.floor(Number(delta) || 0)));
       if (add <= 0) return 0;
       onlinePoints += add;
       pendingEarnedOnlinePoints += add;
@@ -16050,7 +17045,9 @@
       delete missionsPayload.shopDaily;
       const shopPayload = {
         dateKey: sState.dateKey,
-        counts: { ...sState.counts }
+        counts: { ...sState.counts },
+        ownedBundles: Array.isArray(sState.ownedBundles) ? [...sState.ownedBundles] : [],
+        ownedItems: Array.isArray(sState.ownedItems) ? [...sState.ownedItems] : []
       };
       const rankedPayload = typeof _gameBridge.getRankedSnapshot === "function"
         ? _gameBridge.getRankedSnapshot()
@@ -16113,7 +17110,9 @@
       onlineShopState = {
         dateKey: typeof getLocalDateKey === "function" ? getLocalDateKey() : new Date().toISOString().slice(0, 10),
         counts: createEmptyShopCounts(),
-        pendingQueue: []
+        pendingQueue: [],
+        ownedBundles: [],
+        ownedItems: []
       };
       missionsState = null;
       if (typeof ensureDailyMissionsState === "function") ensureDailyMissionsState();
@@ -16272,13 +17271,34 @@
             nextCounts[k] = Math.max(0, Math.floor(Number(cloudShop.counts[k]) || 0));
           });
         }
-        if (sState.dateKey !== todayKeyShop || JSON.stringify(sState.counts) !== JSON.stringify(nextCounts)) {
+        const nextOwned = Array.from(new Set(
+          (cloudShop && Array.isArray(cloudShop.ownedBundles) ? cloudShop.ownedBundles : [])
+            .filter((id) => typeof id === "string" && ALL_COSMETIC_BUNDLE_IDS.has(id))
+        ));
+        const nextOwnedItems = Array.from(new Set(
+          (cloudShop && Array.isArray(cloudShop.ownedItems) ? cloudShop.ownedItems : [])
+            .filter((k) => typeof k === "string" && k.includes(":"))
+        ));
+        if (
+          sState.dateKey !== todayKeyShop
+          || JSON.stringify(sState.counts) !== JSON.stringify(nextCounts)
+          || JSON.stringify(sState.ownedBundles || []) !== JSON.stringify(nextOwned)
+          || JSON.stringify(sState.ownedItems || []) !== JSON.stringify(nextOwnedItems)
+        ) {
           onlineShopState = {
             dateKey: todayKeyShop,
             counts: nextCounts,
-            pendingQueue: Array.isArray(sState.pendingQueue) ? sState.pendingQueue : []
+            pendingQueue: Array.isArray(sState.pendingQueue) ? sState.pendingQueue : [],
+            ownedBundles: nextOwned,
+            ownedItems: nextOwnedItems
           };
           changed = true;
+          if (typeof _gameBridge.applyAccountCosmeticsToProfileHero === "function") {
+            _gameBridge.applyAccountCosmeticsToProfileHero();
+          }
+          if (typeof _gameBridge.renderRankedCosmeticsPicker === "function") {
+            _gameBridge.renderRankedCosmeticsPicker();
+          }
         }
       }
 
@@ -18582,6 +19602,28 @@
       else currentStreak = 0;
       if (accuracy === 100) perfectCount++;
       recordDailyMissionRound(accuracy);
+      // Premio Punti Fulmine anche nelle partite normali raggiungendo soglie di precisione
+      let normalPtsEarned = 0;
+      if (accuracy >= 100) normalPtsEarned = 40;
+      else if (accuracy >= 97) normalPtsEarned = 25;
+      else if (accuracy >= 94) normalPtsEarned = 15;
+      else if (accuracy >= 90) normalPtsEarned = 8;
+      if (normalPtsEarned > 0) {
+        onlinePoints += normalPtsEarned;
+        pendingEarnedOnlinePoints += normalPtsEarned;
+        saveOnlineMeta();
+        if (typeof _gameBridge.renderOnlineUi === "function") _gameBridge.renderOnlineUi();
+      }
+      const normalPtsBadge = document.getElementById("roundNormalPtsBadge");
+      const normalPtsText = document.getElementById("roundNormalPtsText");
+      if (normalPtsBadge && normalPtsText) {
+        if (normalPtsEarned > 0) {
+          normalPtsText.textContent = `+${normalPtsEarned} ⚡ ${tr("Premio Precisione", "Accuracy Bonus")}`;
+          normalPtsBadge.classList.remove("hidden");
+        } else {
+          normalPtsBadge.classList.add("hidden");
+        }
+      }
       persistLocalStatsNow();
       updatePlayerStatsUI();
       // Aggiorna subito le statistiche su Firebase con una transazione atomica (round = server.rounds + 1)
@@ -20185,7 +21227,7 @@
       const hudShopDropLbl = document.getElementById("hudShopDropLabel");
       if (hudShopDropLbl) hudShopDropLbl.textContent = tr("% Drop", "% Drop");
       const hudShopPtsRulesLbl = document.getElementById("hudShopPointsRulesLabel");
-      if (hudShopPtsRulesLbl) hudShopPtsRulesLbl.textContent = tr("Info pt", "Pts info");
+      if (hudShopPtsRulesLbl) hudShopPtsRulesLbl.textContent = tr("Come guadagnare", "How to earn");
       const resetEl = document.getElementById("shopResetCountdown");
       if (resetEl) {
         resetEl.textContent = getIsEn()
@@ -20193,13 +21235,68 @@
           : `Reset tra ${formatTimeUntilMidnight()}`;
       }
       const shopPtsHintEl = document.getElementById("shopPointsHint");
-      if (shopPtsHintEl) shopPtsHintEl.textContent = tr("Vinci duelli 1vs1 per guadagnare Punti Fulmine", "Win 1v1 duels to earn Lightning Points");
+      if (shopPtsHintEl) shopPtsHintEl.textContent = tr("Guadagna ⚡ in Normale (≥90%), Duelli e Ranked", "Earn ⚡ in Normal (≥90%), Duels & Ranked");
       const shopTitleEl = document.getElementById("shopTitle");
       if (shopTitleEl) shopTitleEl.textContent = tr("Negozio Online", "Online Shop");
       const boxesHeadEl = document.getElementById("shopBoxesHeading");
       if (boxesHeadEl) boxesHeadEl.textContent = tr("Box Giornaliere", "Daily Boxes");
       const limitHintEl = document.getElementById("shopBoxesLimitHint");
-      if (limitHintEl) limitHintEl.textContent = tr("Max 3 per rarità al giorno", "Max 3 per rarity daily");
+      if (limitHintEl) limitHintEl.textContent = tr("Sblocca colori rari · max 5 box per tipo al giorno", "Unlock rare colors · max 5 boxes per tier daily");
+      const navBoxesLbl = document.getElementById("shopNavBoxesLabel");
+      if (navBoxesLbl) navBoxesLbl.textContent = tr("Box", "Boxes");
+      const navCosLbl = document.getElementById("shopNavCosmeticsLabel");
+      if (navCosLbl) navCosLbl.textContent = tr("Bundle", "Bundles");
+      const navCosBadge = document.getElementById("shopNavCosmeticsBadge");
+      if (navCosBadge) navCosBadge.textContent = `${SHOP_COSMETIC_BUNDLES.length}`;
+      const navRankedLbl = document.getElementById("shopNavRankedLabel");
+      if (navRankedLbl) navRankedLbl.textContent = tr("Ranked", "Ranked");
+      const cosHeadEl = document.getElementById("shopCosmeticsHeading");
+      if (cosHeadEl) cosHeadEl.textContent = tr("Bundle & Singoli", "Bundles & Singles");
+      const cosPillEl = document.getElementById("shopCosmeticsStatusPill");
+      if (cosPillEl) cosPillEl.textContent = `${SHOP_COSMETIC_BUNDLES.length} ${tr("Set", "Sets")}`;
+      const cosSubEl = document.getElementById("shopCosmeticsSub");
+      if (cosSubEl) cosSubEl.textContent = tr("Set completo a sinistra · scorri a destra per comprare i pezzi singoli", "Full set on the left · scroll right to buy single pieces");
+      const rkHeadEl = document.getElementById("shopRankedHeading");
+      if (rkHeadEl) rkHeadEl.textContent = tr("Bundle Ranked", "Ranked Bundles");
+      const rkPillEl = document.getElementById("shopRankedPill");
+      if (rkPillEl) rkPillEl.textContent = tr("7 Leghe", "7 Leagues");
+      const rkSubEl = document.getElementById("shopRankedSub");
+      if (rkSubEl) rkSubEl.textContent = tr("Raggiungi la lega per sbloccare il set completo o i singoli oggetti", "Reach the league to unlock the full set or single items");
+
+      // Helper for standalone account-free cosmetic preview markup
+      const buildStandaloneCosPreviewHtml = (themeObj, kind, tall = false) => {
+        const neutralAvatarSvg = `<div class="${tall ? "w-14 h-14" : "w-11 h-11"} rounded-full bg-[#13131f] flex items-center justify-center text-zinc-400"><svg class="${tall ? "w-7 h-7" : "w-6 h-6"}" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.4"/><path stroke-linecap="round" d="M5.5 19.5c1.5-3 4-4.5 6.5-4.5s5 1.5 6.5 4.5"/></svg></div>`;
+        if (kind === "frame") {
+          const fm = typeof _gameBridge.getAvatarFrameMeta === "function" ? _gameBridge.getAvatarFrameMeta(themeObj) : { cls: "", style: "" };
+          const crestSz = tall ? 28 : 22;
+          const crestHtml = typeof _gameBridge.getStaticCrestSvg === "function" ? _gameBridge.getStaticCrestSvg(themeObj, crestSz, 3) : "";
+          return `<div class="relative inline-flex items-center justify-center shrink-0 my-1"><div class="rk-avatar-frame rk-avatar-frame--round ${fm.cls}" style="${fm.style}">${neutralAvatarSvg}</div><span class="rk-frame-corner-crest ${tall ? "rk-frame-corner-crest--picker" : "rk-frame-corner-crest--sm"}" aria-hidden="true">${crestHtml}</span></div>`;
+        }
+        if (kind === "banner") {
+          const bCss = typeof _gameBridge.getLeagueBannerCss === "function" ? _gameBridge.getLeagueBannerCss(themeObj, "hero") : "";
+          const immCls = themeObj.immortal ? " is-immortale-banner" : "";
+          const wmSz = tall ? 110 : 72;
+          const wmHtml = typeof _gameBridge.getStaticCrestSvg === "function" ? _gameBridge.getStaticCrestSvg(themeObj, wmSz, 3) : "";
+          return `<div class="relative w-full ${tall ? "h-16" : "h-12"} rounded-xl border overflow-hidden${immCls}" style="${themeObj.immortal ? "" : bCss}"><div class="rk-banner-watermark rk-banner-watermark--hero" style="opacity:0.78;right:-16px;top:50%;transform:translateY(-50%);width:${wmSz}px;height:${wmSz}px;" aria-hidden="true">${wmHtml}</div></div>`;
+        }
+        if (kind === "lobbyBg") {
+          return typeof _gameBridge.buildMiniLobbyPreviewHtml === "function"
+            ? `<div class="flex items-center justify-center">${_gameBridge.buildMiniLobbyPreviewHtml(themeObj, "tile")}</div>`
+            : "";
+        }
+        if (kind === "favStyle") {
+          return typeof _gameBridge.buildMiniFavPreviewHtml === "function"
+            ? `<div class="flex items-center justify-center">${_gameBridge.buildMiniFavPreviewHtml(themeObj, "tile")}</div>`
+            : "";
+        }
+        return typeof _gameBridge.getLeagueBadgeHtml === "function"
+          ? `<div class="flex items-center justify-center min-h-[36px] max-w-full overflow-hidden px-1">${_gameBridge.getLeagueBadgeHtml(themeObj, false)}</div>`
+          : "";
+      };
+
+      const kindLabelIt = { frame: "Cornice Avatar", banner: "Banner Profilo", badge: "Badge Nome", lobbyBg: "Sfondo Lobby", favStyle: "Carta 3D" };
+      const kindLabelEn = { frame: "Avatar Frame", banner: "Profile Banner", badge: "Name Badge", lobbyBg: "Lobby Bg", favStyle: "3D Card" };
+      const getKindLabel = (k) => (getIsEn() ? kindLabelEn[k] : kindLabelIt[k]) || k;
 
       // Pending bundle queue banner
       const qBanner = document.getElementById("shopPendingQueueBanner");
@@ -20218,7 +21315,7 @@
         }
       }
 
-      // Daily Bundle Card
+      // Daily Bundle Card (inside Box section)
       const bundleWrap = document.getElementById("shopBundleContainer");
       if (bundleWrap) {
         const bUsed = Math.max(0, Number(sState.counts.bundle) || 0);
@@ -20263,7 +21360,7 @@
         `;
       }
 
-      // Daily Rarity Boxes (7 boxes; Unique spans full width as showcase)
+      // Daily Rarity Boxes — horizontal swipeable rail (7 boxes, max 5 each/day)
       const grid = document.getElementById("shopBoxesGrid");
       if (grid) {
         const borderByType = {
@@ -20286,29 +21383,29 @@
           const borderCol = borderByType[item.boxType] || "rgba(192,132,252,0.5)";
           if (isUnique) {
             return `
-              <div class="col-span-2 shop-box-card shop-box-card--unique ${isSold ? "is-soldout" : ""} p-4 flex flex-col sm:flex-row items-center gap-3 sm:gap-4 text-center sm:text-left" style="--shop-border:${borderCol}; --shop-glow:rgba(232,121,249,0.5);">
-                <div class="relative z-10 shop-box-art-wrap shrink-0" style="animation-delay:${(idx * 0.25).toFixed(2)}s;">
-                  ${getColorBoxArtSvg(item.boxType, 76)}
+              <div class="shop-hscroll-card--unique shop-box-card shop-box-card--unique ${isSold ? "is-soldout" : ""} p-3.5 flex flex-col items-center justify-between gap-2 text-center" style="--shop-border:${borderCol}; --shop-glow:rgba(232,121,249,0.5);">
+                <div class="relative z-10 w-full flex items-center justify-between gap-1 font-mono-code text-[9px] font-black">
+                  <span class="px-2 py-0.5 rounded-full rarity-unique-pill uppercase tracking-wider">${tr("Ultra", "Ultra")}</span>
+                  <span class="${isSold ? "text-rose-300" : "text-emerald-300"}">${isSold ? tr("0 rim.", "0 left") : `${rem}/${item.dailyLimit}`}</span>
                 </div>
-                <div class="relative z-10 flex-1 min-w-0 space-y-1">
-                  <div class="flex items-center justify-center sm:justify-start gap-2 font-mono-code text-[9.5px] font-black">
-                    <span class="px-2 py-0.5 rounded-full rarity-unique-pill uppercase tracking-wider">${tr("Ultra", "Ultra")}</span>
-                    <span class="${isSold ? "text-rose-300" : "text-emerald-300"}">${isSold ? tr("0 rim.", "0 left") : `${rem}/${item.dailyLimit} ${tr("oggi", "today")}`}</span>
-                  </div>
-                  <div class="text-base font-black text-white leading-tight">${bt.name}</div>
-                  <div class="font-mono-code text-[10px] text-zinc-300/90">${tr("Alta chance sui 9 colori Unici · Max:", "High odds on the 9 Unique colors · Max:")} ${boxTierLoc(BOX_TIERS[bt.maxTier]).label}</div>
+                <div class="relative z-10 shop-box-art-wrap py-1" style="animation-delay:${(idx * 0.25).toFixed(2)}s;">
+                  ${getColorBoxArtSvg(item.boxType, 68)}
                 </div>
-                <button type="button" data-shop-buy="${item.id}" ${isSold ? "disabled" : ""} class="relative z-10 shop-buy-btn shop-buy-btn--prism sm:!w-auto sm:!px-6 sm:!py-3 shrink-0 ${!canAfford && !isSold ? "!flex-col !gap-0.5 opacity-85" : ""}">
+                <div class="relative z-10 space-y-0.5">
+                  <div class="text-[13px] font-black text-white leading-tight">${bt.name}</div>
+                  <div class="font-mono-code text-[9px] text-zinc-200/85">${tr("Max:", "Max:")} ${boxTierLoc(BOX_TIERS[bt.maxTier]).shortLabel}</div>
+                </div>
+                <button type="button" data-shop-buy="${item.id}" ${isSold ? "disabled" : ""} class="relative z-10 shop-buy-btn shop-buy-btn--prism ${!canAfford && !isSold ? "!flex-col !gap-0.5 opacity-85" : ""}">
                   ${isSold
                     ? `<span>${tr("Esaurita", "Sold out")}</span>`
-                    : `<span class="inline-flex items-center justify-center gap-1">${getLightningBoltSvg("w-4 h-4")}<span>${item.price.toLocaleString(loc)}</span></span>${!canAfford ? `<span class="block text-[9px] font-bold text-amber-200/95 leading-none">${tr(`Mancano ${Math.max(0, item.price - onlinePoints).toLocaleString(loc)} pt`, `Need ${Math.max(0, item.price - onlinePoints).toLocaleString(loc)} more`)}</span>` : ""}`
+                    : `<span class="inline-flex items-center justify-center gap-1">${getLightningBoltSvg("w-3.5 h-3.5")}<span>${item.price.toLocaleString(loc)}</span></span>${!canAfford ? `<span class="block text-[8.5px] font-bold text-amber-200/95 leading-none">${tr(`Mancano ${Math.max(0, item.price - onlinePoints).toLocaleString(loc)} pt`, `Need ${Math.max(0, item.price - onlinePoints).toLocaleString(loc)} more`)}</span>` : ""}`
                   }
                 </button>
               </div>
             `;
           }
           return `
-            <div class="shop-box-card ${isSold ? "is-soldout" : ""} p-3.5 flex flex-col items-center gap-2 text-center" style="--shop-border:${borderCol}; --shop-glow:${tier.glow};">
+            <div class="shop-hscroll-card shop-box-card ${isSold ? "is-soldout" : ""} p-3.5 flex flex-col items-center justify-between gap-2 text-center" style="--shop-border:${borderCol}; --shop-glow:${tier.glow};">
               <div class="w-full flex items-center justify-between gap-1 font-mono-code text-[9px] font-black">
                 <span class="${isSold ? "text-rose-300" : "text-emerald-300"}">${isSold ? tr("0 rim.", "0 left") : `${rem}/${item.dailyLimit}`}</span>
                 <span class="px-1.5 py-0.5 rounded-full bg-white/10 text-zinc-200">${tr("oggi", "today")}</span>
@@ -20331,9 +21428,691 @@
         }).join("");
       }
 
+      const equippedMap = typeof _gameBridge.getEquippedCosmeticsMap === "function"
+        ? _gameBridge.getEquippedCosmeticsMap()
+        : {};
+      const rarityStyleMap = {
+        epic: "background:rgba(168,85,247,0.24);border-color:rgba(216,180,254,0.62);color:#e9d5ff;",
+        legendary: "background:rgba(245,158,11,0.24);border-color:rgba(253,224,71,0.68);color:#fef08a;",
+        mythic: "background:rgba(59,130,246,0.24);border-color:rgba(226,232,240,0.75);color:#f8fafc;"
+      };
+
+      // Helper: costruisce una riga bundle compatta identica per Bundle Shop e Bundle Ranked
+      const buildBundleRowHtml = (b, opts = {}) => {
+        const isRanked = Boolean(opts.isRanked);
+        const pricing = getBundlePricingInfo(b);
+        const owned = pricing.isComplete;
+        const allEquipped = owned
+          && equippedMap.frame === b.id
+          && equippedMap.banner === b.id
+          && equippedMap.badge === b.id
+          && equippedMap.lobbyBg === b.id
+          && equippedMap.favStyle === b.id;
+        const canAfford = onlinePoints >= pricing.finalPrice;
+        const name = getIsEn() ? b.nameEn : b.name;
+        const rarLbl = isRanked
+          ? (opts.prBadge || (getIsEn() ? "RANKED" : "RANKED"))
+          : (getIsEn() ? b.rarityLabelEn : b.rarityLabelIt);
+        const rarCss = b.immortal
+          ? "background:var(--rk-rgb-linear);border-color:rgba(255,255,255,0.8);color:#09090d;"
+          : (isRanked
+            ? `background:${b.glowB || "rgba(250,204,21,0.22)"};border-color:${b.border || "rgba(250,204,21,0.65)"};color:${b.isPro ? "#ff8fa3" : (b.c3 || "#fef08a")};`
+            : (rarityStyleMap[b.rarity] || rarityStyleMap.epic));
+        const railId = isRanked ? `shopRankedBundleRail_${b.id}` : `shopBundleRail_${b.id}`;
+        const dotsId = isRanked ? `shopRankedBundleDots_${b.id}` : `shopBundleDots_${b.id}`;
+        const itemUnlocks = isRanked && opts.itemUnlocks ? opts.itemUnlocks : null;
+        const allFiveUnlocked = !itemUnlocks || COSMETIC_KINDS.every((k) => itemUnlocks[k] && itemUnlocks[k].unlocked);
+        const bundleReqLabel = opts.bundleReqLabel || name;
+
+        let actionBtnHtml = "";
+        if (allEquipped) {
+          actionBtnHtml = `<button type="button" disabled class="relative z-10 shop-buy-btn !py-2 !text-[10px] !opacity-90"><span>${tr("Attivo ✓", "Active ✓")}</span></button>`;
+        } else if (owned) {
+          actionBtnHtml = `<button type="button" data-shop-cos-equip="${b.id}" class="relative z-10 shop-buy-btn shop-buy-btn--gold !py-2 !text-[10px]"><span>${tr("Equipaggia set", "Equip set")}</span></button>`;
+        } else if (isRanked && !allFiveUnlocked) {
+          actionBtnHtml = `<button type="button" disabled class="relative z-10 shop-buy-btn !py-2 !text-[9.5px] opacity-65"><span>🔒 ${bundleReqLabel}</span></button>`;
+        } else {
+          const struckHtml = pricing.ownedCredit > 0
+            ? `<span class="line-through opacity-60 text-[9px] mr-0.5">${b.price.toLocaleString(loc)}</span>`
+            : "";
+          const buyAttr = isRanked ? `data-shop-rk-bundle-buy="${b.id}"` : `data-shop-cos-buy="${b.id}"`;
+          const btnStyleCls = (b.immortal || b.rarity === "mythic") ? "shop-buy-btn--prism" : (b.rarity === "legendary" || isRanked ? "shop-buy-btn--gold" : "");
+          actionBtnHtml = `<button type="button" ${buyAttr} class="relative z-10 shop-buy-btn ${btnStyleCls} !py-2 !text-[10.5px] ${!canAfford ? "opacity-85" : ""}">
+            <span class="inline-flex items-center justify-center gap-1">${struckHtml}${getLightningBoltSvg("w-3 h-3")}<span>${pricing.finalPrice.toLocaleString(loc)}</span></span>
+          </button>`;
+        }
+
+        const rightStatus = owned
+          ? `<span class="font-mono-code text-[8px] font-black text-emerald-300 uppercase tracking-wider">${tr("Posseduto", "Owned")}</span>`
+          : (pricing.ownedCount > 0
+            ? `<span class="shop-bundle-save-badge">${pricing.ownedCount}/5 · -${pricing.ownedCredit.toLocaleString(loc)} ⚡</span>`
+            : (isRanked
+              ? (allFiveUnlocked
+                ? `<span class="font-mono-code text-[8px] font-black text-emerald-300/90 uppercase tracking-wider">${tr("Sbloccato · -20%", "Unlocked · -20%")}</span>`
+                : `<span class="font-mono-code text-[8px] font-black text-zinc-300/80 uppercase tracking-wider">${tr("Sblocca in lega", "Rank unlock")}</span>`)
+              : `<span class="font-mono-code text-[8px] font-black text-zinc-300/80 uppercase tracking-wider">${b.allowSinglePurchase ? tr("Bundle + singoli", "Bundle + solo") : tr("Solo bundle", "Bundle only")}</span>`));
+
+        const singlesHtml = COSMETIC_KINDS.map((kind, kIdx) => {
+          const itemOwned = isCosmeticItemOwned(b.id, kind);
+          const itemEquipped = itemOwned && equippedMap[kind] === b.id;
+          const rkInfo = itemUnlocks ? itemUnlocks[kind] : null;
+          const itemUnlocked = !rkInfo || rkInfo.unlocked;
+          const isTallSpan = kIdx === COSMETIC_KINDS.length - 1;
+          let btnHtml = "";
+          if (itemEquipped) {
+            btnHtml = `<button type="button" disabled class="shop-buy-btn !py-1 !text-[8.5px] !opacity-90"><span>${tr("Attivo ✓", "Active ✓")}</span></button>`;
+          } else if (itemOwned) {
+            btnHtml = `<button type="button" data-shop-single-equip="${b.id}:${kind}" class="shop-buy-btn shop-buy-btn--gold !py-1 !text-[8.5px]"><span>${tr("Equipaggia", "Equip")}</span></button>`;
+          } else if (isRanked && !itemUnlocked) {
+            btnHtml = `<button type="button" disabled class="shop-buy-btn !py-1 !text-[8px] opacity-60"><span>🔒 ${rkInfo ? rkInfo.reqLabel : bundleReqLabel}</span></button>`;
+          } else if (b.allowSinglePurchase && b.singlePrice) {
+            const canAffordOne = onlinePoints >= b.singlePrice;
+            const attr = isRanked ? `data-shop-rk-buy="${b.id}:${kind}"` : `data-shop-single-buy="${b.id}:${kind}"`;
+            btnHtml = `<button type="button" ${attr} class="shop-buy-btn !py-1 !text-[8.5px] ${!canAffordOne ? "opacity-85" : ""}"><span class="inline-flex items-center justify-center gap-0.5">${getLightningBoltSvg("w-2.5 h-2.5")}<span>${b.singlePrice.toLocaleString(loc)}</span></span></button>`;
+          } else {
+            btnHtml = `<span class="w-full py-1 px-1 rounded-lg bg-white/[0.06] border border-white/12 font-mono-code text-[7.5px] font-bold text-zinc-400 uppercase leading-none">${tr("Solo bundle", "Bundle only")}</span>`;
+          }
+          return `
+            <div class="shop-single-cos-card shop-single-cos-card--mini ${isTallSpan ? "is-tall-span" : ""} ${((isRanked && !itemUnlocked && !itemOwned) || (!b.allowSinglePurchase && !itemOwned)) ? "opacity-85" : ""}" style="--cb-border:${b.border};--cb-glow:${b.glow};">
+              <div class="w-full flex items-center justify-between gap-1">
+                <span class="font-mono-code text-[7px] font-black uppercase tracking-wide text-zinc-300/85 truncate">${getKindLabel(kind)}</span>
+                ${itemOwned ? `<span class="font-mono-code text-[7.5px] font-black text-emerald-300 shrink-0">✓</span>` : ""}
+              </div>
+              <div class="shop-mini-preview-slot">${buildStandaloneCosPreviewHtml(b, kind, isTallSpan)}</div>
+              ${btnHtml}
+            </div>
+          `;
+        }).join("");
+
+        const bCss3d = typeof _gameBridge.getLeagueBannerCss === "function" ? _gameBridge.getLeagueBannerCss(b, "hero") : "";
+        const crestMini3d = typeof _gameBridge.getStaticCrestSvg === "function" ? _gameBridge.getStaticCrestSvg(b, 20, 3) : "";
+        const crestWm3d = typeof _gameBridge.getStaticCrestSvg === "function" ? _gameBridge.getStaticCrestSvg(b, 42, 3) : "";
+        const fm3d = typeof _gameBridge.getAvatarFrameMeta === "function" ? _gameBridge.getAvatarFrameMeta(b) : { cls: "", style: "" };
+        const lobby3dHtml = typeof _gameBridge.buildMiniLobbyPreviewHtml === "function" ? _gameBridge.buildMiniLobbyPreviewHtml(b, "tile") : "";
+        const badge3dHtml = typeof _gameBridge.getLeagueBadgeHtml === "function" ? _gameBridge.getLeagueBadgeHtml(b, false) : "";
+        const bannerImmCls = b.immortal ? " is-immortale-banner" : "";
+        const showcase3dHtml = `
+          <div class="bundle-3d-showcase" aria-hidden="true">
+            <div class="bundle-3d-banner${bannerImmCls}" style="${b.immortal ? "" : bCss3d}">
+              <div style="position:absolute;right:-6px;top:50%;transform:translateY(-50%);opacity:0.85;z-index:2;">${crestWm3d}</div>
+            </div>
+            <div class="bundle-3d-lobby">${lobby3dHtml}</div>
+            <div class="bundle-3d-card">${crestMini3d}</div>
+            <div class="bundle-3d-frame">
+              <div class="relative inline-flex items-center justify-center">
+                <div class="rk-avatar-frame rk-avatar-frame--round ${fm3d.cls}" style="${fm3d.style}">
+                  <div class="w-10 h-10 rounded-full bg-[#13131f] flex items-center justify-center text-zinc-300">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.4"/><path stroke-linecap="round" d="M5.5 19.5c1.5-3 4-4.5 6.5-4.5s5 1.5 6.5 4.5"/></svg>
+                  </div>
+                </div>
+                <span class="rk-frame-corner-crest rk-frame-corner-crest--sm">${crestMini3d}</span>
+              </div>
+            </div>
+            <div class="bundle-3d-badge">${badge3dHtml}</div>
+          </div>`;
+        const rowImmCls = b.immortal ? " is-immortale-row" : "";
+        const bigImmCls = b.immortal ? " is-immortale-bundle" : "";
+        const titleStyleAttr = b.immortal
+          ? ` style="background:var(--rk-rgb-linear);-webkit-background-clip:text;background-clip:text;color:transparent;"`
+          : "";
+        return `
+          <div class="shop-bundle-row${rowImmCls}" style="--cb-border:${b.border};--cb-glow:${b.glow};--cb-glow2:${b.glowB};">
+            <div class="shop-bundle-row-head">
+              <div class="flex items-center gap-1.5 min-w-0">
+                <span class="font-mono-code text-[8px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full border shrink-0" style="${rarCss}">${rarLbl}</span>
+                <span class="text-[12.5px] font-black text-white truncate"${titleStyleAttr}>${name}</span>
+                ${rightStatus}
+              </div>
+              <div class="flex items-center gap-1 shrink-0">
+                <button type="button" data-shop-rail-scroll="${railId}" data-shop-rail-dir="-1" class="shop-rail-arrow !w-6 !h-6" aria-label="Scorri a sinistra">
+                  <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg>
+                </button>
+                <button type="button" data-shop-rail-scroll="${railId}" data-shop-rail-dir="1" class="shop-rail-arrow !w-6 !h-6" aria-label="Scorri a destra">
+                  <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+                </button>
+              </div>
+            </div>
+            <div class="shop-bundle-split">
+              <div class="shop-cos-bundle-card shop-cos-bundle-card--big${bigImmCls}" style="--cb-border:${b.border};--cb-glow:${b.glow};--cb-glow2:${b.glowB};">
+                <div class="relative z-10 flex flex-col items-center text-center gap-1">
+                  <span class="font-mono-code text-[7.5px] font-black uppercase tracking-widest text-zinc-300/85">${tr("Bundle completo · 5 pezzi", "Full bundle · 5 items")}</span>
+                  ${showcase3dHtml}
+                  <div class="text-[13px] font-black text-white leading-tight mt-0.5"${titleStyleAttr}>${name}</div>
+                  <div class="font-mono-code text-[8px] font-bold text-emerald-300/90">${b.allowSinglePurchase ? tr("Tutti insieme conviene!", "Save on the full set!") : tr("Esclusivo Mitico", "Mythic exclusive")}</div>
+                </div>
+                <div class="relative z-10 flex flex-col gap-1.5 mt-1">
+                  <button type="button" data-shop-cos-preview="${b.id}" class="shop-cos-preview-btn !py-1.5 !text-[8.5px]">${tr("Anteprima", "Preview")}</button>
+                  ${actionBtnHtml}
+                </div>
+              </div>
+              <div id="${railId}" class="shop-singles-2x2-rail">
+                ${singlesHtml}
+              </div>
+            </div>
+            <div id="${dotsId}" class="shop-rail-dots !mt-0" aria-hidden="true"></div>
+          </div>
+        `;
+      };
+
+      // SEZIONE 2: Bundle Rows (ogni striscia: Bundle a sinistra + i suoi 5 oggetti singoli a destra)
+      const cosGrid = document.getElementById("shopCosmeticsGrid");
+      if (cosGrid) {
+        cosGrid.innerHTML = SHOP_COSMETIC_BUNDLES.map((b) => buildBundleRowHtml(b, { isRanked: false })).join("");
+      }
+
+      // SEZIONE 4: Bundle Ranked (stesso formato compatto dei bundle normali: 3D showcase + 2×2 singoli)
+      const rkGrid = document.getElementById("shopRankedCosGrid");
+      const rkBundleList = typeof _gameBridge.getRankedBundleCatalog === "function"
+        ? _gameBridge.getRankedBundleCatalog()
+        : [];
+      if (rkGrid && rkBundleList.length > 0) {
+        rkGrid.innerHTML = rkBundleList.map((entry) => {
+          const lg = entry.league;
+          const themeObj = {
+            ...lg,
+            isRankedBundle: true,
+            rarity: lg.immortal ? "mythic" : "legendary",
+            price: getRankedCosmeticBundlePrice(lg.id),
+            singlePrice: getRankedCosmeticPrice(lg.id),
+            allowSinglePurchase: true
+          };
+          return buildBundleRowHtml(themeObj, {
+            isRanked: true,
+            prBadge: `${entry.startPr.toLocaleString(loc)} PR`,
+            itemUnlocks: entry.itemUnlocks,
+            bundleReqLabel: entry.bundleReqLabel
+          });
+        }).join("");
+      }
+
+      // Rail scroll dots & arrows wiring
+      const bindShopRail = (railId, dotsId, isCosmetic = false) => {
+        const rail = document.getElementById(railId);
+        const dotsWrap = document.getElementById(dotsId);
+        if (!rail || !dotsWrap) return;
+        const dotCount = Math.max(1, Math.min(5, rail.children.length));
+        dotsWrap.innerHTML = Array.from({ length: dotCount }, (_, i) =>
+          `<span class="shop-rail-dot${isCosmetic ? " shop-rail-dot--cosmetic" : ""}${i === 0 ? " is-active" : ""}"></span>`
+        ).join("");
+        const syncDots = () => {
+          const maxScroll = Math.max(1, rail.scrollWidth - rail.clientWidth);
+          const ratio = Math.max(0, Math.min(1, rail.scrollLeft / maxScroll));
+          const activeIdx = Math.min(dotCount - 1, Math.round(ratio * (dotCount - 1)));
+          dotsWrap.querySelectorAll(".shop-rail-dot").forEach((d, idx) => {
+            d.classList.toggle("is-active", idx === activeIdx);
+          });
+        };
+        if (!rail._dotsBound) {
+          rail.addEventListener("scroll", syncDots, { passive: true });
+          rail._dotsBound = true;
+        }
+        syncDots();
+      };
+      bindShopRail("shopBoxesGrid", "shopBoxesDots", false);
+      SHOP_COSMETIC_BUNDLES.forEach((b) => {
+        bindShopRail(`shopBundleRail_${b.id}`, `shopBundleDots_${b.id}`, true);
+      });
+      rkBundleList.forEach((entry) => {
+        bindShopRail(`shopRankedBundleRail_${entry.league.id}`, `shopRankedBundleDots_${entry.league.id}`, true);
+      });
+
+      document.querySelectorAll("[data-shop-rail-scroll]").forEach((btn) => {
+        if (btn._railBound) return;
+        btn._railBound = true;
+        btn.addEventListener("click", () => {
+          const rail = document.getElementById(btn.dataset.shopRailScroll);
+          if (!rail) return;
+          const dir = Number(btn.dataset.shopRailDir) || 1;
+          rail.scrollBy({ left: dir * Math.max(200, Math.round(rail.clientWidth * 0.72)), behavior: "smooth" });
+        });
+      });
+
+      document.querySelectorAll("[data-shop-section-target]").forEach((pill) => {
+        if (pill._navBound) return;
+        pill._navBound = true;
+        pill.addEventListener("click", () => {
+          const targetId = pill.dataset.shopSectionTarget;
+          const targetEl = document.getElementById(targetId);
+          document.querySelectorAll("[data-shop-section-target]").forEach((p) => {
+            const active = p === pill;
+            p.classList.toggle("is-active", active);
+            p.setAttribute("aria-selected", active ? "true" : "false");
+          });
+          if (targetEl) targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      });
+
       document.querySelectorAll("[data-shop-buy]").forEach((btn) => {
         btn.addEventListener("click", () => buyShopItem(btn.dataset.shopBuy));
       });
+      document.querySelectorAll("[data-shop-cos-buy]").forEach((btn) => {
+        btn.addEventListener("click", () => buyCosmeticBundle(btn.dataset.shopCosBuy));
+      });
+      document.querySelectorAll("[data-shop-rk-bundle-buy]").forEach((btn) => {
+        btn.addEventListener("click", () => buyRankedCosmeticBundle(btn.dataset.shopRkBundleBuy));
+      });
+      document.querySelectorAll("[data-shop-cos-equip]").forEach((btn) => {
+        btn.addEventListener("click", () => equipFullCosmeticBundle(btn.dataset.shopCosEquip));
+      });
+      document.querySelectorAll("[data-shop-cos-preview]").forEach((btn) => {
+        btn.addEventListener("click", () => openCosBundlePreviewModal(btn.dataset.shopCosPreview));
+      });
+      document.querySelectorAll("[data-shop-single-buy]").forEach((btn) => {
+        const [themeId, kind] = String(btn.dataset.shopSingleBuy || "").split(":");
+        btn.addEventListener("click", () => buySingleBundleCosmetic(themeId, kind));
+      });
+      document.querySelectorAll("[data-shop-single-equip]").forEach((btn) => {
+        const [themeId, kind] = String(btn.dataset.shopSingleEquip || "").split(":");
+        btn.addEventListener("click", () => equipSingleCosmetic(themeId, kind));
+      });
+      document.querySelectorAll("[data-shop-rk-buy]").forEach((btn) => {
+        const [leagueId, kind] = String(btn.dataset.shopRkBuy || "").split(":");
+        btn.addEventListener("click", () => buyRankedCosmeticItem(leagueId, kind));
+      });
+    }
+
+    function closeCosBundlePreviewModal() {
+      const m = document.getElementById("cosBundlePreviewModal");
+      if (m) m.classList.add("hidden");
+    }
+
+    function equipFullCosmeticBundle(bundleId) {
+      if (!isShopBundleOwned(bundleId)) return;
+      if (typeof _gameBridge.equipCosmeticBundleSet === "function") {
+        _gameBridge.equipCosmeticBundleSet(bundleId);
+      }
+      if (typeof playSfx === "function") playSfx("reward");
+      showShopNotice(tr("Set cosmetico equipaggiato!", "Cosmetic set equipped!"), false);
+      renderOnlineShopUI();
+      closeCosBundlePreviewModal();
+    }
+
+    function equipSingleCosmetic(themeId, kind) {
+      if (!isCosmeticItemOwned(themeId, kind)) return;
+      if (typeof _gameBridge.equipSingleCosmeticItem === "function") {
+        _gameBridge.equipSingleCosmeticItem(themeId, kind);
+      }
+      if (typeof playSfx === "function") playSfx("click");
+      showShopNotice(tr("Cosmetico equipaggiato!", "Cosmetic equipped!"), false);
+      renderOnlineShopUI();
+      const previewModal = document.getElementById("cosBundlePreviewModal");
+      if (previewModal && !previewModal.classList.contains("hidden") && getShopCosmeticBundleById(themeId)) {
+        openCosBundlePreviewModal(themeId);
+      }
+    }
+
+    function buySingleBundleCosmetic(bundleId, kind) {
+      const bundle = getShopCosmeticBundleById(bundleId);
+      if (!bundle || !bundle.allowSinglePurchase || !bundle.singlePrice) return;
+      if (isCosmeticItemOwned(bundleId, kind)) {
+        equipSingleCosmetic(bundleId, kind);
+        return;
+      }
+      const price = bundle.singlePrice;
+      if (onlinePoints < price) {
+        const diff = price - onlinePoints;
+        showShopNotice(
+          getIsEn()
+            ? `Need ${diff.toLocaleString("en-US")} more Bolt Points!`
+            : `Servono altri ${diff.toLocaleString("it-IT")} Punti Fulmine!`,
+          true
+        );
+        playSfx("miss");
+        return;
+      }
+      const sState = ensureOnlineShopState();
+      onlinePoints -= price;
+      pendingEarnedOnlinePoints = Math.max(0, pendingEarnedOnlinePoints - price);
+      sState.ownedItems.push(`${bundleId}:${kind}`);
+      // Auto-complete full bundle when all 5 pieces are owned individually
+      if (COSMETIC_KINDS.every((k) => sState.ownedItems.includes(`${bundleId}:${k}`))) {
+        if (!sState.ownedBundles.includes(bundleId)) sState.ownedBundles.push(bundleId);
+      }
+      saveOnlineMeta();
+      if (typeof _gameBridge.syncGameProgressToCloud === "function") _gameBridge.syncGameProgressToCloud();
+      renderOnlineShopUI();
+      if (typeof _gameBridge.renderOnlineUi === "function") _gameBridge.renderOnlineUi();
+      if (typeof _gameBridge.renderRankedCosmeticsPicker === "function") _gameBridge.renderRankedCosmeticsPicker();
+      if (typeof playSfx === "function") playSfx("reward");
+      showShopNotice(tr("Oggetto acquistato! Scontato dal bundle.", "Item purchased! Deducted from bundle."), false);
+      const previewModal = document.getElementById("cosBundlePreviewModal");
+      if (previewModal && !previewModal.classList.contains("hidden")) {
+        openCosBundlePreviewModal(bundleId);
+      }
+    }
+
+    function buyRankedCosmeticItem(leagueId, kind) {
+      if (typeof _gameBridge.getRankedShopCatalog !== "function") return;
+      const entry = _gameBridge.getRankedShopCatalog(kind).find((x) => x.league.id === leagueId);
+      if (!entry || !entry.unlocked) {
+        showShopNotice(tr("Raggiungi prima il rango richiesto!", "Reach the required rank first!"), true);
+        playSfx("miss");
+        return;
+      }
+      if (isCosmeticItemOwned(leagueId, kind)) {
+        equipSingleCosmetic(leagueId, kind);
+        return;
+      }
+      const price = getRankedCosmeticPrice(leagueId);
+      if (onlinePoints < price) {
+        const diff = price - onlinePoints;
+        showShopNotice(
+          getIsEn()
+            ? `Need ${diff.toLocaleString("en-US")} more Bolt Points!`
+            : `Servono altri ${diff.toLocaleString("it-IT")} Punti Fulmine!`,
+          true
+        );
+        playSfx("miss");
+        return;
+      }
+      const sState = ensureOnlineShopState();
+      onlinePoints -= price;
+      pendingEarnedOnlinePoints = Math.max(0, pendingEarnedOnlinePoints - price);
+      if (!sState.ownedItems.includes(`${leagueId}:${kind}`)) sState.ownedItems.push(`${leagueId}:${kind}`);
+      // Auto-complete full ranked bundle when all 5 pieces are owned individually
+      if (COSMETIC_KINDS.every((k) => sState.ownedItems.includes(`${leagueId}:${k}`))) {
+        if (!sState.ownedBundles.includes(leagueId)) sState.ownedBundles.push(leagueId);
+      }
+      saveOnlineMeta();
+      if (typeof _gameBridge.syncGameProgressToCloud === "function") _gameBridge.syncGameProgressToCloud();
+      renderOnlineShopUI();
+      if (typeof _gameBridge.renderOnlineUi === "function") _gameBridge.renderOnlineUi();
+      if (typeof _gameBridge.renderRankedCosmeticsPicker === "function") _gameBridge.renderRankedCosmeticsPicker();
+      if (typeof playSfx === "function") playSfx("reward");
+      const previewModal = document.getElementById("cosBundlePreviewModal");
+      if (previewModal && !previewModal.classList.contains("hidden")) {
+        openCosBundlePreviewModal(leagueId);
+      }
+      if (typeof _gameBridge.openSingleCosmeticUnlock === "function") {
+        _gameBridge.openSingleCosmeticUnlock(entry.league, kind);
+      } else {
+        showShopNotice(tr("Cosmetico Ranked acquistato!", "Ranked cosmetic purchased!"), false);
+      }
+    }
+
+    function buyRankedCosmeticBundle(leagueId) {
+      const rkEntry = getRankedBundleThemeById(leagueId);
+      if (!rkEntry) return;
+      const lg = rkEntry.league;
+      const allUnlocked = COSMETIC_KINDS.every((k) => rkEntry.itemUnlocks[k] && rkEntry.itemUnlocks[k].unlocked);
+      if (!allUnlocked) {
+        showShopNotice(
+          getIsEn()
+            ? `Reach ${rkEntry.bundleReqLabel} first to unlock the full bundle!`
+            : `Raggiungi prima ${rkEntry.bundleReqLabel} per sbloccare il bundle completo!`,
+          true
+        );
+        playSfx("miss");
+        return;
+      }
+      const themeObj = {
+        ...lg,
+        price: getRankedCosmeticBundlePrice(lg.id),
+        singlePrice: getRankedCosmeticPrice(lg.id),
+        allowSinglePurchase: true
+      };
+      const sState = ensureOnlineShopState();
+      const pricing = getBundlePricingInfo(themeObj);
+      if (pricing.isComplete) {
+        equipFullCosmeticBundle(lg.id);
+        return;
+      }
+      const priceToPay = pricing.finalPrice;
+      if (onlinePoints < priceToPay) {
+        const diff = priceToPay - onlinePoints;
+        showShopNotice(
+          getIsEn()
+            ? `Need ${diff.toLocaleString("en-US")} more Bolt Points!`
+            : `Servono altri ${diff.toLocaleString("it-IT")} Punti Fulmine!`,
+          true
+        );
+        playSfx("miss");
+        return;
+      }
+      onlinePoints -= priceToPay;
+      pendingEarnedOnlinePoints = Math.max(0, pendingEarnedOnlinePoints - priceToPay);
+      if (!sState.ownedBundles.includes(lg.id)) sState.ownedBundles.push(lg.id);
+      saveOnlineMeta();
+      closeCosBundlePreviewModal();
+      if (typeof _gameBridge.syncGameProgressToCloud === "function") _gameBridge.syncGameProgressToCloud();
+      renderOnlineShopUI();
+      if (typeof _gameBridge.renderOnlineUi === "function") _gameBridge.renderOnlineUi();
+      if (typeof _gameBridge.renderRankedCosmeticsPicker === "function") _gameBridge.renderRankedCosmeticsPicker();
+      if (typeof playSfx === "function") playSfx("reward");
+      if (typeof _gameBridge.openCosmeticBundleUnlockSequence === "function") {
+        _gameBridge.openCosmeticBundleUnlockSequence(lg);
+      } else {
+        showShopNotice(tr("Bundle Ranked sbloccato!", "Ranked bundle unlocked!"), false);
+      }
+    }
+
+    function buyCosmeticBundle(bundleId) {
+      const bundle = getShopCosmeticBundleById(bundleId);
+      if (!bundle) return;
+      const sState = ensureOnlineShopState();
+      const pricing = getBundlePricingInfo(bundle);
+      if (pricing.isComplete) {
+        equipFullCosmeticBundle(bundleId);
+        return;
+      }
+      const priceToPay = pricing.finalPrice;
+      if (onlinePoints < priceToPay) {
+        const diff = priceToPay - onlinePoints;
+        showShopNotice(
+          getIsEn()
+            ? `Need ${diff.toLocaleString("en-US")} more Bolt Points — play duels, ranked or high-score rounds!`
+            : `Servono altri ${diff.toLocaleString("it-IT")} Punti Fulmine — gioca duelli, ranked o round sopra il 90%!`,
+          true
+        );
+        playSfx("miss");
+        return;
+      }
+      onlinePoints -= priceToPay;
+      pendingEarnedOnlinePoints = Math.max(0, pendingEarnedOnlinePoints - priceToPay);
+      sState.ownedBundles.push(bundle.id);
+      saveOnlineMeta();
+      closeCosBundlePreviewModal();
+      if (typeof _gameBridge.syncGameProgressToCloud === "function") _gameBridge.syncGameProgressToCloud();
+      renderOnlineShopUI();
+      if (typeof _gameBridge.renderOnlineUi === "function") _gameBridge.renderOnlineUi();
+      if (typeof _gameBridge.renderRankedCosmeticsPicker === "function") _gameBridge.renderRankedCosmeticsPicker();
+      if (typeof playSfx === "function") playSfx("reward");
+      if (typeof _gameBridge.openCosmeticBundleUnlockSequence === "function") {
+        _gameBridge.openCosmeticBundleUnlockSequence(bundle);
+      } else {
+        showShopNotice(tr("Bundle sbloccato! Ora è nel tuo inventario.", "Bundle unlocked! Now in your inventory."), false);
+      }
+    }
+
+    function openCosBundlePreviewModal(bundleId) {
+      let bundle = getShopCosmeticBundleById(bundleId);
+      let rkEntry = null;
+      if (!bundle) {
+        rkEntry = getRankedBundleThemeById(bundleId);
+        if (rkEntry) {
+          const lg = rkEntry.league;
+          bundle = {
+            ...lg,
+            isRankedBundle: true,
+            rarity: lg.immortal ? "mythic" : "legendary",
+            rarityLabelIt: `${rkEntry.startPr.toLocaleString("it-IT")} PR`,
+            rarityLabelEn: `${rkEntry.startPr.toLocaleString("en-US")} PR`,
+            descIt: `Set Ranked ufficiale ${lg.name}: sblocca i gradi nella lega per acquistare il set completo con sconto o i pezzi singoli.`,
+            descEn: `Official ${lg.nameEn} Ranked set: reach the league divisions to buy the discounted full bundle or individual pieces.`,
+            price: getRankedCosmeticBundlePrice(lg.id),
+            singlePrice: getRankedCosmeticPrice(lg.id),
+            allowSinglePurchase: true
+          };
+        }
+      }
+      const modal = document.getElementById("cosBundlePreviewModal");
+      if (!bundle || !modal) return;
+      const loc = getIsEn() ? "en-US" : "it-IT";
+      const pricing = getBundlePricingInfo(bundle);
+      const equippedMap = typeof _gameBridge.getEquippedCosmeticsMap === "function"
+        ? _gameBridge.getEquippedCosmeticsMap()
+        : {};
+      const card = document.getElementById("cosBundlePreviewCard");
+      if (card) {
+        card.style.setProperty("--cb-border", bundle.immortal ? "rgba(255,255,255,0.72)" : bundle.border);
+        card.style.setProperty("--cb-glow", bundle.glow);
+        card.style.setProperty("--cb-glow2", bundle.glowB);
+        card.classList.toggle("is-immortale-card", Boolean(bundle.immortal));
+      }
+      const rarMap = {
+        epic: "background:rgba(168,85,247,0.24);border-color:rgba(216,180,254,0.62);color:#e9d5ff;",
+        legendary: "background:rgba(245,158,11,0.24);border-color:rgba(253,224,71,0.68);color:#fef08a;",
+        mythic: "background:rgba(59,130,246,0.24);border-color:rgba(226,232,240,0.75);color:#f8fafc;"
+      };
+      const rarEl = document.getElementById("cosBundlePreviewRarity");
+      if (rarEl) {
+        rarEl.textContent = getIsEn() ? bundle.rarityLabelEn : bundle.rarityLabelIt;
+        rarEl.setAttribute("style", bundle.immortal ? "background:var(--rk-rgb-linear);border-color:rgba(255,255,255,0.85);color:#09090d;" : (rarMap[bundle.rarity] || rarMap.epic));
+      }
+      const tEl = document.getElementById("cosBundlePreviewTitle");
+      if (tEl) {
+        tEl.textContent = getIsEn() ? bundle.nameEn : bundle.name;
+        tEl.setAttribute("style", bundle.immortal ? "background:var(--rk-rgb-linear);-webkit-background-clip:text;background-clip:text;color:transparent;" : "");
+      }
+      const dEl = document.getElementById("cosBundlePreviewDesc");
+      if (dEl) dEl.textContent = getIsEn() ? bundle.descEn : bundle.descIt;
+      const cntEl = document.getElementById("cosBundlePreviewCountLbl");
+      if (cntEl) {
+        cntEl.textContent = bundle.allowSinglePurchase
+          ? tr("5 oggetti · anche singoli", "5 items · also sold solo")
+          : tr("5 oggetti · solo bundle", "5 items · bundle only");
+      }
+
+      // Standalone showcase of all 5 pieces (NO user avatar, NO user name!)
+      const itemsGrid = document.getElementById("cosBundlePreviewItemsGrid");
+      if (itemsGrid) {
+        const kindLabel = {
+          frame: tr("Cornice Avatar", "Avatar Frame"),
+          banner: tr("Banner Profilo", "Profile Banner"),
+          badge: tr("Badge Nome", "Name Badge"),
+          lobbyBg: tr("Sfondo Lobby", "Lobby Background"),
+          favStyle: tr("Carta 3D", "3D Card Style")
+        };
+        const neutralAvatarSvg = `<div class="w-11 h-11 rounded-full bg-[#13131f] flex items-center justify-center text-zinc-400"><svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.4"/><path stroke-linecap="round" d="M5.5 19.5c1.5-3 4-4.5 6.5-4.5s5 1.5 6.5 4.5"/></svg></div>`;
+        const renderVisual = (kind) => {
+          if (kind === "frame") {
+            const fm = typeof _gameBridge.getAvatarFrameMeta === "function" ? _gameBridge.getAvatarFrameMeta(bundle) : { cls: "", style: "" };
+            const cr = typeof _gameBridge.getStaticCrestSvg === "function" ? _gameBridge.getStaticCrestSvg(bundle, 24, 3) : "";
+            return `<div class="relative inline-flex items-center justify-center shrink-0"><div class="rk-avatar-frame rk-avatar-frame--round ${fm.cls}" style="${fm.style}">${neutralAvatarSvg}</div><span class="rk-frame-corner-crest rk-frame-corner-crest--sm" aria-hidden="true">${cr}</span></div>`;
+          }
+          if (kind === "banner") {
+            const bCss = typeof _gameBridge.getLeagueBannerCss === "function" ? _gameBridge.getLeagueBannerCss(bundle, "hero") : "";
+            const immCls = bundle.immortal ? " is-immortale-banner" : "";
+            const wm = typeof _gameBridge.getStaticCrestSvg === "function" ? _gameBridge.getStaticCrestSvg(bundle, 96, 3) : "";
+            return `<div class="relative w-full h-11 rounded-lg border overflow-hidden${immCls}" style="${bundle.immortal ? "" : bCss}"><div class="rk-banner-watermark rk-banner-watermark--hero" style="opacity:0.86;right:-10px;top:50%;transform:translateY(-50%);width:96px;height:96px;" aria-hidden="true">${wm}</div></div>`;
+          }
+          if (kind === "lobbyBg") {
+            return typeof _gameBridge.buildMiniLobbyPreviewHtml === "function"
+              ? _gameBridge.buildMiniLobbyPreviewHtml(bundle, "tile")
+              : "";
+          }
+          if (kind === "favStyle") {
+            return typeof _gameBridge.buildMiniFavPreviewHtml === "function"
+              ? _gameBridge.buildMiniFavPreviewHtml(bundle, "tile")
+              : "";
+          }
+          return typeof _gameBridge.getLeagueBadgeHtml === "function"
+            ? _gameBridge.getLeagueBadgeHtml(bundle, false)
+            : "";
+        };
+
+        const ORDERED_PREVIEW_KINDS = ["banner", "frame", "badge", "lobbyBg", "favStyle"];
+        itemsGrid.innerHTML = ORDERED_PREVIEW_KINDS.map((kind) => {
+          const owned = isCosmeticItemOwned(bundle.id, kind);
+          const equipped = owned && equippedMap[kind] === bundle.id;
+          const rkInfo = rkEntry && rkEntry.itemUnlocks ? rkEntry.itemUnlocks[kind] : null;
+          const itemUnlocked = !rkInfo || rkInfo.unlocked;
+          let footerHtml = "";
+          if (equipped) {
+            footerHtml = `<span class="font-mono-code text-[8.5px] font-black text-emerald-300 uppercase">${tr("Attivo ✓", "Active ✓")}</span>`;
+          } else if (owned) {
+            footerHtml = `<button type="button" data-prev-equip="${bundle.id}:${kind}" class="shop-buy-btn shop-buy-btn--gold !py-1 !text-[9px]"><span>${tr("Equipaggia", "Equip")}</span></button>`;
+          } else if (rkEntry && !itemUnlocked) {
+            footerHtml = `<button type="button" disabled class="shop-buy-btn !py-1 !text-[8.5px] opacity-60"><span>🔒 ${rkInfo ? rkInfo.reqLabel : rkEntry.bundleReqLabel}</span></button>`;
+          } else if (bundle.allowSinglePurchase && bundle.singlePrice) {
+            const canAffordOne = onlinePoints >= bundle.singlePrice;
+            const buyAttr = rkEntry ? `data-prev-rk-buy="${bundle.id}:${kind}"` : `data-prev-buy="${bundle.id}:${kind}"`;
+            footerHtml = `<button type="button" ${buyAttr} class="shop-buy-btn !py-1 !text-[9px] ${!canAffordOne ? "opacity-80" : ""}"><span class="inline-flex items-center gap-1">${getLightningBoltSvg("w-2.5 h-2.5")}<span>${bundle.singlePrice.toLocaleString(loc)}</span></span></button>`;
+          } else {
+            footerHtml = `<span class="font-mono-code text-[8px] font-bold text-zinc-400 uppercase px-2 py-0.5 rounded-full bg-white/[0.06] border border-white/12">${tr("Solo bundle", "Bundle only")}</span>`;
+          }
+          return `
+            <div class="cos-preview-item-card ${kind === "banner" ? "cos-preview-item-card--wide" : ""}">
+              <div class="font-mono-code text-[8px] font-black uppercase tracking-wider text-zinc-300/90">${kindLabel[kind]}</div>
+              <div class="w-full flex items-center justify-center flex-1">${renderVisual(kind)}</div>
+              ${footerHtml}
+            </div>
+          `;
+        }).join("");
+
+        itemsGrid.querySelectorAll("[data-prev-buy]").forEach((btn) => {
+          const [bid, k] = String(btn.dataset.prevBuy || "").split(":");
+          btn.addEventListener("click", () => buySingleBundleCosmetic(bid, k));
+        });
+        itemsGrid.querySelectorAll("[data-prev-rk-buy]").forEach((btn) => {
+          const [lid, k] = String(btn.dataset.prevRkBuy || "").split(":");
+          btn.addEventListener("click", () => buyRankedCosmeticItem(lid, k));
+        });
+        itemsGrid.querySelectorAll("[data-prev-equip]").forEach((btn) => {
+          const [bid, k] = String(btn.dataset.prevEquip || "").split(":");
+          btn.addEventListener("click", () => equipSingleCosmetic(bid, k));
+        });
+      }
+
+      const discNote = document.getElementById("cosBundlePreviewDiscountNote");
+      if (discNote) {
+        if (!pricing.isComplete && pricing.ownedCredit > 0) {
+          discNote.textContent = getIsEn()
+            ? `${pricing.ownedCount}/5 items owned · -${pricing.ownedCredit.toLocaleString(loc)} ⚡ deducted from bundle price`
+            : `${pricing.ownedCount}/5 oggetti già posseduti · -${pricing.ownedCredit.toLocaleString(loc)} ⚡ scalati dal bundle`;
+          discNote.classList.remove("hidden");
+        } else {
+          discNote.classList.add("hidden");
+        }
+      }
+
+      const actionBtn = document.getElementById("cosBundlePreviewActionBtn");
+      if (actionBtn) {
+        const owned = pricing.isComplete;
+        const canAfford = onlinePoints >= pricing.finalPrice;
+        const allFiveUnlocked = !rkEntry || COSMETIC_KINDS.every((k) => rkEntry.itemUnlocks[k] && rkEntry.itemUnlocks[k].unlocked);
+        actionBtn.className = `shop-buy-btn flex-1 !py-3 ${owned ? "shop-buy-btn--gold" : ((bundle.immortal || bundle.rarity === "mythic") ? "shop-buy-btn--prism" : (bundle.rarity === "legendary" ? "shop-buy-btn--gold" : ""))}`;
+        actionBtn.disabled = false;
+        if (owned) {
+          actionBtn.innerHTML = `<span>${tr("Equipaggia tutto il set", "Equip full set")}</span>`;
+          actionBtn.onclick = () => equipFullCosmeticBundle(bundle.id);
+        } else if (rkEntry && !allFiveUnlocked) {
+          actionBtn.disabled = true;
+          actionBtn.classList.add("opacity-65");
+          actionBtn.innerHTML = `<span>🔒 ${rkEntry.bundleReqLabel}</span>`;
+          actionBtn.onclick = null;
+        } else {
+          const struck = pricing.ownedCredit > 0 ? `<span class="line-through opacity-60 text-[11px] mr-0.5">${bundle.price.toLocaleString(loc)}</span>` : "";
+          actionBtn.innerHTML = `<span class="inline-flex items-center justify-center gap-1.5">${struck}${getLightningBoltSvg("w-4 h-4")}<span>${tr("Acquista bundle", "Buy bundle")} · ${pricing.finalPrice.toLocaleString(loc)}</span></span>${!canAfford ? `<span class="block text-[9px] font-bold text-amber-200/95 leading-none">${tr(`Mancano ${Math.max(0, pricing.finalPrice - onlinePoints).toLocaleString(loc)} pt`, `Need ${Math.max(0, pricing.finalPrice - onlinePoints).toLocaleString(loc)} more`)}</span>` : ""}`;
+          actionBtn.classList.toggle("!flex-col", !canAfford);
+          actionBtn.classList.toggle("!gap-0.5", !canAfford);
+          actionBtn.classList.toggle("opacity-85", !canAfford);
+          actionBtn.onclick = () => rkEntry ? buyRankedCosmeticBundle(bundle.id) : buyCosmeticBundle(bundle.id);
+        }
+      }
+
+      const closeBtn = document.getElementById("cosBundlePreviewCloseBtn");
+      if (closeBtn && !closeBtn._bound) {
+        closeBtn._bound = true;
+        closeBtn.addEventListener("click", closeCosBundlePreviewModal);
+      }
+      if (!modal._bound) {
+        modal._bound = true;
+        modal.addEventListener("click", (e) => {
+          if (e.target === modal) closeCosBundlePreviewModal();
+        });
+      }
+      modal.classList.remove("hidden");
     }
     _gameBridge.renderOnlineShopUi = renderOnlineShopUI;
     _gameBridge.openNextQueuedShopBox = openNextQueuedShopBox;
@@ -21016,9 +22795,17 @@
       const modal = document.getElementById("onlinePointsInfoModal");
       if (!modal) return;
       const tEl = document.getElementById("onlinePointsInfoTitle");
-      if (tEl) tEl.textContent = tr("Punti Fulmine", "Bolt Points");
+      if (tEl) tEl.textContent = tr("Come guadagnare Punti Fulmine", "How to earn Bolt Points");
       const sEl = document.getElementById("onlinePointsInfoSub");
-      if (sEl) sEl.textContent = tr("Ricompense per ogni partita 1vs1", "Rewards per 1v1 match");
+      if (sEl) sEl.textContent = tr("Usa i ⚡ per Box, Bundle e Cosmetici Ranked", "Spend ⚡ on Boxes, Bundles & Ranked Cosmetics");
+      const nEl = document.getElementById("ptsSecNormalTitle");
+      if (nEl) nEl.textContent = tr("Partite Normali (Precisione)", "Normal Matches (Accuracy)");
+      const rEl = document.getElementById("ptsSecRankedTitle");
+      if (rEl) rEl.textContent = tr("Partite Ranked (3 round)", "Ranked Matches (3 rounds)");
+      const pEl = document.getElementById("ptsSecPromoNote");
+      if (pEl) pEl.innerHTML = tr("Nuova lega: <strong>+150 ⚡</strong> + premio lega (fino a <strong>+1.800 ⚡</strong>)!", "New league: <strong>+150 ⚡</strong> + league reward (up to <strong>+1,800 ⚡</strong>)!");
+      const dlEl = document.getElementById("ptsSecDuelTitle");
+      if (dlEl) dlEl.textContent = tr("Duelli 1vs1 Online", "Online 1v1 Duels");
       const wEl = document.getElementById("ptsRuleWinLabel");
       if (wEl) wEl.textContent = tr("Vittoria", "Win");
       const dEl = document.getElementById("ptsRuleDrawLabel");
@@ -21026,7 +22813,7 @@
       const lEl = document.getElementById("ptsRuleLossLabel");
       if (lEl) lEl.textContent = tr("Sconfitta", "Loss");
       const fEl = document.getElementById("ptsRuleFootnote");
-      if (fEl) fEl.textContent = tr("Usa i Punti Fulmine nel Negozio per aprire Color Box e Bundle giornalieri.", "Spend Bolt Points in the Shop on daily Color Boxes and Bundles.");
+      if (fEl) fEl.textContent = tr("Sali di grado in Ranked e fai alte precisioni per sbloccare più rapidamente Bundle completi e Color Box rare.", "Climb Ranked and hit high accuracy to unlock full Bundles and rare Color Boxes faster.");
       modal.style.display = "flex";
     }
     function closeOnlinePointsInfoModal() {
@@ -22377,7 +24164,8 @@
         perfectCount: Number(st.perfectCount || 0),
         onlinePoints: Object.prototype.hasOwnProperty.call(payload, "onlinePoints") ? Number(payload.onlinePoints || 0) : null,
         onlineStats: (payload.onlineStats && typeof payload.onlineStats === "object") ? { ...payload.onlineStats } : null,
-        ranked: rankedSnap
+        ranked: rankedSnap,
+        shop: (payload.shop && typeof payload.shop === "object") ? { ...payload.shop } : null
       };
       const existingIdx = cachedLeaderboardDocs.findIndex((e) => e.uid === uid);
       if (existingIdx >= 0) {
@@ -22396,7 +24184,8 @@
           perfectCount: payload.stats ? nextEntry.perfectCount : prev.perfectCount,
           onlinePoints: Object.prototype.hasOwnProperty.call(payload, "onlinePoints") ? nextEntry.onlinePoints : prev.onlinePoints,
           onlineStats: (payload.onlineStats && typeof payload.onlineStats === "object") ? nextEntry.onlineStats : prev.onlineStats,
-          ranked: rankedSnap || prev.ranked || null
+          ranked: rankedSnap || prev.ranked || null,
+          shop: (payload.shop && typeof payload.shop === "object") ? { ...payload.shop } : (prev.shop || null)
         };
       } else if (payload.unlockedColors && payload.stats) {
         cachedLeaderboardDocs.push(nextEntry);
@@ -24214,7 +26003,8 @@
             onlineStats: (d.onlineStats && typeof d.onlineStats === "object") ? d.onlineStats : null,
             ranked: (d.ranked && typeof d.ranked === "object")
               ? d.ranked
-              : ((d.missions && d.missions.ranked && typeof d.missions.ranked === "object") ? d.missions.ranked : null)
+              : ((d.missions && d.missions.ranked && typeof d.missions.ranked === "object") ? d.missions.ranked : null),
+            shop: (d.shop && typeof d.shop === "object") ? d.shop : null
           });
         });
 
@@ -24620,9 +26410,9 @@
       setT("modePickDailyTitle", isEn ? "Daily Color" : "Colore del Giorno");
       setT("modePickDailySub", isEn ? "1 attempt a day · Top 5 win Boxes" : "1 tentativo al giorno · Top 5 vince Box");
       setT("modePickRankedTitle", "Ranked");
-      setT("modePickRankedSub", isEn ? "3 rounds · ≥ 85% · 8 Leagues to Color Master" : "3 round · ≥ 85% · 8 Leghe fino a Color Master");
+      setT("modePickRankedSub", isEn ? "3 rounds · ≥ 85% · 7 Leagues to Color Master" : "3 round · ≥ 85% · 7 Leghe fino a Color Master");
       setT("homeRankedModeTitle", isEn ? "Ranked 3 Rounds" : "Ranked 3 Round");
-      setT("homeRankedModeMeta", isEn ? "Goal ≥ 85% per round · 8 Leagues" : "Obiettivo ≥ 85% per round · 8 Leghe");
+      setT("homeRankedModeMeta", isEn ? "Goal ≥ 85% per round · 7 Leagues" : "Obiettivo ≥ 85% per round · 7 Leghe");
       setT("homeRankedQuickOpenBtn", isEn ? "Leagues ›" : "Leghe ›");
       setT("homeRankedStreakChipLbl", isEn ? "Streak" : "Serie");
       setT("modePickOnlineTitle", "Online 1vs1");
@@ -25969,18 +27759,99 @@
         }
       }
 
-      // Ranked League crest + PR progress bar + record
+      // Ranked League crest + PR progress bar + record (full rainbow when Color Master!)
       if (typeof _gameBridge.getRankedCardData === "function") {
         const rkSrc = entry.ranked || (isMe && typeof _gameBridge.getRankedSnapshot === "function" ? _gameBridge.getRankedSnapshot() : null);
         const rkData = _gameBridge.getRankedCardData(rkSrc);
         const pubCrestEl = document.getElementById("publicRankedCrest");
         const pubBarEl = document.getElementById("publicRankedPrBar");
+        const pubPanelEl = document.getElementById("publicRankedPanel");
         if (pubCrestEl) pubCrestEl.innerHTML = rkData.crestHtml;
         setPubTxt("publicRankedTitle", rkData.title);
         setPubTxt("publicRankedPrVal", rkData.prText);
+        if (pubPanelEl) {
+          pubPanelEl.classList.toggle("is-immortale-panel", Boolean(rkData.isImmortal));
+        }
         if (pubBarEl) {
           pubBarEl.style.width = `${rkData.progressPct}%`;
           pubBarEl.style.background = rkData.barBg;
+        }
+      }
+
+      // Render player's public customization collection (bundles + ranked sets + equipped slots)
+      {
+        const cosTitleEl = document.getElementById("publicCosmeticsTitle");
+        const cosSubEl = document.getElementById("publicCosmeticsSub");
+        const cosCountEl = document.getElementById("publicCosmeticsCountPill");
+        const cosEqRow = document.getElementById("publicCosmeticsEquippedRow");
+        const cosGridEl = document.getElementById("publicCosmeticsGrid");
+        const cosEmptyEl = document.getElementById("publicCosmeticsEmpty");
+        if (cosTitleEl) cosTitleEl.textContent = isEnCard ? "Cosmetic Collection" : "Collezione Cosmetici";
+        if (cosSubEl) cosSubEl.textContent = isEnCard ? "Equipped look & owned bundles / ranked sets" : "Look equipaggiato e set collezionati";
+        const shopSrc = isMe ? ensureOnlineShopState() : (entry.shop && typeof entry.shop === "object" ? entry.shop : {});
+        const ownedBundlesSet = new Set(Array.isArray(shopSrc.ownedBundles) ? shopSrc.ownedBundles : []);
+        const ownedItemsArr = Array.isArray(shopSrc.ownedItems) ? shopSrc.ownedItems : [];
+        const itemCountByTheme = new Map();
+        ownedBundlesSet.forEach((id) => itemCountByTheme.set(id, 5));
+        ownedItemsArr.forEach((k) => {
+          if (typeof k !== "string" || !k.includes(":")) return;
+          const [tid] = k.split(":");
+          if (!ownedBundlesSet.has(tid)) itemCountByTheme.set(tid, Math.min(5, (itemCountByTheme.get(tid) || 0) + 1));
+        });
+        const totalOwnedPieces = Array.from(itemCountByTheme.values()).reduce((a, b) => a + b, 0);
+        if (cosCountEl) cosCountEl.textContent = isEnCard ? `${totalOwnedPieces} items` : `${totalOwnedPieces} pezzi`;
+
+        const rkSrcCos = entry.ranked || (isMe && typeof _gameBridge.getRankedSnapshot === "function" ? _gameBridge.getRankedSnapshot() : null);
+        const eqLabels = [];
+        const eqMapDefs = [
+          ["equippedFrame", isEnCard ? "Frame" : "Cornice"],
+          ["equippedBanner", "Banner"],
+          ["equippedBadge", "Badge"],
+          ["equippedLobbyBg", "Lobby"],
+          ["equippedFavStyle", isEnCard ? "3D Card" : "Carta 3D"]
+        ];
+        const findTheme = (id) => {
+          if (!id) return null;
+          const sb = getShopCosmeticBundleById(id);
+          if (sb) return sb;
+          const rb = getRankedBundleThemeById(id);
+          return rb ? rb.league : null;
+        };
+        if (cosEqRow && rkSrcCos) {
+          eqMapDefs.forEach(([field, lbl]) => {
+            const th = findTheme(rkSrcCos[field]);
+            if (th) {
+              const tn = isEnCard ? (th.nameEn || th.name) : (th.name || th.nameEn);
+              eqLabels.push(`<span class="font-mono-code text-[8.5px] font-bold px-2 py-0.5 rounded-full border border-white/18 bg-white/[0.07] text-zinc-100">${lbl}: <span style="color:${th.immortal ? "#fef08a" : (th.c1 || "#e9d5ff")};">${tn}</span></span>`);
+            }
+          });
+          cosEqRow.innerHTML = eqLabels.join("");
+          cosEqRow.classList.toggle("hidden", eqLabels.length === 0);
+        }
+        const cards = [];
+        itemCountByTheme.forEach((cnt, tid) => {
+          const th = findTheme(tid);
+          if (!th) return;
+          const tn = isEnCard ? (th.nameEn || th.name) : (th.name || th.nameEn);
+          const cr = typeof _gameBridge.getStaticCrestSvg === "function" ? _gameBridge.getStaticCrestSvg(th, 36, 3) : "";
+          const immCls = th.immortal ? " is-immortale" : "";
+          const cntTxt = cnt >= 5 ? (isEnCard ? "FULL 5/5" : "COMPLETO") : `${cnt}/5`;
+          const cntCls = cnt >= 5 ? "text-emerald-300" : "text-amber-200";
+          cards.push(`
+            <div class="pub-cos-chip${immCls}" style="--pc-b:${th.border || "rgba(255,255,255,0.2)"};--pc-g:${th.glow || "rgba(168,85,247,0.22)"};">
+              ${cr}
+              <div class="text-[9.5px] font-black text-white leading-tight truncate w-full">${tn}</div>
+              <div class="font-mono-code text-[7.5px] font-bold ${cntCls}">${cntTxt}</div>
+            </div>
+          `);
+        });
+        if (cosGridEl) {
+          cosGridEl.innerHTML = cards.join("");
+          cosGridEl.classList.toggle("hidden", cards.length === 0);
+        }
+        if (cosEmptyEl) {
+          cosEmptyEl.textContent = isEnCard ? "No cosmetics collected yet" : "Nessuna personalizzazione collezionata ancora";
+          cosEmptyEl.classList.toggle("hidden", cards.length > 0);
         }
       }
 
@@ -31815,8 +33686,8 @@
               icon: "shield", anim: "anim-trophy",
               title: en ? "All 4 Ways to Play" : "4 Modi di Giocare",
               desc: en
-                ? "Standard (RGB/RYB), Color of the Day (1 try daily for Box rewards), Ranked (8 leagues up to Color Master) and Online 1vs1 duels with friends!"
-                : "Standard (RGB/RYB), Colore del Giorno (1 tentativo al giorno, Top 5 vince Box), Ranked (8 leghe fino a Color Master) e Duelli 1vs1 con amici!",
+                ? "Standard (RGB/RYB), Color of the Day (1 try daily for Box rewards), Ranked (7 leagues up to Color Master) and Online 1vs1 duels with friends!"
+                : "Standard (RGB/RYB), Colore del Giorno (1 tentativo al giorno, Top 5 vince Box), Ranked (7 leghe fino a Color Master) e Duelli 1vs1 con amici!",
               chips: en ? ["Standard", "Daily", "Ranked", "1vs1"] : ["Standard", "Oggi", "Ranked", "1vs1"],
               preferSide: "above",
               anchorBottom: false,
@@ -31834,11 +33705,11 @@
               ...baseTour,
               pill: stepBadge(en ? "Ranked" : "Ranked"),
               icon: "shield", anim: "anim-trophy",
-              title: en ? "8 Leagues & Cosmetics" : "8 Leghe & Cosmetici",
+              title: en ? "7 Leagues & Cosmetics" : "7 Leghe & Cosmetici",
               desc: en
-                ? "Swipe through all 22 divisions from Bronze up to RGB Color Master (3300 PR). Claim tier bundles right here to unlock Color Boxes plus Avatar Frames, Profile Banners & Badges!"
-                : "Scorri tutte le 22 divisioni da Bronzo fino a Color Master RGB (3300 PR). Riscatta i bundle di lega direttamente qui per sbloccare Casse Colore più Cornici, Sfondi e Badge esclusivi!",
-              chips: en ? ["8 Leagues", "Frames · Banners · Badges"] : ["8 Leghe", "Cornici · Sfondi · Badge"],
+                ? "Swipe through all 19 divisions from Bronze up to RGB Color Master (3,300 PR). Reach leagues to unlock Shop cosmetics and claim Color Boxes plus Bolt Points!"
+                : "Scorri tutte le 19 divisioni da Bronzo fino a Color Master RGB (3.300 PR). Raggiungi le leghe per sbloccare i cosmetici nel Negozio e riscattare Box e Punti Fulmine!",
+              chips: en ? ["7 Leagues", "Frames · Banners · Badges"] : ["7 Leghe", "Cornici · Sfondi · Badge"],
               preferSide: "below",
               anchorBottom: true,
               compact: true,
@@ -31940,9 +33811,9 @@
               icon: "box", anim: "anim-float",
               title: en ? "Single Rarity Color Boxes" : "Box per Rarità & Cassa Ultra",
               desc: en
-                ? "Buy up to 3 boxes per rarity each day using Lightning Points earned from 1vs1 duels, or save up for the Unique/Ultra box!"
-                : "Acquista fino a 3 casse per rarità al giorno con i Punti Fulmine vinti nei duelli 1vs1, oppure risparmia per la cassa Ultra!",
-              chips: en ? ["Max 3 / day", "Ultra Box"] : ["Max 3 / giorno", "Cassa Ultra"],
+                ? "Buy up to 5 boxes per rarity each day using Bolt Points earned from Normal matches (≥90%), 1vs1 duels and Ranked!"
+                : "Acquista fino a 5 box per tipo al giorno con i Punti Fulmine guadagnati in Normale (≥90%), Duelli 1vs1 e Ranked!",
+              chips: en ? ["Max 5 / day", "Ultra Box"] : ["Max 5 / giorno", "Box Unica"],
               preferSide: "below",
               anchorBottom: true,
               compact: true,
@@ -32700,18 +34571,17 @@
       const PR_PER_TIER = 100;
       const PASS_ACCURACY = 85.0;
 
-      // 8 leghe iconiche ben distinte · scalata progressiva fino a 3.300 PR (Color Master esclusivo)
+      // 7 leghe iconiche ben distinte · scalata progressiva fino a 3.300 PR (Color Master esclusivo)
       // Dopo Platino ogni lega assegna meno PR in vittoria e penalizza di più in sconfitta
       const BASE_PR_TABLE = { w3Star: 50, w3: 45, w2: 15, w1: -10, w0: -25 };
       const RANKED_LEAGUES = [
-        { id: "bronzo", name: "Bronzo", nameEn: "Bronze", abbr: "B", tiers: 3, prPerTier: 100, prTable: BASE_PR_TABLE, bracket: "base", rewardPr: 100, rewardBox: "rare", rewardPts: 25, c1: "#cd7f32", c2: "#6b3410", c3: "#f6c38d", glow: "rgba(205,127,50,0.36)", glowB: "rgba(107,52,16,0.24)", border: "rgba(205,127,50,0.58)", bar: "linear-gradient(90deg,#7c3a10,#e89f54)", orbA: "#b45309", orbB: "#6b3410" },
-        { id: "argento", name: "Argento", nameEn: "Silver", abbr: "A", tiers: 3, prPerTier: 100, prTable: BASE_PR_TABLE, bracket: "base", rewardBox: "rare", rewardPts: 40, c1: "#cbd5e1", c2: "#475569", c3: "#ffffff", glow: "rgba(226,232,240,0.32)", glowB: "rgba(71,85,105,0.22)", border: "rgba(226,232,240,0.56)", bar: "linear-gradient(90deg,#64748b,#f8fafc)", orbA: "#94a3b8", orbB: "#334155" },
-        { id: "oro", name: "Oro", nameEn: "Gold", abbr: "O", tiers: 3, prPerTier: 100, prTable: BASE_PR_TABLE, bracket: "base", rewardBox: "epic", rewardPts: 55, c1: "#facc15", c2: "#92400e", c3: "#fef9c3", glow: "rgba(250,204,21,0.38)", glowB: "rgba(146,64,14,0.24)", border: "rgba(250,204,21,0.66)", bar: "linear-gradient(90deg,#ca8a04,#fef08a)", orbA: "#eab308", orbB: "#854d0e" },
-        { id: "platino", name: "Platino", nameEn: "Platinum", abbr: "P", tiers: 3, prPerTier: 150, prTable: BASE_PR_TABLE, bracket: "mid", rewardBox: "epic", rewardPts: 75, c1: "#67e8f9", c2: "#0e7490", c3: "#ecfeff", glow: "rgba(103,232,249,0.38)", glowB: "rgba(14,116,144,0.24)", border: "rgba(103,232,249,0.62)", bar: "linear-gradient(90deg,#0891b2,#a5f3fc)", orbA: "#06b6d4", orbB: "#155e75" },
-        { id: "diamante", name: "Diamante", nameEn: "Diamond", abbr: "D", tiers: 3, prPerTier: 150, prTable: { w3Star: 40, w3: 35, w2: 12, w1: -14, w0: -28 }, bracket: "mid", rewardBox: "legendary", rewardPts: 100, c1: "#3b82f6", c2: "#1e3a8a", c3: "#dbeafe", glow: "rgba(59,130,246,0.42)", glowB: "rgba(30,58,138,0.28)", border: "rgba(96,165,250,0.66)", bar: "linear-gradient(90deg,#1d4ed8,#93c5fd)", orbA: "#2563eb", orbB: "#1e3a8a" },
-        { id: "campione", name: "Campione", nameEn: "Champion", abbr: "C", tiers: 3, prPerTier: 200, prTable: { w3Star: 32, w3: 27, w2: 8, w1: -18, w0: -32 }, bracket: "pro", rewardBox: "mythic", rewardPts: 130, c1: "#ff6b00", c2: "#9a2a00", c3: "#ffe1b0", glow: "rgba(255,107,0,0.48)", glowB: "rgba(194,65,12,0.32)", border: "rgba(255,146,43,0.78)", bar: "linear-gradient(90deg,#ea580c,#ff6b00,#ffd166)", orbA: "#ff6b00", orbB: "#9a3412" },
-        { id: "pro", name: "Pro", nameEn: "Pro", abbr: "PR", tiers: 3, prPerTier: 300, prTable: { w3Star: 24, w3: 20, w2: 5, w1: -22, w0: -36 }, bracket: "pro", rewardBox: "unique", rewardPts: 175, c1: "#18181f", c2: "#050507", c3: "#ff1744", glow: "rgba(255,23,68,0.48)", glowB: "rgba(10,10,14,0.76)", border: "rgba(255,23,68,0.88)", bar: "linear-gradient(90deg,#09090d,#ff1744,#ff4569,#09090d)", orbA: "#dc2626", orbB: "#050507", isPro: true },
-        { id: "immortale", name: "Color Master", nameEn: "Color Master", abbr: "CM", tiers: 1, prPerTier: 0, prTable: { w3Star: 18, w3: 15, w2: 3, w1: -25, w0: -40 }, bracket: "pro", rewardBox: "unique", rewardPts: 220, c1: "#ff2a6d", c2: "#6c5aff", c3: "#2ab8ff", glow: "rgba(255,42,109,0.56)", glowB: "rgba(42,184,255,0.48)", border: "rgba(255,255,255,0.92)", bar: "linear-gradient(90deg,#ff2a6d,#ff7f2a,#ffde2a,#5aff2a,#2affc6,#2ab8ff,#6c5aff,#d12aff,#ff2ac4,#ff2a6d)", orbA: "#ff2a6d", orbB: "#2ab8ff", immortal: true }
+        { id: "bronzo", name: "Bronzo", nameEn: "Bronze", abbr: "B", tiers: 3, prPerTier: 100, prTable: BASE_PR_TABLE, bracket: "base", rewardPr: 100, rewardBox: "rare", rewardPts: 100, c1: "#cd7f32", c2: "#6b3410", c3: "#f6c38d", glow: "rgba(205,127,50,0.36)", glowB: "rgba(107,52,16,0.24)", border: "rgba(205,127,50,0.58)", bar: "linear-gradient(90deg,#7c3a10,#e89f54)", orbA: "#b45309", orbB: "#6b3410" },
+        { id: "argento", name: "Argento", nameEn: "Silver", abbr: "A", tiers: 3, prPerTier: 150, prTable: BASE_PR_TABLE, bracket: "base", rewardBox: "rare", rewardPts: 175, c1: "#cbd5e1", c2: "#475569", c3: "#ffffff", glow: "rgba(226,232,240,0.32)", glowB: "rgba(71,85,105,0.22)", border: "rgba(226,232,240,0.56)", bar: "linear-gradient(90deg,#64748b,#f8fafc)", orbA: "#94a3b8", orbB: "#334155" },
+        { id: "oro", name: "Oro", nameEn: "Gold", abbr: "O", tiers: 3, prPerTier: 150, prTable: BASE_PR_TABLE, bracket: "base", rewardBox: "epic", rewardPts: 260, c1: "#facc15", c2: "#92400e", c3: "#fef9c3", glow: "rgba(250,204,21,0.38)", glowB: "rgba(146,64,14,0.24)", border: "rgba(250,204,21,0.66)", bar: "linear-gradient(90deg,#ca8a04,#fef08a)", orbA: "#eab308", orbB: "#854d0e" },
+        { id: "platino", name: "Platino", nameEn: "Platinum", abbr: "P", tiers: 3, prPerTier: 200, prTable: BASE_PR_TABLE, bracket: "mid", rewardBox: "epic", rewardPts: 380, c1: "#67e8f9", c2: "#0e7490", c3: "#ecfeff", glow: "rgba(103,232,249,0.38)", glowB: "rgba(14,116,144,0.24)", border: "rgba(103,232,249,0.62)", bar: "linear-gradient(90deg,#0891b2,#a5f3fc)", orbA: "#06b6d4", orbB: "#155e75" },
+        { id: "diamante", name: "Diamante", nameEn: "Diamond", abbr: "D", tiers: 3, prPerTier: 200, prTable: { w3Star: 40, w3: 35, w2: 12, w1: -14, w0: -28 }, bracket: "mid", rewardBox: "legendary", rewardPts: 550, c1: "#3b82f6", c2: "#1e3a8a", c3: "#dbeafe", glow: "rgba(59,130,246,0.42)", glowB: "rgba(30,58,138,0.28)", border: "rgba(96,165,250,0.66)", bar: "linear-gradient(90deg,#1d4ed8,#93c5fd)", orbA: "#2563eb", orbB: "#1e3a8a" },
+        { id: "campione", name: "Campione", nameEn: "Champion", abbr: "C", tiers: 3, prPerTier: 300, prTable: { w3Star: 32, w3: 27, w2: 8, w1: -18, w0: -32 }, bracket: "pro", rewardBox: "mythic", rewardPts: 800, c1: "#ff6b00", c2: "#9a2a00", c3: "#ffe1b0", glow: "rgba(255,107,0,0.48)", glowB: "rgba(194,65,12,0.32)", border: "rgba(255,146,43,0.78)", bar: "linear-gradient(90deg,#ea580c,#ff6b00,#ffd166)", orbA: "#ff6b00", orbB: "#9a3412" },
+        { id: "immortale", name: "Color Master", nameEn: "Color Master", abbr: "CM", tiers: 1, prPerTier: 0, prTable: { w3Star: 18, w3: 15, w2: 3, w1: -25, w0: -40 }, bracket: "pro", rewardBox: "unique", rewardPts: 1800, c1: "#ff2a6d", c2: "#6c5aff", c3: "#2ab8ff", glow: "rgba(255,42,109,0.56)", glowB: "rgba(42,184,255,0.48)", border: "rgba(255,255,255,0.92)", bar: "linear-gradient(90deg,#ff2a6d,#ff7f2a,#ffde2a,#5aff2a,#2affc6,#2ab8ff,#6c5aff,#d12aff,#ff2ac4,#ff2a6d)", orbA: "#ff2a6d", orbB: "#2ab8ff", immortal: true }
       ];
       const getLeagueTierSize = (lg) => (lg && lg.prPerTier > 0 ? lg.prPerTier : PR_PER_TIER);
       const getLeaguePrTable = (lg) => (lg && lg.prTable ? lg.prTable : BASE_PR_TABLE);
@@ -32719,7 +34589,8 @@
         elite: "diamante",
         leggenda: "campione",
         eterno: "campione",
-        imbattibile: "pro"
+        imbattibile: "campione",
+        pro: "campione"
       };
       const mapLegacyLeagueId = (id) => (typeof id === "string" && LEGACY_LEAGUE_ID_MAP[id]) ? LEGACY_LEAGUE_ID_MAP[id] : id;
 
@@ -32738,7 +34609,7 @@
         }
       };
 
-      // Somma esatta: 300+300+300+450+450+600+900 = 3.300 PR per Color Master
+      // Somma esatta: 300+450+450+600+600+900 = 3.300 PR per Color Master
       const LEAGUE_STARTS = [];
       let _acc = 0;
       RANKED_LEAGUES.forEach((lg) => {
@@ -32803,6 +34674,9 @@
             }).filter((id) => validClaimIds.has(id))))
           : [];
         const pickValidEq = (val) => {
+          if (typeof val === "string" && typeof _gameBridge.getShopCosmeticBundleById === "function" && _gameBridge.getShopCosmeticBundleById(val)) {
+            return val;
+          }
           const mapped = mapLegacyLeagueId(val);
           return (typeof mapped === "string" && validIds.has(mapped)) ? mapped : null;
         };
@@ -33100,6 +34974,72 @@
             `<circle cx="60" cy="50.5" r="4.2" fill="#ffffff"/>` +
             diamond(60, 82, 4.8, 6.2, `url(#${uid}_pr)`, "#ffffff", 0.95);
         }
+        if (id === "bundle_cyber_neon") {
+          backOrnament = mirror(
+            `<path d="M29 30 L10 22 L14 38 L28 45 Z" fill="url(#${uid}_m)" stroke="#00f5ff" stroke-width="1.2" stroke-linejoin="round"/>` +
+            `<path d="M28 50 L12 50 L18 65 L31 63 Z" fill="url(#${uid}_dk)" stroke="#ff00aa" stroke-width="1.1" stroke-linejoin="round"/>`
+          );
+          crown = `<path d="M46 21 L52 10 L60 17 L68 10 L74 21 Z" fill="url(#${uid}_hi)" stroke="#00f5ff" stroke-width="1.1" stroke-linejoin="round"/>`;
+          outerShield = `M60 18 L92 31 L88 68 L60 104 L32 68 L28 31 Z`;
+          innerChamber = `M60 25 L84 36 L80 65 L60 95 L40 65 L36 36 Z`;
+          coreGlyph =
+            `<path d="M42 48 L60 36 L78 48 L60 60 Z" fill="url(#${uid}_m)" stroke="#ffffff" stroke-width="1.1"/>` +
+            `<path d="M44 64 L60 76 L76 64" fill="none" stroke="#ff00aa" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>` +
+            `<rect x="52" y="45" width="16" height="6" rx="3" fill="#050412" stroke="#00f5ff" stroke-width="1.3"/>`;
+        } else if (id === "bundle_aurora") {
+          backOrnament = mirror(
+            `<path d="M30 28 C14 20 8 34 15 48 C20 56 26 57 31 54 Z" fill="url(#${uid}_m)" stroke="#cffafe" stroke-width="1.1" opacity="0.92"/>` +
+            `<path d="M32 58 C18 60 16 74 26 82 L37 74 Z" fill="url(#${uid}_dk)" stroke="#818cf8" stroke-width="1"/>`
+          );
+          crown = `<path d="M60 6 L64 16 L74 20 L64 24 L60 34 L56 24 L46 20 L56 16 Z" fill="#cffafe" stroke="#34d399" stroke-width="0.9"/>`;
+          outerShield = `M60 20 L90 32 L85 68 L60 104 L35 68 L30 32 Z`;
+          innerChamber = `M60 28 L82 37 L78 65 L60 95 L42 65 L38 37 Z`;
+          coreGlyph =
+            `<path d="M60 34 L67 49 L82 54 L67 59 L60 74 L53 59 L38 54 L53 49 Z" fill="url(#${uid}_hi)" stroke="#ffffff" stroke-width="1"/>` +
+            `<circle cx="60" cy="54" r="4.2" fill="#34d399" stroke="#ffffff" stroke-width="1.1"/>`;
+        } else if (id === "bundle_sakura") {
+          backOrnament = mirror(
+            `<path d="M30 30 C12 18 8 38 22 48 L30 46 Z" fill="url(#${uid}_m)" stroke="#f5c542" stroke-width="1.15"/>` +
+            `<path d="M32 56 C15 62 18 80 34 78 L38 68 Z" fill="url(#${uid}_dk)" stroke="#f5c542" stroke-width="1"/>`
+          );
+          crown = `<path d="M44 22 L50 11 L60 19 L70 11 L76 22 Z" fill="url(#${uid}_gold)" stroke="#fff1f2" stroke-width="1" stroke-linejoin="round"/>`;
+          outerShield = `M60 19 L91 31 L87 67 L60 105 L33 67 L29 31 Z`;
+          innerChamber = `M60 26 L83 36 L79 64 L60 96 L41 64 L37 36 Z`;
+          coreGlyph =
+            `<g transform="translate(60,55)">` +
+              `<ellipse cx="0" cy="-12" rx="6" ry="10" fill="#fbcfe8" stroke="#f5c542" stroke-width="0.9"/>` +
+              `<ellipse cx="0" cy="-12" rx="6" ry="10" transform="rotate(72)" fill="#f9a8d4" stroke="#f5c542" stroke-width="0.9"/>` +
+              `<ellipse cx="0" cy="-12" rx="6" ry="10" transform="rotate(144)" fill="#fbcfe8" stroke="#f5c542" stroke-width="0.9"/>` +
+              `<ellipse cx="0" cy="-12" rx="6" ry="10" transform="rotate(216)" fill="#f9a8d4" stroke="#f5c542" stroke-width="0.9"/>` +
+              `<ellipse cx="0" cy="-12" rx="6" ry="10" transform="rotate(288)" fill="#fbcfe8" stroke="#f5c542" stroke-width="0.9"/>` +
+              `<circle cx="0" cy="0" r="4.5" fill="url(#${uid}_gold)" stroke="#fff1f2" stroke-width="1"/>` +
+            `</g>`;
+        } else if (id === "bundle_eclipse") {
+          backOrnament =
+            `<circle cx="60" cy="56" r="44" fill="none" stroke="#fbbf24" stroke-width="1.8" stroke-dasharray="10 6" opacity="0.82"/>` +
+            mirror(`<path d="M26 36 L10 54 L26 72 L31 54 Z" fill="url(#${uid}_m)" stroke="#fef3c7" stroke-width="1"/>`);
+          crown = `<path d="M60 7 L66 19 L60 24 L54 19 Z" fill="#fef3c7" stroke="#fbbf24" stroke-width="1"/>`;
+          outerShield = `M60 19 L91 31 L87 68 L60 105 L33 68 L29 31 Z`;
+          innerChamber = `M60 26 L83 36 L79 65 L60 96 L41 65 L37 36 Z`;
+          coreGlyph =
+            `<circle cx="60" cy="54" r="17" fill="#fef3c7" opacity="0.92"/>` +
+            `<circle cx="60" cy="54" r="13.5" fill="#050508" stroke="#fbbf24" stroke-width="2.2"/>` +
+            `<circle cx="64" cy="52" r="10.5" fill="#050508"/>`;
+        } else if (id === "bundle_chrome") {
+          backOrnament = mirror(
+            `<path d="M31 28 L8 18 L14 38 L30 45 Z" fill="url(#${uid}_hi)" stroke="#ffffff" stroke-width="1.2" stroke-linejoin="round"/>` +
+            `<path d="M30 46 L11 45 L18 62 L32 61 Z" fill="url(#${uid}_m)" stroke="#e2e8f0" stroke-width="1" stroke-linejoin="round"/>` +
+            `<path d="M35 68 L21 78 L33 88 L43 79 Z" fill="url(#${uid}_dk)" stroke="#93c5fd" stroke-width="0.95" stroke-linejoin="round"/>`
+          );
+          crown = `<path d="M40 24 L46 11 L54 19 L60 7 L66 19 L74 11 L80 24 Z" fill="url(#${uid}_hi)" stroke="#ffffff" stroke-width="1.2" stroke-linejoin="round"/>`;
+          outerShield = `M60 20 L92 31 L88 68 L60 107 L32 68 L28 31 Z`;
+          innerChamber = `M60 27 L84 37 L80 65 L60 97 L40 65 L36 37 Z`;
+          coreGlyph =
+            `<path d="M60 34 L76 54 L60 78 L44 54 Z" fill="url(#${uid}_hi)" stroke="#ffffff" stroke-width="1.3"/>` +
+            `<path d="M60 34 L76 54 L60 54 Z" fill="rgba(59,130,246,0.34)"/>` +
+            `<path d="M60 54 L44 54 L60 78 Z" fill="rgba(15,23,42,0.36)"/>` +
+            `<circle cx="60" cy="54" r="3.6" fill="#ffffff"/>`;
+        }
 
         const isMini = size <= 38;
         const borderStroke = isImm ? `url(#${uid}_pr)` : league.c3;
@@ -33287,9 +35227,9 @@
 
       // ===== COSMETICI RANKED COLLEZIONABILI (5 TIPI: CORNICI · SFONDI · BADGE · LOBBY · CARTA) =====
       // Sblocchi permanenti basati su peakTotalPr (non si perdono se si retrocede):
-      // - Cornice Avatar (frame): Rango I di ogni lega (Immortale = 3300 PR)
-      // - Sfondo Profilo (banner) + Sfondo Lobby (lobbyBg): Rango II di ogni lega (Immortale = 3300 PR)
-      // - Badge sotto il nome (badge) + Stile Carta Preferito (favStyle): Rango III di ogni lega (Immortale = 3300 PR)
+      // - Cornice Avatar (frame): Rango I di ogni lega (Color Master = 3300 PR)
+      // - Sfondo Profilo (banner) + Sfondo Lobby (lobbyBg): Rango II di ogni lega (Color Master = 3300 PR)
+      // - Badge sotto il nome (badge) + Stile Carta Preferito (favStyle): Rango III di ogni lega (Color Master = 3300 PR)
       let activeCosmeticsTab = "frame";
       const RK_COS_FIELD = {
         frame: "equippedFrame",
@@ -33353,7 +35293,12 @@
       }
 
       function isCosmeticClaimed(rkObj, leagueIdx, kind) {
-        return isTierRewardClaimed(rkObj, leagueIdx, getCosmeticReqTier(leagueIdx, kind));
+        const lg = RANKED_LEAGUES[leagueIdx];
+        if (!lg) return false;
+        if (typeof _gameBridge.isCosmeticItemOwned === "function") {
+          return _gameBridge.isCosmeticItemOwned(lg.id, kind);
+        }
+        return false;
       }
 
       function getUnlockedLeagueForCosmetic(rkObj, kind, requireClaim = false) {
@@ -33361,6 +35306,15 @@
         const field = RK_COS_FIELD[kind];
         const id = rkObj[field];
         if (typeof id !== "string" || !id) return null;
+        const shopBundle = typeof _gameBridge.getShopCosmeticBundleById === "function"
+          ? _gameBridge.getShopCosmeticBundleById(id)
+          : null;
+        if (shopBundle) {
+          if (requireClaim && typeof _gameBridge.isCosmeticItemOwned === "function" && !_gameBridge.isCosmeticItemOwned(shopBundle.id, kind)) {
+            return null;
+          }
+          return { league: shopBundle, idx: -1, isShopBundle: true };
+        }
         const idx = RANKED_LEAGUES.findIndex((l) => l.id === id);
         if (idx < 0) return null;
         if (getPeakPrForObj(rkObj) < getCosmeticReqPr(idx, kind)) return null;
@@ -33391,12 +35345,12 @@
         if (!lg) return "";
         if (lg.immortal) {
           if (variant === "hero") {
-            return "background:linear-gradient(130deg, rgba(16,8,28,0.96) 0%, rgba(255,0,76,0.22) 28%, rgba(255,190,11,0.16) 52%, rgba(0,240,255,0.24) 76%, rgba(168,85,247,0.28) 100%); border-color:rgba(0,240,255,0.72);";
+            return "background:linear-gradient(125deg, rgba(255,42,109,0.34) 0%, rgba(255,127,42,0.26) 20%, rgba(255,222,42,0.22) 38%, rgba(42,255,198,0.26) 56%, rgba(42,184,255,0.34) 76%, rgba(209,42,255,0.34) 100%); border-color:rgba(255,255,255,0.72);";
           }
           if (variant === "podium") {
-            return "background:linear-gradient(160deg, rgba(255,0,76,0.24) 0%, rgba(12,10,22,0.94) 55%, rgba(0,240,255,0.24) 100%); border-color:rgba(255,255,255,0.68);";
+            return "background:linear-gradient(145deg, rgba(255,42,109,0.32) 0%, rgba(255,222,42,0.18) 32%, rgba(42,255,198,0.22) 60%, rgba(42,184,255,0.32) 84%, rgba(209,42,255,0.32) 100%); border-color:rgba(255,255,255,0.78);";
           }
-          return "background:linear-gradient(100deg, rgba(10,8,20,0.95) 0%, rgba(255,0,76,0.18) 38%, rgba(0,240,255,0.18) 72%, rgba(168,85,247,0.22) 100%); border-color:rgba(0,240,255,0.58);";
+          return "background:linear-gradient(100deg, rgba(255,42,109,0.28) 0%, rgba(255,222,42,0.18) 32%, rgba(42,255,198,0.20) 58%, rgba(42,184,255,0.28) 80%, rgba(209,42,255,0.28) 100%); border-color:rgba(255,255,255,0.65);";
         }
         if (lg.isPro) {
           if (variant === "hero") {
@@ -33445,7 +35399,12 @@
           eterno: { sky: "#160406", mid: "#26060a", floor: "#0b0204", top: "rgba(185,28,28,0.44)", bot: "rgba(127,29,29,0.5)" },
           imbattibile: { sky: "#041207", mid: "#07200c", floor: "#020b04", top: "rgba(57,255,20,0.32)", bot: "rgba(22,163,74,0.42)" },
           pro: { sky: "#0b070a", mid: "#17070b", floor: "#060406", top: "rgba(255,23,68,0.42)", bot: "rgba(185,28,28,0.42)" },
-          immortale: { sky: "#080614", mid: "#120a24", floor: "#05040d", top: "rgba(42,184,255,0.42)", bot: "rgba(255,42,109,0.46)" }
+          immortale: { sky: "#080614", mid: "#120a24", floor: "#05040d", top: "rgba(42,184,255,0.42)", bot: "rgba(255,42,109,0.46)" },
+          bundle_cyber_neon: { sky: "#04030e", mid: "#0b0620", floor: "#06020f", top: "rgba(0,245,255,0.40)", bot: "rgba(255,0,170,0.42)" },
+          bundle_aurora: { sky: "#031018", mid: "#071928", floor: "#040b14", top: "rgba(52,211,153,0.40)", bot: "rgba(129,140,248,0.44)" },
+          bundle_sakura: { sky: "#1b0c18", mid: "#2a1222", floor: "#140812", top: "rgba(249,168,212,0.42)", bot: "rgba(245,197,66,0.38)" },
+          bundle_eclipse: { sky: "#050508", mid: "#0e0a04", floor: "#020204", top: "rgba(251,191,36,0.44)", bot: "rgba(180,83,9,0.44)" },
+          bundle_chrome: { sky: "#090b10", mid: "#1c2434", floor: "#07090e", top: "rgba(241,245,249,0.42)", bot: "rgba(59,130,246,0.42)" }
         };
         const p = palMap[lg.id] || { sky: "#080810", mid: "#0f0f18", floor: "#06060b", top: lg.glowB || lg.glow, bot: lg.glow };
         return {
@@ -33563,7 +35522,12 @@
         eterno:      { hue: "-20deg", sat: "1.6", onAccent: "#ffffff", surface: "rgba(220,38,38,0.16)" },
         imbattibile: { hue: "92deg",  sat: "1.4", onAccent: "#041206", surface: "rgba(57,255,20,0.12)" },
         pro:         { hue: "-24deg", sat: "2.1", onAccent: "#ffffff", surface: "rgba(255,23,68,0.16)" },
-        immortale:   { hue: "180deg", sat: "1.35", onAccent: "#06060a", surface: "rgba(42,184,255,0.15)" }
+        immortale:         { hue: "180deg", sat: "1.35", onAccent: "#06060a", surface: "rgba(42,184,255,0.15)" },
+        bundle_cyber_neon: { hue: "182deg", sat: "1.45", onAccent: "#041016", surface: "rgba(0,245,255,0.14)" },
+        bundle_aurora:     { hue: "152deg", sat: "1.25", onAccent: "#041212", surface: "rgba(52,211,153,0.14)" },
+        bundle_sakura:     { hue: "320deg", sat: "1.15", onAccent: "#180812", surface: "rgba(249,168,212,0.16)" },
+        bundle_eclipse:    { hue: "38deg",  sat: "1.3",  onAccent: "#090703", surface: "rgba(251,191,36,0.14)" },
+        bundle_chrome:     { hue: "212deg", sat: "0.4",  onAccent: "#080a0f", surface: "rgba(226,232,240,0.14)" }
       };
 
       const RKT_PROPS = [
@@ -33971,9 +35935,8 @@
         setT("customizeInvCardLbl", en ? "3D Card" : "Carta 3D");
         setT("customizeInvStatusLine", en ? "Live equipped preview" : "Anteprima equipaggiamento attuale");
 
-        const lobbyId = rankedState.equippedLobbyBg || null;
-        const lobbyIdx = lobbyId ? RANKED_LEAGUES.findIndex((l) => l.id === lobbyId) : -1;
-        const lobbyLg = (lobbyIdx >= 0 && isCosmeticClaimed(rankedState, lobbyIdx, "lobbyBg")) ? RANKED_LEAGUES[lobbyIdx] : null;
+        const lobbyEntry = getUnlockedLeagueForCosmetic(rankedState, "lobbyBg", true);
+        const lobbyLg = lobbyEntry ? lobbyEntry.league : null;
         const lobbyPrevEl = document.getElementById("customizeInvLobbyPreview");
         if (lobbyPrevEl) {
           lobbyPrevEl.innerHTML = lobbyLg
@@ -33982,9 +35945,8 @@
         }
         setT("customizeInvLobbyName", lobbyLg ? (en ? lobbyLg.nameEn : lobbyLg.name) : (en ? "Default" : "Predefinito"));
 
-        const favId = rankedState.equippedFavStyle || null;
-        const favIdx = favId ? RANKED_LEAGUES.findIndex((l) => l.id === favId) : -1;
-        const favLg = (favIdx >= 0 && isCosmeticClaimed(rankedState, favIdx, "favStyle")) ? RANKED_LEAGUES[favIdx] : null;
+        const favEntry = getUnlockedLeagueForCosmetic(rankedState, "favStyle", true);
+        const favLg = favEntry ? favEntry.league : null;
         const cardPrevEl = document.getElementById("customizeInvCardPreview");
         if (cardPrevEl) {
           cardPrevEl.innerHTML = favLg
@@ -34042,15 +36004,21 @@
         const peakPr = getPeakPrForObj(rankedState);
         const setT = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
         setT("rkCosmeticsTitle", en ? "Ranked Customization" : "Personalizzazione Ranked");
-        setT("rkCosmeticsSub", en ? "5 types · permanent Ranked unlocks" : "5 tipi · sblocchi permanenti dalle Ranked");
+        setT("rkCosmeticsSub", en ? "5 types · Ranked (via Shop) & bundles" : "5 tipi · Ranked (nel Negozio) e bundle");
 
+        const shopBundlesAll = typeof _gameBridge.getAllShopCosmeticBundles === "function"
+          ? _gameBridge.getAllShopCosmeticBundles()
+          : [];
         let unlockedTotal = 0;
         RK_COS_KINDS.forEach((k) => {
           RANKED_LEAGUES.forEach((_, idx) => {
             if (isCosmeticClaimed(rankedState, idx, k)) unlockedTotal++;
           });
+          shopBundlesAll.forEach((b) => {
+            if (typeof _gameBridge.isCosmeticItemOwned === "function" && _gameBridge.isCosmeticItemOwned(b.id, k)) unlockedTotal++;
+          });
         });
-        const totalSlots = RANKED_LEAGUES.length * RK_COS_KINDS.length;
+        const totalSlots = (RANKED_LEAGUES.length + shopBundlesAll.length) * RK_COS_KINDS.length;
         setT("rkCosmeticsCountPill", `${unlockedTotal} / ${totalSlots}`);
         setT("profileCustomizeCountPill", `${unlockedTotal} / ${totalSlots}`);
         const railCustCount = document.getElementById("homeQuickCustomizeCount");
@@ -34073,11 +36041,11 @@
         });
 
         const hints = {
-          frame: en ? "Claim frames from Rank I bundles in the Ranks tab" : "Riscatta le cornici dai bundle Rango I nella scheda Ranghi",
-          banner: en ? "Claim banners from Rank II bundles in the Ranks tab" : "Riscatta gli sfondi dai bundle Rango II nella scheda Ranghi",
-          badge: en ? "Claim badges from Rank III bundles in the Ranks tab" : "Riscatta i badge dai bundle Rango III nella scheda Ranghi",
-          lobbyBg: en ? "Claim lobby backgrounds from Rank II bundles" : "Riscatta gli sfondi lobby dai bundle Rango II",
-          favStyle: en ? "Claim favorite-color 3D card styles from Rank III bundles" : "Riscatta gli stili della carta preferita dai bundle Rango III"
+          frame: en ? "Reach Rank I to unlock frames for purchase in the Shop" : "Raggiungi il Rango I per sbloccare le cornici nel Negozio",
+          banner: en ? "Reach Rank II to unlock banners for purchase in the Shop" : "Raggiungi il Rango II per sbloccare gli sfondi nel Negozio",
+          badge: en ? "Reach Rank III to unlock badges for purchase in the Shop" : "Raggiungi il Rango III per sbloccare i badge nel Negozio",
+          lobbyBg: en ? "Reach Rank II to unlock lobby backgrounds in the Shop" : "Raggiungi il Rango II per sbloccare gli sfondi lobby nel Negozio",
+          favStyle: en ? "Reach Rank III to unlock 3D card styles in the Shop" : "Raggiungi il Rango III per sbloccare gli stili carta nel Negozio"
         };
         setT("rkCosmeticsHint", hints[activeCosmeticsTab] || hints.frame);
 
@@ -34147,14 +36115,17 @@
           }
 
           const stateCls = isSel ? "is-selected" : (claimed ? "" : (canClaimNow ? "is-claimable" : "is-locked"));
+          const shopPrice = typeof _gameBridge.getRankedCosmeticPrice === "function"
+            ? _gameBridge.getRankedCosmeticPrice(lg.id)
+            : 500;
           const topBadge = isSel
             ? `<span class="rk-cosmetic-tile-check">✓</span>`
             : (canClaimNow
-              ? `<span class="absolute top-1 right-1 text-[9.5px] leading-none" aria-hidden="true">🎁</span>`
+              ? `<span class="absolute top-1 right-1 text-[9.5px] leading-none" aria-hidden="true">🛍️</span>`
               : (!claimed ? `<span class="absolute top-1 right-1 text-[9px] opacity-80">🔒</span>` : ""));
           const subLabel = claimed
             ? (en ? "Unlocked" : "Sbloccato")
-            : (canClaimNow ? (en ? "Claim ›" : "Riscatta ›") : reqLbl);
+            : (canClaimNow ? `${shopPrice.toLocaleString(en ? "en-US" : "it-IT")} ⚡` : reqLbl);
           const subColor = claimed
             ? "text-emerald-300/90"
             : (canClaimNow ? "text-amber-300 font-black" : "text-zinc-400");
@@ -34169,21 +36140,88 @@
           `;
         }).join("");
 
-        grid.innerHTML = noneTile + tilesHtml;
+        const buildBundlePreviewHtml = (b) => {
+          if (activeCosmeticsTab === "frame") {
+            const fm = getAvatarFrameMeta(b);
+            return `<div class="relative inline-flex items-center justify-center shrink-0 mt-1"><div class="rk-avatar-frame rk-avatar-frame--round ${fm.cls}" style="${fm.style}">${avatarPreviewInner}</div>${fm.crestPicker}</div>`;
+          }
+          if (activeCosmeticsTab === "banner") {
+            const bCss = getLeagueBannerCss(b, "row");
+            return `<div class="relative w-full h-9 rounded-lg border overflow-hidden" style="${bCss}"><div class="rk-banner-watermark rk-banner-watermark--picker" aria-hidden="true">${buildCrestSvg(b, 48, 3, { staticOnly: true })}</div></div>`;
+          }
+          if (activeCosmeticsTab === "lobbyBg") {
+            return `<div class="flex items-center justify-center py-0.5">${buildMiniLobbyPreviewHtml(b, "tile")}</div>`;
+          }
+          if (activeCosmeticsTab === "favStyle") {
+            return `<div class="flex items-center justify-center py-0.5">${buildMiniFavPreviewHtml(b, "tile")}</div>`;
+          }
+          return `<div class="h-8 flex items-center justify-center max-w-full overflow-hidden">${getLeagueBadgeHtml(b, true)}</div>`;
+        };
+
+        const shopTilesHtml = shopBundlesAll.length > 0
+          ? `<div class="rk-cos-section-divider">${en ? "Shop Bundles" : "Bundle Negozio"}</div>` + shopBundlesAll.map((b) => {
+              const owned = typeof _gameBridge.isCosmeticItemOwned === "function" && _gameBridge.isCosmeticItemOwned(b.id, activeCosmeticsTab);
+              const isSel = owned && currentEquipped === b.id;
+              const bName = en ? b.nameEn : b.name;
+              const topBadge = isSel
+                ? `<span class="rk-cosmetic-tile-check">✓</span>`
+                : (!owned ? `<span class="absolute top-1 right-1 text-[9px] opacity-85">🛍️</span>` : "");
+              const subLabel = owned
+                ? (en ? "Unlocked" : "Sbloccato")
+                : (b.allowSinglePurchase && b.singlePrice
+                  ? `${b.singlePrice.toLocaleString(en ? "en-US" : "it-IT")} ⚡`
+                  : `${b.price.toLocaleString(en ? "en-US" : "it-IT")} ⚡`);
+              return `
+                <button type="button" data-rk-cos-pick="${b.id}" ${!owned ? `data-rk-cos-go-shop="1"` : ""} class="rk-cosmetic-tile ${isSel ? "is-selected" : (owned ? "" : "is-locked")}">
+                  ${topBadge}
+                  ${buildBundlePreviewHtml(b)}
+                  <div class="text-[9.5px] font-black text-white leading-tight truncate max-w-full">${bName}</div>
+                  <div class="font-mono-code text-[8px] ${owned ? "text-emerald-300/90" : "text-purple-200/85"} leading-none truncate max-w-full">${subLabel}</div>
+                </button>
+              `;
+            }).join("")
+          : "";
+
+        grid.innerHTML = noneTile + tilesHtml + shopTilesHtml;
 
         grid.querySelectorAll("[data-rk-cos-pick]").forEach((btn) => {
           btn.addEventListener("click", () => {
             if (btn.disabled) return;
+            if (btn.dataset.rkCosGoShop === "1") {
+              if (typeof _gameBridge.playSfx === "function") _gameBridge.playSfx("nav");
+              closeCustomizeInventoryModal();
+              if (typeof _gameBridge.openOnlineShopView === "function") {
+                _gameBridge.openOnlineShopView();
+                setTimeout(() => {
+                  const sec = document.getElementById("shopSectionCosmetics");
+                  if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+                }, 120);
+              }
+              return;
+            }
             if (btn.dataset.rkCosGoClaim === "1") {
               if (typeof _gameBridge.playSfx === "function") _gameBridge.playSfx("nav");
               closeCustomizeInventoryModal();
-              openRankedHub(btn);
+              if (typeof _gameBridge.openOnlineShopView === "function") {
+                _gameBridge.openOnlineShopView();
+                setTimeout(() => {
+                  const sec = document.getElementById("shopSectionRanked");
+                  if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+                }, 120);
+              }
               return;
             }
             const pickId = btn.dataset.rkCosPick || null;
             if (pickId) {
-              const idx = RANKED_LEAGUES.findIndex((l) => l.id === pickId);
-              if (idx < 0 || !isCosmeticClaimed(rankedState, idx, activeCosmeticsTab)) return;
+              const shopBundle = typeof _gameBridge.getShopCosmeticBundleById === "function"
+                ? _gameBridge.getShopCosmeticBundleById(pickId)
+                : null;
+              if (shopBundle) {
+                if (typeof _gameBridge.isCosmeticItemOwned !== "function" || !_gameBridge.isCosmeticItemOwned(pickId, activeCosmeticsTab)) return;
+              } else {
+                const idx = RANKED_LEAGUES.findIndex((l) => l.id === pickId);
+                if (idx < 0 || !isCosmeticClaimed(rankedState, idx, activeCosmeticsTab)) return;
+              }
             }
             rankedState[field] = (rankedState[field] === pickId) ? null : pickId;
             rankedState.updatedAtMs = Date.now();
@@ -34251,10 +36289,10 @@
       }
 
       function getTierCosmeticShortLabel(lg, tier, en) {
-        if (lg.tiers === 1) return en ? "All 5 Cosmetics!" : "Tutti i 5!";
-        if (tier === 2) return en ? "Banner + Lobby" : "Sfondo + Lobby";
-        if (tier === 3) return en ? "Badge + Card" : "Badge + Carta";
-        return en ? "Frame" : "Cornice";
+        if (lg.tiers === 1) return en ? "Shop: All 5!" : "Negozio: Tutti i 5!";
+        if (tier === 2) return en ? "Shop: Banner+Lobby" : "Negozio: Banner+Lobby";
+        if (tier === 3) return en ? "Shop: Badge+Card" : "Negozio: Badge+Carta";
+        return en ? "Shop: Frame" : "Negozio: Cornice";
       }
 
       function buildMiniBoxSvg(boxType) {
@@ -34492,7 +36530,7 @@
         }
         refreshRankedUI();
         if (typeof _gameBridge.playSfx === "function") _gameBridge.playSfx("reward");
-        const unlockedItems = getCosmeticKindsForTier(idx, tier).map((kind) => ({ lg, kind }));
+        if (typeof _gameBridge.renderOnlineShopUi === "function") _gameBridge.renderOnlineShopUi();
         const boxesToOpen = isMain ? [lg.rewardBox] : ["common", "common"];
         const startBoxes = () => {
           if (typeof _gameBridge.enqueueDailyRewardBoxes === "function" && typeof _gameBridge.openNextQueuedShopBox === "function" && boxesToOpen.length > 1) {
@@ -34502,11 +36540,7 @@
             _gameBridge.openShopBoxSession(boxesToOpen[0], false);
           }
         };
-        if (unlockedItems.length > 0) {
-          openCosmeticUnlockSequence(unlockedItems, startBoxes);
-        } else {
-          startBoxes();
-        }
+        startBoxes();
       }
 
       function syncRoadEdgePadding(scrollEl) {
@@ -34579,16 +36613,16 @@
         setT("rankedInfoFullPrHeading", en ? "Full PR table by rank" : "Legenda completa per ogni rango");
         setT("rankedInfoFullPrTag", en ? "Color Master · 3,300 PR" : "Color Master · 3.300 PR");
         setT("rankedInfoFullPrNote", en
-          ? "After Platinum, PR gains decrease each league and tier steps grow longer (up to 300 PR per division in Pro) so Color Master stays truly exclusive."
-          : "Dopo Platino i PR guadagnati calano a ogni lega e servono più PR per salire (fino a 300 PR per grado in Pro) per rendere Color Master davvero esclusivo.");
+          ? "After Platinum, PR gains decrease each league and tier steps grow longer (up to 300 PR per division in Champion) so Color Master stays truly exclusive."
+          : "Dopo Platino i PR guadagnati calano a ogni lega e servono più PR per salire (fino a 300 PR per grado in Campione) per rendere Color Master davvero esclusivo.");
 
         const prListEl = document.getElementById("rankedInfoPrList");
         if (prListEl) {
           const rows = [
-            { label: en ? "3/3 passed (avg ≥ 95%)" : "3/3 superati (media ≥ 95%)", pr: `${fmtDelta(curTbl.w3Star)} PR`, pts: "+15 ⚡", color: "#fde047" },
-            { label: en ? "3/3 passed" : "3/3 superati", pr: `${fmtDelta(curTbl.w3)} PR`, pts: "+15 ⚡", color: "#6ee7b7" },
-            { label: en ? "2/3 passed" : "2/3 superati", pr: `${fmtDelta(curTbl.w2)} PR`, pts: "+8 ⚡", color: "#34d399" },
-            { label: en ? "1/3 passed" : "1/3 superati", pr: `${fmtDelta(curTbl.w1)} PR`, pts: "+3 ⚡", color: "#fdba74" },
+            { label: en ? "3/3 passed (avg ≥ 95%)" : "3/3 superati (media ≥ 95%)", pr: `${fmtDelta(curTbl.w3Star)} PR`, pts: "+60 ⚡", color: "#fde047" },
+            { label: en ? "3/3 passed" : "3/3 superati", pr: `${fmtDelta(curTbl.w3)} PR`, pts: "+45 ⚡", color: "#6ee7b7" },
+            { label: en ? "2/3 passed" : "2/3 superati", pr: `${fmtDelta(curTbl.w2)} PR`, pts: "+25 ⚡", color: "#34d399" },
+            { label: en ? "1/3 passed" : "1/3 superati", pr: `${fmtDelta(curTbl.w1)} PR`, pts: "+10 ⚡", color: "#fdba74" },
             { label: en ? "0/3 or forfeit" : "0/3 o abbandono", pr: `${fmtDelta(curTbl.w0)} PR`, pts: "0 ⚡", color: "#fda4af" }
           ];
           prListEl.innerHTML = rows.map((r) => `
@@ -34786,7 +36820,7 @@
         if (hudInfoBtn) hudInfoBtn.title = en ? "PR points & rules legend" : "Legenda punti e regole Ranked";
 
         setT("rankedRoadmapSub", en ? "Swipe or use arrows · Boxes below" : "Scorri o usa le frecce · Box premio sotto");
-        setT("rankedRoadmapCount", en ? "8 Leagues · 22 ranks" : "8 Leghe · 22 gradi");
+        setT("rankedRoadmapCount", en ? "7 Leagues · 19 ranks" : "7 Leghe · 19 gradi");
 
         // Top Brawl Stars-style Rank Carousel (all 34 divisions I, II, III + dynamic progress bar + Box rewards)
         const roadInner = document.getElementById("rankedRoadInner");
@@ -35273,13 +37307,13 @@
         let ptsBase = 0;
         if (wins === 3) {
           prDelta = avgAcc >= 95.0 ? prTbl.w3Star : prTbl.w3;
-          ptsBase = 15;
+          ptsBase = avgAcc >= 95.0 ? 60 : 45;
         } else if (wins === 2) {
           prDelta = prTbl.w2;
-          ptsBase = 8;
+          ptsBase = 25;
         } else if (wins === 1) {
           prDelta = prTbl.w1;
-          ptsBase = 3;
+          ptsBase = 10;
         }
 
         let usedShield = false;
@@ -35315,7 +37349,7 @@
           rankedState.shieldMatches = 1;
           if (!rankedState.promotedLeagues.includes(afterInfo.league.id)) {
             rankedState.promotedLeagues.push(afterInfo.league.id);
-            promoBonusPts = 60;
+            promoBonusPts = 150;
           }
         }
         rankedState.updatedAtMs = Date.now();
@@ -35605,6 +37639,91 @@
       _gameBridge.getLeagueCrestWatermarkSvg = (lg, size = 92) => lg ? buildCrestSvg(lg, size, 3) : "";
       _gameBridge.getStaticCrestSvg = (lg, size = 240, tier = 3) => lg ? buildCrestSvg(lg, size, tier, { staticOnly: true }) : "";
       _gameBridge.getLobbyBgVars = (lg) => getLobbyBgVars(lg);
+      _gameBridge.buildMiniLobbyPreviewHtml = (lg, sz = "tile") => lg ? buildMiniLobbyPreviewHtml(lg, sz) : "";
+      _gameBridge.buildMiniFavPreviewHtml = (lg, sz = "tile") => lg ? buildMiniFavPreviewHtml(lg, sz) : "";
+      _gameBridge.applyAccountCosmeticsToProfileHero = applyAccountCosmeticsToProfileHero;
+      _gameBridge.renderRankedCosmeticsPicker = renderRankedCosmeticsPicker;
+      _gameBridge.getEquippedCosmeticsMap = () => ({
+        frame: rankedState.equippedFrame || null,
+        banner: rankedState.equippedBanner || null,
+        badge: rankedState.equippedBadge || null,
+        lobbyBg: rankedState.equippedLobbyBg || null,
+        favStyle: rankedState.equippedFavStyle || null
+      });
+      _gameBridge.equipCosmeticBundleSet = (bundleId) => {
+        if (typeof _gameBridge.isShopBundleOwned !== "function" || !_gameBridge.isShopBundleOwned(bundleId)) return;
+        rankedState.equippedFrame = bundleId;
+        rankedState.equippedBanner = bundleId;
+        rankedState.equippedBadge = bundleId;
+        rankedState.equippedLobbyBg = bundleId;
+        rankedState.equippedFavStyle = bundleId;
+        rankedState.updatedAtMs = Date.now();
+        saveRankedState();
+        applyLobbyBgCosmetic();
+        applyFavoriteCardCosmetic();
+        if (typeof applyFavoriteColorTheme === "function") applyFavoriteColorTheme();
+        else applyAccountCosmeticsToProfileHero();
+        renderRankedCosmeticsPicker();
+        if (typeof _gameBridge.syncGameProgressToCloud === "function") {
+          try { _gameBridge.syncGameProgressToCloud(); } catch (e) {}
+        }
+      };
+      _gameBridge.openCosmeticBundleUnlockSequence = (bundle) => {
+        if (!bundle) return;
+        const items = RK_COS_KINDS.map((kind) => ({ lg: bundle, kind }));
+        openCosmeticUnlockSequence(items);
+      };
+      _gameBridge.equipSingleCosmeticItem = (themeId, kind) => {
+        const field = RK_COS_FIELD[kind];
+        if (!themeId || !field) return;
+        if (typeof _gameBridge.isCosmeticItemOwned !== "function" || !_gameBridge.isCosmeticItemOwned(themeId, kind)) return;
+        rankedState[field] = themeId;
+        rankedState.updatedAtMs = Date.now();
+        saveRankedState();
+        applyLobbyBgCosmetic();
+        applyFavoriteCardCosmetic();
+        if (typeof applyFavoriteColorTheme === "function") applyFavoriteColorTheme();
+        else applyAccountCosmeticsToProfileHero();
+        renderRankedCosmeticsPicker();
+        if (typeof _gameBridge.syncGameProgressToCloud === "function") {
+          try { _gameBridge.syncGameProgressToCloud(); } catch (e) {}
+        }
+      };
+      _gameBridge.getRankedShopCatalog = (kind) => {
+        const k = RK_COS_KINDS.includes(kind) ? kind : "frame";
+        const peakPr = getPeakPrForObj(rankedState);
+        return RANKED_LEAGUES.map((league, idx) => ({
+          league,
+          idx,
+          unlocked: peakPr >= getCosmeticReqPr(idx, k),
+          reqLabel: getCosmeticReqLabel(idx, k)
+        }));
+      };
+      _gameBridge.getRankedBundleCatalog = () => {
+        const peakPr = getPeakPrForObj(rankedState);
+        return RANKED_LEAGUES.map((league, idx) => {
+          const itemUnlocks = {};
+          RK_COS_KINDS.forEach((k) => {
+            itemUnlocks[k] = {
+              unlocked: peakPr >= getCosmeticReqPr(idx, k),
+              reqLabel: getCosmeticReqLabel(idx, k),
+              reqPr: getCosmeticReqPr(idx, k)
+            };
+          });
+          const bundleReqKind = league.tiers === 1 ? "frame" : "badge";
+          return {
+            league,
+            idx,
+            startPr: LEAGUE_STARTS[idx],
+            itemUnlocks,
+            bundleReqLabel: getCosmeticReqLabel(idx, bundleReqKind)
+          };
+        });
+      };
+      _gameBridge.openSingleCosmeticUnlock = (lg, kind) => {
+        if (!lg || !RK_COS_KINDS.includes(kind)) return;
+        openCosmeticUnlockSequence([{ lg, kind }]);
+      };
       _gameBridge.startRankedManche = startRankedManche;
       _gameBridge.openRankedHub = openRankedHub;
       _gameBridge.getRankedSnapshot = () => ({
@@ -36084,7 +38203,7 @@
           ctx.restore();
         } else {
           ctx.save();
-          ctx.font = '900 72px "Inter", system-ui, sans-serif';
+          ctx.font = 'italic 900 72px "Exo 2", "Orbitron", system-ui, sans-serif';
           ctx.textAlign = "center";
           ctx.fillStyle = "#ffffff";
           ctx.fillText("CHROMA SNAP", W / 2, 198);
@@ -36305,10 +38424,10 @@
         // === 5. PLAYER NAME & EQUIPPED BADGE (NO EMAIL!) ===
         let nameSize = 62;
         ctx.save();
-        ctx.font = `900 ${nameSize}px "Inter", system-ui, sans-serif`;
+        ctx.font = `italic 900 ${nameSize}px "Exo 2", "Inter", system-ui, sans-serif`;
         while (ctx.measureText(data.name).width > cardW - 110 && nameSize > 34) {
           nameSize -= 2;
-          ctx.font = `900 ${nameSize}px "Inter", system-ui, sans-serif`;
+          ctx.font = `italic 900 ${nameSize}px "Exo 2", "Inter", system-ui, sans-serif`;
         }
         ctx.textAlign = "center";
         ctx.textBaseline = "top";
@@ -36402,10 +38521,10 @@
 
         ctx.textAlign = "left";
         let rkTitleSize = 36;
-        ctx.font = `900 ${rkTitleSize}px "Inter", system-ui, sans-serif`;
+        ctx.font = `italic 900 ${rkTitleSize}px "Exo 2", "Inter", system-ui, sans-serif`;
         while (ctx.measureText(data.rkData.title).width > rTextW && rkTitleSize > 23) {
           rkTitleSize -= 2;
-          ctx.font = `900 ${rkTitleSize}px "Inter", system-ui, sans-serif`;
+          ctx.font = `italic 900 ${rkTitleSize}px "Exo 2", "Inter", system-ui, sans-serif`;
         }
         ctx.fillStyle = "#ffffff";
         ctx.fillText(data.rkData.title, rTextX, rowY + 75);
