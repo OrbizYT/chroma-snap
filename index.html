@@ -7786,9 +7786,9 @@
     }
     .lb-seg-track {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 4px;
-      padding: 4px;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 3px;
+      padding: 3px;
       border-radius: 999px;
       background: rgba(0, 0, 0, 0.5);
       border: 1px solid rgba(255, 255, 255, 0.12);
@@ -8869,13 +8869,13 @@
       min-height: 34px;
       border-radius: 999px;
       border: 1px solid transparent;
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 800;
       color: #a1a1aa;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 0 8px;
+      padding: 0 5px;
       transition: all 0.2s var(--ease-spring);
       cursor: pointer;
       white-space: nowrap;
@@ -11356,6 +11356,500 @@
     body.has-rk-theme.is-rk-theme-pro #headerStreakFlame:not(.opacity-50) {
       filter: drop-shadow(0 0 6px rgba(255, 23, 68, 0.85));
     }
+
+    /* ===== BOTTOM DOCK: 5 tab nitidi (Classifica · Pass · Home · Collezione · Account) ===== */
+    #sharedSectorDock {
+      width: min(calc(100% - 14px), 416px);
+    }
+    .sector-dock-avatar-wrap {
+      position: relative;
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.08);
+    }
+    #dockAccountBtn.is-active .sector-dock-avatar-wrap {
+      border-color: #07070b;
+      background: rgba(7, 7, 11, 0.14);
+      color: #07070b;
+    }
+    .sector-dock-btn--pass .sector-bubble-icon {
+      color: #fde047;
+    }
+    .home-side-chip--rail-events {
+      color: #67e8f9;
+      border-color: rgba(34, 211, 238, 0.32);
+      background: linear-gradient(180deg, rgba(34, 211, 238, 0.14) 0%, rgba(12, 16, 26, 0.82) 100%);
+    }
+    .home-side-chip--rail-events:hover {
+      border-color: rgba(103, 232, 249, 0.58);
+      box-shadow: 0 8px 20px -6px rgba(34, 211, 238, 0.45);
+    }
+
+    /* ===== CHROMA PASS (BRAWL STARS STYLE) & EVENTI COMMUNITY ===== */
+    #phasePass {
+      padding-top: max(68px, calc(env(safe-area-inset-top) + 60px));
+      padding-bottom: max(92px, calc(env(safe-area-inset-bottom) + 84px));
+      padding-left: 12px;
+      padding-right: 12px;
+    }
+    .pass-hero-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 26px;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(250, 204, 21, 0.22), transparent 44%),
+        radial-gradient(circle at 88% 22%, rgba(236, 72, 153, 0.24), transparent 48%),
+        radial-gradient(circle at 50% 100%, rgba(56, 189, 248, 0.20), transparent 55%),
+        linear-gradient(165deg, rgba(16, 16, 28, 0.96) 0%, rgba(8, 8, 14, 0.98) 100%);
+      border: 1.5px solid rgba(250, 204, 21, 0.35);
+      box-shadow: 0 18px 42px -12px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    }
+    .pass-xp-bar-track {
+      height: 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.10);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+    }
+    .pass-xp-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #ef4444 0%, #f97316 42%, #facc15 80%, #fef08a 100%);
+      background-size: 200% 100%;
+      animation: vibrantRainbowFlow 3.5s linear infinite;
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 0 14px rgba(255, 115, 0, 0.65);
+    }
+    .pass-hero-s0 {
+      position: relative;
+      overflow: hidden;
+      border-radius: 26px;
+      background:
+        radial-gradient(circle at 92% 10%, rgba(255, 105, 0, 0.34), transparent 48%),
+        radial-gradient(circle at 12% 96%, rgba(220, 38, 38, 0.28), transparent 52%),
+        linear-gradient(165deg, rgba(28, 10, 6, 0.96) 0%, rgba(12, 6, 10, 0.98) 100%);
+      border: 1.5px solid rgba(255, 130, 40, 0.48);
+      box-shadow: 0 20px 44px -16px rgba(0, 0, 0, 0.92), inset 0 1px 0 rgba(254, 240, 138, 0.26);
+    }
+    .pass-prem-banner-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 18px;
+      border: 1.5px solid rgba(254, 215, 102, 0.7);
+      background: linear-gradient(110deg, #991b1b 0%, #ea580c 52%, #d97706 100%);
+      box-shadow: 0 10px 26px -10px rgba(255, 85, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.38);
+      cursor: pointer;
+      transition: transform 0.2s var(--ease-spring), filter 0.2s ease;
+    }
+    .pass-prem-banner-btn:active { transform: scale(0.97); }
+    .pass-prem-banner-btn:hover { filter: brightness(1.08); }
+    .pass-prem-banner-btn.is-active-prem {
+      background: linear-gradient(110deg, #065f46 0%, #059669 55%, #10b981 100%);
+      border-color: rgba(110, 231, 183, 0.85);
+      box-shadow: 0 10px 24px -10px rgba(16, 185, 129, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.36);
+    }
+    .pass-hud-prem-btn.is-active-prem {
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.32) 0%, rgba(5, 150, 105, 0.22) 100%);
+      box-shadow: inset 0 -2px 0 rgba(52, 211, 153, 0.9);
+    }
+    .pass-hud-prem-btn.is-active-prem #hudPassPremBtnLabel {
+      color: #a7f3d0 !important;
+      text-shadow: 0 0 10px rgba(16, 185, 129, 0.65);
+    }
+    .pass-prem-cta-active {
+      background: linear-gradient(105deg, #10b981 0%, #059669 55%, #22c55e 100%) !important;
+      color: #022c22 !important;
+      border: 1.5px solid rgba(167, 243, 208, 0.9) !important;
+      box-shadow: 0 0 28px -4px rgba(16, 185, 129, 0.9), 0 10px 24px -8px rgba(5, 150, 105, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.5) !important;
+      opacity: 1 !important;
+      cursor: default !important;
+    }
+    .pass-prem-modal-card {
+      position: relative;
+      border-radius: 28px;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(255, 110, 0, 0.36), transparent 52%),
+        radial-gradient(circle at 85% 95%, rgba(220, 38, 38, 0.24), transparent 55%),
+        linear-gradient(175deg, rgba(24, 9, 6, 0.98) 0%, rgba(8, 5, 9, 0.99) 100%);
+      border: 1.5px solid rgba(255, 145, 50, 0.58);
+      box-shadow: 0 28px 70px -12px rgba(0, 0, 0, 0.95), 0 0 42px -12px rgba(255, 85, 0, 0.5);
+    }
+    /* HORIZONTAL ZERO-SCROLL PASS TRACK (BRAWL STARS STYLE) */
+    .pass-h-shell {
+      position: relative;
+      display: flex;
+      align-items: stretch;
+      flex: 1 1 0%;
+      min-height: 290px;
+      border-radius: 24px;
+      background:
+        radial-gradient(circle at 10% 100%, rgba(255, 85, 0, 0.14), transparent 46%),
+        radial-gradient(circle at 90% 0%, rgba(34, 211, 238, 0.10), transparent 46%),
+        rgba(9, 8, 14, 0.94);
+      border: 1.5px solid rgba(255, 120, 40, 0.30);
+      overflow: hidden;
+      box-shadow: 0 18px 44px -16px rgba(0, 0, 0, 0.94);
+    }
+    .pass-h-labels {
+      position: relative;
+      z-index: 6;
+      width: 50px;
+      flex-shrink: 0;
+      display: grid;
+      grid-template-rows: minmax(0, 1fr) 54px minmax(0, 1fr);
+      gap: 6px;
+      padding: 8px 5px;
+      background: rgba(12, 9, 15, 0.97);
+      border-right: 1px solid rgba(255, 255, 255, 0.11);
+      box-shadow: 8px 0 22px -10px rgba(0, 0, 0, 0.9);
+    }
+    .pass-h-label-cell {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 14px;
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 8.5px;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      user-select: none;
+    }
+    .pass-h-label-cell--free {
+      color: #a5f3fc;
+      background: rgba(34, 211, 238, 0.12);
+      border: 1px solid rgba(34, 211, 238, 0.32);
+    }
+    .pass-h-label-cell--lv {
+      writing-mode: horizontal-tb;
+      transform: none;
+      letter-spacing: 0.06em;
+      font-size: 9px;
+      color: #a1a1aa;
+    }
+    .pass-h-label-cell--prem {
+      color: #fef08a;
+      background: linear-gradient(180deg, rgba(220, 38, 38, 0.34), rgba(249, 115, 22, 0.32), rgba(250, 204, 21, 0.24));
+      border: 1px solid rgba(251, 146, 60, 0.62);
+    }
+    .pass-h-scroll {
+      flex: 1 1 0%;
+      min-width: 0;
+      display: flex;
+      flex-direction: row;
+      align-items: stretch;
+      overflow-x: auto;
+      overflow-y: hidden;
+      overscroll-behavior-x: contain;
+      -webkit-overflow-scrolling: touch;
+      padding: 8px 14px 8px 10px;
+      gap: 0;
+      scroll-behavior: smooth;
+    }
+    .pass-h-scroll::-webkit-scrollbar { height: 6px; }
+    .pass-h-scroll::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.04); border-radius: 999px; }
+    .pass-h-scroll::-webkit-scrollbar-thumb {
+      background: linear-gradient(90deg, rgba(239, 68, 68, 0.55), rgba(251, 146, 60, 0.65), rgba(250, 204, 21, 0.55));
+      border-radius: 999px;
+    }
+    .pass-h-col {
+      position: relative;
+      flex: 0 0 116px;
+      width: 116px;
+      display: grid;
+      grid-template-rows: minmax(0, 1fr) 54px minmax(0, 1fr);
+      gap: 6px;
+      padding: 0 4px;
+      align-items: stretch;
+    }
+    @media (min-width: 640px) {
+      .pass-h-col { flex: 0 0 128px; width: 128px; padding: 0 5px; }
+      .pass-h-labels { width: 54px; }
+    }
+    .pass-h-center {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+    }
+    .pass-h-center::before {
+      content: "";
+      position: absolute;
+      left: -4px;
+      right: -4px;
+      top: 50%;
+      height: 5px;
+      transform: translateY(-50%);
+      background: rgba(255, 255, 255, 0.10);
+      z-index: 0;
+    }
+    @media (min-width: 640px) {
+      .pass-h-center::before { left: -5px; right: -5px; }
+    }
+    .pass-h-col.is-reached .pass-h-center::before {
+      background: linear-gradient(90deg, #ef4444, #f97316, #facc15);
+      box-shadow: 0 0 12px rgba(255, 115, 0, 0.6);
+    }
+    .pass-v-node {
+      position: relative;
+      z-index: 2;
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      transform: rotate(45deg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #141016;
+      border: 2px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.72);
+      transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+    .pass-v-node > span {
+      transform: rotate(-45deg);
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 10px;
+      font-weight: 900;
+      color: #a1a1aa;
+    }
+    .pass-h-col.is-reached .pass-v-node {
+      background: linear-gradient(135deg, #fef08a 0%, #f97316 58%, #dc2626 100%);
+      border-color: #ffffff;
+      box-shadow: 0 0 16px rgba(255, 100, 0, 0.85);
+    }
+    .pass-h-col.is-reached .pass-v-node > span { color: #09090b; }
+    .pass-h-col.is-current .pass-v-node {
+      transform: rotate(45deg) scale(1.14);
+      border-color: #fef08a;
+      box-shadow: 0 0 22px rgba(250, 204, 21, 0.95);
+    }
+    .pass-h-col.is-milestone .pass-v-node { border-color: rgba(251, 146, 60, 0.75); }
+    .pass-v-xp {
+      position: relative;
+      z-index: 2;
+      margin-top: 4px;
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 7px;
+      font-weight: 900;
+      line-height: 1;
+      padding: 2px 4px;
+      border-radius: 5px;
+      background: rgba(12, 10, 14, 0.94);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #a1a1aa;
+      white-space: nowrap;
+    }
+    .pass-h-col.is-reached .pass-v-xp {
+      color: #fef08a;
+      border-color: rgba(251, 146, 60, 0.45);
+    }
+    .pass-reward-card {
+      position: relative;
+      z-index: 1;
+      min-width: 0;
+      width: 100%;
+      height: 100%;
+      border-radius: 17px;
+      padding: 8px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      text-align: center;
+      border: 1.5px solid rgba(255, 255, 255, 0.13);
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.05) 0%, rgba(10, 10, 16, 0.94) 100%);
+      transition: transform 0.2s var(--ease-spring), border-color 0.2s ease, box-shadow 0.2s ease;
+      cursor: pointer;
+    }
+    .pass-reward-card:active { transform: scale(0.96); }
+    .pass-reward-card.is-plus {
+      background: linear-gradient(145deg, rgba(234, 88, 12, 0.16) 0%, rgba(127, 29, 29, 0.16) 52%, rgba(12, 9, 16, 0.96) 100%);
+      border-color: rgba(251, 146, 60, 0.36);
+    }
+    .pass-reward-card.is-ultra {
+      border-color: rgba(232, 121, 249, 0.72);
+      background:
+        linear-gradient(145deg, rgba(62, 12, 74, 0.92) 0%, rgba(16, 9, 26, 0.96) 100%) padding-box,
+        linear-gradient(125deg, #f0abfc, #f97316, #facc15, #a855f7) border-box;
+      box-shadow: 0 0 18px -6px rgba(232, 121, 249, 0.7);
+    }
+    .pass-reward-card.is-grand {
+      border-color: transparent;
+      background:
+        linear-gradient(145deg, rgba(38, 10, 10, 0.96) 0%, rgba(10, 8, 14, 0.98) 100%) padding-box,
+        linear-gradient(125deg, #ef4444, #facc15, #ff5500, #f472b6, #facc15) border-box;
+      background-size: 100% 100%, 240% 240%;
+      animation: vibrantRainbowFlow 3.5s linear infinite;
+    }
+    .pass-reward-card.is-ready {
+      border-color: #34d399;
+      background: linear-gradient(145deg, rgba(16, 185, 129, 0.30) 0%, rgba(7, 22, 18, 0.96) 100%);
+      box-shadow: 0 0 20px -4px rgba(52, 211, 153, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      animation: passReadyPulse 1.9s ease-in-out infinite;
+    }
+    .pass-reward-card.is-ready-prem {
+      border-color: #facc15;
+      background: linear-gradient(145deg, rgba(249, 115, 22, 0.38) 0%, rgba(153, 27, 27, 0.34) 55%, rgba(20, 9, 8, 0.96) 100%);
+      box-shadow: 0 0 22px -4px rgba(251, 146, 60, 0.92), inset 0 1px 0 rgba(254, 240, 138, 0.45);
+      animation: passReadyPremPulse 1.8s ease-in-out infinite;
+    }
+    .pass-reward-card.is-claimed {
+      opacity: 0.56;
+      border-color: rgba(52, 211, 153, 0.34);
+    }
+    .pass-reward-card.is-exclusive {
+      border-color: transparent;
+      background:
+        linear-gradient(145deg, rgba(48, 12, 6, 0.96) 0%, rgba(18, 6, 8, 0.98) 100%) padding-box,
+        linear-gradient(135deg, #fef08a, #ff5500, #dc2626, #facc15) border-box;
+      background-size: 100% 100%, 220% 220%;
+      box-shadow: 0 0 22px -6px rgba(255, 85, 0, 0.78), inset 0 1px 0 rgba(254, 240, 138, 0.32);
+      animation: vibrantRainbowFlow 4s linear infinite;
+    }
+    .pass-reward-card.is-locked { opacity: 0.78; }
+    .pass-rw-art {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .pass-rw-body {
+      min-width: 0;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+    .pass-excl-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 2px 5px;
+      border-radius: 999px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 7.5px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, rgba(220, 38, 38, 0.34), rgba(249, 115, 22, 0.32), rgba(250, 204, 21, 0.24));
+      border: 1px solid rgba(254, 215, 102, 0.62);
+      color: #fef08a;
+    }
+    .pass-excl-strip {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 5px;
+    }
+    .pass-excl-tile {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 6px 2px;
+      border-radius: 13px;
+      border: 1px solid rgba(251, 146, 60, 0.48);
+      background: linear-gradient(160deg, rgba(234, 88, 12, 0.22), rgba(127, 29, 29, 0.22) 55%, rgba(14, 7, 10, 0.94));
+      cursor: pointer;
+      transition: transform 0.18s var(--ease-spring), border-color 0.18s ease;
+    }
+    .pass-excl-tile:active { transform: scale(0.94); }
+    .pass-excl-tile:hover { border-color: rgba(254, 240, 138, 0.85); }
+    /* Inferno S0 equipped cosmetic styles */
+    .is-inferno-frame {
+      background: linear-gradient(135deg, #fef08a 0%, #f97316 42%, #dc2626 78%, #facc15 100%) !important;
+      background-size: 200% 200%;
+      animation: vibrantRainbowFlow 3.5s linear infinite;
+      box-shadow: 0 0 18px rgba(255, 85, 0, 0.72), 0 0 6px rgba(254, 240, 138, 0.5) !important;
+    }
+    .is-inferno-banner {
+      background: linear-gradient(125deg, #160502 0%, #450a0a 38%, rgba(255, 85, 0, 0.46) 76%, rgba(250, 204, 21, 0.36) 100%) !important;
+      border-color: rgba(251, 146, 60, 0.85) !important;
+      box-shadow: inset 0 0 22px rgba(255, 85, 0, 0.24) !important;
+    }
+    .is-inferno-badge {
+      background: linear-gradient(90deg, rgba(127, 29, 29, 0.92), rgba(234, 88, 12, 0.45)) !important;
+      border-color: rgba(254, 215, 102, 0.85) !important;
+      color: #fef08a !important;
+      box-shadow: 0 0 14px rgba(255, 85, 0, 0.6) !important;
+    }
+    @keyframes passReadyPulse {
+      0%, 100% { box-shadow: 0 0 14px -4px rgba(52, 211, 153, 0.68), inset 0 1px 0 rgba(255, 255, 255, 0.28); }
+      50% { box-shadow: 0 0 24px -2px rgba(52, 211, 153, 1), inset 0 1px 0 rgba(255, 255, 255, 0.5); }
+    }
+    @keyframes passReadyPremPulse {
+      0%, 100% { box-shadow: 0 0 16px -4px rgba(251, 146, 60, 0.78), inset 0 1px 0 rgba(254, 240, 138, 0.32); }
+      50% { box-shadow: 0 0 26px -2px rgba(250, 204, 21, 1), inset 0 1px 0 rgba(255, 255, 255, 0.52); }
+    }
+    .pass-state-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      padding: 2px 6px;
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 7.5px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      line-height: 1.15;
+      white-space: nowrap;
+      width: fit-content;
+      max-width: 100%;
+    }
+    .events-hero-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 28px;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(34, 211, 238, 0.24), transparent 50%),
+        radial-gradient(circle at 80% 15%, rgba(168, 85, 247, 0.26), transparent 52%),
+        radial-gradient(circle at 50% 95%, rgba(250, 204, 21, 0.16), transparent 55%),
+        linear-gradient(170deg, rgba(13, 15, 28, 0.96) 0%, rgba(7, 8, 14, 0.98) 100%);
+      border: 1.5px solid rgba(103, 232, 249, 0.36);
+      box-shadow: 0 20px 48px -14px rgba(0, 0, 0, 0.88), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    }
+    .events-teaser-card {
+      border-radius: 22px;
+      background: rgba(14, 15, 24, 0.84);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    #passXpToast {
+      position: fixed;
+      left: 50%;
+      top: max(76px, calc(env(safe-area-inset-top) + 68px));
+      transform: translateX(-50%) translateY(-14px) scale(0.92);
+      z-index: 90;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.28s ease, transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #passXpToast.is-visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0) scale(1);
+    }
   </style>
 </head>
 <body class="is-lobby-bg-visible">
@@ -11647,6 +12141,32 @@
           <strong id="rankedHudTimerVal" class="font-mono-code text-xs font-black text-white tabular-nums">5.0s</strong>
         </div>
       </div>
+
+      <!-- Chroma Pass: info rapide e pulsanti azione direttamente in alto -->
+      <div class="hud-capsule-layer" data-hud-mode="pass">
+        <div id="hudPassInfoStrip" class="flex items-stretch w-full h-full min-w-0">
+          <div class="home-hud-seg home-hud-seg--static h-full" style="flex: 0.88; gap: 4px;">
+            <span class="text-[10px] font-black text-amber-200 whitespace-nowrap" id="hudPassLevelPill">🔥 S0 · LV 0</span>
+          </div>
+          <span class="home-hud-divider" aria-hidden="true"></span>
+          <button type="button" id="hudPassPremBtn" class="home-hud-seg pass-hud-prem-btn h-full cursor-pointer hover:bg-orange-500/20 active:scale-95 transition" style="flex: 1.2;">
+            <span class="text-[10.5px] font-black text-amber-100 truncate" id="hudPassPremBtnLabel">Attiva Premium</span>
+          </button>
+          <span class="home-hud-divider" aria-hidden="true"></span>
+          <button type="button" id="hudPassXpBtn" class="home-hud-seg h-full cursor-pointer hover:bg-emerald-500/20 active:scale-95 transition" style="flex: 0.96;">
+            <span class="text-[10.5px] font-black text-emerald-200 truncate" id="hudPassXpBtnLabel">Come fare XP</span>
+          </button>
+        </div>
+        <div id="hudPassEventsStrip" class="hidden items-stretch justify-between w-full h-full min-w-0">
+          <button type="button" id="hudPassBackToPassBtn" class="home-hud-seg h-full cursor-pointer hover:bg-white/10 active:scale-95 transition" style="flex: 0.9;">
+            <span class="text-[10.5px] font-black text-amber-200 truncate" id="hudPassBackLabel">‹ Pass S0</span>
+          </button>
+          <span class="home-hud-divider" aria-hidden="true"></span>
+          <div class="home-hud-seg home-hud-seg--static h-full" style="flex: 1.4;">
+            <span class="text-[11px] font-black text-cyan-200 truncate" id="hudPassEventsTitleLabel">Eventi Community</span>
+          </div>
+        </div>
+      </div>
     </div>
     <!-- Livello transizione liquida tra Account/Opzioni e Barra superiore -->
     <div id="topHudMorphLayer" class="hidden" aria-hidden="true">
@@ -11789,6 +12309,17 @@
               <button type="button" id="homeRoundsBubbleBtn" title="Round giocati" class="home-side-chip">
                 <strong id="homeRoundsVal" class="home-side-chip-val">0</strong>
                 <span id="homeRoundsLabel" class="home-side-chip-lbl">Round</span>
+              </button>
+              <button type="button" id="homeQuickEventsBtn" title="Eventi Community" aria-label="Eventi Community" class="home-side-chip home-side-chip--rail-action home-side-chip--rail-events">
+                <span class="home-side-chip-dot !bg-cyan-300 !shadow-[0_0_8px_rgba(103,232,249,0.95)]" aria-hidden="true"></span>
+                <svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="17" rx="3" />
+                  <line x1="8" y1="2" x2="8" y2="6" />
+                  <line x1="16" y1="2" x2="16" y2="6" />
+                  <line x1="3" y1="9.5" x2="21" y2="9.5" />
+                  <path d="M12 13l1.1 2.2 2.4.3-1.7 1.7.4 2.4-2.2-1.2-2.2 1.2.4-2.4-1.7-1.7 2.4-.3z" />
+                </svg>
+                <span id="homeQuickEventsLabel" class="home-side-chip-lbl">Eventi</span>
               </button>
             </div>
 
@@ -13004,10 +13535,13 @@
           </button>
         </div>
 
-        <!-- Selettore 4 categorie stile pill -->
+        <!-- Selettore 5 categorie stile pill -->
         <div class="lb-seg-track shrink-0">
           <button type="button" data-lb-tab="unlocked" class="lb-tab-btn lb-tab-pill is-active truncate">
             Colori
+          </button>
+          <button type="button" data-lb-tab="ranked" class="lb-tab-btn lb-tab-pill truncate">
+            <span id="lbTabRankedLabel">Ranked</span>
           </button>
           <button type="button" data-lb-tab="accuracy" class="lb-tab-btn lb-tab-pill truncate">
             Precisione
@@ -14615,6 +15149,7 @@
               </div>
             </div>
             <div id="rankedVerdictGoalNote" class="font-mono-code text-[10.5px] text-zinc-400">Soglia richiesta: ≥ 85.0%</div>
+            <div id="rankedVerdictUnlockBadge" class="hidden inline-flex items-center justify-center gap-1.5 px-3 py-1 rounded-full font-mono-code text-[10.5px] font-black border mx-auto"></div>
           </div>
 
           <div class="grid grid-cols-2 gap-3 shrink-0">
@@ -14668,6 +15203,198 @@
         </div>
       </div>
     </section>
+
+    <!-- SCHERMATA CHROMA PASS ORIZZONTALE (ZERO SCROLL VERTICALE) & EVENTI COMMUNITY -->
+    <section id="phasePass" class="phase flex-col overflow-hidden">
+      <div class="relative z-10 flex-1 min-h-0 flex flex-col max-w-6xl w-full mx-auto overflow-hidden gap-2">
+        <!-- SOTTOVISTA A: INFO COMPATTE IN ALTO + TRACCIA ORIZZONTALE IN BASSO -->
+        <div id="passTrackView" class="flex-1 min-h-0 flex flex-col gap-2 overflow-hidden">
+          <!-- BARRA SUPERIORE FISSA (ZERO SCROLL): LV, XP, BUNDLE 3D SEMPRE VISIBILE E COMANDI -->
+          <div class="pass-hero-s0 px-3 py-2.5 sm:px-4 sm:py-3 shrink-0 space-y-2 overflow-hidden">
+            <div class="flex items-center justify-between gap-2.5">
+              <!-- Sinistra: LV + titolo + barra XP -->
+              <div class="flex items-center gap-2.5 min-w-0 flex-1">
+                <div class="flex flex-col items-center justify-center w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-b from-amber-300 via-orange-500 to-red-700 text-zinc-950 shadow-[0_8px_20px_-6px_rgba(255,85,0,0.85)] shrink-0 border-2 border-amber-100/80">
+                  <span id="passTierLblTop" class="font-mono-code text-[7px] font-black uppercase leading-none opacity-85">LV</span>
+                  <strong id="passCurrentTierVal" class="font-mono-code text-lg sm:text-xl font-black leading-none tabular-nums">0</strong>
+                </div>
+                <div class="min-w-0 flex-1 space-y-1">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <h2 id="passHeroTitle" class="text-[15px] sm:text-lg font-black text-white tracking-tight leading-none truncate">Chroma Pass · S0</h2>
+                    <span id="passSeasonTag" class="hidden sm:inline-flex font-mono-code text-[8px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded-full bg-orange-500/25 border border-orange-400/55 text-amber-200">🔥 Inferno S0</span>
+                    <span id="passConceptPill" class="hidden md:inline-flex font-mono-code text-[8px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded-full bg-white/[0.08] border border-white/18 text-zinc-200">100 Livelli</span>
+                  </div>
+                  <div class="flex items-center justify-between gap-2 font-mono-code text-[9px] font-bold">
+                    <span id="passXpProgressLabel" class="text-amber-100 tabular-nums truncate">0 / 100 XP al LV 1</span>
+                    <span id="passTotalXpLabel" class="text-zinc-400 tabular-nums shrink-0 hidden sm:inline">0 XP totali</span>
+                  </div>
+                  <div class="pass-xp-bar-track !h-2">
+                    <div id="passXpProgressFill" class="pass-xp-bar-fill" style="width: 0%;"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Destra: Pulsanti azione compatti -->
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" id="passPlusPreviewBtn" class="pass-prem-banner-btn !w-auto !py-1.5 !px-2.5 sm:!px-3 !rounded-xl shrink-0">
+                  <div class="flex items-center gap-1.5 text-left">
+                    <span id="passPremBtnIcon" class="text-sm leading-none shrink-0">🔥</span>
+                    <div class="min-w-0">
+                      <div id="passPremBtnTitle" class="text-[10.5px] sm:text-[11px] font-black text-white leading-tight whitespace-nowrap">Premium</div>
+                      <div id="passPremBtnSub" class="hidden sm:block font-mono-code text-[7.5px] font-bold text-amber-100/90 whitespace-nowrap">100.000 ⚡</div>
+                    </div>
+                  </div>
+                </button>
+                <button type="button" id="passOpenXpGuideBtn" class="rounded-xl border border-emerald-400/45 bg-emerald-500/18 hover:bg-emerald-500/28 px-2.5 py-1.5 flex items-center gap-1.5 cursor-pointer active:scale-95 transition shrink-0">
+                  <span class="text-sm leading-none">⚡</span>
+                  <div class="text-left hidden sm:block">
+                    <div id="passXpGuideBtnTitle" class="text-[10.5px] font-black text-white leading-tight whitespace-nowrap">XP</div>
+                    <div id="passXpGuideBtnSub" class="font-mono-code text-[7.5px] font-bold text-emerald-200 whitespace-nowrap">Solo vittorie</div>
+                  </div>
+                </button>
+              </div>
+            </div>
+
+            <!-- Seconda riga fissa: Vetrina Bundle 3D Inferno S0 SEMPRE visibile + livello di sblocco + frecce traccia -->
+            <div class="flex items-center justify-between gap-2 border-t border-white/[0.08] pt-2 overflow-hidden">
+              <button type="button" id="passHeroBundleBtn" class="flex items-center gap-2 min-w-0 flex-1 text-left rounded-2xl border border-orange-400/35 bg-black/35 hover:border-amber-300/65 px-2 py-1 cursor-pointer active:scale-[0.985] transition overflow-hidden">
+                <div class="flex items-center justify-center shrink-0" style="--cb-border:rgba(255,140,40,0.9);--cb-glow:rgba(255,85,0,0.6);--cb-glow2:rgba(220,38,38,0.44);width:88px;height:66px;overflow:visible;">
+                  <div id="passHeroShowcase3d" style="transform:scale(0.64);transform-origin:center;pointer-events:none;"></div>
+                </div>
+                <div class="min-w-0 flex-1 space-y-0.5">
+                  <div class="flex items-center gap-1.5 min-w-0">
+                    <span id="passHeroBundleTitle" class="text-[10.5px] sm:text-xs font-black text-amber-100 truncate">Set 3D Inferno S0</span>
+                    <span id="passHeroBundleReqPill" class="hidden sm:inline-flex font-mono-code text-[7px] font-black uppercase px-1.5 py-0.5 rounded-full bg-orange-500/25 border border-orange-300/50 text-amber-200 shrink-0">Premium</span>
+                  </div>
+                  <div id="passHeroBundleUnlockLvl" class="font-mono-code text-[8.5px] sm:text-[9.5px] font-extrabold text-orange-200/95 leading-tight truncate">Sblocco: LV 20 · 40 · 60 · 80 · 100</div>
+                  <div id="passHeroBundleDesc" class="font-mono-code text-[8px] sm:text-[9px] font-bold text-zinc-300 leading-tight truncate">Richiede il Pass Premium · Tocca per dettagli</div>
+                </div>
+              </button>
+
+              <div class="hidden lg:flex items-center gap-2 font-mono-code text-[8px] font-bold text-zinc-300 shrink-0 px-1">
+                <span id="passHeroSub">LV 1–10: 100 XP · LV 50+: 1.000+ XP</span>
+                <span class="text-zinc-600">•</span>
+                <span class="text-cyan-200" id="passStatFreeVal">1 Ultra · 5 Mit</span>
+                <span class="text-zinc-600">•</span>
+                <span class="text-amber-200" id="passStatPremVal">10 Ultra + Set</span>
+              </div>
+
+              <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-1 shrink-0">
+                <div class="flex items-center gap-1">
+                  <button type="button" id="passScrollLeftBtn" aria-label="Scorri a sinistra" class="w-7 h-7 rounded-lg bg-white/[0.07] hover:bg-white/[0.15] border border-white/15 text-zinc-100 flex items-center justify-center font-black cursor-pointer active:scale-90 transition">‹</button>
+                  <button type="button" id="passScrollRightBtn" aria-label="Scorri a destra" class="w-7 h-7 rounded-lg bg-white/[0.07] hover:bg-white/[0.15] border border-white/15 text-zinc-100 flex items-center justify-center font-black cursor-pointer active:scale-90 transition">›</button>
+                </div>
+                <div class="flex items-center gap-1">
+                  <button type="button" id="passJumpCurrentBtn" class="px-1.5 h-6 sm:h-7 rounded-lg bg-white/[0.08] hover:bg-white/[0.15] border border-white/18 font-mono-code text-[8px] font-black text-zinc-100 cursor-pointer active:scale-95 transition whitespace-nowrap">Mio LV</button>
+                  <button type="button" id="passJumpEndBtn" class="px-1.5 h-6 sm:h-7 rounded-lg bg-orange-500/22 hover:bg-orange-500/32 border border-orange-400/45 font-mono-code text-[8px] font-black text-amber-200 cursor-pointer active:scale-95 transition whitespace-nowrap">LV 100</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="passNoticeBanner" class="hidden rounded-xl px-3 py-1.5 font-mono-code text-[9.5px] font-bold text-center border border-amber-300/45 bg-amber-400/15 text-amber-100 shrink-0"></div>
+
+          <!-- TRACCIA ORIZZONTALE 100 LIVELLI (GRATIS / LV / ★ PREMIUM) -->
+          <div class="pass-h-shell">
+            <div class="pass-h-labels" aria-hidden="true">
+              <div class="pass-h-label-cell pass-h-label-cell--free" id="passColFreeLabel">Gratis</div>
+              <div class="pass-h-label-cell pass-h-label-cell--lv">LV</div>
+              <div class="pass-h-label-cell pass-h-label-cell--prem" id="passColPremLabel">Premium</div>
+            </div>
+            <div id="passTrackScroll" class="pass-h-scroll"></div>
+          </div>
+        </div>
+
+        <!-- SOTTOVISTA B: EVENTI COMMUNITY (IN ARRIVO - RAGGIUNGIBILE DALLA LOBBY) -->
+        <div id="passEventsView" class="hidden flex-1 min-h-0 overflow-y-auto overscroll-contain vault-scroll flex-col gap-3.5 pb-4">
+          <div class="events-hero-card p-6 text-center flex flex-col items-center gap-3">
+            <span id="eventsStatusPill" class="font-mono-code text-[9.5px] font-black uppercase tracking-widest px-3 py-1 rounded-full bg-cyan-400/20 border border-cyan-300/45 text-cyan-200">In arrivo</span>
+            <div class="w-16 h-16 rounded-3xl bg-gradient-to-br from-cyan-400/25 via-purple-500/25 to-amber-400/20 border border-white/25 flex items-center justify-center shadow-[0_12px_32px_rgba(34,211,238,0.28)]">
+              <svg class="w-8 h-8 text-cyan-200" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="17" rx="3" />
+                <line x1="8" y1="2" x2="8" y2="6" />
+                <line x1="16" y1="2" x2="16" y2="6" />
+                <line x1="3" y1="9.5" x2="21" y2="9.5" />
+                <path d="M12 13l1.1 2.2 2.4.3-1.7 1.7.4 2.4-2.2-1.2-2.2 1.2.4-2.4-1.7-1.7 2.4-.3z" />
+              </svg>
+            </div>
+            <div>
+              <h2 id="eventsHeroTitle" class="text-2xl sm:text-3xl font-black text-white tracking-tight leading-tight">Eventi Community</h2>
+              <p id="eventsHeroDesc" class="text-xs sm:text-[13px] text-zinc-300/90 mt-2 max-w-md mx-auto leading-relaxed">
+                Gli eventi community sono in arrivo! Stiamo progettando tornei weekend, obiettivi globali condivisi e sfide speciali con ricompense esclusive.
+              </p>
+            </div>
+            <button type="button" id="passEventsOpenPassBtn" class="mt-1 px-5 py-2.5 rounded-2xl bg-gradient-to-r from-amber-300 to-amber-500 text-zinc-950 font-black text-xs cursor-pointer active:scale-95 transition shadow-[0_8px_22px_-6px_rgba(250,204,21,0.75)]">Apri Chroma Pass ›</button>
+          </div>
+
+          <div id="eventsTeaserList" class="space-y-2.5"></div>
+        </div>
+      </div>
+    </section>
+
+    <div id="passXpToast" class="px-3.5 py-1.5 rounded-full bg-gradient-to-r from-amber-300 via-orange-400 to-red-500 text-zinc-950 font-mono-code text-[11px] font-black shadow-[0_10px_28px_rgba(0,0,0,0.65)]">+0 XP Pass</div>
+
+    <!-- BANNER / MODALE PASS PREMIUM STAGIONE 0 (100.000 ⚡) -->
+    <div id="passPremiumModal" style="display: none;" class="fluid-modal fixed inset-0 z-[76] bg-[#040307]/[0.92] backdrop-blur-2xl flex-col items-center justify-center p-4">
+      <div class="pass-prem-modal-card w-full max-w-[400px] p-5 space-y-4 relative max-h-[90vh] overflow-y-auto vault-scroll">
+        <button type="button" id="closePassPremiumModalBtn" aria-label="Chiudi" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-white/[0.08] hover:bg-white/[0.16] border border-white/18 text-zinc-200 flex items-center justify-center cursor-pointer active:scale-90 transition">✕</button>
+        <div class="text-center space-y-2 pt-1">
+          <div class="flex items-center justify-center py-2.5" style="--cb-border:rgba(255,140,40,0.92);--cb-glow:rgba(255,85,0,0.62);--cb-glow2:rgba(220,38,38,0.44);">
+            <div id="passPremModalShowcase3d" style="transform:scale(1.22);transform-origin:center;height:112px;display:flex;align-items:center;justify-content:center;"></div>
+          </div>
+          <span id="passPremModalTag" class="inline-flex font-mono-code text-[9px] font-black uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-orange-500/25 border border-amber-300/55 text-amber-200">🔥 Premium Season 0 · Inferno</span>
+          <h3 id="passPremModalTitle" class="text-2xl font-black text-white tracking-tight leading-tight">Pass Premium S0</h3>
+          <p id="passPremModalSub" class="font-mono-code text-[10.5px] text-zinc-300 leading-relaxed">Sblocca tutti i 100 premi Premium: 10 Casse Ultra e il set esclusivo infuocato Inferno S0 fino al LV 100.</p>
+        </div>
+
+        <div class="rounded-2xl border border-orange-400/35 bg-black/45 p-3 space-y-2">
+          <div id="passPremBundleTitle" class="font-mono-code text-[9.5px] font-black uppercase tracking-wider text-amber-200 text-center">Set Cosmetico Esclusivo · Inferno S0 (5 pezzi)</div>
+          <div id="passPremBundleGrid" class="grid grid-cols-5 gap-1.5"></div>
+        </div>
+
+        <div class="rounded-2xl border border-white/12 bg-black/45 p-3 space-y-2">
+          <div id="passPremCratesTitle" class="font-mono-code text-[9.5px] font-black uppercase tracking-wider text-zinc-200 text-center">Casse &amp; Premi Extra del Premium</div>
+          <div id="passPremCratesExtraPill" class="font-mono-code text-[8.5px] font-black text-center px-2 py-1 rounded-xl bg-emerald-500/15 border border-emerald-400/35 text-emerald-200">+9 Ultra · +4 Mitiche · +6 Legg. extra rispetto al Gratis!</div>
+          <div id="passPremCratesGrid" class="grid grid-cols-2 gap-1.5"></div>
+        </div>
+
+        <div class="space-y-2">
+          <div class="flex items-center justify-between font-mono-code text-[10px] px-1">
+            <span id="passPremBalLabel" class="text-zinc-400">Il tuo saldo:</span>
+            <span id="passPremBalVal" class="font-black text-amber-200 tabular-nums">0 ⚡</span>
+          </div>
+          <button type="button" id="confirmBuyPassPremiumBtn" class="w-full py-3 rounded-2xl bg-gradient-to-r from-amber-300 via-orange-500 to-red-600 text-zinc-950 font-black text-sm shadow-[0_12px_28px_-6px_rgba(255,85,0,0.85)] cursor-pointer active:scale-95 transition">
+            Attiva Premium · 100.000 ⚡
+          </button>
+          <div id="passPremBuyMsg" class="hidden font-mono-code text-[10px] text-center font-bold px-2 py-1.5 rounded-xl bg-rose-500/15 border border-rose-400/35 text-rose-200"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODALE COME GUADAGNARE XP PASS (SOLO VITTORIE) -->
+    <div id="passXpGuideModal" style="display: none;" class="fluid-modal fixed inset-0 z-[76] bg-[#040307]/[0.92] backdrop-blur-2xl flex-col items-center justify-center p-4">
+      <div class="w-full max-w-[390px] rounded-[26px] border border-emerald-400/35 bg-gradient-to-b from-[#0b1715]/98 via-[#0a0c12]/98 to-[#06060b]/98 p-5 space-y-3.5 relative shadow-[0_24px_64px_rgba(0,0,0,0.92)] max-h-[88vh] overflow-y-auto vault-scroll">
+        <button type="button" id="closePassXpGuideModalBtn" aria-label="Chiudi" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-white/[0.08] hover:bg-white/[0.16] border border-white/18 text-zinc-200 flex items-center justify-center cursor-pointer active:scale-90 transition">✕</button>
+        <div class="space-y-1 pr-8">
+          <span id="passXpGuideRulePill" class="inline-flex font-mono-code text-[9px] font-black uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-300/45 text-emerald-200">Solo se vinci il round</span>
+          <h3 id="passQuestsTitle" class="text-xl font-black text-white tracking-tight leading-tight">Come guadagnare XP Pass</h3>
+          <p id="passXpGuideSub" class="font-mono-code text-[10px] text-zinc-300 leading-relaxed">Ottieni XP solo quando vinci il round (≥ 85% o vittoria nel Duello 1vs1). Se perdi il round guadagni 0 XP.</p>
+        </div>
+
+        <div class="flex items-center justify-between px-3 py-2 rounded-2xl bg-white/[0.04] border border-white/10 font-mono-code text-[10px]">
+          <span id="passXpGuideTodayLbl" class="text-zinc-400">XP guadagnati oggi</span>
+          <span id="passQuestsTodayPill" class="font-black text-emerald-300 tabular-nums">Oggi: +0 XP</span>
+        </div>
+
+        <div id="passQuestsGrid" class="grid grid-cols-1 gap-2"></div>
+
+        <div class="rounded-2xl border border-rose-400/28 bg-rose-500/10 px-3 py-2 font-mono-code text-[9.5px] font-bold text-rose-200 text-center" id="passXpGuideLossNote">
+          Round perso (&lt; 85% o sconfitta 1vs1): 0 XP
+        </div>
+
+        <button type="button" id="passXpGuideCloseCta" class="w-full py-2.5 rounded-2xl bg-emerald-400 hover:bg-emerald-300 text-zinc-950 font-black text-xs cursor-pointer active:scale-95 transition">Ho capito</button>
+      </div>
+    </div>
 
     <!-- MODALE CONFERMA USCITA RANKED -->
     <div id="rankedQuitModal" style="display: none;" class="fixed inset-0 z-[78] bg-[#040408]/[0.9] backdrop-blur-xl flex-col items-center justify-center p-4 select-none">
@@ -14784,11 +15511,11 @@
           <div class="space-y-1.5">
             <div class="flex items-center justify-between gap-2">
               <h4 id="rankedInfoFullPrHeading" class="text-xs font-black text-white uppercase tracking-wider">Legenda completa per ogni rango</h4>
-              <span id="rankedInfoFullPrTag" class="font-mono-code text-[9px] font-bold text-amber-200/90">Color Master · 3.300 PR</span>
+              <span id="rankedInfoFullPrTag" class="font-mono-code text-[9px] font-bold text-amber-200/90">Color Master · 6.000 PR</span>
             </div>
             <div id="rankedInfoFullPrTable" class="rounded-2xl border border-white/12 bg-black/45 overflow-hidden"></div>
             <p id="rankedInfoFullPrNote" class="font-mono-code text-[9.5px] text-zinc-400 leading-relaxed px-0.5">
-              Dopo Platino i PR guadagnati calano a ogni lega e i passi diventano più lunghi (fino a 300 PR per grado in Campione) per rendere Color Master esclusivo.
+              Dopo Platino i PR guadagnati calano a ogni lega e i passi diventano più lunghi (fino a 500 PR per grado in Campione) per rendere la scalata a Color Master (6.000 PR) una vera impresa.
             </p>
           </div>
 
@@ -15280,6 +16007,10 @@
             </div>
 
             <div id="rkCosmeticsGrid" class="grid grid-cols-3 gap-2 pr-0.5"></div>
+
+            <button type="button" id="rkCosmeticsShopBtn" class="w-full mt-1 py-2.5 px-4 rounded-2xl bg-gradient-to-r from-purple-600 via-fuchsia-500 to-amber-400 text-white font-black text-xs tracking-wide shadow-[0_10px_24px_-8px_rgba(168,85,247,0.7)] hover:brightness-110 active:scale-[0.98] transition cursor-pointer flex items-center justify-center gap-2">
+              <span id="rkCosmeticsShopBtnLabel">Vai allo Shop →</span>
+            </button>
           </div>
         </div>
       </div>
@@ -15288,7 +16019,7 @@
     <!-- LAYER PORTAL EXPAND (apertura fluida della pagina dal pulsante toccato) -->
     <div id="portalExpandLayer" aria-hidden="true"></div>
 
-    <!-- DOCK CONDIVISO IN BASSO (5 pulsanti: Classifica · Shop · Home · Collezione · Missioni) -->
+    <!-- DOCK CONDIVISO IN BASSO (5 pulsanti: Classifica · Pass · Home · Collezione · Account) -->
     <nav id="sharedSectorDock" class="home-bottom-dock shrink-0" aria-label="Settori principali">
       <div id="dockActiveIndicator" class="dock-active-indicator" aria-hidden="true"></div>
 
@@ -15300,6 +16031,17 @@
           <span id="homeGlobalRankVal" class="sector-badge-count">#—</span>
         </span>
         <span id="dockLeaderboardLabel" class="sector-dock-label">Classifica</span>
+      </button>
+
+      <button type="button" id="dockPassBtn" class="sector-dock-btn sector-dock-btn--pass" title="Chroma Pass e Eventi Community" aria-label="Pass">
+        <span class="sector-bubble-icon">
+          <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 9a2 2 0 012-2h14a2 2 0 012 2v2a2 2 0 000 4v2a2 2 0 01-2 2H5a2 2 0 01-2-2v-2a2 2 0 000-4V9z" />
+            <path d="M12 8.5l.9 1.9 2.1.3-1.5 1.5.4 2.1-1.9-1-1.9 1 .4-2.1-1.5-1.5 2.1-.3z" />
+          </svg>
+          <span id="dockPassDot" class="sector-dock-dot hidden !bg-emerald-400 !shadow-[0_0_8px_rgba(52,211,153,0.95)]" aria-hidden="true"></span>
+        </span>
+        <span id="dockPassLabel" class="sector-dock-label">Pass</span>
       </button>
 
       <button type="button" id="dockShopBtn" class="sector-dock-btn sector-dock-btn--shop hidden" aria-label="Shop">
@@ -15340,6 +16082,20 @@
           <span id="dockMissionsBadge" class="sector-dock-badge-alert hidden">0</span>
         </span>
         <span id="dockMissionsLabel" class="sector-dock-label">Missioni</span>
+      </button>
+
+      <button type="button" id="dockAccountBtn" class="sector-dock-btn sector-dock-btn--account" title="Scheda Account" aria-label="Account">
+        <span class="sector-bubble-icon">
+          <span class="sector-dock-avatar-wrap">
+            <img id="dockAccountAvatarImg" src="" alt="" class="hidden w-full h-full object-cover" />
+            <svg id="dockAccountFallbackIcon" class="w-[15px] h-[15px]" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="8.5" r="3.5" />
+              <path stroke-linecap="round" d="M5.5 19.2c1.4-3 3.7-4.5 6.5-4.5s5.1 1.5 6.5 4.5" />
+            </svg>
+          </span>
+          <span id="dockAccountBadge" class="sector-dock-badge-alert hidden">0</span>
+        </span>
+        <span id="dockAccountLabel" class="sector-dock-label">Account</span>
       </button>
     </nav>
   </div>
@@ -16265,6 +17021,7 @@
       if (typeof _gameBridge.renderLeaderboard === "function") _gameBridge.renderLeaderboard();
       if (typeof _gameBridge.renderOnlineUi === "function") _gameBridge.renderOnlineUi();
       if (typeof syncCollectionCenterButton === "function") syncCollectionCenterButton();
+      if (typeof _gameBridge.renderPassAndEventsUI === "function") _gameBridge.renderPassAndEventsUI(false);
     };
 
     const GAMUTS = {
@@ -16668,22 +17425,22 @@
     };
     const COSMETIC_KINDS = ["frame", "banner", "badge", "lobbyBg", "favStyle"];
     const RANKED_COSMETIC_PRICES = {
-      bronzo: 600,
-      argento: 1000,
-      oro: 1600,
-      platino: 2400,
-      diamante: 3500,
-      campione: 5200,
-      immortale: 12000
+      bronzo: 1100,
+      argento: 1800,
+      oro: 2800,
+      platino: 4200,
+      diamante: 6200,
+      campione: 9000,
+      immortale: 19000
     };
     const RANKED_COSMETIC_BUNDLE_PRICES = {
-      bronzo: 2400,
-      argento: 4000,
-      oro: 6400,
-      platino: 9600,
-      diamante: 14000,
-      campione: 20800,
-      immortale: 48000
+      bronzo: 4400,
+      argento: 7200,
+      oro: 11200,
+      platino: 16800,
+      diamante: 24800,
+      campione: 36000,
+      immortale: 76000
     };
     const RANKED_COSMETIC_BUNDLE_IDS = new Set(Object.keys(RANKED_COSMETIC_PRICES));
     const SHOP_COSMETIC_BUNDLES = [
@@ -16695,8 +17452,8 @@
         rarity: "epic",
         rarityLabelIt: "Epico",
         rarityLabelEn: "Epic",
-        price: 14000,
-        singlePrice: 3000,
+        price: 22000,
+        singlePrice: 4800,
         allowSinglePurchase: true,
         descIt: "Luci artiche smeraldo e indaco con prisma polare.",
         descEn: "Emerald and indigo arctic lights with a polar prism crest.",
@@ -16716,8 +17473,8 @@
         rarity: "epic",
         rarityLabelIt: "Epico",
         rarityLabelEn: "Epic",
-        price: 19000,
-        singlePrice: 4100,
+        price: 30000,
+        singlePrice: 6500,
         allowSinglePurchase: true,
         descIt: "Petali di ciliegio, oro imperiale e bagliore caldo.",
         descEn: "Cherry blossom petals, imperial gold, and warm luminous trim.",
@@ -16737,8 +17494,8 @@
         rarity: "legendary",
         rarityLabelIt: "Leggendario",
         rarityLabelEn: "Legendary",
-        price: 26000,
-        singlePrice: 5600,
+        price: 42000,
+        singlePrice: 9200,
         allowSinglePurchase: true,
         descIt: "Griglia arcade, bagliori ciano e magenta e stemma glitch.",
         descEn: "Arcade grid, electric cyan & magenta glow, and glitch crest.",
@@ -16758,8 +17515,8 @@
         rarity: "legendary",
         rarityLabelIt: "Leggendario",
         rarityLabelEn: "Legendary",
-        price: 33000,
-        singlePrice: 7000,
+        price: 54000,
+        singlePrice: 11800,
         allowSinglePurchase: true,
         descIt: "Ossidiana assoluta con corona solare ambrata.",
         descEn: "Pure obsidian forged with a blazing amber solar corona.",
@@ -16779,7 +17536,7 @@
         rarity: "mythic",
         rarityLabelIt: "Mitico",
         rarityLabelEn: "Mythic",
-        price: 48000,
+        price: 78000,
         singlePrice: null,
         allowSinglePurchase: false,
         descIt: "Metallo a specchio con riflessi blu ghiaccio e argento puro.",
@@ -16793,8 +17550,36 @@
         tiers: 1
       }
     ];
+    const PASS_EXCLUSIVE_THEMES = [
+      {
+        id: "pass_s0_inferno",
+        isPassExclusive: true,
+        season: "S0",
+        name: "Inferno S0",
+        nameEn: "Inferno S0",
+        badgeLabel: "PREMIUM SEASON 0",
+        badgeLabelShort: "PREMIUM S0",
+        rarity: "mythic",
+        rarityLabelIt: "Esclusiva S0",
+        rarityLabelEn: "S0 Exclusive",
+        descIt: "Fiamme vulcaniche, brace d'oro e stemma Fenice · Solo Pass Stagione 0.",
+        descEn: "Volcanic flames, molten gold and Phoenix crest · Season 0 Pass only.",
+        c1: "#ff5500",
+        c2: "#7f1d1d",
+        c3: "#fef08a",
+        glow: "rgba(255,85,0,0.56)",
+        glowB: "rgba(220,38,38,0.40)",
+        border: "rgba(255,140,40,0.88)",
+        tiers: 1
+      }
+    ];
+    const PASS_EXCLUSIVE_THEME_IDS = new Set(PASS_EXCLUSIVE_THEMES.map((t) => t.id));
     const SHOP_COSMETIC_BUNDLE_IDS = new Set(SHOP_COSMETIC_BUNDLES.map((b) => b.id));
-    const ALL_COSMETIC_BUNDLE_IDS = new Set([...SHOP_COSMETIC_BUNDLE_IDS, ...RANKED_COSMETIC_BUNDLE_IDS]);
+    const ALL_COSMETIC_BUNDLE_IDS = new Set([...SHOP_COSMETIC_BUNDLE_IDS, ...RANKED_COSMETIC_BUNDLE_IDS, ...PASS_EXCLUSIVE_THEME_IDS]);
+    function getPassExclusiveThemeById(id) {
+      if (!id || typeof id !== "string") return null;
+      return PASS_EXCLUSIVE_THEMES.find((t) => t.id === id) || null;
+    }
     function getShopCosmeticBundleById(id) {
       if (!id || typeof id !== "string") return null;
       return SHOP_COSMETIC_BUNDLES.find((b) => b.id === id) || null;
@@ -16901,7 +17686,11 @@
       return RANKED_COSMETIC_PRICES[leagueId] || 500;
     }
     _gameBridge.getAllShopCosmeticBundles = () => SHOP_COSMETIC_BUNDLES;
+    _gameBridge.getAllPassExclusiveThemes = () => PASS_EXCLUSIVE_THEMES;
+    _gameBridge.getPassExclusiveThemeById = getPassExclusiveThemeById;
     _gameBridge.getShopCosmeticBundleById = getShopCosmeticBundleById;
+    _gameBridge.getRankedBundleThemeById = getRankedBundleThemeById;
+    _gameBridge.getOnlineShopState = () => ensureOnlineShopState();
     _gameBridge.isShopBundleOwned = isShopBundleOwned;
     _gameBridge.isCosmeticItemOwned = isCosmeticItemOwned;
     _gameBridge.getRankedCosmeticPrice = getRankedCosmeticPrice;
@@ -16911,8 +17700,9 @@
       return `<svg class="${cls} online-bolt-icon" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.2 2L4.2 13.4H11.3L10.4 22L19.8 10.2H12.6L13.2 2Z" /></svg>`;
     }
 
+    let _colorBoxSvgUid = 0;
     function getColorBoxArtSvg(boxType, size = 56) {
-      const idSuffix = `${boxType}_${size}`;
+      const idSuffix = `${boxType}_${size}_${++_colorBoxSvgUid}`;
       if (boxType === "legendary") {
         return `<svg width="${size}" height="${size}" viewBox="0 0 64 64" fill="none" aria-hidden="true">
           <defs>
@@ -17457,7 +18247,7 @@
     }
     _gameBridge.dismissNewlyUnlockedShowcase = dismissNewlyUnlockedShowcase;
 
-    function unlockOriginalTargetColor(r, g, b, gamutId) {
+    function unlockOriginalTargetColor(r, g, b, gamutId, awardPassXpOnUnlock = true) {
       const r8 = Math.round(r);
       const g8 = Math.round(g);
       const b8 = Math.round(b);
@@ -17469,9 +18259,13 @@
         enqueueNewlyUnlockedShowcase(intVal, "match");
         saveUnlockedColors();
         refreshOpenCollectionViews();
+        if (awardPassXpOnUnlock && typeof _gameBridge.awardPassXp === "function") {
+          _gameBridge.awardPassXp(40, "color");
+        }
       }
       return { intVal, r8, g8, b8, isNew };
     }
+    _gameBridge.unlockOriginalTargetColor = unlockOriginalTargetColor;
 
     function updateCollectionCounters() {
       const isEnCol = ((typeof _gameBridge.getUiLang === "function" ? _gameBridge.getUiLang() : document.documentElement.lang) === "en");
@@ -18666,6 +19460,7 @@
       if (phaseId === "phaseDuel") return "duel";
       if (phaseId === "phaseRanked") return "ranked";
       if (phaseId === "phaseRankedPlay") return "rankedPlay";
+      if (phaseId === "phasePass") return "pass";
       if (phaseId === "phaseMissions") {
         const shopOpenNow = Boolean(document.getElementById("phaseMissions")?.classList.contains("is-shop-open"));
         return shopOpenNow ? "shop" : "missions";
@@ -18880,6 +19675,7 @@
     }
     _gameBridge.syncUnifiedTopHud = syncUnifiedTopHud;
     _gameBridge.getColorBoxArtSvg = getColorBoxArtSvg;
+    _gameBridge.getCurrentVisiblePhaseId = () => currentVisiblePhaseId;
 
     function syncSharedSectorDock(phaseId, isInsideFamily = false, immediateIndicator = false) {
       const dock = document.getElementById("sharedSectorDock");
@@ -18888,8 +19684,10 @@
       const missionsBtn = document.getElementById("dockMissionsBtn");
       const homeBtn = document.getElementById("dockHomeBtn");
       const colBtn = document.getElementById("openCollectionBtn");
+      const passBtn = document.getElementById("dockPassBtn");
+      const accBtn = document.getElementById("dockAccountBtn");
       const isShopOpenNow = Boolean(document.getElementById("phaseMissions")?.classList.contains("is-shop-open"));
-      const showDock = (phaseId === "phaseStart") || (phaseId === "phaseCollection" && !isInsideFamily) || (phaseId === "phaseLeaderboard") || (phaseId === "phaseOnline") || (phaseId === "phaseMissions");
+      const showDock = (phaseId === "phaseStart") || (phaseId === "phaseCollection" && !isInsideFamily) || (phaseId === "phaseLeaderboard") || (phaseId === "phaseOnline") || (phaseId === "phaseMissions") || (phaseId === "phasePass");
       if (dock) {
         dock.classList.toggle("dock-is-hidden", !showDock);
         dock.setAttribute("aria-hidden", String(!showDock));
@@ -18905,6 +19703,12 @@
         lbBtn.classList.toggle("is-active", isLb);
         if (isLb) lbBtn.setAttribute("aria-current", "page");
         else lbBtn.removeAttribute("aria-current");
+      }
+      if (passBtn) {
+        const isPass = phaseId === "phasePass";
+        passBtn.classList.toggle("is-active", isPass);
+        if (isPass) passBtn.setAttribute("aria-current", "page");
+        else passBtn.removeAttribute("aria-current");
       }
       if (missionsBtn) {
         const isMis = phaseId === "phaseMissions" && !isShopOpenNow;
@@ -18924,6 +19728,10 @@
         if (isCol) colBtn.setAttribute("aria-current", "page");
         else colBtn.removeAttribute("aria-current");
       }
+      if (accBtn) {
+        const isAccOpen = document.getElementById("accountProfileModal")?.style.display === "flex";
+        accBtn.classList.toggle("is-active", isAccOpen);
+      }
       if (showDock) {
         requestAnimationFrame(() => updateDockActiveIndicator(immediateIndicator));
       }
@@ -18942,7 +19750,7 @@
     let portalExpandTimers = [];
 
     function getPortalThemeForPhase(phaseId) {
-      if (phaseId === "phaseMissions") return "rewards";
+      if (phaseId === "phaseMissions" || phaseId === "phasePass") return "rewards";
       if (phaseId === "phaseLeaderboard") return "lb";
       if (phaseId === "phaseOnline" || phaseId === "phaseOnlineDuels") return "social";
       if (phaseId === "phaseRanked" || phaseId === "phaseRankedPlay") return "ranked";
@@ -19613,6 +20421,10 @@
         pendingEarnedOnlinePoints += normalPtsEarned;
         saveOnlineMeta();
         if (typeof _gameBridge.renderOnlineUi === "function") _gameBridge.renderOnlineUi();
+      }
+      if (accuracy >= 85 && typeof _gameBridge.awardPassXp === "function") {
+        const passRoundXp = accuracy >= 100 ? 65 : (accuracy >= 95 ? 50 : 40);
+        _gameBridge.awardPassXp(passRoundXp, isDailyRoundActive ? "daily" : "normal");
       }
       const normalPtsBadge = document.getElementById("roundNormalPtsBadge");
       const normalPtsText = document.getElementById("roundNormalPtsText");
@@ -22160,7 +22972,7 @@
         let healedNew = false;
         const existingInt = targetRgb ? rgbToInt(Math.round(targetRgb.r), Math.round(targetRgb.g), Math.round(targetRgb.b)) : null;
         if (myAcc >= 85 && targetRgb && existingInt !== null && !unlockedSet.has(existingInt)) {
-          const res = unlockOriginalTargetColor(targetRgb.r, targetRgb.g, targetRgb.b, "srgb");
+          const res = unlockOriginalTargetColor(targetRgb.r, targetRgb.g, targetRgb.b, "srgb", isWin);
           healedNew = Boolean(res && res.isNew);
         }
         return {
@@ -22205,12 +23017,15 @@
       let unlockedIsNew = false;
       const canUnlock = myAcc >= 85 && targetRgb && Number.isFinite(targetRgb.r) && Number.isFinite(targetRgb.g) && Number.isFinite(targetRgb.b);
       if (canUnlock) {
-        const res = unlockOriginalTargetColor(targetRgb.r, targetRgb.g, targetRgb.b, "srgb");
+        const res = unlockOriginalTargetColor(targetRgb.r, targetRgb.g, targetRgb.b, "srgb", isWin);
         unlockedIsNew = Boolean(res && res.isNew);
       }
 
       if (!unlockedIsNew && typeof _gameBridge.syncGameProgressToCloud === "function") {
         _gameBridge.syncGameProgressToCloud();
+      }
+      if (isWin && typeof _gameBridge.awardPassXp === "function") {
+        _gameBridge.awardPassXp(100, "duel");
       }
       updatePlayerStatsUI();
       if (typeof _gameBridge.renderOnlineUi === "function") _gameBridge.renderOnlineUi();
@@ -22732,6 +23547,851 @@
     if (dockMissionsBtnEl) dockMissionsBtnEl.addEventListener("click", () => openQuickMissions(dockMissionsBtnEl));
     const homeQuickMissionsBtnEl = document.getElementById("homeQuickMissionsBtn");
     if (homeQuickMissionsBtnEl) homeQuickMissionsBtnEl.addEventListener("click", () => openQuickMissions(homeQuickMissionsBtnEl));
+
+    // ===== CHROMA PASS · STAGIONE 0 INFERNO (VERTICALE · 100 LIVELLI · ESCLUSIVE PREMIUM) =====
+    const PASS_SEASON_ID = "s0";
+    const PASS_MAX_TIERS = 100;
+    const PASS_PREMIUM_COST = 100000;
+    const PASS_INFERNO_THEME_ID = "pass_s0_inferno";
+
+    // Curva XP progressiva: LV 1–10 = 100 XP/livello, dal LV 11 sale, dal LV 50 in poi supera i 1.000 XP (fino a 2.200 XP al LV 100)
+    function getPassXpForTier(tier) {
+      if (tier <= 10) return 100;
+      if (tier <= 50) return Math.round((100 + Math.pow((tier - 10) / 40, 1.35) * 950) / 10) * 10;
+      return Math.round((1050 + Math.pow((tier - 50) / 50, 1.25) * 1150) / 10) * 10;
+    }
+    const PASS_CUMULATIVE_XP = [0];
+    for (let i = 1; i <= PASS_MAX_TIERS; i++) {
+      PASS_CUMULATIVE_XP[i] = PASS_CUMULATIVE_XP[i - 1] + getPassXpForTier(i);
+    }
+    const PASS_TOTAL_MAX_XP = PASS_CUMULATIVE_XP[PASS_MAX_TIERS];
+
+    const PASS_S0_EXCLUSIVES = {
+      20: {
+        id: "pass_s0_frame",
+        themeId: PASS_INFERNO_THEME_ID,
+        kind: "frame",
+        season: "S0",
+        nameIt: "Cornice Inferno S0",
+        nameEn: "Inferno S0 Frame",
+        shortIt: "Cornice S0",
+        shortEn: "S0 Frame",
+        descIt: "Esclusiva Stagione 0 · Cornice infuocata con stemma Fenice",
+        descEn: "Season 0 Exclusive · Fiery avatar frame with Phoenix crest"
+      },
+      40: {
+        id: "pass_s0_badge",
+        themeId: PASS_INFERNO_THEME_ID,
+        kind: "badge",
+        season: "S0",
+        nameIt: "Badge Inferno S0",
+        nameEn: "Inferno S0 Badge",
+        shortIt: "Badge S0",
+        shortEn: "S0 Badge",
+        descIt: "Esclusiva Stagione 0 · Badge ardente sotto il nome",
+        descEn: "Season 0 Exclusive · Blazing badge under your name"
+      },
+      60: {
+        id: "pass_s0_banner",
+        themeId: PASS_INFERNO_THEME_ID,
+        kind: "banner",
+        season: "S0",
+        nameIt: "Banner Inferno S0",
+        nameEn: "Inferno S0 Banner",
+        shortIt: "Banner S0",
+        shortEn: "S0 Banner",
+        descIt: "Esclusiva Stagione 0 · Sfondo profilo lavico",
+        descEn: "Season 0 Exclusive · Volcanic magma profile banner"
+      },
+      80: {
+        id: "pass_s0_lobby",
+        themeId: PASS_INFERNO_THEME_ID,
+        kind: "lobbyBg",
+        season: "S0",
+        nameIt: "Lobby Inferno S0",
+        nameEn: "Inferno S0 Lobby",
+        shortIt: "Lobby S0",
+        shortEn: "S0 Lobby",
+        descIt: "Esclusiva Stagione 0 · Sfondo Home vulcanico",
+        descEn: "Season 0 Exclusive · Volcanic Home backdrop"
+      },
+      100: {
+        id: "pass_s0_card",
+        themeId: PASS_INFERNO_THEME_ID,
+        kind: "favStyle",
+        season: "S0",
+        nameIt: "Carta 3D Inferno S0",
+        nameEn: "Inferno S0 3D Card",
+        shortIt: "Carta S0",
+        shortEn: "S0 Card",
+        descIt: "Esclusiva Stagione 0 · Stile carta 3D infuocato (premio finale LV 100)",
+        descEn: "Season 0 Exclusive · Molten 3D favorite card style (LV 100 grand finale)"
+      }
+    };
+
+    // Totali esatti richiesti:
+    // - GRATIS: 1× Ultra (unique al LV 100), 5× Mitiche (mythic), 10× Leggendarie, 14× Epiche
+    // - PREMIUM: 10× Ultra (unique, incluso LV 96), 5× Esclusive Inferno S0 (finale al LV 100), Mitiche, Leggendarie, Epiche & Energy
+    const PASS_FREE_ULTRA = new Set([100]);
+    const PASS_FREE_MYTHIC = new Set([35, 55, 70, 85, 95]);
+    const PASS_FREE_LEGENDARY = new Set([42, 48, 52, 60, 65, 75, 80, 88, 92, 98]);
+    const PASS_FREE_EPIC = new Set([22, 26, 30, 34, 38, 44, 50, 58, 64, 72, 78, 84, 90, 94]);
+
+    const PASS_PLUS_ULTRA = new Set([10, 18, 28, 38, 48, 58, 68, 78, 88, 96]);
+    const PASS_PLUS_MYTHIC = new Set([15, 25, 35, 45, 55, 65, 75, 85, 95]);
+    const PASS_PLUS_LEGENDARY = new Set([12, 22, 30, 34, 42, 50, 54, 62, 66, 72, 76, 82, 86, 92, 94, 98]);
+    const PASS_PLUS_EPIC = new Set([4, 6, 8, 14, 16, 24, 26, 32, 36, 44, 46, 52, 64, 74]);
+
+    const PASS_TIERS = Array.from({ length: PASS_MAX_TIERS }, (_, idx) => {
+      const tier = idx + 1;
+      const isGrand = tier === PASS_MAX_TIERS;
+      const isMilestone = tier % 10 === 0;
+      const xpReq = getPassXpForTier(tier);
+      const cumXp = PASS_CUMULATIVE_XP[tier];
+      const excl = PASS_S0_EXCLUSIVES[tier] || null;
+      const freePts = Math.round(60 + tier * 8);
+      const plusPts = Math.round(160 + tier * 14);
+
+      let free;
+      if (PASS_FREE_ULTRA.has(tier)) free = { type: "box", box: "unique" };
+      else if (PASS_FREE_MYTHIC.has(tier)) free = { type: "box", box: "mythic" };
+      else if (PASS_FREE_LEGENDARY.has(tier)) free = { type: "box", box: "legendary" };
+      else if (PASS_FREE_EPIC.has(tier)) free = { type: "box", box: "epic" };
+      else if (tier % 2 === 0 && tier <= 20) free = { type: "box", box: tier <= 6 ? "common" : (tier <= 12 ? "uncommon" : "rare") };
+      else free = { type: "pts", amount: freePts };
+
+      let plus;
+      if (excl) plus = { type: "exclusive", exclusive: excl };
+      else if (PASS_PLUS_ULTRA.has(tier)) plus = { type: "box", box: "unique" };
+      else if (PASS_PLUS_MYTHIC.has(tier)) plus = { type: "box", box: "mythic" };
+      else if (PASS_PLUS_LEGENDARY.has(tier)) plus = { type: "box", box: "legendary" };
+      else if (PASS_PLUS_EPIC.has(tier)) plus = { type: "box", box: "epic" };
+      else if (tier === 2) plus = { type: "box", box: "rare" };
+      else plus = { type: "pts", amount: plusPts };
+
+      return { tier, xpReq, cumXp, free, plus, milestone: isMilestone, grand: isGrand, exclusive: Boolean(excl) };
+    });
+
+    function countPassCrates(track) {
+      const counts = { unique: 0, mythic: 0, legendary: 0, epic: 0, rare: 0, uncommon: 0, common: 0, exclusive: 0, ptsTotal: 0 };
+      PASS_TIERS.forEach((t) => {
+        const rw = track === "plus" ? t.plus : t.free;
+        if (rw.type === "box") counts[rw.box] = (counts[rw.box] || 0) + 1;
+        else if (rw.type === "exclusive") counts.exclusive++;
+        else if (rw.type === "pts") counts.ptsTotal += rw.amount;
+      });
+      return counts;
+    }
+
+    let activePassTab = "pass";
+    let _passToastTimer = null;
+    let _passNoticeTimer = null;
+    let _loadedPassStorageKey = null;
+    let _passState = { season: PASS_SEASON_ID, xp: 0, hasPremium: false, claimedFree: [], claimedPlus: [], dailyDate: "", dailyXp: 0 };
+
+    function getPassStorageKey() {
+      const uid = _gameBridge.currentFirebaseUser?.uid || "guest";
+      return `chromasnap_pass_${PASS_SEASON_ID}_${uid}`;
+    }
+    function loadPassState() {
+      const key = getPassStorageKey();
+      const legacyKey = `chromasnap_pass_v1_${_gameBridge.currentFirebaseUser?.uid || "guest"}`;
+      _loadedPassStorageKey = key;
+      const today = typeof getLocalDateKey === "function" ? getLocalDateKey() : new Date().toISOString().slice(0, 10);
+      try {
+        const raw = localStorage.getItem(key) || localStorage.getItem(legacyKey);
+        const parsed = raw ? JSON.parse(raw) : null;
+        if (parsed && typeof parsed === "object") {
+          _passState = {
+            season: PASS_SEASON_ID,
+            xp: Math.max(0, Math.floor(Number(parsed.xp) || 0)),
+            hasPremium: Boolean(parsed.hasPremium),
+            claimedFree: Array.isArray(parsed.claimedFree) ? Array.from(new Set(parsed.claimedFree.filter((n) => Number.isFinite(n)))) : [],
+            claimedPlus: Array.isArray(parsed.claimedPlus) ? Array.from(new Set(parsed.claimedPlus.filter((n) => Number.isFinite(n)))) : [],
+            dailyDate: today,
+            dailyXp: parsed.dailyDate === today ? Math.max(0, Math.floor(Number(parsed.dailyXp) || 0)) : 0
+          };
+          return _passState;
+        }
+      } catch (e) {}
+      _passState = { season: PASS_SEASON_ID, xp: 0, hasPremium: false, claimedFree: [], claimedPlus: [], dailyDate: today, dailyXp: 0 };
+      return _passState;
+    }
+    function savePassState() {
+      try {
+        const key = getPassStorageKey();
+        _loadedPassStorageKey = key;
+        localStorage.setItem(key, JSON.stringify(_passState));
+      } catch (e) {}
+    }
+    function ensurePassState() {
+      const key = getPassStorageKey();
+      if (_loadedPassStorageKey !== key) loadPassState();
+      const today = typeof getLocalDateKey === "function" ? getLocalDateKey() : new Date().toISOString().slice(0, 10);
+      if (_passState.dailyDate !== today) {
+        _passState.dailyDate = today;
+        _passState.dailyXp = 0;
+        savePassState();
+      }
+      return _passState;
+    }
+    function getPassTierInfo() {
+      const st = ensurePassState();
+      let tier = 0;
+      for (let i = 1; i <= PASS_MAX_TIERS; i++) {
+        if (st.xp >= PASS_CUMULATIVE_XP[i]) tier = i;
+        else break;
+      }
+      const nextTierXp = tier >= PASS_MAX_TIERS ? getPassXpForTier(PASS_MAX_TIERS) : getPassXpForTier(tier + 1);
+      const inTierXp = tier >= PASS_MAX_TIERS ? nextTierXp : Math.max(0, st.xp - PASS_CUMULATIVE_XP[tier]);
+      const readyFree = PASS_TIERS.filter((t) => t.tier <= tier && !st.claimedFree.includes(t.tier)).length;
+      const readyPlus = st.hasPremium
+        ? PASS_TIERS.filter((t) => t.tier <= tier && !st.claimedPlus.includes(t.tier)).length
+        : 0;
+      return {
+        xp: st.xp,
+        tier,
+        maxTier: PASS_MAX_TIERS,
+        inTierXp,
+        nextTierXp,
+        hasPremium: Boolean(st.hasPremium),
+        readyFree,
+        readyPlus,
+        dailyXp: st.dailyXp,
+        claimedFree: st.claimedFree,
+        claimedPlus: st.claimedPlus
+      };
+    }
+    function showPassNotice(msg) {
+      const el = document.getElementById("passNoticeBanner");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(_passNoticeTimer);
+      _passNoticeTimer = setTimeout(() => el.classList.add("hidden"), 3800);
+    }
+    function showPassXpToast(amount) {
+      const el = document.getElementById("passXpToast");
+      if (!el || amount <= 0) return;
+      el.textContent = `+${amount} XP Pass`;
+      el.classList.add("is-visible");
+      clearTimeout(_passToastTimer);
+      _passToastTimer = setTimeout(() => el.classList.remove("is-visible"), 2200);
+    }
+    function updatePassBadgesUI() {
+      const info = getPassTierInfo();
+      const dot = document.getElementById("dockPassDot");
+      if (dot) dot.classList.toggle("hidden", (info.readyFree + info.readyPlus) <= 0);
+    }
+    function awardPassXp(amount, source = "play") {
+      const add = Math.max(0, Math.min(500, Math.floor(Number(amount) || 0)));
+      if (add <= 0) return 0;
+      const st = ensurePassState();
+      st.xp += add;
+      st.dailyXp += add;
+      savePassState();
+      updatePassBadgesUI();
+      if (currentVisiblePhaseId === "phasePass") renderPassAndEventsUI(false);
+      else showPassXpToast(add);
+      return add;
+    }
+    _gameBridge.awardPassXp = awardPassXp;
+
+    function getPassExclusiveMiniArt(kind, compact = false) {
+      const infTheme = getPassExclusiveThemeById(PASS_INFERNO_THEME_ID);
+      const getCrest = (sz) => (infTheme && typeof _gameBridge.getStaticCrestSvg === "function")
+        ? _gameBridge.getStaticCrestSvg(infTheme, sz, 3)
+        : "";
+      if (kind === "frame") {
+        const ringSz = compact ? "w-7 h-7" : "w-9 h-9";
+        const crestCornerSz = compact ? 13 : 16;
+        return `<div class="relative inline-flex items-center justify-center shrink-0">
+          <div class="${ringSz} rounded-full is-inferno-frame p-[2.5px] flex items-center justify-center">
+            <div class="w-full h-full rounded-full bg-[#130808] flex items-center justify-center text-amber-100/90">
+              <svg class="${compact ? "w-3.5 h-3.5" : "w-4.5 h-4.5"}" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.4"/><path stroke-linecap="round" d="M5.5 19.5c1.5-3 4-4.5 6.5-4.5s5 1.5 6.5 4.5"/></svg>
+            </div>
+          </div>
+          <span class="absolute -right-1 -top-1 drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)]">${getCrest(crestCornerSz)}</span>
+        </div>`;
+      }
+      if (kind === "badge") {
+        return `<span class="rk-name-badge is-inferno-badge" style="padding:${compact ? "2px 5px" : "3px 7px"};font-size:${compact ? "5.5px" : "6.5px"};gap:${compact ? "2px" : "3px"};max-width:100%;">
+          <span class="rk-name-badge-dot" style="width:${compact ? "4px" : "5px"};height:${compact ? "4px" : "5px"};background:linear-gradient(90deg,#fef08a,#ff5500,#dc2626);"></span>
+          <span>${compact ? "PREM S0" : "PREMIUM S0"}</span>
+        </span>`;
+      }
+      if (kind === "banner") {
+        return `<div class="${compact ? "w-9 h-5" : "w-11 h-6"} rounded-lg border is-inferno-banner overflow-hidden relative shrink-0 flex items-center justify-end pr-0.5">
+          <div style="opacity:0.9;margin-right:-3px;">${getCrest(compact ? 18 : 24)}</div>
+        </div>`;
+      }
+      if (kind === "lobbyBg") {
+        return `<div class="${compact ? "w-7 h-7" : "w-9 h-9"} rounded-xl border border-orange-300/85 relative overflow-hidden shrink-0 flex flex-col items-center justify-center shadow-[0_0_14px_rgba(255,85,0,0.58)]" style="background:radial-gradient(circle at 50% 85%,rgba(254,240,138,0.65),rgba(249,115,22,0.55) 42%,#3b0907 78%,#0e0403 100%);">
+          ${getCrest(compact ? 16 : 20)}
+          <div class="w-4/5 h-[3px] rounded-full bg-white/85 mt-0.5"></div>
+        </div>`;
+      }
+      return `<div class="${compact ? "w-6 h-8" : "w-7.5 h-9.5"} rounded-lg border border-orange-300/90 relative overflow-hidden shrink-0 flex items-center justify-center shadow-[0_0_16px_rgba(255,85,0,0.68)]" style="background:linear-gradient(155deg,#1d0806 0%,#090406 60%,#450a0a 100%);transform:rotate(4deg);">
+        ${getCrest(compact ? 16 : 20)}
+      </div>`;
+    }
+
+    function buildPass3dShowcaseHtml(themeObj) {
+      if (!themeObj) return "";
+      const bCss3d = typeof _gameBridge.getLeagueBannerCss === "function" ? _gameBridge.getLeagueBannerCss(themeObj, "hero") : "";
+      const crestMini3d = typeof _gameBridge.getStaticCrestSvg === "function" ? _gameBridge.getStaticCrestSvg(themeObj, 20, 3) : "";
+      const crestWm3d = typeof _gameBridge.getStaticCrestSvg === "function" ? _gameBridge.getStaticCrestSvg(themeObj, 42, 3) : "";
+      const fm3d = typeof _gameBridge.getAvatarFrameMeta === "function" ? _gameBridge.getAvatarFrameMeta(themeObj) : { cls: "", style: "" };
+      const lobby3dHtml = typeof _gameBridge.buildMiniLobbyPreviewHtml === "function" ? _gameBridge.buildMiniLobbyPreviewHtml(themeObj, "tile") : "";
+      const badge3dHtml = typeof _gameBridge.getLeagueBadgeHtml === "function" ? _gameBridge.getLeagueBadgeHtml(themeObj, false) : "";
+      return `
+        <div class="bundle-3d-showcase" aria-hidden="true">
+          <div class="bundle-3d-banner is-inferno-banner" style="${bCss3d}">
+            <div style="position:absolute;right:-6px;top:50%;transform:translateY(-50%);opacity:0.9;z-index:2;">${crestWm3d}</div>
+          </div>
+          <div class="bundle-3d-lobby">${lobby3dHtml}</div>
+          <div class="bundle-3d-card">${crestMini3d}</div>
+          <div class="bundle-3d-frame">
+            <div class="relative inline-flex items-center justify-center">
+              <div class="rk-avatar-frame rk-avatar-frame--round ${fm3d.cls}" style="${fm3d.style}">
+                <div class="w-10 h-10 rounded-full bg-[#130b0b] flex items-center justify-center text-amber-100">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.4"/><path stroke-linecap="round" d="M5.5 19.5c1.5-3 4-4.5 6.5-4.5s5 1.5 6.5 4.5"/></svg>
+                </div>
+              </div>
+              <span class="rk-frame-corner-crest rk-frame-corner-crest--sm">${crestMini3d}</span>
+            </div>
+          </div>
+          <div class="bundle-3d-badge">${badge3dHtml}</div>
+        </div>`;
+    }
+
+    function getPassRewardLabel(rw, isEn) {
+      if (rw.type === "exclusive" && rw.exclusive) {
+        return isEn ? rw.exclusive.shortEn : rw.exclusive.shortIt;
+      }
+      if (rw.type === "pts") return `${rw.amount.toLocaleString(isEn ? "en-US" : "it-IT")} ⚡`;
+      const bt = BOX_TYPES[rw.box] || BOX_TYPES.rare;
+      if (rw.box === "unique") return isEn ? "Ultra Box" : "Cassa Ultra";
+      return isEn ? boxTypeLoc(bt).shortName : (bt.shortName || rw.box);
+    }
+
+    function scrollPassToTier(tierNum) {
+      const scrollEl = document.getElementById("passTrackScroll");
+      if (!scrollEl) return;
+      const safeTier = Math.min(PASS_MAX_TIERS, Math.max(1, Number(tierNum) || 1));
+      const targetCol = scrollEl.querySelector(`[data-pass-col="${safeTier}"]`);
+      if (targetCol) {
+        const left = targetCol.offsetLeft - Math.max(12, (scrollEl.clientWidth - targetCol.offsetWidth) / 2);
+        scrollEl.scrollTo({ left: Math.max(0, left), behavior: "smooth" });
+      }
+    }
+
+    function openPassPremiumModal() {
+      const modal = document.getElementById("passPremiumModal");
+      if (!modal) return;
+      const isEn = getIsEn();
+      const info = getPassTierInfo();
+      const freeCounts = countPassCrates("free");
+      const premCounts = countPassCrates("plus");
+      const extraUnique = Math.max(0, premCounts.unique - freeCounts.unique);
+      const extraMythic = Math.max(0, premCounts.mythic - freeCounts.mythic);
+      const extraLeg = Math.max(0, premCounts.legendary - freeCounts.legendary);
+      const infTheme = getPassExclusiveThemeById(PASS_INFERNO_THEME_ID);
+      const setTxt = (id, txt) => { const e = document.getElementById(id); if (e) e.textContent = txt; };
+
+      const showcaseEl = document.getElementById("passPremModalShowcase3d");
+      if (showcaseEl && infTheme) {
+        showcaseEl.innerHTML = buildPass3dShowcaseHtml(infTheme);
+      }
+
+      setTxt("passPremModalTag", isEn ? "🔥 Premium Season 0 · Inferno" : "🔥 Premium Season 0 · Inferno");
+      setTxt("passPremModalTitle", isEn ? "Premium Pass S0" : "Pass Premium S0");
+      setTxt("passPremModalSub", isEn
+        ? "Unlock all 100 Premium rewards: 10 Ultra Boxes and the exclusive fiery Inferno S0 3D set (final item at LV 100, never in Shop)."
+        : "Sblocca tutti i 100 premi Premium: 10 Casse Ultra e il set esclusivo infuocato Inferno S0 (premio finale al LV 100, mai nello Shop).");
+      setTxt("passPremBundleTitle", isEn
+        ? "Exclusive 3D Set · Inferno S0 (5 items)"
+        : "Set Cosmetico Esclusivo 3D · Inferno S0 (5 pezzi)");
+      setTxt("passPremCratesTitle", isEn
+        ? "Extra Boxes & Energy in Premium"
+        : "Casse & Punti Extra del Premium");
+      setTxt("passPremCratesExtraPill", isEn
+        ? `+${extraUnique} Ultra · +${extraMythic} Mythic · +${extraLeg} Legend. extra vs Free!`
+        : `+${extraUnique} Ultra · +${extraMythic} Mitiche · +${extraLeg} Legg. extra rispetto al Gratis!`);
+
+      const bundleGrid = document.getElementById("passPremBundleGrid");
+      if (bundleGrid) {
+        bundleGrid.innerHTML = Object.entries(PASS_S0_EXCLUSIVES).map(([tierStr, ex]) => `
+          <div class="rounded-xl border border-orange-400/45 bg-gradient-to-b from-orange-950/60 to-black/70 p-1.5 flex flex-col items-center justify-between gap-1 text-center min-h-[68px]">
+            <div class="flex-1 flex items-center justify-center w-full">${getPassExclusiveMiniArt(ex.kind, true)}</div>
+            <span class="font-mono-code text-[6.5px] font-black text-amber-200 leading-tight">${isEn ? ex.shortEn : ex.shortIt}</span>
+            <span class="font-mono-code text-[6.5px] font-bold text-orange-300/90 leading-none">LV ${tierStr}</span>
+          </div>
+        `).join("");
+      }
+
+      const cratesGrid = document.getElementById("passPremCratesGrid");
+      if (cratesGrid) {
+        const items = [
+          { box: "unique", label: isEn ? `${premCounts.unique}× Ultra Boxes` : `${premCounts.unique}× Casse Ultra`, cls: "border-fuchsia-400/55 bg-fuchsia-950/35 text-fuchsia-200" },
+          { box: "mythic", label: isEn ? `${premCounts.mythic}× Mythic Boxes` : `${premCounts.mythic}× Casse Mitiche`, cls: "border-rose-400/45 bg-rose-950/30 text-rose-200" },
+          { box: "legendary", label: isEn ? `${premCounts.legendary}× Legendary` : `${premCounts.legendary}× Leggendarie`, cls: "border-amber-300/45 bg-amber-950/30 text-amber-200" },
+          { box: "epic", label: isEn ? `${premCounts.epic}× Epic + Energy` : `${premCounts.epic}× Epiche + ⚡`, cls: "border-purple-400/45 bg-purple-950/30 text-purple-200" }
+        ];
+        cratesGrid.innerHTML = items.map((it) => `
+          <div class="rounded-xl border ${it.cls} px-2.5 py-2 flex items-center gap-2">
+            <div class="w-8 h-8 flex items-center justify-center shrink-0">${getColorBoxArtSvg(it.box, 30)}</div>
+            <span class="font-mono-code text-[9.5px] font-black leading-tight">${it.label}</span>
+          </div>
+        `).join("");
+      }
+
+      setTxt("passPremBalLabel", isEn ? "Your balance:" : "Il tuo saldo:");
+      setTxt("passPremBalVal", `${onlinePoints.toLocaleString(isEn ? "en-US" : "it-IT")} ⚡`);
+
+      const buyBtn = document.getElementById("confirmBuyPassPremiumBtn");
+      const msgEl = document.getElementById("passPremBuyMsg");
+      if (msgEl) { msgEl.classList.add("hidden"); msgEl.textContent = ""; }
+      if (buyBtn) {
+        if (info.hasPremium) {
+          buyBtn.disabled = true;
+          buyBtn.className = "w-full py-3 rounded-2xl font-black text-sm transition pass-prem-cta-active";
+          buyBtn.textContent = isEn ? "✓ Premium Pass Active" : "✓ Pass Premium Attivo";
+        } else {
+          buyBtn.disabled = false;
+          buyBtn.className = "w-full py-3 rounded-2xl bg-gradient-to-r from-amber-300 via-orange-500 to-red-600 text-zinc-950 font-black text-sm shadow-[0_12px_28px_-6px_rgba(255,85,0,0.85)] cursor-pointer active:scale-95 transition";
+          buyBtn.textContent = isEn
+            ? `Unlock Premium · ${PASS_PREMIUM_COST.toLocaleString("en-US")} ⚡`
+            : `Attiva Premium · ${PASS_PREMIUM_COST.toLocaleString("it-IT")} ⚡`;
+        }
+      }
+      modal.style.display = "flex";
+      void modal.offsetWidth;
+      modal.classList.add("modal-open");
+    }
+    function closePassPremiumModal() {
+      const modal = document.getElementById("passPremiumModal");
+      if (!modal) return;
+      modal.classList.remove("modal-open");
+      modal.style.display = "none";
+    }
+    function openPassXpGuideModal() {
+      const modal = document.getElementById("passXpGuideModal");
+      if (!modal) return;
+      modal.style.display = "flex";
+      void modal.offsetWidth;
+      modal.classList.add("modal-open");
+    }
+    function closePassXpGuideModal() {
+      const modal = document.getElementById("passXpGuideModal");
+      if (!modal) return;
+      modal.classList.remove("modal-open");
+      modal.style.display = "none";
+    }
+
+    function grantPassExclusiveItem(excl) {
+      if (!excl || !excl.themeId || !excl.kind) return;
+      const st = ensureOnlineShopState();
+      const key = `${excl.themeId}:${excl.kind}`;
+      if (!st.ownedItems.includes(key)) {
+        st.ownedItems.push(key);
+        saveOnlineMeta();
+      }
+    }
+
+    function claimPassReward(track, tierNum) {
+      const isEn = getIsEn();
+      const tDef = PASS_TIERS.find((x) => x.tier === tierNum);
+      if (!tDef) return;
+      const cur = getPassTierInfo();
+      const isPlus = track === "plus";
+
+      if (isPlus && !cur.hasPremium) {
+        playSfx("nav");
+        openPassPremiumModal();
+        return;
+      }
+      const claimedArr = isPlus ? cur.claimedPlus : cur.claimedFree;
+      if (claimedArr.includes(tierNum)) {
+        showPassNotice(isEn ? "Reward already claimed." : "Ricompensa già riscattata.");
+        return;
+      }
+      if (tierNum > cur.tier) {
+        const needed = Math.max(0, tDef.cumXp - cur.xp);
+        showPassNotice(isEn
+          ? `Reach LV ${tierNum} (${needed.toLocaleString("en-US")} XP left) to unlock!`
+          : `Raggiungi LV ${tierNum} (mancano ${needed.toLocaleString("it-IT")} XP) per sbloccare!`);
+        return;
+      }
+
+      const st = ensurePassState();
+      if (isPlus) st.claimedPlus.push(tierNum);
+      else st.claimedFree.push(tierNum);
+      savePassState();
+      playSfx("win");
+
+      const rw = isPlus ? tDef.plus : tDef.free;
+      if (rw.type === "exclusive" && rw.exclusive) {
+        grantPassExclusiveItem(rw.exclusive);
+        if (typeof _gameBridge.syncGameProgressToCloud === "function") _gameBridge.syncGameProgressToCloud();
+        if (typeof _gameBridge.renderRankedCosmeticsPicker === "function") _gameBridge.renderRankedCosmeticsPicker();
+        showPassNotice(isEn
+          ? `🔥 Unlocked ${rw.exclusive.nameEn}! Equip it in Account Customization.`
+          : `🔥 Sbloccato ${rw.exclusive.nameIt}! Equipaggialo in Personalizzazione.`);
+      } else if (rw.type === "pts") {
+        onlinePoints += rw.amount;
+        pendingEarnedOnlinePoints += rw.amount;
+        saveOnlineMeta();
+        if (typeof _gameBridge.syncGameProgressToCloud === "function") _gameBridge.syncGameProgressToCloud();
+        if (typeof _gameBridge.renderOnlineUi === "function") _gameBridge.renderOnlineUi();
+        showPassNotice(isEn
+          ? `+${rw.amount.toLocaleString("en-US")} ⚡ Energy added!`
+          : `+${rw.amount.toLocaleString("it-IT")} ⚡ Punti Fulmine aggiunti!`);
+      } else {
+        openShopBoxSession(rw.box, false);
+      }
+      updatePassBadgesUI();
+      renderPassAndEventsUI(false);
+    }
+
+    function renderPassAndEventsUI(scrollToCurrent = false) {
+      const isEn = getIsEn();
+      const info = getPassTierInfo();
+      const freeCounts = countPassCrates("free");
+      const setTxt = (id, txt) => { const e = document.getElementById(id); if (e) e.textContent = txt; };
+
+      setTxt("hudPassLevelPill", `🔥 S0 · LV ${info.tier}`);
+      setTxt("hudPassPremBtnLabel", info.hasPremium ? (isEn ? "✓ Premium Active" : "✓ Premium Attivo") : (isEn ? "Unlock Premium" : "Attiva Premium"));
+      setTxt("hudPassXpBtnLabel", isEn ? "How to earn XP" : "Come fare XP");
+      setTxt("hudPassBackLabel", "‹ Pass S0");
+      setTxt("hudPassEventsTitleLabel", isEn ? "Community Events" : "Eventi Community");
+      setTxt("passSeasonTag", isEn ? "🔥 Inferno S0" : "🔥 Inferno S0");
+      setTxt("passConceptPill", isEn ? "100 Tiers" : "100 Livelli");
+      setTxt("passHeroTitle", "Chroma Pass · S0");
+      setTxt("passHeroSub", isEn
+        ? "LV 1–10: 100 XP · LV 50+: 1,000+ XP"
+        : "LV 1–10: 100 XP · LV 50+: 1.000+ XP");
+      setTxt("passStatFreeVal", `${freeCounts.unique} Ultra · ${freeCounts.mythic} ${isEn ? "Myth" : "Mit"}`);
+      setTxt("passStatPremVal", isEn ? "10 Ultra + Set" : "10 Ultra + Set");
+      setTxt("passCurrentTierVal", String(info.tier));
+      setTxt("passXpProgressLabel", info.tier >= info.maxTier
+        ? (isEn ? "MAX LV 100 REACHED!" : "LIVELLO 100 MASSIMO!")
+        : (isEn
+          ? `${info.inTierXp.toLocaleString("en-US")} / ${info.nextTierXp.toLocaleString("en-US")} XP to LV ${info.tier + 1}`
+          : `${info.inTierXp.toLocaleString("it-IT")} / ${info.nextTierXp.toLocaleString("it-IT")} XP al LV ${info.tier + 1}`));
+      setTxt("passTotalXpLabel", isEn
+        ? `${info.xp.toLocaleString("en-US")} / ${PASS_TOTAL_MAX_XP.toLocaleString("en-US")} XP`
+        : `${info.xp.toLocaleString("it-IT")} / ${PASS_TOTAL_MAX_XP.toLocaleString("it-IT")} XP`);
+      setTxt("passColFreeLabel", isEn ? "Free" : "Gratis");
+      setTxt("passColPremLabel", "Premium");
+      setTxt("passJumpCurrentBtn", isEn ? "My LV" : "Mio LV");
+      setTxt("passJumpEndBtn", "LV 100");
+
+      const hudPremBtn = document.getElementById("hudPassPremBtn");
+      if (hudPremBtn) hudPremBtn.classList.toggle("is-active-prem", info.hasPremium);
+
+      const premBtn = document.getElementById("passPlusPreviewBtn");
+      if (premBtn) premBtn.classList.toggle("is-active-prem", info.hasPremium);
+      setTxt("passPremBtnIcon", info.hasPremium ? "✓" : "🔥");
+      setTxt("passPremBtnTitle", info.hasPremium ? (isEn ? "Active" : "Attivo") : "Premium");
+      setTxt("passPremBtnSub", info.hasPremium
+        ? (isEn ? "View set" : "Vedi set")
+        : (isEn ? `${PASS_PREMIUM_COST.toLocaleString("en-US")} ⚡` : `${PASS_PREMIUM_COST.toLocaleString("it-IT")} ⚡`));
+
+      setTxt("passQuestsTodayPill", isEn ? `Today: +${info.dailyXp} XP` : `Oggi: +${info.dailyXp} XP`);
+      setTxt("eventsStatusPill", isEn ? "Coming Soon" : "In arrivo");
+      setTxt("eventsHeroTitle", isEn ? "Community Events" : "Eventi Community");
+      setTxt("eventsHeroDesc", isEn
+        ? "Community events are coming soon! We are designing weekend tournaments, shared global goals and special challenges with exclusive rewards."
+        : "Gli eventi community sono in arrivo! Stiamo progettando tornei weekend, obiettivi globali condivisi e sfide speciali con ricompense esclusive.");
+      setTxt("passEventsOpenPassBtn", isEn ? "Open Chroma Pass S0 ›" : "Apri Chroma Pass S0 ›");
+      setTxt("dockPassLabel", "Pass");
+      setTxt("dockAccountLabel", "Account");
+      setTxt("homeQuickEventsLabel", isEn ? "Events" : "Eventi");
+
+      const fill = document.getElementById("passXpProgressFill");
+      if (fill) {
+        const pct = info.tier >= info.maxTier ? 100 : Math.min(100, Math.round((info.inTierXp / Math.max(1, info.nextTierXp)) * 100));
+        fill.style.width = `${pct}%`;
+      }
+
+      const heroShowcaseEl = document.getElementById("passHeroShowcase3d");
+      const infThemeHero = getPassExclusiveThemeById(PASS_INFERNO_THEME_ID);
+      if (heroShowcaseEl && infThemeHero) {
+        heroShowcaseEl.innerHTML = buildPass3dShowcaseHtml(infThemeHero);
+      }
+
+      setTxt("passHeroBundleTitle", isEn ? "Inferno S0 3D Set" : "Set 3D Inferno S0");
+      setTxt("passHeroBundleReqPill", info.hasPremium ? (isEn ? "Active" : "Attivo") : "Premium");
+      const bundleReqPill = document.getElementById("passHeroBundleReqPill");
+      if (bundleReqPill) {
+        bundleReqPill.className = info.hasPremium
+          ? "hidden sm:inline-flex font-mono-code text-[7px] font-black uppercase px-1.5 py-0.5 rounded-full bg-emerald-500/25 border border-emerald-300/60 text-emerald-200 shrink-0"
+          : "hidden sm:inline-flex font-mono-code text-[7px] font-black uppercase px-1.5 py-0.5 rounded-full bg-orange-500/25 border border-orange-300/50 text-amber-200 shrink-0";
+      }
+      setTxt("passHeroBundleUnlockLvl", isEn
+        ? "Unlock: LV 20 · 40 · 60 · 80 · 100"
+        : "Sblocco: LV 20 · 40 · 60 · 80 · 100");
+      setTxt("passHeroBundleDesc", info.hasPremium
+        ? (isEn ? "✓ Premium active · Tap to view rewards" : "✓ Premium attivo · Tocca per vedere i premi")
+        : (isEn ? "🔒 Requires Premium Pass (100,000 ⚡)" : "🔒 Richiede il Pass Premium (100.000 ⚡)"));
+
+      const hudInfoStrip = document.getElementById("hudPassInfoStrip");
+      const hudEventsStrip = document.getElementById("hudPassEventsStrip");
+      if (hudInfoStrip) { hudInfoStrip.classList.toggle("hidden", activePassTab !== "pass"); hudInfoStrip.classList.toggle("flex", activePassTab === "pass"); }
+      if (hudEventsStrip) { hudEventsStrip.classList.toggle("hidden", activePassTab !== "events"); hudEventsStrip.classList.toggle("flex", activePassTab === "events"); }
+
+      const trackView = document.getElementById("passTrackView");
+      const eventsView = document.getElementById("passEventsView");
+      if (trackView) { trackView.classList.toggle("hidden", activePassTab !== "pass"); trackView.classList.toggle("flex", activePassTab === "pass"); }
+      if (eventsView) { eventsView.classList.toggle("hidden", activePassTab !== "events"); eventsView.classList.toggle("flex", activePassTab === "events"); }
+
+      // Render horizontal 100-tier track (Row 1: Free | Row 2: LV + XP rail | Row 3: ★ Premium)
+      const scrollEl = document.getElementById("passTrackScroll");
+      if (scrollEl) {
+        const renderArt = (rw) => {
+          if (rw.type === "exclusive" && rw.exclusive) {
+            return `<div class="pass-rw-art">${getPassExclusiveMiniArt(rw.exclusive.kind, false)}</div>`;
+          }
+          if (rw.type === "pts") {
+            return `<div class="pass-rw-art"><div class="w-10 h-10 rounded-xl bg-gradient-to-br from-orange-500/35 to-amber-400/25 border border-amber-300/45 flex items-center justify-center shadow-[0_6px_14px_rgba(249,115,22,0.3)]"><span class="text-xl leading-none">⚡</span></div></div>`;
+          }
+          return `<div class="pass-rw-art drop-shadow-[0_6px_12px_rgba(0,0,0,0.68)]">${getColorBoxArtSvg(rw.box, 42)}</div>`;
+        };
+
+        const fmtLoc = (n) => n.toLocaleString(isEn ? "en-US" : "it-IT");
+
+        scrollEl.innerHTML = PASS_TIERS.map((t) => {
+          const reached = t.tier <= info.tier;
+          const isCur = t.tier === Math.min(info.maxTier, info.tier + 1);
+          const claimedFree = info.claimedFree.includes(t.tier);
+          const claimedPlus = info.claimedPlus.includes(t.tier);
+          const freeUltra = t.free.type === "box" && t.free.box === "unique";
+          const plusUltra = t.plus.type === "box" && t.plus.box === "unique";
+
+          const freeCls = `${claimedFree ? "is-claimed" : (reached ? "is-ready" : "is-locked")}${freeUltra ? " is-ultra" : ""}${t.grand ? " is-grand" : ""}`;
+          const plusCls = `is-plus${claimedPlus ? " is-claimed" : (info.hasPremium && reached ? " is-ready-prem" : " is-locked")}${t.exclusive ? " is-exclusive" : ""}${plusUltra ? " is-ultra" : ""}${t.grand ? " is-grand" : ""}`;
+
+          const freeTop = t.grand
+            ? (isEn ? "FINAL ★" : "FINALE ★")
+            : (freeUltra ? "ULTRA" : (t.free.type === "box" && t.free.box === "mythic" ? (isEn ? "MYTHIC" : "MITICA") : (isEn ? "FREE" : "GRATIS")));
+          const freePill = claimedFree
+            ? `<span class="pass-state-pill bg-emerald-500/20 text-emerald-200 border border-emerald-400/35">✓ ${isEn ? "Claimed" : "Preso"}</span>`
+            : (reached
+              ? `<span class="pass-state-pill bg-emerald-400 text-zinc-950">${isEn ? "Claim" : "Riscatta"}</span>`
+              : `<span class="pass-state-pill bg-white/[0.06] text-zinc-400">🔒 LV ${t.tier}</span>`);
+
+          const plusTop = t.exclusive
+            ? "🔥 PREMIUM S0"
+            : (plusUltra ? "ULTRA ★" : (t.grand ? (isEn ? "FINAL ★" : "FINALE ★") : "PREMIUM"));
+          const plusPill = claimedPlus
+            ? `<span class="pass-state-pill bg-emerald-500/20 text-emerald-200 border border-emerald-400/35">✓ ${isEn ? "Claimed" : "Preso"}</span>`
+            : (info.hasPremium
+              ? (reached
+                ? `<span class="pass-state-pill bg-amber-300 text-zinc-950">${isEn ? "Claim" : "Riscatta"}</span>`
+                : `<span class="pass-state-pill bg-white/[0.06] text-amber-200/80">LV ${t.tier}</span>`)
+              : (t.exclusive
+                ? `<span class="pass-excl-chip">🔒 PREM S0</span>`
+                : `<span class="pass-state-pill bg-orange-500/22 text-amber-200 border border-orange-400/40">🔒 100k</span>`));
+
+          return `<div class="pass-h-col${reached ? " is-reached" : ""}${isCur ? " is-current" : ""}${t.milestone ? " is-milestone" : ""}" data-pass-col="${t.tier}">
+            <button type="button" class="pass-reward-card ${freeCls}" data-pass-free="${t.tier}">
+              <span class="font-mono-code text-[7px] font-black uppercase tracking-wider ${freeUltra ? "text-fuchsia-200" : "text-cyan-200/85"}">${freeTop}</span>
+              ${renderArt(t.free)}
+              <div class="pass-rw-body">
+                <span class="text-[10px] font-black text-white leading-tight truncate w-full">${getPassRewardLabel(t.free, isEn)}</span>
+                ${freePill}
+              </div>
+            </button>
+            <div class="pass-h-center">
+              <div class="pass-v-node"><span>${t.tier}</span></div>
+              <span class="pass-v-xp">${fmtLoc(t.xpReq)} XP</span>
+            </div>
+            <button type="button" class="pass-reward-card ${plusCls}" data-pass-plus="${t.tier}">
+              <span class="font-mono-code text-[7px] font-black uppercase tracking-wider ${t.exclusive ? "text-amber-300" : (plusUltra ? "text-fuchsia-200" : "text-orange-200/90")}">${plusTop}</span>
+              ${renderArt(t.plus)}
+              <div class="pass-rw-body">
+                <span class="text-[10px] font-black text-white leading-tight truncate w-full">${getPassRewardLabel(t.plus, isEn)}</span>
+                ${plusPill}
+              </div>
+            </button>
+          </div>`;
+        }).join("");
+
+        scrollEl.querySelectorAll("[data-pass-free]").forEach((btn) => {
+          btn.addEventListener("click", () => claimPassReward("free", Number(btn.dataset.passFree)));
+        });
+        scrollEl.querySelectorAll("[data-pass-plus]").forEach((btn) => {
+          btn.addEventListener("click", () => claimPassReward("plus", Number(btn.dataset.passPlus)));
+        });
+
+        if (scrollToCurrent) {
+          requestAnimationFrame(() => scrollPassToTier(Math.max(1, info.tier)));
+        }
+      }
+
+      // Render XP Quests guide (win-only rules)
+      setTxt("passXpGuideBtnTitle", isEn ? "How to earn XP" : "Come fare XP");
+      setTxt("passXpGuideBtnSub", isEn ? "Win the round to earn" : "Solo se vinci il round");
+      setTxt("passXpGuideBtnTag", isEn ? "Info" : "Info");
+      setTxt("passXpGuideRulePill", isEn ? "Win-only XP" : "Solo se vinci il round");
+      setTxt("passQuestsTitle", isEn ? "How to earn Pass XP" : "Come guadagnare XP Pass");
+      setTxt("passXpGuideSub", isEn
+        ? "You only earn XP when you win a round (≥ 85% or win a 1v1 Duel). Losing a round gives 0 XP."
+        : "Ottieni XP solo quando vinci il round (≥ 85% o vittoria nel Duello 1vs1). Se perdi il round guadagni 0 XP.");
+      setTxt("passXpGuideTodayLbl", isEn ? "XP earned today" : "XP guadagnati oggi");
+      setTxt("passXpGuideLossNote", isEn
+        ? "Lost round (< 85% or 1v1 loss/draw): 0 XP"
+        : "Round perso (< 85% o sconfitta/pareggio 1vs1): 0 XP");
+      setTxt("passXpGuideCloseCta", isEn ? "Got it" : "Ho capito");
+      const qGrid = document.getElementById("passQuestsGrid");
+      if (qGrid) {
+        const quests = [
+          { t: isEn ? "Classic & Daily" : "Classica e Giornaliera", v: "+40–65 XP", s: isEn ? "Only if you win (≥ 85%)" : "Solo se vinci (≥ 85%)", c: "text-emerald-300 border-emerald-400/25" },
+          { t: "Ranked", v: "+55 / +100–160 XP", s: isEn ? "Won round (+55) & won manche (2–3 wins)" : "Round vinto (+55) e manche vinta (2–3 vittorie)", c: "text-amber-200 border-amber-300/25" },
+          { t: isEn ? "1v1 Duels" : "Duelli 1vs1", v: "+100 XP", s: isEn ? "Only when you win the duel" : "Solo quando vinci il duello", c: "text-purple-200 border-purple-300/25" },
+          { t: isEn ? "New Color" : "Nuovo Colore", v: "+40 XP", s: isEn ? "Bonus when unlocked on a win" : "Bonus se lo sblocchi vincendo", c: "text-cyan-200 border-cyan-300/25" }
+        ];
+        qGrid.innerHTML = quests.map((q) => `
+          <div class="rounded-2xl bg-white/[0.04] border ${q.c} p-3 flex flex-col gap-0.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11.5px] font-black text-white truncate">${q.t}</span>
+              <span class="font-mono-code text-[9.5px] font-black ${q.c.split(" ")[0]} shrink-0">${q.v}</span>
+            </div>
+            <span class="font-mono-code text-[9.5px] text-zinc-400">${q.s}</span>
+          </div>
+        `).join("");
+      }
+
+      // Render Community Events Coming Soon teasers
+      const evList = document.getElementById("eventsTeaserList");
+      if (evList) {
+        const teasers = [
+          {
+            icon: "🌈",
+            title: "Global Color Rush",
+            desc: isEn ? "Unlock colors together with the whole community to earn shared Box drops." : "Sblocca colori insieme a tutta la community per aprire Box condivise.",
+            tag: isEn ? "Coming soon" : "In arrivo",
+            border: "border-cyan-400/25"
+          },
+          {
+            icon: "🏆",
+            title: isEn ? "Spectrum Cup" : "Coppa Spettro",
+            desc: isEn ? "Weekend knockout tournaments with special crests and Energy rewards." : "Tornei weekend ad eliminazione con stemmi speciali e premi in Punti Fulmine.",
+            tag: isEn ? "Coming soon" : "In arrivo",
+            border: "border-amber-300/25"
+          },
+          {
+            icon: "🎨",
+            title: isEn ? "Palette Showdown" : "Sfida Palette",
+            desc: isEn ? "Recreate the featured community palette and climb the event ranking." : "Ricrea la palette della community e scala la classifica dell'evento.",
+            tag: isEn ? "Coming soon" : "In arrivo",
+            border: "border-fuchsia-400/25"
+          }
+        ];
+        evList.innerHTML = teasers.map((ev) => `
+          <div class="events-teaser-card ${ev.border}">
+            <div class="w-11 h-11 rounded-2xl bg-white/[0.06] border border-white/12 flex items-center justify-center text-xl shrink-0">${ev.icon}</div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center justify-between gap-2">
+                <strong class="text-[13px] font-black text-white truncate">${ev.title}</strong>
+                <span class="font-mono-code text-[8.5px] font-black uppercase px-2 py-0.5 rounded-full bg-white/[0.08] border border-white/14 text-zinc-300 shrink-0">${ev.tag}</span>
+              </div>
+              <p class="font-mono-code text-[10px] text-zinc-400 mt-1 leading-relaxed">${ev.desc}</p>
+            </div>
+          </div>
+        `).join("");
+      }
+      updatePassBadgesUI();
+    }
+    _gameBridge.renderPassAndEventsUI = renderPassAndEventsUI;
+    _gameBridge.updatePassBadgesUI = updatePassBadgesUI;
+
+    const openPassPhase = (tab = "pass", originEl = null) => {
+      activePassTab = tab === "events" ? "events" : "pass";
+      if (originEl) primePortalOrigin(originEl, "phasePass");
+      closeRarityLegendModalIfOpen();
+      playSfx("nav");
+      renderPassAndEventsUI(activePassTab === "pass");
+      showPhase("phasePass");
+      syncSharedSectorDock("phasePass", false, false);
+    };
+    const dockPassBtnEl = document.getElementById("dockPassBtn");
+    if (dockPassBtnEl) dockPassBtnEl.addEventListener("click", () => openPassPhase("pass", dockPassBtnEl));
+    const homeQuickEventsBtnEl = document.getElementById("homeQuickEventsBtn");
+    if (homeQuickEventsBtnEl) homeQuickEventsBtnEl.addEventListener("click", () => openPassPhase("events", homeQuickEventsBtnEl));
+    document.getElementById("hudPassPremBtn")?.addEventListener("click", () => { playSfx("nav"); openPassPremiumModal(); });
+    document.getElementById("hudPassXpBtn")?.addEventListener("click", () => { playSfx("nav"); openPassXpGuideModal(); });
+    document.getElementById("hudPassBackToPassBtn")?.addEventListener("click", () => { activePassTab = "pass"; renderPassAndEventsUI(true); });
+    document.getElementById("passHeroBundleBtn")?.addEventListener("click", () => { playSfx("nav"); openPassPremiumModal(); });
+    document.getElementById("passScrollLeftBtn")?.addEventListener("click", () => {
+      const sc = document.getElementById("passTrackScroll");
+      if (sc) sc.scrollBy({ left: -Math.max(260, Math.round(sc.clientWidth * 0.65)), behavior: "smooth" });
+    });
+    document.getElementById("passScrollRightBtn")?.addEventListener("click", () => {
+      const sc = document.getElementById("passTrackScroll");
+      if (sc) sc.scrollBy({ left: Math.max(260, Math.round(sc.clientWidth * 0.65)), behavior: "smooth" });
+    });
+    document.getElementById("passTrackScroll")?.addEventListener("wheel", (e) => {
+      if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+        e.preventDefault();
+        e.currentTarget.scrollLeft += e.deltaY * 1.15;
+      }
+    }, { passive: false });
+    document.getElementById("passJumpCurrentBtn")?.addEventListener("click", () => { playSfx("nav"); scrollPassToTier(Math.max(1, getPassTierInfo().tier)); });
+    document.getElementById("passJumpEndBtn")?.addEventListener("click", () => { playSfx("nav"); scrollPassToTier(PASS_MAX_TIERS); });
+    document.getElementById("passEventsOpenPassBtn")?.addEventListener("click", () => { activePassTab = "pass"; renderPassAndEventsUI(true); });
+    document.getElementById("passPlusPreviewBtn")?.addEventListener("click", () => { playSfx("nav"); openPassPremiumModal(); });
+    document.getElementById("passOpenXpGuideBtn")?.addEventListener("click", () => { playSfx("nav"); openPassXpGuideModal(); });
+    document.getElementById("closePassXpGuideModalBtn")?.addEventListener("click", () => { playSfx("click"); closePassXpGuideModal(); });
+    document.getElementById("passXpGuideCloseCta")?.addEventListener("click", () => { playSfx("click"); closePassXpGuideModal(); });
+    document.getElementById("passXpGuideModal")?.addEventListener("click", (e) => {
+      if (e.target && e.target.id === "passXpGuideModal") closePassXpGuideModal();
+    });
+    document.getElementById("closePassPremiumModalBtn")?.addEventListener("click", () => { playSfx("click"); closePassPremiumModal(); });
+    document.getElementById("passPremiumModal")?.addEventListener("click", (e) => {
+      if (e.target && e.target.id === "passPremiumModal") closePassPremiumModal();
+    });
+    document.getElementById("confirmBuyPassPremiumBtn")?.addEventListener("click", () => {
+      const isEn = getIsEn();
+      const st = ensurePassState();
+      const msgEl = document.getElementById("passPremBuyMsg");
+      if (st.hasPremium) return;
+      if (onlinePoints < PASS_PREMIUM_COST) {
+        const missing = PASS_PREMIUM_COST - onlinePoints;
+        playSfx("click");
+        if (msgEl) {
+          msgEl.textContent = isEn
+            ? `Not enough Energy: you need ${missing.toLocaleString("en-US")} ⚡ more.`
+            : `Punti insufficienti: te ne mancano ${missing.toLocaleString("it-IT")} ⚡.`;
+          msgEl.classList.remove("hidden");
+        }
+        return;
+      }
+      onlinePoints -= PASS_PREMIUM_COST;
+      st.hasPremium = true;
+      savePassState();
+      saveOnlineMeta();
+      if (typeof _gameBridge.syncGameProgressToCloud === "function") _gameBridge.syncGameProgressToCloud();
+      if (typeof _gameBridge.renderOnlineUi === "function") _gameBridge.renderOnlineUi();
+      playSfx("win");
+      closePassPremiumModal();
+      updatePassBadgesUI();
+      renderPassAndEventsUI(true);
+      showPassNotice(isEn
+        ? "🔥 Season 0 Premium Pass unlocked! Claim your reached rewards now."
+        : "🔥 Pass Premium Stagione 0 attivo! Riscatta subito i premi raggiunti.");
+    });
+
+    const dockAccountBtnEl = document.getElementById("dockAccountBtn");
+    if (dockAccountBtnEl) {
+      dockAccountBtnEl.addEventListener("click", () => {
+        playSfx("nav");
+        document.getElementById("openAccountModalBtn")?.click();
+      });
+    }
+    loadPassState();
+    updatePassBadgesUI();
     const homeQuickCustomizeBtnEl = document.getElementById("homeQuickCustomizeBtn");
     if (homeQuickCustomizeBtnEl) {
       homeQuickCustomizeBtnEl.addEventListener("click", () => {
@@ -22962,12 +24622,14 @@
       fnDrawerEl.classList.add("is-open");
       fnDrawerEl.setAttribute("aria-hidden", "false");
       if (homeAccountBtn) homeAccountBtn.setAttribute("aria-expanded", "true");
+      syncSharedSectorDock(currentVisiblePhaseId, false, false);
     };
     const closeFortniteAccountDrawer = () => {
       if (!fnDrawerEl) return;
       fnDrawerEl.classList.remove("is-open");
       fnDrawerEl.setAttribute("aria-hidden", "true");
       if (homeAccountBtn) homeAccountBtn.setAttribute("aria-expanded", "false");
+      syncSharedSectorDock(currentVisiblePhaseId, false, false);
     };
     _gameBridge.openFortniteAccountDrawer = openFortniteAccountDrawer;
     _gameBridge.closeFortniteAccountDrawer = closeFortniteAccountDrawer;
@@ -27006,6 +28668,7 @@
       if (lbTabHintEl) {
         const hintMap = {
           unlocked: isEnLb ? "Total RGB colors unlocked" : "Totale colori RGB sbloccati",
+          ranked: isEnLb ? "Highest Ranked PR & League standing" : "Classifica Ranked per PR e lega raggiunta",
           accuracy: isEnLb ? "Average accuracy (min 3 rounds)" : "Media precisione (minimo 3 partite)",
           streak: isEnLb ? "Best consecutive streak ≥ 85%" : "Miglior serie di fila ≥ 85%",
           daily: isEnLb ? "Today's daily challenge ranking" : "Classifica della sfida del giorno"
@@ -27019,14 +28682,25 @@
       if (dailyHeroEl) dailyHeroEl.classList.add("hidden");
       if (dailyRewardsStripEl) dailyRewardsStripEl.classList.add("hidden");
 
-      let sorted = [...cachedLeaderboardDocs];
+      const getSafeUnlocked = (e) => Math.max(0, Number(e && e.unlockedCount) || (Array.isArray(e?.unlockedColors) ? e.unlockedColors.length : 0));
+      const getSafeAvg = (e) => Number.isFinite(Number(e && e.avgAccuracy)) ? Number(e.avgAccuracy) : 0;
+      const getSafeRounds = (e) => Math.max(0, Number(e && e.rounds) || 0);
+      const getSafeStreak = (e) => Math.max(0, Number(e && e.bestStreak) || 0);
+      const getSafeRankedPr = (e) => {
+        const rk = e && e.ranked && typeof e.ranked === "object" ? e.ranked : null;
+        return rk ? Math.max(0, Math.floor(Number(rk.totalPr) || 0)) : 0;
+      };
+
+      let sorted = [...cachedLeaderboardDocs].filter((e) => e && e.uid != null);
       if (activeLeaderboardTab === "unlocked") {
-        sorted.sort((a, b) => (b.unlockedCount - a.unlockedCount) || (b.avgAccuracy - a.avgAccuracy));
+        sorted.sort((a, b) => (getSafeUnlocked(b) - getSafeUnlocked(a)) || (getSafeAvg(b) - getSafeAvg(a)));
+      } else if (activeLeaderboardTab === "ranked") {
+        sorted.sort((a, b) => (getSafeRankedPr(b) - getSafeRankedPr(a)) || (getSafeUnlocked(b) - getSafeUnlocked(a)));
       } else if (activeLeaderboardTab === "accuracy") {
-        sorted = sorted.filter((e) => e.rounds >= 3);
-        sorted.sort((a, b) => (b.avgAccuracy - a.avgAccuracy) || (b.rounds - a.rounds));
+        sorted = sorted.filter((e) => getSafeRounds(e) >= 3);
+        sorted.sort((a, b) => (getSafeAvg(b) - getSafeAvg(a)) || (getSafeRounds(b) - getSafeRounds(a)));
       } else {
-        sorted.sort((a, b) => (b.bestStreak - a.bestStreak) || (b.unlockedCount - a.unlockedCount));
+        sorted.sort((a, b) => (getSafeStreak(b) - getSafeStreak(a)) || (getSafeUnlocked(b) - getSafeUnlocked(a)));
       }
 
       if (hudPlayersEl) {
@@ -27038,7 +28712,7 @@
       if (homeRankEl) {
         if (currentCloudUser && cachedLeaderboardDocs.length > 0) {
           const byUnlocked = [...cachedLeaderboardDocs].sort(
-            (a, b) => (b.unlockedCount - a.unlockedCount) || (b.avgAccuracy - a.avgAccuracy)
+            (a, b) => (getSafeUnlocked(b) - getSafeUnlocked(a)) || (getSafeAvg(b) - getSafeAvg(a))
           );
           const colIdx = byUnlocked.findIndex((e) => e.uid === currentCloudUser.uid);
           homeRankEl.textContent = colIdx >= 0 ? `#${colIdx + 1}` : "#—";
@@ -27078,7 +28752,7 @@
         return;
       }
 
-      const entriesMap = new Map(sorted.map((item) => [item.uid, item]));
+      const entriesMap = new Map(sorted.map((item) => [String(item.uid), item]));
       const getFavColorMeta = (entry) => {
         const favInt = Number.isInteger(entry.favoriteColor) && entry.favoriteColor >= 0 && entry.favoriteColor < 16777216
           ? entry.favoriteColor
@@ -27092,12 +28766,24 @@
       };
       const getMetricMeta = (entry) => {
         if (activeLeaderboardTab === "unlocked") {
-          return { val: `${entry.unlockedCount.toLocaleString("it-IT")}`, sub: "colori" };
+          return { val: `${getSafeUnlocked(entry).toLocaleString("it-IT")}`, sub: isEnLb ? "colors" : "colori" };
+        }
+        if (activeLeaderboardTab === "ranked") {
+          const prVal = getSafeRankedPr(entry);
+          const rkData = typeof _gameBridge.getRankedCardData === "function" ? _gameBridge.getRankedCardData(entry.ranked) : null;
+          const rankTitle = rkData ? rkData.title : (isEnLb ? "Bronze I" : "Bronzo I");
+          const isImm = Boolean(rkData && rkData.isImmortal);
+          return {
+            val: isImm
+              ? `<span style="background:linear-gradient(90deg,#ff4d6d,#ffbe0b,#00f5d4,#38bdf8,#c084fc);-webkit-background-clip:text;background-clip:text;color:transparent;">${prVal.toLocaleString("it-IT")} PR</span>`
+              : `${prVal.toLocaleString("it-IT")} PR`,
+            sub: escapeHtml(rankTitle)
+          };
         }
         if (activeLeaderboardTab === "accuracy") {
-          return { val: `${entry.avgAccuracy.toFixed(1)}%`, sub: `${entry.rounds} round` };
+          return { val: `${getSafeAvg(entry).toFixed(1)}%`, sub: `${getSafeRounds(entry)} round` };
         }
-        return { val: `${entry.bestStreak} 🔥`, sub: "streak" };
+        return { val: `${getSafeStreak(entry)} 🔥`, sub: "streak" };
       };
 
       const getLbCos = (entry) => (typeof _gameBridge.getCosmeticMetaForRankedObj === "function")
@@ -27231,7 +28917,8 @@
 
       document.querySelectorAll("#phaseLeaderboard .lb-player-row").forEach((rowBtn) => {
         const openRow = () => {
-          const entry = entriesMap.get(rowBtn.dataset.lbUid);
+          const rawUid = String(rowBtn.dataset.lbUid || "");
+          const entry = entriesMap.get(rawUid);
           const rankNum = Number(rowBtn.dataset.lbRank) || null;
           if (entry) openPublicPlayerProfile(entry, rankNum);
         };
@@ -27770,7 +29457,7 @@
         setPubTxt("publicRankedTitle", rkData.title);
         setPubTxt("publicRankedPrVal", rkData.prText);
         if (pubPanelEl) {
-          pubPanelEl.classList.toggle("is-immortale-panel", Boolean(rkData.isImmortal));
+          pubPanelEl.classList.toggle("is-immortale-panel", Boolean(rkData.isImmortal || (rkData.info && rkData.info.isImmortal)));
         }
         if (pubBarEl) {
           pubBarEl.style.width = `${rkData.progressPct}%`;
@@ -27779,7 +29466,7 @@
       }
 
       // Render player's public customization collection (bundles + ranked sets + equipped slots)
-      {
+      try {
         const cosTitleEl = document.getElementById("publicCosmeticsTitle");
         const cosSubEl = document.getElementById("publicCosmeticsSub");
         const cosCountEl = document.getElementById("publicCosmeticsCountPill");
@@ -27788,9 +29475,11 @@
         const cosEmptyEl = document.getElementById("publicCosmeticsEmpty");
         if (cosTitleEl) cosTitleEl.textContent = isEnCard ? "Cosmetic Collection" : "Collezione Cosmetici";
         if (cosSubEl) cosSubEl.textContent = isEnCard ? "Equipped look & owned bundles / ranked sets" : "Look equipaggiato e set collezionati";
-        const shopSrc = isMe ? ensureOnlineShopState() : (entry.shop && typeof entry.shop === "object" ? entry.shop : {});
-        const ownedBundlesSet = new Set(Array.isArray(shopSrc.ownedBundles) ? shopSrc.ownedBundles : []);
-        const ownedItemsArr = Array.isArray(shopSrc.ownedItems) ? shopSrc.ownedItems : [];
+        const shopSrc = isMe
+          ? (typeof _gameBridge.getOnlineShopState === "function" ? _gameBridge.getOnlineShopState() : {})
+          : (entry.shop && typeof entry.shop === "object" ? entry.shop : {});
+        const ownedBundlesSet = new Set(Array.isArray(shopSrc?.ownedBundles) ? shopSrc.ownedBundles : []);
+        const ownedItemsArr = Array.isArray(shopSrc?.ownedItems) ? shopSrc.ownedItems : [];
         const itemCountByTheme = new Map();
         ownedBundlesSet.forEach((id) => itemCountByTheme.set(id, 5));
         ownedItemsArr.forEach((k) => {
@@ -27812,27 +29501,32 @@
         ];
         const findTheme = (id) => {
           if (!id) return null;
-          const sb = getShopCosmeticBundleById(id);
+          const pb = typeof _gameBridge.getPassExclusiveThemeById === "function" ? _gameBridge.getPassExclusiveThemeById(id) : null;
+          if (pb) return pb;
+          const sb = typeof _gameBridge.getShopCosmeticBundleById === "function" ? _gameBridge.getShopCosmeticBundleById(id) : null;
           if (sb) return sb;
-          const rb = getRankedBundleThemeById(id);
+          const rb = typeof _gameBridge.getRankedBundleThemeById === "function" ? _gameBridge.getRankedBundleThemeById(id) : null;
           return rb ? rb.league : null;
         };
         if (cosEqRow && rkSrcCos) {
           eqMapDefs.forEach(([field, lbl]) => {
             const th = findTheme(rkSrcCos[field]);
             if (th) {
-              const tn = isEnCard ? (th.nameEn || th.name) : (th.name || th.nameEn);
+              const tn = escapeHtml(isEnCard ? (th.nameEn || th.name) : (th.name || th.nameEn));
               eqLabels.push(`<span class="font-mono-code text-[8.5px] font-bold px-2 py-0.5 rounded-full border border-white/18 bg-white/[0.07] text-zinc-100">${lbl}: <span style="color:${th.immortal ? "#fef08a" : (th.c1 || "#e9d5ff")};">${tn}</span></span>`);
             }
           });
           cosEqRow.innerHTML = eqLabels.join("");
           cosEqRow.classList.toggle("hidden", eqLabels.length === 0);
+        } else if (cosEqRow) {
+          cosEqRow.innerHTML = "";
+          cosEqRow.classList.add("hidden");
         }
         const cards = [];
         itemCountByTheme.forEach((cnt, tid) => {
           const th = findTheme(tid);
           if (!th) return;
-          const tn = isEnCard ? (th.nameEn || th.name) : (th.name || th.nameEn);
+          const tn = escapeHtml(isEnCard ? (th.nameEn || th.name) : (th.name || th.nameEn));
           const cr = typeof _gameBridge.getStaticCrestSvg === "function" ? _gameBridge.getStaticCrestSvg(th, 36, 3) : "";
           const immCls = th.immortal ? " is-immortale" : "";
           const cntTxt = cnt >= 5 ? (isEnCard ? "FULL 5/5" : "COMPLETO") : `${cnt}/5`;
@@ -27853,6 +29547,11 @@
           cosEmptyEl.textContent = isEnCard ? "No cosmetics collected yet" : "Nessuna personalizzazione collezionata ancora";
           cosEmptyEl.classList.toggle("hidden", cards.length > 0);
         }
+      } catch (e) {
+        const cosGridEl = document.getElementById("publicCosmeticsGrid");
+        const cosEmptyEl = document.getElementById("publicCosmeticsEmpty");
+        if (cosGridEl) cosGridEl.classList.add("hidden");
+        if (cosEmptyEl) cosEmptyEl.classList.remove("hidden");
       }
 
       const topFamNameEl = document.getElementById("publicStatTopFamilyName");
@@ -28604,6 +30303,7 @@
         setText("dockHomeLabel", t.homeLabel);
         setText("gameHudHomeLabel", t.homeLabel);
         setText("dockLeaderboardLabel", currentUiLang === "en" ? "Rank" : "Classifica");
+        setText("lbTabRankedLabel", "Ranked");
         setText("lbTabDailyLabel", currentUiLang === "en" ? "Today" : "Oggi");
         updateDailyHomeCardUI();
         syncReferralHomeWelcomeBanner();
@@ -28932,12 +30632,18 @@
           updateProfileAccountUI();
           if (noticeBox) noticeBox.classList.add("hidden");
           openFluidModal(accountModal);
+          const curPhase = typeof _gameBridge.getCurrentVisiblePhaseId === "function" ? _gameBridge.getCurrentVisiblePhaseId() : "phaseStart";
+          if (typeof _gameBridge.syncSharedSectorDock === "function") _gameBridge.syncSharedSectorDock(curPhase || "phaseStart", false, false);
           loadFriendsAndTradesData();
         });
       }
       if (closeAccountBtn && accountModal) {
         closeAccountBtn.addEventListener("click", () => {
           closeFluidModal(accountModal);
+          setTimeout(() => {
+            const curPhase = typeof _gameBridge.getCurrentVisiblePhaseId === "function" ? _gameBridge.getCurrentVisiblePhaseId() : "phaseStart";
+            if (typeof _gameBridge.syncSharedSectorDock === "function") _gameBridge.syncSharedSectorDock(curPhase || "phaseStart", false, false);
+          }, 360);
         });
       }
 
@@ -32320,6 +34026,11 @@
           homeBadge.textContent = String(totalAlerts);
           homeBadge.classList.toggle("hidden", totalAlerts <= 0);
         }
+        const dockAccBadge = document.getElementById("dockAccountBadge");
+        if (dockAccBadge) {
+          dockAccBadge.textContent = String(totalAlerts);
+          dockAccBadge.classList.toggle("hidden", totalAlerts <= 0);
+        }
 
         const setB = (id, count) => {
           const el = document.getElementById(id);
@@ -32344,15 +34055,21 @@
           || currentCloudUser?.displayName
           || (isEn ? "Guest Player" : "Giocatore Ospite");
 
+        const dockAccImg = document.getElementById("dockAccountAvatarImg");
+        const dockAccFb = document.getElementById("dockAccountFallbackIcon");
         if (resolvedPhoto) {
           if (avatarImg) { avatarImg.src = resolvedPhoto; avatarImg.classList.remove("hidden"); }
           if (avatarFallback) avatarFallback.classList.add("hidden");
+          if (dockAccImg) { dockAccImg.src = resolvedPhoto; dockAccImg.classList.remove("hidden"); }
+          if (dockAccFb) dockAccFb.classList.add("hidden");
         } else {
           if (avatarImg) avatarImg.classList.add("hidden");
           if (avatarFallback) {
             avatarFallback.textContent = headerLbl.slice(0, 2).toUpperCase();
             avatarFallback.classList.remove("hidden");
           }
+          if (dockAccImg) dockAccImg.classList.add("hidden");
+          if (dockAccFb) dockAccFb.classList.remove("hidden");
         }
         if (nameEl) nameEl.textContent = myUid ? headerLbl : (isEn ? "Guest Player" : "Giocatore Ospite");
         if (metaEl) {
@@ -33707,8 +35424,8 @@
               icon: "shield", anim: "anim-trophy",
               title: en ? "7 Leagues & Cosmetics" : "7 Leghe & Cosmetici",
               desc: en
-                ? "Swipe through all 19 divisions from Bronze up to RGB Color Master (3,300 PR). Reach leagues to unlock Shop cosmetics and claim Color Boxes plus Bolt Points!"
-                : "Scorri tutte le 19 divisioni da Bronzo fino a Color Master RGB (3.300 PR). Raggiungi le leghe per sbloccare i cosmetici nel Negozio e riscattare Box e Punti Fulmine!",
+                ? "Swipe through all 19 divisions from Bronze up to RGB Color Master (6,000 PR). Reach leagues to unlock Shop cosmetics and claim Color Boxes plus Bolt Points!"
+                : "Scorri tutte le 19 divisioni da Bronzo fino a Color Master RGB (6.000 PR). Raggiungi le leghe per sbloccare i cosmetici nel Negozio e riscattare Box e Punti Fulmine!",
               chips: en ? ["7 Leagues", "Frames · Banners · Badges"] : ["7 Leghe", "Cornici · Sfondi · Badge"],
               preferSide: "below",
               anchorBottom: true,
@@ -34571,16 +36288,16 @@
       const PR_PER_TIER = 100;
       const PASS_ACCURACY = 85.0;
 
-      // 7 leghe iconiche ben distinte · scalata progressiva fino a 3.300 PR (Color Master esclusivo)
+      // 7 leghe iconiche ben distinte · scalata lunga e prestigiosa fino a 6.000 PR (Color Master esclusivo)
       // Dopo Platino ogni lega assegna meno PR in vittoria e penalizza di più in sconfitta
       const BASE_PR_TABLE = { w3Star: 50, w3: 45, w2: 15, w1: -10, w0: -25 };
       const RANKED_LEAGUES = [
-        { id: "bronzo", name: "Bronzo", nameEn: "Bronze", abbr: "B", tiers: 3, prPerTier: 100, prTable: BASE_PR_TABLE, bracket: "base", rewardPr: 100, rewardBox: "rare", rewardPts: 100, c1: "#cd7f32", c2: "#6b3410", c3: "#f6c38d", glow: "rgba(205,127,50,0.36)", glowB: "rgba(107,52,16,0.24)", border: "rgba(205,127,50,0.58)", bar: "linear-gradient(90deg,#7c3a10,#e89f54)", orbA: "#b45309", orbB: "#6b3410" },
-        { id: "argento", name: "Argento", nameEn: "Silver", abbr: "A", tiers: 3, prPerTier: 150, prTable: BASE_PR_TABLE, bracket: "base", rewardBox: "rare", rewardPts: 175, c1: "#cbd5e1", c2: "#475569", c3: "#ffffff", glow: "rgba(226,232,240,0.32)", glowB: "rgba(71,85,105,0.22)", border: "rgba(226,232,240,0.56)", bar: "linear-gradient(90deg,#64748b,#f8fafc)", orbA: "#94a3b8", orbB: "#334155" },
-        { id: "oro", name: "Oro", nameEn: "Gold", abbr: "O", tiers: 3, prPerTier: 150, prTable: BASE_PR_TABLE, bracket: "base", rewardBox: "epic", rewardPts: 260, c1: "#facc15", c2: "#92400e", c3: "#fef9c3", glow: "rgba(250,204,21,0.38)", glowB: "rgba(146,64,14,0.24)", border: "rgba(250,204,21,0.66)", bar: "linear-gradient(90deg,#ca8a04,#fef08a)", orbA: "#eab308", orbB: "#854d0e" },
-        { id: "platino", name: "Platino", nameEn: "Platinum", abbr: "P", tiers: 3, prPerTier: 200, prTable: BASE_PR_TABLE, bracket: "mid", rewardBox: "epic", rewardPts: 380, c1: "#67e8f9", c2: "#0e7490", c3: "#ecfeff", glow: "rgba(103,232,249,0.38)", glowB: "rgba(14,116,144,0.24)", border: "rgba(103,232,249,0.62)", bar: "linear-gradient(90deg,#0891b2,#a5f3fc)", orbA: "#06b6d4", orbB: "#155e75" },
-        { id: "diamante", name: "Diamante", nameEn: "Diamond", abbr: "D", tiers: 3, prPerTier: 200, prTable: { w3Star: 40, w3: 35, w2: 12, w1: -14, w0: -28 }, bracket: "mid", rewardBox: "legendary", rewardPts: 550, c1: "#3b82f6", c2: "#1e3a8a", c3: "#dbeafe", glow: "rgba(59,130,246,0.42)", glowB: "rgba(30,58,138,0.28)", border: "rgba(96,165,250,0.66)", bar: "linear-gradient(90deg,#1d4ed8,#93c5fd)", orbA: "#2563eb", orbB: "#1e3a8a" },
-        { id: "campione", name: "Campione", nameEn: "Champion", abbr: "C", tiers: 3, prPerTier: 300, prTable: { w3Star: 32, w3: 27, w2: 8, w1: -18, w0: -32 }, bracket: "pro", rewardBox: "mythic", rewardPts: 800, c1: "#ff6b00", c2: "#9a2a00", c3: "#ffe1b0", glow: "rgba(255,107,0,0.48)", glowB: "rgba(194,65,12,0.32)", border: "rgba(255,146,43,0.78)", bar: "linear-gradient(90deg,#ea580c,#ff6b00,#ffd166)", orbA: "#ff6b00", orbB: "#9a3412" },
+        { id: "bronzo", name: "Bronzo", nameEn: "Bronze", abbr: "B", tiers: 3, prPerTier: 200, prTable: BASE_PR_TABLE, bracket: "base", rewardPr: 200, rewardBox: "rare", rewardPts: 100, c1: "#cd7f32", c2: "#6b3410", c3: "#f6c38d", glow: "rgba(205,127,50,0.36)", glowB: "rgba(107,52,16,0.24)", border: "rgba(205,127,50,0.58)", bar: "linear-gradient(90deg,#7c3a10,#e89f54)", orbA: "#b45309", orbB: "#6b3410" },
+        { id: "argento", name: "Argento", nameEn: "Silver", abbr: "A", tiers: 3, prPerTier: 250, prTable: BASE_PR_TABLE, bracket: "base", rewardBox: "rare", rewardPts: 175, c1: "#cbd5e1", c2: "#475569", c3: "#ffffff", glow: "rgba(226,232,240,0.32)", glowB: "rgba(71,85,105,0.22)", border: "rgba(226,232,240,0.56)", bar: "linear-gradient(90deg,#64748b,#f8fafc)", orbA: "#94a3b8", orbB: "#334155" },
+        { id: "oro", name: "Oro", nameEn: "Gold", abbr: "O", tiers: 3, prPerTier: 300, prTable: BASE_PR_TABLE, bracket: "base", rewardBox: "epic", rewardPts: 260, c1: "#facc15", c2: "#92400e", c3: "#fef9c3", glow: "rgba(250,204,21,0.38)", glowB: "rgba(146,64,14,0.24)", border: "rgba(250,204,21,0.66)", bar: "linear-gradient(90deg,#ca8a04,#fef08a)", orbA: "#eab308", orbB: "#854d0e" },
+        { id: "platino", name: "Platino", nameEn: "Platinum", abbr: "P", tiers: 3, prPerTier: 350, prTable: BASE_PR_TABLE, bracket: "mid", rewardBox: "epic", rewardPts: 380, c1: "#67e8f9", c2: "#0e7490", c3: "#ecfeff", glow: "rgba(103,232,249,0.38)", glowB: "rgba(14,116,144,0.24)", border: "rgba(103,232,249,0.62)", bar: "linear-gradient(90deg,#0891b2,#a5f3fc)", orbA: "#06b6d4", orbB: "#155e75" },
+        { id: "diamante", name: "Diamante", nameEn: "Diamond", abbr: "D", tiers: 3, prPerTier: 400, prTable: { w3Star: 40, w3: 35, w2: 12, w1: -14, w0: -28 }, bracket: "mid", rewardBox: "legendary", rewardPts: 550, c1: "#3b82f6", c2: "#1e3a8a", c3: "#dbeafe", glow: "rgba(59,130,246,0.42)", glowB: "rgba(30,58,138,0.28)", border: "rgba(96,165,250,0.66)", bar: "linear-gradient(90deg,#1d4ed8,#93c5fd)", orbA: "#2563eb", orbB: "#1e3a8a" },
+        { id: "campione", name: "Campione", nameEn: "Champion", abbr: "C", tiers: 3, prPerTier: 500, prTable: { w3Star: 32, w3: 27, w2: 8, w1: -18, w0: -32 }, bracket: "pro", rewardBox: "mythic", rewardPts: 800, c1: "#ff6b00", c2: "#9a2a00", c3: "#ffe1b0", glow: "rgba(255,107,0,0.48)", glowB: "rgba(194,65,12,0.32)", border: "rgba(255,146,43,0.78)", bar: "linear-gradient(90deg,#ea580c,#ff6b00,#ffd166)", orbA: "#ff6b00", orbB: "#9a3412" },
         { id: "immortale", name: "Color Master", nameEn: "Color Master", abbr: "CM", tiers: 1, prPerTier: 0, prTable: { w3Star: 18, w3: 15, w2: 3, w1: -25, w0: -40 }, bracket: "pro", rewardBox: "unique", rewardPts: 1800, c1: "#ff2a6d", c2: "#6c5aff", c3: "#2ab8ff", glow: "rgba(255,42,109,0.56)", glowB: "rgba(42,184,255,0.48)", border: "rgba(255,255,255,0.92)", bar: "linear-gradient(90deg,#ff2a6d,#ff7f2a,#ffde2a,#5aff2a,#2affc6,#2ab8ff,#6c5aff,#d12aff,#ff2ac4,#ff2a6d)", orbA: "#ff2a6d", orbB: "#2ab8ff", immortal: true }
       ];
       const getLeagueTierSize = (lg) => (lg && lg.prPerTier > 0 ? lg.prPerTier : PR_PER_TIER);
@@ -34609,14 +36326,14 @@
         }
       };
 
-      // Somma esatta: 300+450+450+600+600+900 = 3.300 PR per Color Master
+      // Somma esatta: 600+750+900+1050+1200+1500 = 6.000 PR per Color Master
       const LEAGUE_STARTS = [];
       let _acc = 0;
       RANKED_LEAGUES.forEach((lg) => {
         LEAGUE_STARTS.push(_acc);
         _acc += lg.tiers * getLeagueTierSize(lg);
       });
-      const IMMORTALE_START_PR = LEAGUE_STARTS[RANKED_LEAGUES.length - 1]; // 3300
+      const IMMORTALE_START_PR = LEAGUE_STARTS[RANKED_LEAGUES.length - 1]; // 6000
 
       function isEn() {
         return ((typeof _gameBridge.getUiLang === "function" ? _gameBridge.getUiLang() : document.documentElement.lang) === "en");
@@ -34674,8 +36391,9 @@
             }).filter((id) => validClaimIds.has(id))))
           : [];
         const pickValidEq = (val) => {
-          if (typeof val === "string" && typeof _gameBridge.getShopCosmeticBundleById === "function" && _gameBridge.getShopCosmeticBundleById(val)) {
-            return val;
+          if (typeof val === "string") {
+            if (typeof _gameBridge.getPassExclusiveThemeById === "function" && _gameBridge.getPassExclusiveThemeById(val)) return val;
+            if (typeof _gameBridge.getShopCosmeticBundleById === "function" && _gameBridge.getShopCosmeticBundleById(val)) return val;
           }
           const mapped = mapLegacyLeagueId(val);
           return (typeof mapped === "string" && validIds.has(mapped)) ? mapped : null;
@@ -35039,6 +36757,21 @@
             `<path d="M60 34 L76 54 L60 54 Z" fill="rgba(59,130,246,0.34)"/>` +
             `<path d="M60 54 L44 54 L60 78 Z" fill="rgba(15,23,42,0.36)"/>` +
             `<circle cx="60" cy="54" r="3.6" fill="#ffffff"/>`;
+        } else if (id === "pass_s0_inferno") {
+          backOrnament = mirror(
+            `<path d="M30 24 Q10 12 6 36 Q16 32 28 42 Z" fill="url(#${uid}_hi)" stroke="#fef08a" stroke-width="1.15" stroke-linejoin="round"/>` +
+            `<path d="M29 41 Q4 44 12 68 Q22 58 31 61 Z" fill="url(#${uid}_m)" stroke="#fb923c" stroke-width="1.1" stroke-linejoin="round"/>` +
+            `<path d="M34 62 Q16 74 26 94 Q36 80 44 76 Z" fill="url(#${uid}_dk)" stroke="#ef4444" stroke-width="1" stroke-linejoin="round"/>`
+          );
+          crown =
+            `<path d="M33 26 L38 11 L47 21 L54 7 L60 17 L66 7 L73 21 L82 11 L87 26 Z" fill="url(#${uid}_hi)" stroke="#fef08a" stroke-width="1.2" stroke-linejoin="round"/>` +
+            `<path d="M60 1 L64 9 L60 14 L56 9 Z" fill="#fef08a" stroke="#ff5500" stroke-width="0.9"/>`;
+          outerShield = `M60 20 L93 32 L88 70 L60 109 L32 70 L27 32 Z`;
+          innerChamber = `M60 27 L85 37 L80 67 L60 99 L40 67 L35 37 Z`;
+          coreGlyph =
+            `<path d="M60 32 C68 42 75 49 75 60 C75 71 68 80 60 85 C52 80 45 71 45 60 C45 49 52 42 60 32 Z" fill="url(#${uid}_hi)" stroke="#fef08a" stroke-width="1.2"/>` +
+            `<path d="M60 44 C64 51 67 56 67 62 C67 69 64 74 60 77 C56 74 53 69 53 62 C53 56 56 51 60 44 Z" fill="#ffffff"/>` +
+            `<circle cx="60" cy="63" r="3.8" fill="#ff5500"/>`;
         }
 
         const isMini = size <= 38;
@@ -35199,6 +36932,7 @@
           : `linear-gradient(90deg, ${info.league.c1}, ${info.league.c2 || info.league.c1})`;
         return {
           info,
+          isImmortal: Boolean(info.isImmortal),
           crestHtml: buildCrestSvg(info.league, 34, info.tier),
           title: info.title,
           prText: info.isImmortal ? `${info.totalPr} PR` : `${info.tierPr}/${info.tierSize} PR`,
@@ -35227,9 +36961,9 @@
 
       // ===== COSMETICI RANKED COLLEZIONABILI (5 TIPI: CORNICI · SFONDI · BADGE · LOBBY · CARTA) =====
       // Sblocchi permanenti basati su peakTotalPr (non si perdono se si retrocede):
-      // - Cornice Avatar (frame): Rango I di ogni lega (Color Master = 3300 PR)
-      // - Sfondo Profilo (banner) + Sfondo Lobby (lobbyBg): Rango II di ogni lega (Color Master = 3300 PR)
-      // - Badge sotto il nome (badge) + Stile Carta Preferito (favStyle): Rango III di ogni lega (Color Master = 3300 PR)
+      // - Cornice Avatar (frame): Rango I di ogni lega (Color Master = 6000 PR)
+      // - Sfondo Profilo (banner) + Sfondo Lobby (lobbyBg): Rango II di ogni lega (Color Master = 6000 PR)
+      // - Badge sotto il nome (badge) + Stile Carta Preferito (favStyle): Rango III di ogni lega (Color Master = 6000 PR)
       let activeCosmeticsTab = "frame";
       const RK_COS_FIELD = {
         frame: "equippedFrame",
@@ -35245,7 +36979,7 @@
         if (!lg) return 999999;
         const base = LEAGUE_STARTS[leagueIdx];
         const step = getLeagueTierSize(lg);
-        if (lg.tiers === 1) return base; // Color Master: tutti e 5 assieme a 3300 PR
+        if (lg.tiers === 1) return base; // Color Master: tutti e 5 assieme a 6000 PR
         if (kind === "banner" || kind === "lobbyBg") return base + step;
         if (kind === "badge" || kind === "favStyle") return base + step * 2;
         return base;
@@ -35306,6 +37040,15 @@
         const field = RK_COS_FIELD[kind];
         const id = rkObj[field];
         if (typeof id !== "string" || !id) return null;
+        const passTheme = typeof _gameBridge.getPassExclusiveThemeById === "function"
+          ? _gameBridge.getPassExclusiveThemeById(id)
+          : null;
+        if (passTheme) {
+          if (requireClaim && typeof _gameBridge.isCosmeticItemOwned === "function" && !_gameBridge.isCosmeticItemOwned(passTheme.id, kind)) {
+            return null;
+          }
+          return { league: passTheme, idx: -1, isPassExclusive: true };
+        }
         const shopBundle = typeof _gameBridge.getShopCosmeticBundleById === "function"
           ? _gameBridge.getShopCosmeticBundleById(id)
           : null;
@@ -35326,8 +37069,9 @@
         if (!lg) return null;
         const isImm = Boolean(lg.immortal);
         const isPro = Boolean(lg.isPro);
-        const cls = isImm ? "is-immortale-frame" : (isPro ? "is-pro-frame" : "");
-        const style = isImm
+        const isInf = Boolean(lg.isPassExclusive);
+        const cls = isImm ? "is-immortale-frame" : (isInf ? "is-inferno-frame" : (isPro ? "is-pro-frame" : ""));
+        const style = isImm || isInf
           ? ""
           : (isPro
             ? "--rk-frame-glow:rgba(255,23,68,0.62);"
@@ -35343,6 +37087,15 @@
 
       function getLeagueBannerCss(lg, variant = "row") {
         if (!lg) return "";
+        if (lg.isPassExclusive) {
+          if (variant === "hero") {
+            return "background:linear-gradient(125deg, #160502 0%, #450a0a 38%, rgba(255,85,0,0.48) 76%, rgba(250,204,21,0.34) 100%); border-color:rgba(251,146,60,0.88);";
+          }
+          if (variant === "podium") {
+            return "background:linear-gradient(165deg, rgba(255,85,0,0.42) 0%, #2a0605 55%, #0c0303 100%); border-color:rgba(254,215,102,0.82);";
+          }
+          return "background:linear-gradient(100deg, #160502 0%, #450a0a 48%, rgba(255,85,0,0.44) 100%); border-color:rgba(251,146,60,0.78);";
+        }
         if (lg.immortal) {
           if (variant === "hero") {
             return "background:linear-gradient(125deg, rgba(255,42,109,0.34) 0%, rgba(255,127,42,0.26) 20%, rgba(255,222,42,0.22) 38%, rgba(42,255,198,0.26) 56%, rgba(42,184,255,0.34) 76%, rgba(209,42,255,0.34) 100%); border-color:rgba(255,255,255,0.72);";
@@ -35374,6 +37127,10 @@
         if (!lg) return "";
         const label = (isEn() ? lg.nameEn : lg.name).toUpperCase();
         const szCls = small ? " rk-name-badge--sm" : "";
+        if (lg.isPassExclusive) {
+          const exclLabel = small ? (lg.badgeLabelShort || "PREMIUM S0") : (lg.badgeLabel || label);
+          return `<span class="rk-name-badge is-inferno-badge${szCls}"><span class="rk-name-badge-dot" style="background:linear-gradient(90deg,#fef08a,#ff5500,#dc2626);"></span><span>${exclLabel}</span></span>`;
+        }
         if (lg.immortal) {
           return `<span class="rk-name-badge is-immortale-badge${szCls}"><span class="rk-name-badge-dot" style="background:linear-gradient(90deg,#ff2a6d,#ffde2a,#2affc6,#2ab8ff,#d12aff);"></span><span>${label}</span></span>`;
         }
@@ -35404,7 +37161,8 @@
           bundle_aurora: { sky: "#031018", mid: "#071928", floor: "#040b14", top: "rgba(52,211,153,0.40)", bot: "rgba(129,140,248,0.44)" },
           bundle_sakura: { sky: "#1b0c18", mid: "#2a1222", floor: "#140812", top: "rgba(249,168,212,0.42)", bot: "rgba(245,197,66,0.38)" },
           bundle_eclipse: { sky: "#050508", mid: "#0e0a04", floor: "#020204", top: "rgba(251,191,36,0.44)", bot: "rgba(180,83,9,0.44)" },
-          bundle_chrome: { sky: "#090b10", mid: "#1c2434", floor: "#07090e", top: "rgba(241,245,249,0.42)", bot: "rgba(59,130,246,0.42)" }
+          bundle_chrome: { sky: "#090b10", mid: "#1c2434", floor: "#07090e", top: "rgba(241,245,249,0.42)", bot: "rgba(59,130,246,0.42)" },
+          pass_s0_inferno: { sky: "#0e0402", mid: "#2e0904", floor: "#0b0202", top: "rgba(254,240,138,0.38)", bot: "rgba(255,85,0,0.58)" }
         };
         const p = palMap[lg.id] || { sky: "#080810", mid: "#0f0f18", floor: "#06060b", top: lg.glowB || lg.glow, bot: lg.glow };
         return {
@@ -35421,11 +37179,14 @@
       function buildMiniLobbyPreviewHtml(lg, size = "tile") {
         const isImm = Boolean(lg.immortal);
         const isPro = Boolean(lg.isPro);
+        const isInf = Boolean(lg.isPassExclusive);
         const v = getLobbyBgVars(lg);
         const isUnl = size === "unlock";
         const szStyle = isUnl ? "width:136px;height:178px;border-radius:18px;padding:12px;" : "width:54px;height:44px;";
         let bgStyle = `background:radial-gradient(ellipse 96% 62% at 50% 102%, ${v.bot} 0%, ${v.mid} 55%, ${v.sky} 100%);`;
-        if (isImm) {
+        if (isInf) {
+          bgStyle = "background:radial-gradient(circle at 50% 96%, rgba(254,240,138,0.85) 0%, rgba(255,85,0,0.72) 32%, #450a0a 68%, #0e0402 100%);";
+        } else if (isImm) {
           bgStyle = "background:conic-gradient(from 190deg at 50% 46%, rgba(255,42,109,0.62), rgba(255,222,42,0.42), rgba(42,255,198,0.48), rgba(42,184,255,0.6), rgba(209,42,255,0.6), rgba(255,42,109,0.62));";
         } else if (isPro) {
           bgStyle = "background:linear-gradient(132deg,#09090f 0%,#1f060c 46%,#ff1744 52%,#140609 62%,#07070c 100%);";
@@ -35446,6 +37207,7 @@
       function buildMiniFavPreviewHtml(lg, size = "tile") {
         const isImm = Boolean(lg.immortal);
         const isPro = Boolean(lg.isPro);
+        const isInf = Boolean(lg.isPassExclusive);
         const isUnl = size === "unlock";
         const hasFav = typeof favoriteColorInt !== "undefined" && Number.isInteger(favoriteColorInt) && favoriteColorInt >= 0 && favoriteColorInt < 16777216;
         const r = hasFav ? ((favoriteColorInt >> 16) & 255) : 99;
@@ -35454,11 +37216,13 @@
         const hex = hasFav
           ? `#${r.toString(16).padStart(2, "0")}${g.toString(16).padStart(2, "0")}${b.toString(16).padStart(2, "0")}`.toUpperCase()
           : "#RGB";
-        const faceBg = isImm
-          ? "linear-gradient(125deg,#ff2a6d,#ffde2a,#5aff2a,#2affc6,#2ab8ff,#6c5aff,#d12aff)"
-          : (isPro
-            ? "linear-gradient(135deg,#0b0b10,#ff1744,#181820)"
-            : `linear-gradient(135deg,${lg.c3 || lg.c1},${lg.c1},${lg.c2})`);
+        const faceBg = isInf
+          ? "linear-gradient(145deg,#fef08a,#ff5500,#b91c1c,#facc15)"
+          : (isImm
+            ? "linear-gradient(125deg,#ff2a6d,#ffde2a,#5aff2a,#2affc6,#2ab8ff,#6c5aff,#d12aff)"
+            : (isPro
+              ? "linear-gradient(135deg,#0b0b10,#ff1744,#181820)"
+              : `linear-gradient(135deg,${lg.c3 || lg.c1},${lg.c1},${lg.c2})`));
         const innerBg = hasFav
           ? `linear-gradient(155deg, rgb(${r},${g},${b}) 0%, rgb(${Math.max(0, r - 30)},${Math.max(0, g - 30)},${Math.max(0, b - 30)}) 100%)`
           : "conic-gradient(from 0deg at 50% 48%, #ff1744, #ff9100, #ffd600, #00e676, #00e5ff, #2979ff, #d500f9, #ff1744)";
@@ -35761,14 +37525,20 @@
         const crestEl = document.getElementById(ids.crest);
         const badgeSlot = document.getElementById(ids.badge);
 
-        // Banner Ranked (quando equipaggiato sovrascrive temporaneamente il colore preferito sulla card hero)
+        // Banner Ranked / Shop / Pass (quando equipaggiato sovrascrive temporaneamente il colore preferito sulla card hero)
         if (heroCard) {
           if (meta.banner && meta.banner.isImmortal) {
             heroCard.classList.add("is-immortale-banner");
+            heroCard.classList.remove("is-inferno-banner");
+            heroCard.style.removeProperty("background");
+            heroCard.style.removeProperty("border-color");
+          } else if (meta.banner && meta.banner.league && meta.banner.league.isPassExclusive) {
+            heroCard.classList.remove("is-immortale-banner");
+            heroCard.classList.add("is-inferno-banner");
             heroCard.style.removeProperty("background");
             heroCard.style.removeProperty("border-color");
           } else {
-            heroCard.classList.remove("is-immortale-banner");
+            heroCard.classList.remove("is-immortale-banner", "is-inferno-banner");
             if (meta.banner) {
               const css = meta.banner.heroCss;
               const bgMatch = css.match(/background:([^;]+)/);
@@ -35788,15 +37558,15 @@
           }
         }
 
-        // Contorno pulito dell'immagine profilo nel colore della lega equipaggiata
+        // Contorno pulito dell'immagine profilo nel colore della lega/tema equipaggiato
         if (ringEl) {
-          ringEl.classList.remove("is-immortale-frame", "is-pro-frame");
+          ringEl.classList.remove("is-immortale-frame", "is-pro-frame", "is-inferno-frame");
           ringEl.style.removeProperty("--rk-frame-bg");
           ringEl.style.removeProperty("--rk-frame-glow");
           if (meta.frame) {
             const fl = meta.frame.league;
             if (meta.frame.cls) ringEl.classList.add(meta.frame.cls);
-            if (!fl.immortal && !fl.isPro) {
+            if (!fl.immortal && !fl.isPro && !fl.isPassExclusive) {
               ringEl.style.setProperty("--rk-frame-bg", fl.c1);
               ringEl.style.setProperty("--rk-frame-glow", fl.glow);
             }
@@ -36001,24 +37771,31 @@
         if (!card || !grid) return;
 
         const en = isEn();
-        const peakPr = getPeakPrForObj(rankedState);
         const setT = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
-        setT("rkCosmeticsTitle", en ? "Ranked Customization" : "Personalizzazione Ranked");
-        setT("rkCosmeticsSub", en ? "5 types · Ranked (via Shop) & bundles" : "5 tipi · Ranked (nel Negozio) e bundle");
+        setT("rkCosmeticsTitle", en ? "Account Customization" : "Personalizzazione Account");
+        setT("rkCosmeticsSub", en ? "Equip your unlocked items" : "Equipaggia i tuoi oggetti sbloccati");
 
         const shopBundlesAll = typeof _gameBridge.getAllShopCosmeticBundles === "function"
           ? _gameBridge.getAllShopCosmeticBundles()
           : [];
+        const passThemesAll = typeof _gameBridge.getAllPassExclusiveThemes === "function"
+          ? _gameBridge.getAllPassExclusiveThemes()
+          : [];
+        const isOwned = (id, kind) => typeof _gameBridge.isCosmeticItemOwned === "function" && _gameBridge.isCosmeticItemOwned(id, kind);
+
         let unlockedTotal = 0;
         RK_COS_KINDS.forEach((k) => {
           RANKED_LEAGUES.forEach((_, idx) => {
             if (isCosmeticClaimed(rankedState, idx, k)) unlockedTotal++;
           });
           shopBundlesAll.forEach((b) => {
-            if (typeof _gameBridge.isCosmeticItemOwned === "function" && _gameBridge.isCosmeticItemOwned(b.id, k)) unlockedTotal++;
+            if (isOwned(b.id, k)) unlockedTotal++;
+          });
+          passThemesAll.forEach((p) => {
+            if (isOwned(p.id, k)) unlockedTotal++;
           });
         });
-        const totalSlots = (RANKED_LEAGUES.length + shopBundlesAll.length) * RK_COS_KINDS.length;
+        const totalSlots = (RANKED_LEAGUES.length + shopBundlesAll.length + passThemesAll.length) * RK_COS_KINDS.length;
         setT("rkCosmeticsCountPill", `${unlockedTotal} / ${totalSlots}`);
         setT("profileCustomizeCountPill", `${unlockedTotal} / ${totalSlots}`);
         const railCustCount = document.getElementById("homeQuickCustomizeCount");
@@ -36040,19 +37817,13 @@
           btn.classList.toggle("is-active", t === activeCosmeticsTab);
         });
 
-        const hints = {
-          frame: en ? "Reach Rank I to unlock frames for purchase in the Shop" : "Raggiungi il Rango I per sbloccare le cornici nel Negozio",
-          banner: en ? "Reach Rank II to unlock banners for purchase in the Shop" : "Raggiungi il Rango II per sbloccare gli sfondi nel Negozio",
-          badge: en ? "Reach Rank III to unlock badges for purchase in the Shop" : "Raggiungi il Rango III per sbloccare i badge nel Negozio",
-          lobbyBg: en ? "Reach Rank II to unlock lobby backgrounds in the Shop" : "Raggiungi il Rango II per sbloccare gli sfondi lobby nel Negozio",
-          favStyle: en ? "Reach Rank III to unlock 3D card styles in the Shop" : "Raggiungi il Rango III per sbloccare gli stili carta nel Negozio"
-        };
-        setT("rkCosmeticsHint", hints[activeCosmeticsTab] || hints.frame);
+        setT("rkCosmeticsHint", en
+          ? "Only unlocked items are shown here. Get more in the Shop or Chroma Pass!"
+          : "Qui trovi solo gli oggetti sbloccati. Ottieni gli altri nello Shop o nel Pass!");
 
         const field = RK_COS_FIELD[activeCosmeticsTab];
         const currentEquipped = rankedState[field] || null;
 
-        // Mostra il pulsante ✨ per rivedere l'animazione di sblocco di un cosmetico già sbloccato nella scheda attiva
         const replayBtn = document.getElementById("rkCosmeticsReplayBtn");
         const replayLeague = (currentEquipped && RANKED_LEAGUES.find((l, i) => l.id === currentEquipped && isCosmeticClaimed(rankedState, i, activeCosmeticsTab)))
           || RANKED_LEAGUES.find((l, i) => isCosmeticClaimed(rankedState, i, activeCosmeticsTab))
@@ -36089,135 +37860,110 @@
           ? `<img src="${escapeHtml(selfPhotoUrl)}" alt="" class="w-11 h-11 rounded-full object-cover block bg-zinc-900" />`
           : avatarSilhouetteSvg;
 
-        const tilesHtml = RANKED_LEAGUES.map((lg, idx) => {
-          const reqPr = getCosmeticReqPr(idx, activeCosmeticsTab);
-          const reached = peakPr >= reqPr;
-          const claimed = isCosmeticClaimed(rankedState, idx, activeCosmeticsTab);
-          const canClaimNow = reached && !claimed;
-          const isSel = claimed && currentEquipped === lg.id;
-          const reqLbl = getCosmeticReqLabel(idx, activeCosmeticsTab);
-          const lgName = en ? lg.nameEn : lg.name;
-
-          let previewHtml = "";
+        const buildThemePreviewHtml = (th, staticOnly = false) => {
           if (activeCosmeticsTab === "frame") {
-            const fm = getAvatarFrameMeta(lg);
-            previewHtml = `<div class="relative inline-flex items-center justify-center shrink-0 mt-1"><div class="rk-avatar-frame rk-avatar-frame--round ${fm.cls}" style="${fm.style}">${avatarPreviewInner}</div>${fm.crestPicker}</div>`;
-          } else if (activeCosmeticsTab === "banner") {
-            const bCss = getLeagueBannerCss(lg, "row");
-            const immCls = lg.immortal ? " is-immortale-banner" : "";
-            previewHtml = `<div class="relative w-full h-9 rounded-lg border overflow-hidden${immCls}" style="${lg.immortal ? "" : bCss}"><div class="rk-banner-watermark rk-banner-watermark--picker" aria-hidden="true">${buildCrestSvg(lg, 48, 3)}</div></div>`;
-          } else if (activeCosmeticsTab === "lobbyBg") {
-            previewHtml = `<div class="flex items-center justify-center py-0.5">${buildMiniLobbyPreviewHtml(lg, "tile")}</div>`;
-          } else if (activeCosmeticsTab === "favStyle") {
-            previewHtml = `<div class="flex items-center justify-center py-0.5">${buildMiniFavPreviewHtml(lg, "tile")}</div>`;
-          } else {
-            previewHtml = `<div class="h-8 flex items-center justify-center max-w-full overflow-hidden">${getLeagueBadgeHtml(lg, true)}</div>`;
+            const fm = getAvatarFrameMeta(th);
+            return `<div class="relative inline-flex items-center justify-center shrink-0 mt-1"><div class="rk-avatar-frame rk-avatar-frame--round ${fm.cls}" style="${fm.style}">${avatarPreviewInner}</div>${fm.crestPicker}</div>`;
           }
+          if (activeCosmeticsTab === "banner") {
+            const bCss = getLeagueBannerCss(th, "row");
+            const immCls = th.immortal ? " is-immortale-banner" : (th.isPassExclusive ? " is-inferno-banner" : "");
+            return `<div class="relative w-full h-9 rounded-lg border overflow-hidden${immCls}" style="${th.immortal ? "" : bCss}"><div class="rk-banner-watermark rk-banner-watermark--picker" aria-hidden="true">${buildCrestSvg(th, 48, 3, staticOnly ? { staticOnly: true } : null)}</div></div>`;
+          }
+          if (activeCosmeticsTab === "lobbyBg") {
+            return `<div class="flex items-center justify-center py-0.5">${buildMiniLobbyPreviewHtml(th, "tile")}</div>`;
+          }
+          if (activeCosmeticsTab === "favStyle") {
+            return `<div class="flex items-center justify-center py-0.5">${buildMiniFavPreviewHtml(th, "tile")}</div>`;
+          }
+          return `<div class="h-8 flex items-center justify-center max-w-full overflow-hidden">${getLeagueBadgeHtml(th, true)}</div>`;
+        };
 
-          const stateCls = isSel ? "is-selected" : (claimed ? "" : (canClaimNow ? "is-claimable" : "is-locked"));
-          const shopPrice = typeof _gameBridge.getRankedCosmeticPrice === "function"
-            ? _gameBridge.getRankedCosmeticPrice(lg.id)
-            : 500;
-          const topBadge = isSel
-            ? `<span class="rk-cosmetic-tile-check">✓</span>`
-            : (canClaimNow
-              ? `<span class="absolute top-1 right-1 text-[9.5px] leading-none" aria-hidden="true">🛍️</span>`
-              : (!claimed ? `<span class="absolute top-1 right-1 text-[9px] opacity-80">🔒</span>` : ""));
-          const subLabel = claimed
-            ? (en ? "Unlocked" : "Sbloccato")
-            : (canClaimNow ? `${shopPrice.toLocaleString(en ? "en-US" : "it-IT")} ⚡` : reqLbl);
-          const subColor = claimed
-            ? "text-emerald-300/90"
-            : (canClaimNow ? "text-amber-300 font-black" : "text-zinc-400");
-
+        // ONLY unlocked Ranked cosmetics (all locked/unowned items are removed!)
+        const ownedRankedLeagues = RANKED_LEAGUES.filter((lg, idx) => isCosmeticClaimed(rankedState, idx, activeCosmeticsTab));
+        const rankedTilesHtml = ownedRankedLeagues.map((lg) => {
+          const isSel = currentEquipped === lg.id;
+          const lgName = en ? lg.nameEn : lg.name;
           return `
-            <button type="button" data-rk-cos-pick="${lg.id}" ${canClaimNow ? `data-rk-cos-go-claim="1"` : ""} ${(claimed || canClaimNow) ? "" : "disabled"} class="rk-cosmetic-tile ${stateCls}">
-              ${topBadge}
-              ${previewHtml}
+            <button type="button" data-rk-cos-pick="${lg.id}" class="rk-cosmetic-tile ${isSel ? "is-selected" : ""}">
+              ${isSel ? `<span class="rk-cosmetic-tile-check">✓</span>` : ""}
+              ${buildThemePreviewHtml(lg, false)}
               <div class="text-[9.5px] font-black text-white leading-tight truncate max-w-full">${lgName}</div>
-              <div class="font-mono-code text-[8px] ${subColor} leading-none truncate max-w-full">${subLabel}</div>
+              <div class="font-mono-code text-[8px] text-emerald-300/90 leading-none truncate max-w-full">${en ? "Unlocked" : "Sbloccato"}</div>
             </button>
           `;
         }).join("");
 
-        const buildBundlePreviewHtml = (b) => {
-          if (activeCosmeticsTab === "frame") {
-            const fm = getAvatarFrameMeta(b);
-            return `<div class="relative inline-flex items-center justify-center shrink-0 mt-1"><div class="rk-avatar-frame rk-avatar-frame--round ${fm.cls}" style="${fm.style}">${avatarPreviewInner}</div>${fm.crestPicker}</div>`;
-          }
-          if (activeCosmeticsTab === "banner") {
-            const bCss = getLeagueBannerCss(b, "row");
-            return `<div class="relative w-full h-9 rounded-lg border overflow-hidden" style="${bCss}"><div class="rk-banner-watermark rk-banner-watermark--picker" aria-hidden="true">${buildCrestSvg(b, 48, 3, { staticOnly: true })}</div></div>`;
-          }
-          if (activeCosmeticsTab === "lobbyBg") {
-            return `<div class="flex items-center justify-center py-0.5">${buildMiniLobbyPreviewHtml(b, "tile")}</div>`;
-          }
-          if (activeCosmeticsTab === "favStyle") {
-            return `<div class="flex items-center justify-center py-0.5">${buildMiniFavPreviewHtml(b, "tile")}</div>`;
-          }
-          return `<div class="h-8 flex items-center justify-center max-w-full overflow-hidden">${getLeagueBadgeHtml(b, true)}</div>`;
-        };
-
-        const shopTilesHtml = shopBundlesAll.length > 0
-          ? `<div class="rk-cos-section-divider">${en ? "Shop Bundles" : "Bundle Negozio"}</div>` + shopBundlesAll.map((b) => {
-              const owned = typeof _gameBridge.isCosmeticItemOwned === "function" && _gameBridge.isCosmeticItemOwned(b.id, activeCosmeticsTab);
-              const isSel = owned && currentEquipped === b.id;
-              const bName = en ? b.nameEn : b.name;
-              const topBadge = isSel
-                ? `<span class="rk-cosmetic-tile-check">✓</span>`
-                : (!owned ? `<span class="absolute top-1 right-1 text-[9px] opacity-85">🛍️</span>` : "");
-              const subLabel = owned
-                ? (en ? "Unlocked" : "Sbloccato")
-                : (b.allowSinglePurchase && b.singlePrice
-                  ? `${b.singlePrice.toLocaleString(en ? "en-US" : "it-IT")} ⚡`
-                  : `${b.price.toLocaleString(en ? "en-US" : "it-IT")} ⚡`);
+        // ONLY owned Pass Exclusive themes
+        const ownedPassThemes = passThemesAll.filter((p) => isOwned(p.id, activeCosmeticsTab));
+        const passTilesHtml = ownedPassThemes.length > 0
+          ? `<div class="rk-cos-section-divider">${en ? "🔥 Season 0 · Inferno" : "🔥 Stagione 0 · Inferno"}</div>` + ownedPassThemes.map((p) => {
+              const isSel = currentEquipped === p.id;
+              const pName = en ? p.nameEn : p.name;
               return `
-                <button type="button" data-rk-cos-pick="${b.id}" ${!owned ? `data-rk-cos-go-shop="1"` : ""} class="rk-cosmetic-tile ${isSel ? "is-selected" : (owned ? "" : "is-locked")}">
-                  ${topBadge}
-                  ${buildBundlePreviewHtml(b)}
-                  <div class="text-[9.5px] font-black text-white leading-tight truncate max-w-full">${bName}</div>
-                  <div class="font-mono-code text-[8px] ${owned ? "text-emerald-300/90" : "text-purple-200/85"} leading-none truncate max-w-full">${subLabel}</div>
+                <button type="button" data-rk-cos-pick="${p.id}" class="rk-cosmetic-tile ${isSel ? "is-selected" : ""}">
+                  ${isSel ? `<span class="rk-cosmetic-tile-check">✓</span>` : ""}
+                  ${buildThemePreviewHtml(p, false)}
+                  <div class="text-[9.5px] font-black text-amber-200 leading-tight truncate max-w-full">${pName}</div>
+                  <div class="font-mono-code text-[8px] text-orange-300 leading-none truncate max-w-full">${en ? "Exclusive S0" : "Esclusiva S0"}</div>
                 </button>
               `;
             }).join("")
           : "";
 
-        grid.innerHTML = noneTile + tilesHtml + shopTilesHtml;
+        // ONLY owned Shop Bundle cosmetics
+        const ownedShopBundles = shopBundlesAll.filter((b) => isOwned(b.id, activeCosmeticsTab));
+        const shopTilesHtml = ownedShopBundles.length > 0
+          ? `<div class="rk-cos-section-divider">${en ? "Shop Bundles" : "Bundle Negozio"}</div>` + ownedShopBundles.map((b) => {
+              const isSel = currentEquipped === b.id;
+              const bName = en ? b.nameEn : b.name;
+              return `
+                <button type="button" data-rk-cos-pick="${b.id}" class="rk-cosmetic-tile ${isSel ? "is-selected" : ""}">
+                  ${isSel ? `<span class="rk-cosmetic-tile-check">✓</span>` : ""}
+                  ${buildThemePreviewHtml(b, true)}
+                  <div class="text-[9.5px] font-black text-white leading-tight truncate max-w-full">${bName}</div>
+                  <div class="font-mono-code text-[8px] text-emerald-300/90 leading-none truncate max-w-full">${en ? "Unlocked" : "Sbloccato"}</div>
+                </button>
+              `;
+            }).join("")
+          : "";
+
+        const hasAnyOwnedInTab = ownedRankedLeagues.length > 0 || ownedPassThemes.length > 0 || ownedShopBundles.length > 0;
+        const emptyHintHtml = hasAnyOwnedInTab ? "" : `
+          <div class="col-span-full rounded-2xl border border-white/10 bg-white/[0.03] px-3 py-4 text-center font-mono-code text-[10px] text-zinc-400">
+            ${en
+              ? "No unlocked items in this category yet. Tap Shop below to explore new styles!"
+              : "Nessun oggetto sbloccato in questa categoria. Tocca Shop qui sotto per scoprire nuovi stili!"}
+          </div>
+        `;
+
+        grid.innerHTML = noneTile + rankedTilesHtml + passTilesHtml + shopTilesHtml + emptyHintHtml;
+
+        const shopBtn = document.getElementById("rkCosmeticsShopBtn");
+        if (shopBtn) {
+          shopBtn.textContent = en ? "🛍️ Go to Shop →" : "🛍️ Vai allo Shop →";
+          shopBtn.onclick = () => {
+            if (typeof _gameBridge.playSfx === "function") _gameBridge.playSfx("nav");
+            closeCustomizeInventoryModal();
+            if (typeof _gameBridge.openOnlineShopView === "function") {
+              _gameBridge.openOnlineShopView();
+            }
+          };
+        }
 
         grid.querySelectorAll("[data-rk-cos-pick]").forEach((btn) => {
           btn.addEventListener("click", () => {
             if (btn.disabled) return;
-            if (btn.dataset.rkCosGoShop === "1") {
-              if (typeof _gameBridge.playSfx === "function") _gameBridge.playSfx("nav");
-              closeCustomizeInventoryModal();
-              if (typeof _gameBridge.openOnlineShopView === "function") {
-                _gameBridge.openOnlineShopView();
-                setTimeout(() => {
-                  const sec = document.getElementById("shopSectionCosmetics");
-                  if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
-                }, 120);
-              }
-              return;
-            }
-            if (btn.dataset.rkCosGoClaim === "1") {
-              if (typeof _gameBridge.playSfx === "function") _gameBridge.playSfx("nav");
-              closeCustomizeInventoryModal();
-              if (typeof _gameBridge.openOnlineShopView === "function") {
-                _gameBridge.openOnlineShopView();
-                setTimeout(() => {
-                  const sec = document.getElementById("shopSectionRanked");
-                  if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
-                }, 120);
-              }
-              return;
-            }
             const pickId = btn.dataset.rkCosPick || null;
             if (pickId) {
+              const passTheme = typeof _gameBridge.getPassExclusiveThemeById === "function"
+                ? _gameBridge.getPassExclusiveThemeById(pickId)
+                : null;
               const shopBundle = typeof _gameBridge.getShopCosmeticBundleById === "function"
                 ? _gameBridge.getShopCosmeticBundleById(pickId)
                 : null;
-              if (shopBundle) {
-                if (typeof _gameBridge.isCosmeticItemOwned !== "function" || !_gameBridge.isCosmeticItemOwned(pickId, activeCosmeticsTab)) return;
+              if (passTheme || shopBundle) {
+                if (!isOwned(pickId, activeCosmeticsTab)) return;
               } else {
                 const idx = RANKED_LEAGUES.findIndex((l) => l.id === pickId);
                 if (idx < 0 || !isCosmeticClaimed(rankedState, idx, activeCosmeticsTab)) return;
@@ -36230,7 +37976,6 @@
             renderRankedCosmeticsPicker();
             applyLobbyBgCosmetic();
             applyFavoriteCardCosmetic();
-            // Aggiorna la card hero profilo ripristinando il colore preferito se si deseleziona lo sfondo
             if (typeof applyFavoriteColorTheme === "function") {
               applyFavoriteColorTheme();
             } else {
@@ -36253,6 +37998,7 @@
           });
         });
       }
+      _gameBridge.renderRankedCosmeticsPicker = renderRankedCosmeticsPicker;
 
       document.querySelectorAll("[data-rk-cos-tab]").forEach((btn) => {
         btn.addEventListener("click", () => {
@@ -36611,10 +38357,10 @@
         const fmtDelta = (n) => (n >= 0 ? `+${n}` : `−${Math.abs(n)}`);
         setT("rankedInfoPrHeading", en ? `PR at your rank (${curInfo.title})` : `Punti PR al tuo rango (${curInfo.title})`);
         setT("rankedInfoFullPrHeading", en ? "Full PR table by rank" : "Legenda completa per ogni rango");
-        setT("rankedInfoFullPrTag", en ? "Color Master · 3,300 PR" : "Color Master · 3.300 PR");
+        setT("rankedInfoFullPrTag", en ? "Color Master · 6,000 PR" : "Color Master · 6.000 PR");
         setT("rankedInfoFullPrNote", en
-          ? "After Platinum, PR gains decrease each league and tier steps grow longer (up to 300 PR per division in Champion) so Color Master stays truly exclusive."
-          : "Dopo Platino i PR guadagnati calano a ogni lega e servono più PR per salire (fino a 300 PR per grado in Campione) per rendere Color Master davvero esclusivo.");
+          ? "After Platinum, PR gains decrease each league and tier steps grow longer (up to 500 PR per division in Champion) so the climb to Color Master (6,000 PR) feels truly legendary."
+          : "Dopo Platino i PR guadagnati calano a ogni lega e servono più PR per salire (fino a 500 PR per grado in Campione) per rendere la scalata a Color Master (6.000 PR) una vera impresa.");
 
         const prListEl = document.getElementById("rankedInfoPrList");
         if (prListEl) {
@@ -37240,6 +38986,25 @@
         }
         const noteEl = document.getElementById("rankedVerdictGoalNote");
         if (noteEl) noteEl.textContent = en ? "Required threshold: ≥ 85.0%" : "Soglia richiesta: ≥ 85.0%";
+        const unlockBadge = document.getElementById("rankedVerdictUnlockBadge");
+        if (passed && typeof _gameBridge.unlockOriginalTargetColor === "function") {
+          const uRes = _gameBridge.unlockOriginalTargetColor(target.r, target.g, target.b, "srgb");
+          if (unlockBadge) {
+            const rar = typeof _gameBridge.getColorRarity === "function" ? _gameBridge.getColorRarity(Math.round(target.r), Math.round(target.g), Math.round(target.b)) : null;
+            const rarLbl = rar ? (en ? (rar.shortLabelEn || rar.shortLabel) : rar.shortLabel) : "";
+            unlockBadge.className = uRes && uRes.isNew
+              ? "inline-flex items-center justify-center gap-1.5 px-3 py-1 rounded-full font-mono-code text-[10.5px] font-black border mx-auto bg-emerald-500/20 border-emerald-400/50 text-emerald-200"
+              : "inline-flex items-center justify-center gap-1.5 px-3 py-1 rounded-full font-mono-code text-[10.5px] font-black border mx-auto bg-white/[0.08] border-white/20 text-zinc-200";
+            unlockBadge.textContent = uRes && uRes.isNew
+              ? (en ? `✦ Unlocked in Collection${rarLbl ? ` · ${rarLbl}` : ""}` : `✦ Sbloccato nella Collezione${rarLbl ? ` · ${rarLbl}` : ""}`)
+              : (en ? "✓ Already in Collection" : "✓ Già nella Collezione");
+          }
+        } else if (unlockBadge) {
+          unlockBadge.className = "hidden";
+        }
+        if (passed && typeof _gameBridge.awardPassXp === "function") {
+          _gameBridge.awardPassXp(55, "ranked");
+        }
         const tLbl = document.getElementById("rankedVerdictTargetLbl");
         const gLbl = document.getElementById("rankedVerdictGuessLbl");
         if (tLbl) tLbl.textContent = en ? "Original" : "Originale";
@@ -37358,6 +39123,10 @@
         const totalPtsEarned = forfeited ? 0 : (ptsBase + promoBonusPts);
         if (totalPtsEarned > 0 && typeof _gameBridge.awardRankedOnlinePoints === "function") {
           _gameBridge.awardRankedOnlinePoints(totalPtsEarned);
+        }
+        if (!forfeited && wins >= 2 && typeof _gameBridge.awardPassXp === "function") {
+          const mancheBonusXp = wins === 3 ? 160 : 100;
+          _gameBridge.awardPassXp(mancheBonusXp, "ranked_match");
         }
         if (typeof _gameBridge.syncGameProgressToCloud === "function") {
           try { _gameBridge.syncGameProgressToCloud(); } catch (e) {}
